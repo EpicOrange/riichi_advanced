@@ -175,7 +175,7 @@ defmodule RiichiAdvanced.YakuTest.NingboYaku do
       %{"type" => "buttons_pressed", "buttons" => [nil, %{"button" => "start_no_flower"}, nil, nil]},
       %{"type" => "buttons_pressed", "buttons" => [nil, nil, %{"button" => "start_no_flower"}, nil]},
       %{"type" => "buttons_pressed", "buttons" => [nil, nil, nil, %{"button" => "start_no_flower"}]},
-      %{"type" => "discard", "tile" => "6m", "player" => 0, "tsumogiri" => false},
+      %{"type" => "discard", "tile" => "6m", "player" => 0, "tsumogiri" => true},
       %{"type" => "discard", "tile" => "8s", "player" => 1, "tsumogiri" => true},
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
     ], %{
@@ -202,7 +202,7 @@ defmodule RiichiAdvanced.YakuTest.NingboYaku do
       %{"type" => "buttons_pressed", "buttons" => [nil, %{"button" => "start_no_flower"}, nil, nil]},
       %{"type" => "buttons_pressed", "buttons" => [nil, nil, %{"button" => "start_no_flower"}, nil]},
       %{"type" => "buttons_pressed", "buttons" => [nil, nil, nil, %{"button" => "start_no_flower"}]},
-      %{"type" => "discard", "tile" => "6m", "player" => 0, "tsumogiri" => false},
+      %{"type" => "discard", "tile" => "6m", "player" => 0, "tsumogiri" => true},
       %{"type" => "discard", "tile" => "8s", "player" => 1, "tsumogiri" => true},
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
     ], %{
@@ -229,7 +229,7 @@ defmodule RiichiAdvanced.YakuTest.NingboYaku do
       %{"type" => "buttons_pressed", "buttons" => [nil, %{"button" => "start_no_flower"}, nil, nil]},
       %{"type" => "buttons_pressed", "buttons" => [nil, nil, %{"button" => "start_no_flower"}, nil]},
       %{"type" => "buttons_pressed", "buttons" => [nil, nil, nil, %{"button" => "start_no_flower"}]},
-      %{"type" => "discard", "tile" => "6m", "player" => 0, "tsumogiri" => false},
+      %{"type" => "discard", "tile" => "6m", "player" => 0, "tsumogiri" => true},
       %{"type" => "discard", "tile" => "8s", "player" => 1, "tsumogiri" => true},
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
     ], %{
@@ -256,7 +256,7 @@ defmodule RiichiAdvanced.YakuTest.NingboYaku do
       %{"type" => "buttons_pressed", "buttons" => [nil, %{"button" => "start_no_flower"}, nil, nil]},
       %{"type" => "buttons_pressed", "buttons" => [nil, nil, %{"button" => "start_no_flower"}, nil]},
       %{"type" => "buttons_pressed", "buttons" => [nil, nil, nil, %{"button" => "start_no_flower"}]},
-      %{"type" => "discard", "tile" => "6m", "player" => 0, "tsumogiri" => false},
+      %{"type" => "discard", "tile" => "6m", "player" => 0, "tsumogiri" => true},
       %{"type" => "discard", "tile" => "8s", "player" => 1, "tsumogiri" => true},
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
     ], %{

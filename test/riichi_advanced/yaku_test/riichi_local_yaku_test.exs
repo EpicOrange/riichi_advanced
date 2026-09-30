@@ -132,7 +132,7 @@ defmodule RiichiAdvanced.YakuTest.RiichiLocalYaku do
       %{"type" => "discard", "tile" => "2m", "player" => 3, "tsumogiri" => true},
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "chii"}, nil, nil, nil]},
       %{"type" => "discard", "tile" => "6z", "player" => 0, "tsumogiri" => false},
-      %{"type" => "discard", "tile" => "5z", "player" => 1, "tsumogiri" => false},
+      %{"type" => "discard", "tile" => "5z", "player" => 1, "tsumogiri" => true},
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]},
     ], %{
       east: %{

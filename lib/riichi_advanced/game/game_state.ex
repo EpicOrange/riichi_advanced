@@ -1228,6 +1228,13 @@ defmodule RiichiAdvanced.GameState do
     if state.ruleset == "american" do GenServer.cast(self(), {:calculate_closest_american_hands, state.available_seats}) end
   end
 
+  def sync_calculate_playable_indices(state, seat \\ nil, ignore_buttons? \\ false) do
+    seat = if seat == nil do state.turn else seat end
+    player = state.players[seat]
+    put_in(state.players[seat].cache.playable_indices,
+      for {tile, ix} <- Enum.with_index(player.hand ++ player.draw), is_playable?(state, seat, tile, ignore_buttons?) do ix end)
+  end
+
   def async_calculate_playable_indices(state, seat, ignore_buttons?) do
     if state.calculate_playable_indices_pids[seat] do
       Process.exit(state.calculate_playable_indices_pids[seat], :kill)
@@ -1283,12 +1290,15 @@ defmodule RiichiAdvanced.GameState do
   end
 
   def check_forced_events(state, _event, callback) when state.forced_events == nil do
-    callback.(state, & &1) |> broadcast_state_change()
+    case callback.(state, &{:ok, &1}) do
+      {:ok, state} -> {:ok, broadcast_state_change(state)}
+      {:error, state} -> {:error, state}
+    end
   end
   def check_forced_events(state, event, callback) do
     if not state.block_events or event in state.forced_events do
       finalize = fn state ->
-        if state.forced_events != nil and event in state.forced_events do
+        state = if state.forced_events != nil and event in state.forced_events do
           state
           |> Map.put(:block_events, true)
           |> Map.put(:forced_events, [])
@@ -1299,14 +1309,87 @@ defmodule RiichiAdvanced.GameState do
           end
           state
         end
+        {:ok, state}
       end
-      callback.(state, finalize)
-      |> broadcast_state_change()
+      case callback.(state, finalize) do
+        {:ok, state} -> {:ok, broadcast_state_change(state)}
+        {:error, state} -> {:error, state}
+      end
     else
       if Debug.debug_tutorial() do
         IO.puts("Blocked #{inspect(event)}; waiting for #{inspect(state.forced_events)}")
       end
-      state
+      {:error, state}
+    end
+  end
+
+  def figure_out_hand_tile_ix(_hand, _draw, nil, _tsumogiri?), do: {nil, nil}
+  def figure_out_hand_tile_ix(hand, draw, ix, _tsumogiri?) when is_integer(ix) do
+    hand_length = length(hand)
+    tile = if ix < hand_length do Enum.at(hand, ix) else Enum.at(draw, ix - hand_length) end
+    {tile, ix}
+  end
+  def figure_out_hand_tile_ix(hand, draw, tile, tsumogiri?) do
+    tile = tile |> Utils.to_tile()
+    if tsumogiri? do
+      case Enum.find_index(draw, &Utils.same_tile(&1, tile)) do
+        nil ->
+          ix = Enum.find_index(hand, &Utils.same_tile(&1, tile))
+          tile = if ix == nil do nil else Enum.at(hand, ix) end
+          {tile, ix}
+        ix  ->
+          tile = if ix == nil do nil else Enum.at(draw, ix) end
+          ix = length(hand) + ix
+          {tile, ix}
+      end
+    else
+      ix = Enum.find_index(hand, &Utils.same_tile(&1, tile))
+      tile = if ix == nil do nil else Enum.at(hand, ix) end
+      {tile, ix}
+    end
+  end
+
+  def do_play_tile(state, seat, tile_or_index, tsumogiri? \\ false) do
+    hand = state.players[seat].hand
+    draw = state.players[seat].draw
+    {tile, index} = figure_out_hand_tile_ix(hand, draw, tile_or_index, tsumogiri?)
+    if index == nil do
+      if Debug.debug_events() do
+        IO.puts("do_play_tile: Cannot find tile #{inspect(tile_or_index)} in #{seat}'s hand #{inspect({state.players[seat].hand, state.players[seat].draw})} (tsumogiri? = #{inspect(tsumogiri?)})")
+      end
+      {:error, state}
+    else
+      check_forced_events(state, ["play_tile", Atom.to_string(seat), index], fn state, finalize ->
+        can_discard = Actions.can_discard(state, seat)
+        playable = is_playable?(state, seat, tile)
+        # if not can_discard or not playable do
+        #   IO.puts("#{seat} tried to play an unplayable tile: #{inspect{tile}}")
+        # end
+        if can_discard and playable and (state.play_tile_debounce[seat] == false or state.log_loading_mode) do
+          state = Actions.temp_disable_play_tile(state, seat)
+          # assume we're skipping our button choices
+          state = update_player(state, seat, &%{ &1 | buttons: [], button_choices: %{}, call_buttons: %{}, choice: nil })
+          actions = [["play_tile", tile, index], ["check_discard_passed"], ["advance_turn"]]
+          Actions.submit_actions(state, seat, "play_tile", actions)
+          |> finalize.()
+        else {:error, state} end
+      end)
+    end
+  end
+  def do_press_button(state, seat, button_name) do
+    if seat not in state.available_seats or not Enum.member?(state.players[seat].buttons, button_name) do
+      if Debug.debug_events() and button_name != "skip" do
+        IO.puts("do_press_button: Cannot find button #{inspect(button_name)} in #{seat}'s buttons #{inspect({state.players[seat].buttons})}")
+      end
+      {:error, state}
+    else
+      check_forced_events(state, ["press_button", Atom.to_string(seat), button_name], fn state, finalize ->
+        if Debug.debug_events() and button_name == "skip" do
+          IO.puts("do_press_button: pressing skip for #{seat}'s buttons: #{inspect({state.players[seat].buttons})}")
+        end
+        Buttons.press_button(state, seat, button_name)
+        |> finalize.()
+      end)
     end
   end
 
@@ -1387,6 +1470,11 @@ defmodule RiichiAdvanced.GameState do
     {:reply, prev_mode, state}
   end
 
+  # log walkers and tests use this to figure out if something's wrong
+  def handle_call({:awaiting_discard?, seat}, _from, state) do
+    {:reply, Actions.can_discard(state, seat), state}
+  end
+
   # debugging only
   def handle_call(:get_log, _from, state) do
     log = Log.output(state)
@@ -1399,6 +1487,13 @@ defmodule RiichiAdvanced.GameState do
   def handle_call({:put_state, new_state}, _from, state) do
     state = broadcast_state_change(merge_state(state, new_state), true)
     {:reply, state, state}
+  end
+
+  def handle_call(:get_turn, _from, state) do
+    {:reply, state.turn, state}
+  end
+  def handle_call(:get_rules_ref, _from, state) do
+    {:reply, state.rules_ref, state}
   end
 
   # called by exit monitor
@@ -1471,6 +1566,35 @@ defmodule RiichiAdvanced.GameState do
     {:reply, :ok, state}
   end
   def handle_call(:get_forced_events, _from, state), do: {:reply, state.forced_events, state}
+
+  def handle_call({:play_tile, seat, tile_or_index, tsumogiri?}, _from, state) do
+    {result, state} = do_play_tile(state, seat, tile_or_index, tsumogiri?)
+    {:reply, result == :ok, state}
+  end
+  def handle_call({:press_button, seat, button_name}, _from, state) do
+    {result, state} = do_press_button(state, seat, button_name)
+    {:reply, result == :ok, state}
+  end
+  def handle_call({:figure_out_mark_ix, :hand, seat, tile}, _from, state) do
+    {_tile, ix} = figure_out_hand_tile_ix(state.players[seat].hand, state.players[seat].draw, tile, true)
+    {:reply, ix, state}
+  end
+  def handle_call({:figure_out_mark_ix, :calls, seat, [call_name, call_tiles]}, _from, state) do # ["pon", ["1p", "0j", "1p"]]
+    normalize = fn call -> call |> Enum.map(&Utils.to_tile/1) |> Utils.strip_attrs() |> Utils.sort_tiles() end
+    call_tiles = normalize.(call_tiles)
+    calls = state.players[seat].calls
+    ix = Enum.find_index(calls, fn {name, tiles} -> name == call_name && normalize.(tiles) == call_tiles end)
+    {:reply, ix, state}
+  end
+  def handle_call({:figure_out_mark_ix, :discard, seat, tile}, _from, state) do
+    discards = state.players[seat].discards
+    ix = Enum.find_index(discards, fn t -> t == tile or Utils.strip_attrs(t) == tile end)
+    {:reply, ix, state}
+  end
+  def handle_call({:figure_out_mark_ix, source, _seat, _obj}, _from, state) do
+    Logger.error("mark for source #{source} without ix param is unimplemented")
+    {:reply, nil, state}
+  end
 
   def handle_cast({:initialize_game, log}, state) do
     # run before_start actions
@@ -1689,38 +1813,23 @@ defmodule RiichiAdvanced.GameState do
   end
 
   def handle_cast({:play_tile, seat, index}, state) do
-    state = check_forced_events(state, ["play_tile", Atom.to_string(seat), index], fn state, finalize ->
-      tile = Enum.at(state.players[seat].hand ++ state.players[seat].draw, index)
-      can_discard = Actions.can_discard(state, seat)
-      playable = is_playable?(state, seat, tile)
-      # if not can_discard or not playable do
-      #   IO.puts("#{seat} tried to play an unplayable tile: #{inspect{tile}}")
-      # end
-      if can_discard and playable and (state.play_tile_debounce[seat] == false or state.log_loading_mode) do
-        state = Actions.temp_disable_play_tile(state, seat)
-        # assume we're skipping our button choices
-        state = update_player(state, seat, &%{ &1 | buttons: [], button_choices: %{}, call_buttons: %{}, choice: nil })
-        actions = [["play_tile", tile, index], ["check_discard_passed"], ["advance_turn"]]
-        Actions.submit_actions(state, seat, "play_tile", actions)
-        |> finalize.()
-      else state end
-    end)
+    {_result, state} = do_play_tile(state, seat, index)
+    {:noreply, state}
+  end
+
+  def handle_cast({:unset_last_discard, seat}, state) do 
+    state = update_player(state, seat, &%{ &1 | last_discard: nil })
     {:noreply, state}
   end
 
   def handle_cast({:press_button, seat, button_name}, state) do
-    state = check_forced_events(state, ["press_button", Atom.to_string(seat), button_name], fn state, finalize ->
-      if Enum.member?(state.players[seat].buttons, button_name) do
-        Buttons.press_button(state, seat, button_name)
-        |> finalize.()
-      else state end
-    end)
+    {_result, state} = do_press_button(state, seat, button_name)
     {:noreply, state}
   end
 
   def handle_cast({:press_call_button, seat, call_choice, called_tile}, state) do
     event = ["press_call_button", Atom.to_string(seat), Enum.map(call_choice, &Utils.tile_to_string/1), Utils.tile_to_string(called_tile)]
-    state = check_forced_events(state, event, fn state, finalize ->
+    {_result, state} = check_forced_events(state, event, fn state, finalize ->
       Buttons.press_call_button(state, seat, call_choice, called_tile)
       |> finalize.()
     end)
@@ -1767,7 +1876,7 @@ defmodule RiichiAdvanced.GameState do
 
   def handle_cast({:cancel_call_buttons, seat}, state) do
     event = ["press_call_button", Atom.to_string(seat), "cancel"]
-    state = check_forced_events(state, event, fn state, finalize ->
+    {_result, state} = check_forced_events(state, event, fn state, finalize ->
       # go back to button clicking phase
       state = update_player(state, seat, fn player -> %{ player | buttons: Buttons.to_buttons(state, seat, player.button_choices), call_buttons: %{}, deferred_context_actions: [], choice: nil } end)
       notify_ai(state)
@@ -2032,7 +2141,7 @@ defmodule RiichiAdvanced.GameState do
 
   def handle_cast({:mark_tile, marking_player, seat, index, source}, state) do
     event = ["mark", Atom.to_string(marking_player), Atom.to_string(seat), index, Atom.to_string(source)]
-    state = check_forced_events(state, event, fn state, finalize ->
+    {_result, state} = check_forced_events(state, event, fn state, finalize ->
       if Marking.needs_marking?(state, marking_player) do
         state = Marking.mark_tile(state, marking_player, seat, index, source)
         state = Marking.adjudicate_marking(state)
@@ -2047,7 +2156,7 @@ defmodule RiichiAdvanced.GameState do
 
   def handle_cast({:unmark_tile, marking_player, seat, index, source}, state) do
     event = ["unmark", Atom.to_string(marking_player), Atom.to_string(seat), Atom.to_string(source), index]
-    state = check_forced_events(state, event, fn state, finalize ->
+    {_result, state} = check_forced_events(state, event, fn state, finalize ->
       state = Marking.unmark_tile(state, marking_player, seat, index, source)
       notify_ai_marking(state, marking_player)
       state |> finalize.()
@@ -2057,7 +2166,7 @@ defmodule RiichiAdvanced.GameState do
 
   def handle_cast({:confirm_marked_objects, marking_player}, state) do
     event = ["confirm_mark", Atom.to_string(marking_player)]
-    state = check_forced_events(state, event, fn state, finalize ->
+    {_result, state} = check_forced_events(state, event, fn state, finalize ->
       Marking.confirm_marked_objects(state, marking_player)
       |> Marking.adjudicate_marking()
       |> finalize.()
@@ -2067,7 +2176,7 @@ defmodule RiichiAdvanced.GameState do
 
   def handle_cast({:clear_marked_objects, marking_player}, state) do
     event = ["clear_mark", Atom.to_string(marking_player)]
-    state = check_forced_events(state, event, fn state, finalize ->
+    {_result, state} = check_forced_events(state, event, fn state, finalize ->
       state = Marking.clear_marked_objects(state, marking_player)
       notify_ai_marking(state, marking_player)
       state |> finalize.()
@@ -2077,7 +2186,7 @@ defmodule RiichiAdvanced.GameState do
 
   def handle_cast({:reset_marking, seat}, state) do
     event = ["cancel_mark", Atom.to_string(seat)]
-    state = check_forced_events(state, event, fn state, finalize ->
+    {_result, state} = check_forced_events(state, event, fn state, finalize ->
       # run cancel actions
       state = case Marking.get_mark_infos(state.marking[seat], :cancel_actions) do
         [{:cancel_actions, cancel_actions}] -> 

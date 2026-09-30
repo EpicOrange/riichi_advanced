@@ -1503,7 +1503,7 @@ defmodule RiichiAdvanced.YakuTest.ZungJungYaku do
       %{"player" => 1, "tile" => "2z", "tsumogiri" => true, "type" => "discard"},
       %{"player" => 2, "tile" => "7z", "tsumogiri" => true, "type" => "discard"},
       %{"player" => 3, "tile" => "5m", "tsumogiri" => true, "type" => "discard"},
-      %{"player" => 0, "tile" => "8m", "tsumogiri" => false, "type" => "discard"},
+      %{"player" => 0, "tile" => "8m", "tsumogiri" => true, "type" => "discard"},
       %{"player" => 1, "tile" => "3s", "tsumogiri" => true, "type" => "discard"},
       %{"player" => 2, "tile" => "6p", "tsumogiri" => true, "type" => "discard"},
       %{"player" => 3, "tile" => "3z", "tsumogiri" => true, "type" => "discard"},

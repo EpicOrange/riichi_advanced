@@ -1,7 +1,8 @@
 defmodule RiichiAdvanced.LogWalker do
-  alias RiichiAdvanced.GameState.Game, as: Game
+  alias RiichiAdvanced.GameState.Game
+  alias RiichiAdvanced.GameState.Rules
   alias RiichiAdvanced.LogControlState, as: LogControl
-  alias RiichiAdvanced.Utils, as: Utils
+  alias RiichiAdvanced.Utils
   use GenServer
 
   defmodule LogWalker do
@@ -12,6 +13,9 @@ defmodule RiichiAdvanced.LogWalker do
       # pids
       supervisor: nil,
       game_state_pid: nil,
+      # convenience constants
+      rules_ref: nil,
+      available_seats: [],
       # state variables
       game_states: %{}, # kyoku_index => event_index => game state after the event happens, or at start
       game_state: %Game{},
@@ -38,11 +42,15 @@ defmodule RiichiAdvanced.LogWalker do
     GenServer.call(game_state, {:put_log_loading_mode, true})
     GenServer.call(game_state, {:put_log_seeking_mode, true})
 
+    rules_ref = GenServer.call(game_state, :get_rules_ref)
+    available_seats = Rules.get(rules_ref, "available_seats", [:east, :south, :west, :north])
     state = Map.merge(state, %LogWalker{
       ruleset: state.ruleset,
       room_code: state.room_code,
       supervisor: supervisor,
       game_state_pid: game_state,
+      rules_ref: rules_ref,
+      available_seats: available_seats,
     })
     {:ok, state}
   end

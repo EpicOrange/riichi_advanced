@@ -17,7 +17,7 @@ defmodule RiichiAdvanced.YakuTest.MalaysianYaku do
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "start_no_flower"}, nil, nil]},
       %{"type" => "buttons_pressed", "buttons" => [nil, %{"button" => "start_no_flower"}, nil]},
       %{"type" => "buttons_pressed", "buttons" => [nil, nil, %{"button" => "start_no_flower"}]},
-      %{"type" => "discard", "tile" => "1z", "player" => 0, "tsumogiri" => false},
+      %{"type" => "discard", "tile" => "1z", "player" => 0, "tsumogiri" => true},
       %{"type" => "discard", "tile" => "2z", "player" => 1, "tsumogiri" => true},
       %{"type" => "discard", "tile" => "3z", "player" => 2, "tsumogiri" => true},
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "flower"}, nil, nil]},
@@ -26,7 +26,7 @@ defmodule RiichiAdvanced.YakuTest.MalaysianYaku do
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "flower"}, nil, nil]},
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "flower"}, nil, nil]},
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "flower"}, nil, nil]},
-      %{"type" => "discard", "tile" => "1z", "player" => 0, "tsumogiri" => false},
+      %{"type" => "discard", "tile" => "1z", "player" => 0, "tsumogiri" => true},
       %{"type" => "discard", "tile" => "1p", "player" => 1, "tsumogiri" => true},
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil]}
     ], %{
@@ -179,7 +179,7 @@ defmodule RiichiAdvanced.YakuTest.MalaysianYaku do
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "start_no_flower"}, nil, nil]},
       %{"type" => "buttons_pressed", "buttons" => [nil, %{"button" => "start_no_flower"}, nil]},
       %{"type" => "buttons_pressed", "buttons" => [nil, nil, %{"button" => "start_no_flower"}]},
-      %{"type" => "discard", "tile" => "2p", "player" => 0, "tsumogiri" => false},
+      %{"type" => "discard", "tile" => "2p", "player" => 0, "tsumogiri" => true},
       %{"type" => "discard", "tile" => "1p", "player" => 1, "tsumogiri" => true},
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil]}
     ], %{

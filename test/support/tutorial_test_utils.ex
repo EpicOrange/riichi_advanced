@@ -48,7 +48,7 @@ defmodule RiichiAdvanced.TutorialTestUtils do
           ["press_button", ^seat_str, button_name] ->
             buttons = List.duplicate(nil, 4) |> List.replace_at(seat_index, %{"button" => button_name})
             log_event = %{"type" => "buttons_pressed", "buttons" => buttons}
-            fn -> LogControl.send_button_press(test_state, true, log_event, true) end
+            fn -> LogControl.send_button_press(test_state, true, log_event) end
           ["press_call_button", ^seat_str, "cancel"] ->
             fn -> GenServer.cast(test_state.game_state_pid, {:cancel_call_buttons, seat}) end
           ["press_call_button", ^seat_str, call_choice, called_tile] ->

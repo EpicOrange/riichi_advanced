@@ -637,7 +637,7 @@ defmodule RiichiAdvanced.YakuTest.VietnameseYaku do
       %{"type" => "discard", "tile" => "4s", "player" => 1, "tsumogiri" => true},
       %{"type" => "discard", "tile" => "5s", "player" => 2, "tsumogiri" => true},
       %{"type" => "discard", "tile" => "5s", "player" => 3, "tsumogiri" => true},
-      %{"type" => "discard", "tile" => "7j", "player" => 0, "tsumogiri" => false},
+      %{"type" => "discard", "tile" => "7j", "player" => 0, "tsumogiri" => true},
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "nfnl2"}, nil, nil, nil]}
     ], %{
       east: %{

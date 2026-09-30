@@ -220,7 +220,7 @@ defmodule RiichiAdvanced.YakuTest.RiichiDoraTest do
       %{"type" => "discard", "tile" => "1z", "player" => 0, "tsumogiri" => true},
       %{"type" => "discard", "tile" => "5m", "player" => 1, "tsumogiri" => true},
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "daiminkan"}, nil, nil, nil]},
-      %{"type" => "discard", "tile" => "7s", "player" => 0, "tsumogiri" => false},
+      %{"type" => "discard", "tile" => "7s", "player" => 0, "tsumogiri" => true},
       %{"type" => "discard", "tile" => "7z", "player" => 1, "tsumogiri" => true},
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]},
     ], %{

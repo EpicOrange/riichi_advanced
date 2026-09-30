@@ -26,28 +26,31 @@ defmodule RiichiAdvanced.TestUtils do
       start: {RiichiAdvanced.GameSupervisor, :start_link, [args]}
     }, restart: :temporary)
     {:ok, _game} = DynamicSupervisor.start_child(RiichiAdvanced.GameSessionSupervisor, game_spec)
-    [{game_state, _}] = Utils.registry_lookup("game_state", ruleset, room_code)
+    [{game_state_pid, _}] = Utils.registry_lookup("game_state", ruleset, room_code)
 
-    # suppress all IO from game_state
+    # suppress all IO from game_state_pid
     if @suppress_io do
       {:ok, io} = StringIO.open("")
-      Process.group_leader(game_state, io)
+      Process.group_leader(game_state_pid, io)
     end
 
-    # give game_state ownership of rules_ref, so it always has access even if our process dies
-    # (also will be cleaned up when game_state dies)
-    :ets.give_away(rules_ref, game_state, :no_extra_info)
+    # give game_state_pid ownership of rules_ref, so it always has access even if our process dies
+    # (also will be cleaned up when game_state_pid dies)
+    :ets.give_away(rules_ref, game_state_pid, :no_extra_info)
+    available_seats = Rules.get(rules_ref, "available_seats", [:east, :south, :west, :north])
 
     # activate game
     if Enum.empty?(init_actions) do
-      GenServer.call(game_state, {:put_log_loading_mode, true}) # ai should not act
-      GenServer.call(game_state, {:put_log_seeking_mode, true}) # don't do pauses and such
-      GenServer.cast(game_state, :initialize_test)
+      GenServer.call(game_state_pid, {:put_log_loading_mode, true}) # ai should not act
+      GenServer.call(game_state_pid, {:put_log_seeking_mode, true}) # don't do pauses and such
+      GenServer.cast(game_state_pid, :initialize_test)
     end
     %LogControl.LogControl{
       ruleset: ruleset,
       room_code: room_code,
-      game_state_pid: game_state,
+      rules_ref: rules_ref,
+      available_seats: available_seats,
+      game_state_pid: game_state_pid,
     }
   end
 
@@ -117,6 +120,9 @@ defmodule RiichiAdvanced.TestUtils do
         assert Enum.all?(buttons, fn {_seat, buttons} -> Enum.empty?(buttons) end)
       _ ->
         if not Enum.empty?(expected_winners) do
+          if MapSet.new(state.winner_seats) != MapSet.new(Map.keys(expected_winners)) do
+            RiichiAdvanced.LogControlState.print_game_state(%{available_seats: state.available_seats, game_state: state})
+          end
           assert MapSet.new(state.winner_seats) == MapSet.new(Map.keys(expected_winners))
         end
         for {seat, expected_winner} <- expected_winners do

@@ -1,8 +1,9 @@
 defmodule RiichiAdvanced.LogControlState do
-  alias RiichiAdvanced.GameState.Debug, as: Debug
-  alias RiichiAdvanced.GameState.Game, as: Game
-  alias RiichiAdvanced.GameState.Log, as: Log
-  alias RiichiAdvanced.Utils, as: Utils
+  alias RiichiAdvanced.GameState
+  alias RiichiAdvanced.GameState.Debug
+  alias RiichiAdvanced.GameState.Log
+  alias RiichiAdvanced.GameState.Rules
+  alias RiichiAdvanced.Utils
   use GenServer
   require Logger
 
@@ -17,6 +18,9 @@ defmodule RiichiAdvanced.LogControlState do
       # pids
       game_state_pid: nil,
       log_walker_pid: nil,
+      # convenience constants
+      rules_ref: nil,
+      available_seats: [],
       # state variables
       game_states: %{},
       game_state: nil,
@@ -63,12 +67,15 @@ defmodule RiichiAdvanced.LogControlState do
         %{}
     end
 
+    rules_ref = GenServer.call(game_state, :get_rules_ref)
+    available_seats = Rules.get(rules_ref, "available_seats", [:east, :south, :west, :north])
     state = Map.merge(state, %LogControl{
       ruleset: state.ruleset,
       room_code: state.room_code,
       game_state_pid: game_state,
       log_walker_pid: log_walker,
-      game_state: %Game{},
+      rules_ref: rules_ref,
+      available_seats: available_seats,
       log: log,
     })
 
@@ -80,16 +87,13 @@ defmodule RiichiAdvanced.LogControlState do
     {:ok, state}
   end
 
-  def get_latest_state(state) do
-    state.game_state
-  end
-
   def print_game_state(state) do
-    south = :south in state.game_state.available_seats
-    north = :north in state.game_state.available_seats
+    south = :south in state.available_seats
+    north = :north in state.available_seats
     IO.puts("===")
     IO.inspect({"current turn", state.game_state.turn})
     IO.inspect({"game active?", state.game_state.game_active})
+    IO.inspect({"awaiting discard?", state.game_state.awaiting_discard})
     IO.inspect({"east's hand", state.game_state.players.east.hand, state.game_state.players.east.draw})
     if south, do: IO.inspect({"south's hand", state.game_state.players.south.hand, state.game_state.players.south.draw})
     IO.inspect({"west's hand", state.game_state.players.west.hand, state.game_state.players.west.draw})
@@ -121,134 +125,91 @@ defmodule RiichiAdvanced.LogControlState do
     IO.inspect({"marking", state.game_state.marking})
   end
 
-  def skip_buttons(state, except_this_seat \\ nil) do
-    for {seat, player} <- state.game_state.players, seat != except_this_seat, "skip" in player.buttons do
+  def skip_buttons(state, except_seats \\ []) do
+    for seat <- state.available_seats, seat not in except_seats do
       GenServer.cast(state.game_state_pid, {:press_button, seat, "skip"})
     end
   end
 
-  defp figure_out_hand_tile_ix(_state, _seat, nil, nil, _tsumogiri?), do: {nil, nil}
-  defp figure_out_hand_tile_ix(state, seat, nil, ix, _tsumogiri?) do
-    hand = state.game_state.players[seat].hand
-    draw = state.game_state.players[seat].draw
-    hand_length = length(hand)
-    tile = if ix < hand_length do Enum.at(hand, ix) else Enum.at(draw, ix - hand_length) end
-    {tile, ix}
-  end
-  defp figure_out_hand_tile_ix(state, seat, tile, nil, tsumogiri?) do
-    hand = state.game_state.players[seat].hand
-    draw = state.game_state.players[seat].draw
-    tile = tile |> Utils.to_tile()
-    if tsumogiri? do
-      ret = case Enum.find_index(draw, &Utils.same_tile(&1, tile)) do
-        nil -> Enum.find_index(hand, &Utils.same_tile(&1, tile))
-        ix  -> length(hand) + ix
-      end
-      {tile, ret}
-    else
-      {tile, Enum.find_index(hand, &Utils.same_tile(&1, tile))}
-    end
-  end
-
   def send_discard(state, skip_anim, discard_event) do
-    state = Map.put(state, :game_state, GenServer.call(state.game_state_pid, :get_state, 300000))
+    prev_mode = GenServer.call(state.game_state_pid, {:put_log_loading_mode, skip_anim}, 30000)
     seat = Log.from_seat(discard_event["player"])
-    {tile, ix} = {Map.get(discard_event, "tile", nil), Map.get(discard_event, "ix", nil)}
-    {tile, ix} = figure_out_hand_tile_ix(state, seat, tile, ix, discard_event["tsumogiri"])
-
-    # check that this tile is playable
-    is_playable = ix in state.game_state.players[seat].cache.playable_indices
-    {state, ix} = if not is_playable or state.game_state.turn != seat do
-      # send button press "skip" events to all players with buttons (except current turn player) and try again
+    tile_or_index = Map.get(discard_event, "tile", Map.get(discard_event, "ix", nil))
+    tsumogiri? = discard_event["tsumogiri"]
+    success? = GenServer.call(state.game_state_pid, {:play_tile, seat, tile_or_index, tsumogiri?}, 30000)
+    success? = if not success? do
+      # try again
       skip_buttons(state)
-      state = Map.put(state, :game_state, GenServer.call(state.game_state_pid, :get_state, 300000))
-      hand = state.game_state.players[seat].hand
-      draw = state.game_state.players[seat].draw
-      hand_draw = hand ++ draw
-      ix = Enum.find_index(hand_draw, &Utils.same_tile(&1, tile))
-      {state, ix}
-    else {state, ix} end
-    if ix == nil do
+      GenServer.call(state.game_state_pid, {:play_tile, seat, tile_or_index, tsumogiri?}, 30000)
+    else true end
+    state = if success? do
+      GenServer.cast(state.game_state_pid, :sort_hands)
+      state
+    else
       if Debug.debug_log() do
-        IO.puts("At event index = #{discard_event["index"]}; couldn't find tile #{inspect(tile)} in #{seat}'s #{if discard_event["tsumogiri"] do "draw" else "hand" end}!")
+        IO.puts("At event index = #{discard_event["index"]}; couldn't find tile #{inspect(tile_or_index)} in #{seat}'s #{if discard_event["tsumogiri"] do "draw" else "hand" end}!")
         IO.inspect({discard_event})
+        state = put_in(state.game_state, GenServer.call(state.game_state_pid, :get_state, 30000))
         print_game_state(state)
       end
       state
-    else
-      prev_mode = GenServer.call(state.game_state_pid, {:put_log_loading_mode, skip_anim})
-
-      GenServer.cast(state.game_state_pid, {:play_tile, seat, ix})
-      # get new buttons
-      state = Map.put(state, :game_state, GenServer.call(state.game_state_pid, :get_state, 300000))
-
-      # for all possible calls attached to this event
-      # have players press skip on them if they weren't actually called
-      # (unless they have other buttons available, such as ron)
-      call_player = if Map.has_key?(discard_event, "call") do [discard_event["call"]["player"]] else [] end
-      Map.get(discard_event, "possible_calls", [])
-      |> Enum.group_by(& &1["player"])
-      |> Map.drop(call_player)
-      |> Map.new(fn {seat, calls} -> {Log.from_seat(seat), calls} end)
-      |> Enum.each(fn {seat, calls} ->
-        expected_buttons = ["skip"] ++ Enum.map(calls, & &1["type"])
-        if Enum.empty?(state.game_state.players[seat].buttons -- expected_buttons) do
-          GenServer.cast(state.game_state_pid, {:press_button, seat, "skip"})
-        end
-      end)
-
-      GenServer.call(state.game_state_pid, {:put_log_loading_mode, prev_mode})
-      GenServer.cast(state.game_state_pid, :sort_hands)
-      state = Map.put(state, :game_state, GenServer.call(state.game_state_pid, :get_state, 300000))
-      state
     end
+    GenServer.call(state.game_state_pid, {:put_log_loading_mode, prev_mode}, 30000)
+    state
   end
 
-  def send_button_press(state, skip_anim, button_press_event, quiet \\ false) do
-    state = Map.put(state, :game_state, GenServer.call(state.game_state_pid, :get_state, 300000))
-    prev_mode = GenServer.call(state.game_state_pid, {:put_log_loading_mode, skip_anim})
+  def send_button_press(state, skip_anim, button_press_event) do
+    prev_mode = GenServer.call(state.game_state_pid, {:put_log_loading_mode, skip_anim}, 30000)
+    turn = GenServer.call(state.game_state_pid, :get_turn, 30000)
+    button_seats = button_press_event["buttons"]
+    |> Enum.with_index()
+    |> Enum.filter(fn {button_data, _i} -> button_data["button"] != nil end)
+    |> Enum.sort_by(fn {_button_data, i} -> Utils.atamahane_order(turn, Log.from_seat(i)) end)
+    {failed_buttons, state} = for {button_data, seat_num} <- button_seats, reduce: {[], state} do
+      {failed_buttons, state} ->
+        seat = Log.from_seat(seat_num)
+        button = button_data["button"]
 
-    for {button_data, seat_num} <- Enum.with_index(button_press_event["buttons"]) do
-      seat = Log.from_seat(seat_num)
-      button = button_data["button"]
-      if button != nil do
-        state = for _ <- 1..10, reduce: state do
-          state ->
-            if button not in state.game_state.players[seat].buttons do
-              # IO.inspect("Tried to press nonexistent button #{button}, skipping instead")
-              # in tutorials we shouldn't skip ourselves
-              # e.g. if we need to skip chii to ankan, we might skip ankan as well
-              skip_buttons(state, if state.game_state.forced_events != nil do seat else nil end)
-              Map.put(state, :game_state, GenServer.call(state.game_state_pid, :get_state, 300000))
-            else state end
+        success? = GenServer.call(state.game_state_pid, {:press_button, seat, button}, 30000)
+        success? = if not success? do
+          # try again
+          skip_buttons(state)
+          GenServer.call(state.game_state_pid, {:press_button, seat, button}, 30000)
+        else true end
+        {if success? do failed_buttons else [{seat, button} | failed_buttons] end, state}
+    end
+    state = case failed_buttons do
+      [] ->
+        # after all buttons have been adjudicated,
+        # may have to press call choice button or saki card
+        for {button_data, seat_num} <- Enum.with_index(button_press_event["buttons"]) do
+          seat = Log.from_seat(seat_num)
+          case button_data do
+            %{"call_choice" => call_choice} ->
+              call_choice = Enum.map(call_choice, &Utils.to_tile/1)
+              called_tile = if Map.has_key?(button_data, "called_tile") do
+                Utils.to_tile(button_data["called_tile"])
+              else nil end
+              GenServer.cast(state.game_state_pid, {:press_call_button, seat, call_choice, called_tile})
+            %{"choice" => choice} ->
+              GenServer.cast(state.game_state_pid, {:press_saki_card, seat, choice})
+            _ -> :ok
+          end
         end
-        if not quiet and button not in state.game_state.players[seat].buttons do
-          IO.puts("log warning: Tried to press nonexistent button #{button} for #{seat}")
+        GenServer.cast(state.game_state_pid, :sort_hands)
+        state
+      failed_buttons ->
+        if Debug.debug_log() do
+          state = put_in(state.game_state, GenServer.call(state.game_state_pid, :get_state, 30000))
+          for {seat, button} <- failed_buttons do
+            IO.puts("At event index = #{button_press_event["index"]}; couldn't find button #{inspect(button)} in #{seat}'s buttons!")
+          end
+          IO.inspect({button_press_event})
           print_game_state(state)
         end
-        GenServer.cast(state.game_state_pid, {:press_button, seat, button})
-      end
+        state
     end
-    # after all buttons have been adjudicated,
-    # may have to press call choice button or saki card
-    for {button_data, seat_num} <- Enum.with_index(button_press_event["buttons"]) do
-      seat = Log.from_seat(seat_num)
-      case button_data do
-        %{"call_choice" => call_choice} ->
-          call_choice = Enum.map(call_choice, &Utils.to_tile/1)
-          called_tile = if Map.has_key?(button_data, "called_tile") do
-            Utils.to_tile(button_data["called_tile"])
-          else nil end
-          GenServer.cast(state.game_state_pid, {:press_call_button, seat, call_choice, called_tile})
-        %{"choice" => choice} ->
-          GenServer.cast(state.game_state_pid, {:press_saki_card, seat, choice})
-        _ -> :ok
-      end
-    end
-
-    state = Map.put(state, :game_state, GenServer.call(state.game_state_pid, :get_state, 300000))
-    GenServer.cast(state.game_state_pid, :sort_hands)
-    GenServer.call(state.game_state_pid, {:put_log_loading_mode, prev_mode})
+    GenServer.call(state.game_state_pid, {:put_log_loading_mode, prev_mode}, 30000)
     state
   end
 
@@ -258,37 +219,24 @@ defmodule RiichiAdvanced.LogControlState do
     mark_seat = Log.from_seat(mark_event["seat"])
     ix = mark_event["ix"]
     ix = if ix == nil do
-      case source do
-        :hand          ->
-          tile = mark_event["tile"] |> Utils.to_tile()
-          {_tile, ix} = figure_out_hand_tile_ix(state, mark_seat, tile, ix, true)
-          ix
-        :calls         ->
-          [call_name, call_tiles] = mark_event["call"] # ["pon", ["1p", "0j", "1p"]]
-          normalize = fn call -> call |> Enum.map(&Utils.to_tile/1) |> Utils.strip_attrs() |> Utils.sort_tiles() end
-          call_tiles = normalize.(call_tiles)
-          calls = state.game_state.players[mark_seat].calls
-          Enum.find_index(calls, fn {name, tiles} -> name == call_name && normalize.(tiles) == call_tiles end)
-        :aside         -> Logger.error("mark for source #{source} without ix param is unimplemented"); nil
-        :discard       ->
-          tile = mark_event["tile"] |> Utils.to_tile()
-          discards = state.game_state.players[mark_seat].discards
-          Enum.find_index(discards, fn t -> t == tile or Utils.strip_attrs(t) == tile end)
-        :revealed_tile -> Logger.error("mark for source #{source} without ix param is unimplemented"); nil
-        :scry          -> Logger.error("mark for source #{source} without ix param is unimplemented"); nil
-        _              ->
-          Logger.error("Tried to mark unknown source #{inspect(source)}")
-          nil
+      object = case source do
+        :hand          -> mark_event["tile"] |> Utils.to_tile()
+        :calls         -> mark_event["call"]
+        :aside         -> nil
+        :discard       -> mark_event["tile"] |> Utils.to_tile()
+        :revealed_tile -> nil
+        :scry          -> nil
       end
+      GenServer.call(state.game_state_pid, {:figure_out_mark_ix, source, mark_seat, object})
     else ix end
     state = Map.put(state, :game_state, GenServer.call(state.game_state_pid, :get_state, 300000))
-    prev_mode = GenServer.call(state.game_state_pid, {:put_log_loading_mode, skip_anim})
+    prev_mode = GenServer.call(state.game_state_pid, {:put_log_loading_mode, skip_anim}, 30000)
 
     GenServer.cast(state.game_state_pid, {:mark_tile, marking_player, mark_seat, ix, source})
 
     state = Map.put(state, :game_state, GenServer.call(state.game_state_pid, :get_state, 300000))
     GenServer.cast(state.game_state_pid, :sort_hands)
-    GenServer.call(state.game_state_pid, {:put_log_loading_mode, prev_mode})
+    GenServer.call(state.game_state_pid, {:put_log_loading_mode, prev_mode}, 30000)
     state
   end
 
@@ -301,7 +249,7 @@ defmodule RiichiAdvanced.LogControlState do
       case source do
         :hand          ->
           tile = mark_event["tile"] |> Utils.to_tile()
-          {_tile, ix} = figure_out_hand_tile_ix(state, mark_seat, tile, ix, true)
+          {_tile, ix} = GameState.figure_out_hand_tile_ix(state, mark_seat, tile, true)
           ix
         :calls         ->
           [call_name, call_tiles] = mark_event["call"] # ["pon", ["1p", "0j", "1p"]]
