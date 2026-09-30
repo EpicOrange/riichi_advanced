@@ -1,5 +1,7 @@
 define "open_riichi"
 
+apply initialize, "constants.drawless_riichi", false
+
 on after_initialization do
   update_rule("Rules", "Riichi", "(Open Riichi) You may also declare open riichi, which reveals your hand but is worth 1 more han if you win.")
 end
@@ -10,7 +12,7 @@ define_button open_riichi,
     and has_draw
     and status_missing("riichi")
     and has_score("riichi_value")
-    and next_draw_possible # TODO drawless riichi?
+    and (@drawless_riichi or next_draw_possible)
     and @closed_hand
     and match(["hand", "calls", "draw"], ["tenpai"])
   do

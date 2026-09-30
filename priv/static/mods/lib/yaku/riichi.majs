@@ -7,6 +7,8 @@ default closed_only, true
 default drawless, false
 default hand_size, 14
 
+define_const drawless_riichi, !drawless
+
 define_const riichi_bet, !bet
 
 on after_initialization do
@@ -48,7 +50,7 @@ define_button riichi,
     and has_draw
     and status_missing("riichi")
     and has_score("riichi_value")
-    and (!drawless or next_draw_possible)
+    and (@drawless_riichi or next_draw_possible)
     and (not !closed_only or @closed_hand)
     and match(["hand", "calls", "draw"], ["tenpai"])
   do
