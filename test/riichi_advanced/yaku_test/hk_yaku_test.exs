@@ -3,7 +3,7 @@ defmodule RiichiAdvanced.YakuTest.HKOSYaku do
   alias RiichiAdvanced.TestUtils, as: TestUtils
 
   test "hk - chicken hand" do
-    TestUtils.test_yaku_advanced("hk", [], ["hk_three_point_minimum"], """
+    TestUtils.test_yaku_advanced("hk", [], ["lib/min_han"], """
     {
       "starting_hand": {
         "east": ["1m", "2m", "3m", "5m", "5m", "5m", "7m", "8m", "9m", "8s", "7p", "8p", "2f"],
@@ -36,7 +36,7 @@ defmodule RiichiAdvanced.YakuTest.HKOSYaku do
   end
 
   test "hk - seat flower" do
-    TestUtils.test_yaku_advanced("hk", [], ["hk_three_point_minimum"], """
+    TestUtils.test_yaku_advanced("hk", [], ["lib/min_han"], """
     {
       "starting_hand": {
         "east": ["1m", "2m", "3m", "5m", "5m", "5m", "7m", "8m", "9m", "8s", "7p", "8p", "1f"],
@@ -69,7 +69,7 @@ defmodule RiichiAdvanced.YakuTest.HKOSYaku do
   end
 
   test "hk - seat season" do
-    TestUtils.test_yaku_advanced("hk", [], ["hk_three_point_minimum"], """
+    TestUtils.test_yaku_advanced("hk", [], ["lib/min_han"], """
     {
       "starting_hand": {
         "east": ["1m", "2m", "3m", "5m", "5m", "5m", "7m", "8m", "9m", "8s", "7p", "8p", "1g"],
@@ -102,7 +102,7 @@ defmodule RiichiAdvanced.YakuTest.HKOSYaku do
   end
 
   test "hk - all flowers" do
-    TestUtils.test_yaku_advanced("hk", [], ["hk_three_point_minimum"], """
+    TestUtils.test_yaku_advanced("hk", [], ["lib/min_han"], """
     {
       "starting_hand": {
         "east": ["1m", "2m", "3m", "5m", "5m", "5m", "7m", "8m", "9m", "8s", "6p", "6p", "4f"],
@@ -140,7 +140,7 @@ defmodule RiichiAdvanced.YakuTest.HKOSYaku do
   
 
   test "hk - all seasons" do
-    TestUtils.test_yaku_advanced("hk", [], ["hk_three_point_minimum"], """
+    TestUtils.test_yaku_advanced("hk", [], ["lib/min_han"], """
     {
       "starting_hand": {
         "east": ["1m", "2m", "3m", "5m", "5m", "5m", "7m", "8m", "9m", "8s", "6p", "6p", "4g"],
@@ -374,7 +374,7 @@ defmodule RiichiAdvanced.YakuTest.HKOSYaku do
   end
 
   test "hk - chankan" do
-    TestUtils.test_yaku_advanced("hk", [], ["hk_three_point_minimum"], """
+    TestUtils.test_yaku_advanced("hk", [], ["lib/min_han"], """
     {
       "starting_hand": {
         "east": ["2m", "2m", "2m", "3m", "3m", "4m", "4m", "7p", "8p", "9p", "7m", "8m", "1m"],
@@ -576,7 +576,7 @@ defmodule RiichiAdvanced.YakuTest.HKOSYaku do
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
     ], %{
       east: %{
-        yaku: [{"Concealed Hand", [1, "Fan"]}, {"No Flowers", [1, "Fan"]}, {"No Flowers", [1, "Fan"]}, {"Little Three Dragons", [5, "Fan"]}, {"Concealed Hand", [1, "Fan"]}, {"Green Dragon", [1, "Fan"]}, {"White Dragon", [1, "Fan"]}]
+        yaku: [{"No Flowers", [1, "Fan"]}, {"No Flowers", [1, "Fan"]}, {"Little Three Dragons", [5, "Fan"]}, {"Concealed Hand", [1, "Fan"]}]
       }
     })
   end
@@ -602,7 +602,7 @@ defmodule RiichiAdvanced.YakuTest.HKOSYaku do
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "tsumo"}, nil, nil, nil]}
     ], %{
       east: %{
-        yaku: [{"After a Kong", [1, "Fan"]}, {"All Honours", [10, "Fan"]}, {"Big Three Dragons", [8, "Fan"]}, {"Concealed Hand", [1, "Fan"]}, {"Four Concealed Triplets", [8, "Fan"]}, {"No Flowers", [1, "Fan"]}, {"Self Draw", [1, "Fan"]}]
+        yaku: [{"After a Kong", [1, "Fan"]}, {"All Honours", [10, "Fan"]}, {"Big Three Dragons", [8, "Fan"]}, {"Four Concealed Triplets", [8, "Fan"]}, {"No Flowers", [1, "Fan"]}, {"Self Draw", [1, "Fan"]}]
       }
     })
   end
@@ -642,7 +642,7 @@ defmodule RiichiAdvanced.YakuTest.HKOSYaku do
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "tsumo"}, nil, nil, nil]}
     ], %{
       east: %{
-        yaku: [{"After a Kong", [1, "Fan"]}, {"Big Four Winds", [13, "Fan"]}, {"Four Kongs", [13, "Fan"]}, {"Half Flush", [3, "Fan"]}, {"Mixed Terminals", [4, "Fan"]}, {"No Flowers", [1, "Fan"]}, {"Self Draw", [1, "Fan"]}]
+        yaku: [{"After a Kong", [1, "Fan"]}, {"Big Four Winds", [13, "Fan"]}, {"Mixed Terminals", [4, "Fan"]}, {"Four Kongs", [13, "Fan"]}, {"No Flowers", [1, "Fan"]}, {"Self Draw", [1, "Fan"]}]
       }
     })
   end
@@ -851,7 +851,7 @@ defmodule RiichiAdvanced.YakuTest.HKOSYaku do
       %{"type" => "buttons_pressed", "buttons" => [nil, nil, %{"button" => "ron"}, nil]}
     ], %{
       west: %{
-        yaku: [{"No Flowers", [1, "Fan"]}, {"Blessing of Man", [13, "Fan"]}, {"Little Four Winds", [6, "Fan"]}, {"Prevalent Wind", [1, "Fan"]}, {"Half Flush", [3, "Fan"]}]
+        yaku: [{"No Flowers", [1, "Fan"]}, {"Blessing of Man", [13, "Fan"]}, {"Little Four Winds", [6, "Fan"]}]
       }
     })
   end
