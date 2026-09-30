@@ -203,7 +203,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
 
     state = Map.put(state, :game_active, false)
     dealer = Riichi.get_east_player_seat(state.kyoku, state.available_seats)
-    state = Map.put(state, :next_dealer, Utils.next_turn(dealer))
+    state = Map.put(state, :next_dealer, Utils.get_next_player_turn(dealer, state.available_seats))
 
     # populate state.winners
     state = calculate_winner_details_v2(state, seat, win_source, scoring_key)
@@ -285,7 +285,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
       state = Map.put(state, :game_active, false)
 
       dealer = Riichi.get_east_player_seat(state.kyoku, state.available_seats)
-      state = Map.put(state, :next_dealer, Utils.next_turn(dealer))
+      state = Map.put(state, :next_dealer, Utils.get_next_player_turn(dealer, state.available_seats))
 
       state = if state.winner_index < map_size(state.winners) do
         # with bloody end rules enabled, winners might not have been shown
@@ -320,7 +320,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
     state = Map.put(state, :delta_scores, delta_scores)
     state = Map.put(state, :delta_scores_reason, if draw_name do draw_name else "Abortive Draw" end)
     dealer = Riichi.get_east_player_seat(state.kyoku, state.available_seats)
-    state = Map.put(state, :next_dealer, Utils.next_turn(dealer))
+    state = Map.put(state, :next_dealer, Utils.get_next_player_turn(dealer, state.available_seats))
 
     # run after_scoring actions
     state = Actions.trigger_event(state, "after_scoring", %{seat: state.turn})

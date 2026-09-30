@@ -223,9 +223,7 @@ defmodule RiichiAdvanced.GameState.Conditions do
   end
 
   def num_remaining_draws(state) do
-    state.wall
-    |> Enum.drop(state.wall_index)
-    |> Enum.count(&not Utils.has_attr?(&1, ["skip_draw"]))
+    state.wall_length - state.wall_index - state.skip_draws_in_wall
   end
 
   # actual booleans can be passed in if we're using a @constant as a condition
@@ -279,8 +277,8 @@ defmodule RiichiAdvanced.GameState.Conditions do
         IO.inspect(state.txns, charlists: :as_lists, limit: :infinity)
         true
       "our_turn"                    -> state.turn == context.seat
-      "our_turn_is_next"            -> state.turn == if state.reversed_turn_order do Utils.next_turn(context.seat) else Utils.prev_turn(context.seat) end
-      "our_turn_is_prev"            -> state.turn == if state.reversed_turn_order do Utils.prev_turn(context.seat) else Utils.next_turn(context.seat) end
+      "our_turn_is_next"            -> state.turn == if state.reversed_turn_order do Utils.get_next_player_turn(context.seat, state.available_seats) else Utils.get_prev_player_turn(context.seat, state.available_seats) end
+      "our_turn_is_prev"            -> state.turn == if state.reversed_turn_order do Utils.get_prev_player_turn(context.seat, state.available_seats) else Utils.get_next_player_turn(context.seat, state.available_seats) end
       "game_start"                  -> last_action == nil
       "no_discards_yet"             -> last_discard_action == nil
       "no_calls_yet"                -> last_call_action == nil
@@ -347,13 +345,13 @@ defmodule RiichiAdvanced.GameState.Conditions do
       "tile_revealed"            ->
         Enum.all?(opts, fn tile ->
           tile in state.revealed_tiles or if is_integer(tile) do
-            (tile - length(state.dead_wall)) in state.revealed_tiles
+            (tile - state.dead_wall_length) in state.revealed_tiles
           else false end
         end)
       "tile_not_revealed"        ->
         Enum.all?(opts, fn tile ->
           tile not in state.revealed_tiles and if is_integer(tile) do
-            (tile - length(state.dead_wall)) not in state.revealed_tiles
+            (tile - state.dead_wall_length) not in state.revealed_tiles
           else true end
         end)
       "no_tiles_remaining"       -> num_remaining_draws(state) <= 0
@@ -652,7 +650,7 @@ defmodule RiichiAdvanced.GameState.Conditions do
       "dead_wall_ends_here"        ->
         dice_roll = Enum.sum(state.dice)
         break_dir = Riichi.get_break_direction(dice_roll, state.kyoku, context.seat, state.available_seats)
-        wall_length = length(state.wall) + length(state.dead_wall)
+        wall_length = state.wall_length + state.dead_wall_length
         end_dir = cond do
           wall_length < 2*(17 - dice_roll) -> break_dir
           wall_length < 2*(34 - dice_roll) -> Utils.prev_turn(break_dir)

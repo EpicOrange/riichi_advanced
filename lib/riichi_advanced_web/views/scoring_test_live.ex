@@ -33,30 +33,12 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     |> assign(:seat, :east)
     |> assign(:state, %Game{
       ruleset: "riichi",
-      room_code: "",
-      winners: %{},
-      winner_seats: [],
-      winner_index: 0,
       timer: -1,
-      visible_screen: nil,
       players: Map.new([:east, :south, :west, :north], fn seat -> {seat, %Player{}} end),
-      delta_scores: %{},
-      delta_scores_reason: nil,
       available_seats: [:east, :south, :west, :north],
-      txns: [],
-      kyoku: 0,
-      next_dealer: nil,
-      rules_text: %{},
-      rules_text_order: [],
       game_active: true,
       turn: :east,
-      actions: [],
-      wall: [],
-      wall_index: 0,
-      interruptible_actions: %{},
       marking: Map.new([:east, :south, :west, :north], fn seat -> {seat, []} end),
-      mutex: nil,
-      smt_solver: nil,
       log_loading_mode: true,
     })
     |> assign(:room_state, %{
@@ -321,7 +303,9 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     else {wall, []} end
     state = %{ state |
       wall: wall,
+      wall_length: length(wall),
       dead_wall: dead_wall,
+      dead_wall_length: length(dead_wall),
       log_state: %{log: []},
       timer: -1,
       round_result: nil,
@@ -348,7 +332,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     win_source = if is_ron? do :discard else :draw end
     state = mock_winning_tile(state, seat, win_source, winning_tile)
     # avoid haitei/houtei/early win
-    state = put_in(state.wall_index, div(length(state.wall) + length(state.available_seats) * 13, 2))
+    state = put_in(state.wall_index, div(state.wall_length + length(state.available_seats) * 13, 2))
     scoring_key = case Rules.get(state.rules_ref, "scoring_logic", %{}) do
       %{"ron" => _} -> if is_ron? do "ron" else "tsumo" end
       %{"win" => _} -> "win"

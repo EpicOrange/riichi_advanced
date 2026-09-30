@@ -176,7 +176,7 @@ defmodule RiichiAdvanced.GameState.Actions do
         tile_name == "opposite_end" ->
           # check if there's any tiles left in the dead wall (if any)
           cond do
-            state.dead_wall_index < length(state.dead_wall) ->
+            state.dead_wall_index < state.dead_wall_length ->
               pos = -1 - state.dead_wall_index
               reverse_parity = if rem(state.dead_wall_index, 2) == 0 do -1 else 1 end
               drawn_tile = Enum.at(state.dead_wall, pos + reverse_parity, Enum.at(state.dead_wall, pos))
@@ -191,19 +191,17 @@ defmodule RiichiAdvanced.GameState.Actions do
                 |> draw_tile(seat, 1, drawn_tile, to_aside)
                 |> draw_tile(seat, num - 1, tile_spec, to_aside)
               end
-            length(state.wall) >= 1 ->
+            state.wall_length >= 1 ->
               # move the last tile of the wall to the dead wall
               # then draw the last tile of the dead wall
-              # TODO might be kind of expensive to take wall length every turn?
-              wall_parity = rem(length(state.wall), 2)
+              wall_parity = rem(state.wall_length, 2)
               {wall, [tile]} = cond do
                 wall_parity == 1        -> Enum.split(state.wall, -1)
-                length(state.wall) == 1 -> {[], state.wall}
+                state.wall_length == 1 -> {[], state.wall}
                 true                    -> with {wall, [tile1, tile2]} <- Enum.split(state.wall, -2) do {wall ++ [tile2], [tile1]} end
               end
-              # IO.inspect({wall_parity, length(state.wall), state.dead_wall_index, Enum.take(state.wall, -6), state.dead_wall, state.revealed_tiles, get_revealed_tiles(state)})
-              dead_wall_length = length(state.dead_wall)
-              dead_wall = if rem(dead_wall_length, 2) == 0 do
+              # IO.inspect({wall_parity, state.wall_length, state.dead_wall_index, Enum.take(state.wall, -6), state.dead_wall, state.revealed_tiles, get_revealed_tiles(state)})
+              dead_wall = if rem(state.dead_wall_length, 2) == 0 do
                 [tile | state.dead_wall]
               else List.insert_at(state.dead_wall, 1, tile) end
               # shifted_pos = if even, -2; if odd, 0
@@ -213,9 +211,11 @@ defmodule RiichiAdvanced.GameState.Actions do
               state
               |> Map.put(:wall, wall)
               |> Map.put(:dead_wall, dead_wall)
+              |> Map.put(:wall_length, state.wall_length - 1)
+              |> Map.put(:dead_wall_length, state.dead_wall_length + 1)
               |> draw_tile(seat, num, tile_spec, to_aside)
               # also need to shift revealed tiles that are on the edge but only if they are in the wall (not dead wall)
-              |> Map.update!(:revealed_tiles, fn tiles -> Enum.map(tiles, &if is_integer(&1) and &1 < 0 and &1+dead_wall_length == shift_pos do &1+shift_amt else &1 end) end)
+              |> Map.update!(:revealed_tiles, fn tiles -> Enum.map(tiles, &if is_integer(&1) and &1 < 0 and &1+state.dead_wall_length == shift_pos do &1+shift_amt else &1 end) end)
             true ->
               # both walls are exhausted, draw nothing
               IO.puts("#{seat} tried to draw a nil tile!")
@@ -229,6 +229,8 @@ defmodule RiichiAdvanced.GameState.Actions do
             state
             |> Map.put(:wall, state.wall ++ wall_tile)
             |> Map.put(:dead_wall, dead_wall)
+            |> Map.put(:wall_length, state.wall_length + 1)
+            |> Map.put(:dead_wall_length, state.dead_wall_length - 1)
             |> draw_tile(seat, num, tile_spec, to_aside)
           else
             IO.puts("#{seat} tried to draw a nil tile!")
@@ -595,7 +597,7 @@ defmodule RiichiAdvanced.GameState.Actions do
         match_definitions = Rules.translate_match_definitions(state.rules_ref, Enum.at(opts, 1, []))
         tile_behavior = state.players[context.seat].tile_behavior
         Enum.count(hand_calls, fn {hand, calls} -> Match.match_hand(hand, calls, match_definitions, tile_behavior) end)
-      ["tiles_in_wall" | _opts] -> length(state.wall) - state.wall_index
+      ["tiles_in_wall" | _opts] -> state.wall_length - state.wall_index
       ["num_discards" | _opts] -> length(state.players[context.seat].discards)
       ["num_passed_discards" | _opts] -> length(state.players[context.seat].pond)
       ["num_aside" | _opts] -> length(state.players[context.seat].aside)
@@ -2026,10 +2028,14 @@ defmodule RiichiAdvanced.GameState.Actions do
         "charleston_right" -> do_charleston(state, :shimocha, context.seat)
         "shift_tile_to_dead_wall" -> 
           amount = interpret_amount(state, context, Enum.at(opts, 0, 1))
-          {wall, tiles} = Enum.split(state.wall, -amount)
-          state
-          |> Map.put(:wall, wall)
-          |> Map.put(:dead_wall, tiles ++ state.dead_wall)
+          if amount > 0 do
+            {wall, tiles} = Enum.split(state.wall, -amount)
+            state
+            |> Map.put(:wall, wall)
+            |> Map.put(:dead_wall, tiles ++ state.dead_wall)
+            |> Map.put(:wall_length, state.wall_length - amount)
+            |> Map.put(:dead_wall_length, state.dead_wall_length + amount)
+          else state end
         "resume_deferred_actions" -> resume_deferred_actions(state)
         "cancel_deferred_actions" -> update_all_players(state, fn _seat, player -> %{ player | deferred_context_actions: [] } end)
         "recalculate_buttons" -> Buttons.recalculate_buttons(state, Enum.at(opts, 0, 0))

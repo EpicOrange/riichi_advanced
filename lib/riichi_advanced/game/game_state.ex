@@ -271,10 +271,6 @@ defmodule RiichiAdvanced.GameState do
       rules_text: %{},
       rules_text_order: [],
       interruptible_actions: %{},
-      wall: [],
-      kyoku: 0,
-      honba: 0,
-      pot: 0,
       log_state: %{log: []},
       call_stack: [], # call stack limit is 10 for now
       block_events: false, # for tutorials
@@ -285,12 +281,15 @@ defmodule RiichiAdvanced.GameState do
       # (these are all reset manually, so if you add a new one go to initialize_new_round to reset it)
       turn: :east,
       awaiting_discard: true, # prevent double discards
-      dice: [],
+      wall: [],
+      wall_length: 0,
       wall_index: 0,
+      dead_wall: [],
+      dead_wall_length: 0,
       dead_wall_index: 0,
+      skip_draws_in_wall: 0,
       haipai: [],
       actions: [],
-      dead_wall: [],
       atop_wall: %{},
       reversed_turn_order: false,
       reserved_tiles: [],
@@ -302,6 +301,10 @@ defmodule RiichiAdvanced.GameState do
       tags: %{},
       marking: Map.new([:east, :south, :west, :north], fn seat -> {seat, []} end),
       txns: [],
+      kyoku: 0,
+      honba: 0,
+      pot: 0,
+      dice: [],
     ]
   end
 
@@ -444,7 +447,7 @@ defmodule RiichiAdvanced.GameState do
 
     # initialize player state
     initial_score = Rules.get(state.rules_ref, "initial_score", 0)
-    state = update_players(state, &%{ &1 | score: initial_score, start_score: initial_score })
+    state = update_all_players(state, fn _seat, player -> %{ player | score: initial_score, start_score: initial_score } end)
 
     # generate a UUID
     state = Map.put(state, :ref, Ecto.UUID.generate())
@@ -521,9 +524,6 @@ defmodule RiichiAdvanced.GameState do
   end
 
   def update_player(state, seat, fun), do: Map.update!(state, :players, &Map.update!(&1, seat, fun))
-  def update_players(state, fun), do: Map.update!(state, :players, &Map.new(&1, fn {seat, player} -> {seat, fun.(player)} end))
-  def update_players_by_seat(state, fun), do: Map.update!(state, :players, &Map.new(&1, fn {seat, player} -> {seat, fun.(seat, player)} end))
-  # TODO replace calls to this last one with either update_players or update_players_by_seat
   def update_all_players(state, fun), do: Map.update!(state, :players, &Map.new(&1, fn {seat, player} -> {seat, if seat in state.available_seats do fun.(seat, player) else player end} end))
   
   def get_last_action(state), do: Enum.at(state.actions, 0)
@@ -670,6 +670,8 @@ defmodule RiichiAdvanced.GameState do
       |> Map.put(:wall, wall)
       |> Map.put(:haipai, hands)
       |> Map.put(:dead_wall, dead_wall)
+      |> Map.put(:wall_length, length(wall))
+      |> Map.put(:dead_wall_length, length(dead_wall))
       |> Map.put(:wall_index, wall_index)
       |> Map.put(:dead_wall_index, 0)
       |> Map.put(:revealed_tiles, revealed_tiles)
@@ -735,6 +737,8 @@ defmodule RiichiAdvanced.GameState do
       |> Map.put(:wall, wall)
       |> Map.put(:haipai, hands)
       |> Map.put(:dead_wall, dead_wall)
+      |> Map.put(:wall_length, length(wall))
+      |> Map.put(:dead_wall_length, length(dead_wall))
       |> Map.put(:wall_index, wall_index)
       |> Map.put(:dead_wall_index, 0)
       |> Map.put(:reserved_tiles, reserved_tiles)
@@ -936,7 +940,7 @@ defmodule RiichiAdvanced.GameState do
           and Map.has_key?(context, :seat)
           and Map.has_key?(state.players[context.seat].counters, tile_name) ->
         Enum.at(state.dead_wall, state.players[context.seat].counters[tile_name])
-      is_integer(tile_name) -> Enum.at(state.dead_wall, tile_name, Enum.at(state.wall, tile_name + length(state.dead_wall)))
+      is_integer(tile_name) -> Enum.at(state.dead_wall, tile_name, Enum.at(state.wall, tile_name + state.dead_wall_length))
       is_atom(tile_name) -> tile_name
       true ->
         IO.puts("Unknown tile name #{inspect(tile_name)}")
