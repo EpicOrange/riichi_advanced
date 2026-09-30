@@ -278,7 +278,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
             <%= cond do %>
             <%    Marking.confirmed?(@state.marking[@seat], false) -> %><%= "<marking #{marked}/#{needed} confirmed>" %>
             <%    true -> %><%= "<marking #{marked}/#{needed}>" %>
-            <%= end %>
+            <% end %>
           </div>
         </div>
       <% else %>

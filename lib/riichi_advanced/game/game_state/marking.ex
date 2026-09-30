@@ -61,8 +61,8 @@ defmodule RiichiAdvanced.GameState.Marking do
   # for debug_status
   def num_marks_needed?(marked_objects) do
     {marked, needed} = marked_objects
-    |> Enum.filter(fn {source, mark_info} -> source not in @special_keys end)
-    |> Enum.map(fn {source, mark_info} -> {length(mark_info.marked), mark_info.needed} end)
+    |> Enum.filter(fn {source, _mark_info} -> source not in @special_keys end)
+    |> Enum.map(fn {_source, mark_info} -> {length(mark_info.marked), mark_info.needed} end)
     |> Enum.unzip()
     [Enum.sum(marked), Enum.sum(needed)] # can't be a tuple since HEEx doesn't allow it
   end

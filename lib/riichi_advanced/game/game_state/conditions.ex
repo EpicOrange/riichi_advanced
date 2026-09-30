@@ -800,7 +800,7 @@ defmodule RiichiAdvanced.GameState.Conditions do
       [n | cond_spec] when is_integer(n) -> {cond_spec, n}
       cond_spec when is_list(cond_spec) -> {cond_spec, :infinity}
     end
-    atomic = Enum.at(cond_spec, 1) == nil
+    atomic = Enum.at(cond_spec, 1) == nil # length == 1
     case Map.get(clause_cache, {:dnf, clause, context.key}, nil) do
       nil ->
         {num_trues, clause_cache} = Enum.reduce_while(cond_spec, {0, clause_cache},
@@ -859,7 +859,7 @@ defmodule RiichiAdvanced.GameState.Conditions do
       [n | cond_spec] when is_integer(n) -> {cond_spec, length(cond_spec) - n}
       cond_spec when is_list(cond_spec) -> {cond_spec, 0}
     end
-    atomic = Enum.at(cond_spec, 1) == nil
+    atomic = Enum.at(cond_spec, 1) == nil # length == 1
     {result, clause_cache, debug_clause} = case Map.get(clause_cache, {:cnf, clause, context.key}, nil) do
       nil ->
         {num_falses, clause_cache, debug_clause} = Enum.reduce_while(cond_spec, {0, clause_cache, nil},
