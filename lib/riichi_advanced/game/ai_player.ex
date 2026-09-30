@@ -201,13 +201,14 @@ defmodule RiichiAdvanced.AIPlayer do
     difficulties = closest_american_hands
     |> Enum.map(&{&1.difficulty, hand_length - map_size(&1.pairing_r), &1})
     |> Enum.sort(&<=/2)
-    # remove all hands that are 30 difficulty more than the lowest difficulty one
+    # remove all hands that are 8 difficulty more than the lowest difficulty one
     {d, _, _} = Enum.at(difficulties, 0, {100, 10000, []})
     closest_american_hands = difficulties
-    |> Enum.reject(fn {d2, _, _} -> d2 > d + 30 end)
+    |> Enum.reject(fn {d2, _, _} -> d2 > d + 8 end)
     |> Enum.map(fn {_, _, hand} -> hand end)
     only_one_hand = case closest_american_hands do [_] -> true; _ -> false end
-    if d <= 30 or only_one_hand do
+    # threshold is 32 difficulty to start calling
+    if d <= 32 or only_one_hand do
       closest_american_hands
       # since we're calling, filter for open hands only (might be none if a concealed hand is closer)
       |> Enum.reject(& &1.yaku.concealed)
