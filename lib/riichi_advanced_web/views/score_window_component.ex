@@ -68,7 +68,7 @@ defmodule RiichiAdvancedWeb.ScoreWindowComponent do
                     <td class="score-ledger-amount"><%= if amount != nil do Utils.try_integer(round(amount * 100) / 100) else "" end %></td>
                     <td><%= if op != nil do "=" else "" end %></td>
                     <td class="score-ledger-result"><%= if result != nil do Utils.try_integer(round(result * 100) / 100) else "" end %></td>
-                    <td class="score-ledger-reason"><%= reason %></td>
+                    <td class="score-ledger-reason"><%= dt(@lang, reason) %></td>
                   </tr>
                 <% end %>
               </tbody>
@@ -92,9 +92,9 @@ defmodule RiichiAdvancedWeb.ScoreWindowComponent do
       </div>
       <div class="timer" phx-cancellable-click="ready_for_next_round">
         <%= cond do %>
-          <% @timer == -1 -> %> <%= dt(@lang, "Dismiss") %>
-          <% @waiting_on_timer -> %> <%= dt(@lang, "Waiting... ") %> (<%= @timer %>)
-          <% true -> %> <%= dt(@lang, "Skip") %> (<%= @timer %>)
+          <% @timer == -1 -> %> <%= t(@lang, "Dismiss") %>
+          <% @waiting_on_timer -> %> <%= t(@lang, "Waiting... ") %> (<%= @timer %>)
+          <% true -> %> <%= t(@lang, "Skip") %> (<%= @timer %>)
         <% end %>
       </div>
       <svg>

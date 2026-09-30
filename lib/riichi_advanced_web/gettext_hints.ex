@@ -12,6 +12,18 @@ defmodule RiichiAdvancedWeb.GettextHints do
     t_noop("south")
     t_noop("west")
     t_noop("north")
+    t_noop("1st")
+    t_noop("2nd")
+    t_noop("3rd")
+    t_noop("4th")
+    t_noop("From self")
+    t_noop("From right")
+    t_noop("From across")
+    t_noop("From left")
+    t_noop("To self")
+    t_noop("To right")
+    t_noop("To across")
+    t_noop("To left")
 
     # rules tabs
     t_noop("Rules")
@@ -66,6 +78,10 @@ defmodule RiichiAdvancedWeb.GettextHints do
     t_noop("Ryuukyoku")
     t_noop("Nagashi Mangan")
     t_noop("Nagashi Yakuman")
+
+    # misc messages
+    t_noop("Running tenhou solver...")
+    t_noop("Running joker solver...")
 
     # yaku
     t_noop("Riichi")
