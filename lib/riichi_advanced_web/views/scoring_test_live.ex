@@ -817,6 +817,8 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
         socket = assign(socket, :hand_str, "")
         socket = assign(socket, :hand, [])
         socket = assign(socket, :calls, [])
+        hand_length = min(17, Rules.get(socket.assigns.state.rules_ref, "starting_tiles", 13))
+        socket = assign(socket, :hand_length, hand_length)
         {:noreply, socket}
       Map.has_key?(assigns, "generate") ->
         state = socket.assigns.state
@@ -980,6 +982,9 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
       socket = assign(socket, :rules_text, state.rules_text)
       socket = assign(socket, :rules_text_order, state.rules_text_order)
       socket = assign(socket, :ruleset_json, Rules.get(rules_ref, :ruleset_json, "{}"))
+      hand_str = socket.assigns.hand_str
+      socket = assign(socket, :hand_str, "")
+      socket = load_hand(socket, hand_str)
       socket
     end
     {:noreply, socket}
