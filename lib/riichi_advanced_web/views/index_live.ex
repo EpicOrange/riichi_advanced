@@ -1,10 +1,11 @@
 defmodule RiichiAdvancedWeb.IndexLive do
-  alias RiichiAdvanced.Constants, as: Constants
-  alias RiichiAdvanced.LobbyState, as: LobbyState
-  alias RiichiAdvanced.LobbyState.Lobby, as: Lobby
-  alias RiichiAdvanced.Utils, as: Utils
+  alias RiichiAdvanced.Constants
+  alias RiichiAdvanced.LobbyState
+  alias RiichiAdvanced.LobbyState.Lobby
+  alias RiichiAdvanced.Utils
   use RiichiAdvancedWeb, :live_view
   import RiichiAdvancedWeb.GameComponents
+  import RiichiAdvancedWeb.IndexComponents
   import RiichiAdvancedWeb.Translations
 
   def mount(params, session, socket) do
@@ -18,6 +19,8 @@ defmodule RiichiAdvancedWeb.IndexLive do
     |> assign(:show_room_code_buttons, false)
     |> assign(:room_code, [])
     |> assign(:version, Constants.version())
+    |> assign(:log_id, "")
+    |> assign(:error_message, nil)
     messages_init = RiichiAdvanced.MessagesState.link_player_socket(socket.root_pid, socket.assigns.session_id)
     socket = if Map.has_key?(messages_init, :messages_state) do
       socket = assign(socket, :messages_state, messages_init.messages_state)
@@ -26,68 +29,35 @@ defmodule RiichiAdvancedWeb.IndexLive do
       GenServer.cast(messages_init.messages_state, {:add_message, %{text: "Welcome to Riichi Advanced!"}})
       socket
     else socket end
-    socket = assign(socket, :riichi_rulesets, Constants.available_riichi_rulesets())
-    socket = assign(socket, :other_rulesets, Constants.available_other_rulesets())
-    socket = assign(socket, :unimplemented_rulesets, Constants.unimplemented_rulesets())
+
     {:ok, socket}
   end
 
   def render(assigns) do
     ~H"""
     <div id="container" phx-hook="ClickListener">
-      <div class="title">
-        <div class="title-riichi">Riichi</div>
-        <div class="title-advanced">Advanced</div>
-        <div class="tile 8m"></div>
-        <div class="tile 7z"></div>
+      <div id="index-page">
+        <.index_page
+          lang={@lang}
+          client_settings={@client_settings}
+          nickname={@nickname}
+          ruleset={@ruleset}
+          show_room_code_buttons={@show_room_code_buttons}
+          version={@version} />
       </div>
-      <input type="checkbox" id="expand-checkbox" class="expand-checkbox for-rulesets" phx-update="ignore"/>
-      <label for="expand-checkbox"/>
-      <form class="ruleset-selection-form" phx-submit="redirect">
-        <div class="ruleset-selection">
-          <div class="ruleset-box riichi-ruleset-selection">
-            <%= for {{ruleset, name, desc}, i} <- Enum.with_index(@riichi_rulesets) do %>
-              <input type="radio" id={ruleset} name="ruleset" value={ruleset} checked={ruleset == @ruleset} phx-change="change_ruleset">
-              <label for={ruleset} title={dt(@lang, desc)} data-name={dt(@lang, name)} tabindex={i}><%= dt(@lang, name) %></label>
-            <% end %>
-          </div>
-          <div class="ruleset-box other-ruleset-selection">
-            <%= for {{ruleset, name, desc}, i} <- Enum.with_index(@other_rulesets) do %>
-              <input type="radio" id={ruleset} name="ruleset" value={ruleset} checked={ruleset == @ruleset} phx-change="change_ruleset">
-              <label for={ruleset} title={dt(@lang, desc)} data-name={dt(@lang, name)} tabindex={i}><%= dt(@lang, name) %></label>
-            <% end %>
-          </div>
-          <div class="ruleset-box unimplemented-selection">
-            <b><%= t(@lang, "To be implemented:") %></b>
-            <%= for {{ruleset, name, desc, link}, i} <- Enum.with_index(@unimplemented_rulesets) do %>
-              <input type="radio" id={ruleset} name="ruleset" value={ruleset} disabled>
-              <label for={ruleset} title={dt(@lang, desc)} data-name={dt(@lang, name)} tabindex={i}><a href={link} target="_blank"><%= dt(@lang, name) %></a></label>
-            <% end %>
-          </div>
-        </div>
-        <input class="nickname-input" type="text" name="nickname" placeholder={t(@lang, "Nickname (optional)")} value={@nickname || ""} />
-        <div class="enter-buttons">
-          <button name="play" type="submit"><%= t(@lang, "Play") %></button>
-          <button name="tutorial" type="submit" :if={not @show_room_code_buttons}><%= t(@lang, "Tutorial") %></button>
-          <button type="button" phx-cancellable-click="toggle_show_room_code">
-            <%= if @show_room_code_buttons do %>
-              <%= t(@lang, "Close") %>
-            <% else %>
-              <%= t(@lang, "Join private room") %>
-            <% end %>
-          </button>
-        </div>
-      </form>
-      <%= if @show_room_code_buttons do %>
-        <.live_component module={RiichiAdvancedWeb.RoomCodeComponent} id="room-code" lang={@lang} ruleset={@ruleset} set_room_code={&send(self(), {:set_room_code, &1})} />
-      <% end %>
-      <div class="index-version"><a href="https://github.com/EpicOrange/riichi_advanced/blob/main/CHANGELOG.md"><%= @version %></a></div>
-      <div class="index-bottom-buttons">
-        <button phx-click="goto_about"><%= t(@lang, "About") %></button>
-        <button><a href="https://github.com/EpicOrange/riichi_advanced" target="_blank"><%= t(@lang, "Source") %></a></button>
-        <button><a href="https://discord.gg/5QQHmZQavP" target="_blank"><%= t(@lang, "Discord") %></a></button>
-        <button phx-click="goto_scoringtest"><%= t(@lang, "Scorer") %></button>
-        <button phx-click="goto_logs"><%= t(@lang, "Logs") %></button>
+      <div id="about-page" style="display: none">
+        <.about_page
+          lang={@lang}
+          client_settings={@client_settings}
+          version={@version} />
+      </div>
+      <div id="log-menu-page" style="display: none">
+        <.log_menu_page
+          lang={@lang}
+          client_settings={@client_settings}
+          log_id={@log_id}
+          error_message={@error_message}
+          version={@version} />
       </div>
       <div class="top-right-container">
         <.menu_buttons lang={@lang} client_settings={@client_settings}/>
@@ -168,23 +138,29 @@ defmodule RiichiAdvancedWeb.IndexLive do
       {:noreply, socket}
     end
   end
-  def handle_event("redirect", _assigns, socket) do
-    # no ruleset selected
-    {:noreply, socket}
+  def handle_event("redirect", %{"log_id" => log_id}, socket) do
+    log_id = String.trim(log_id)
+    # sanitize
+    if Regex.match?(~r/^[0-9a-z\-]+$/, log_id) do
+      # check if this log exists
+      if File.exists?(Application.app_dir(:riichi_advanced, "/priv/static/logs/#{log_id}.json")) do
+        socket = push_navigate(socket, to: ~p"/log/#{log_id}?nickname=#{socket.assigns.nickname}&lang=#{socket.assigns.lang}")
+        {:noreply, socket}
+      else
+        socket = assign(socket, :error_message, t(socket.assigns.lang, "Log %{log_id} does not exist!", %{log_id: log_id}))
+        socket = assign(socket, :log_id, log_id)
+        {:noreply, socket}
+      end
+    else
+      socket = assign(socket, :error_message, t(socket.assigns.lang, "Invalid log id!"))
+      {:noreply, socket}
+    end
   end
-  
-  def handle_event("goto_about", _assigns, socket) do
-    socket = push_navigate(socket, to: ~p"/about?nickname=#{socket.assigns.nickname}&lang=#{socket.assigns.lang}")
-    {:noreply, socket}
-  end
-  
+  def handle_event("redirect", _assigns, socket), do: {:noreply, socket}
+
   def handle_event("goto_scoringtest", _assigns, socket) do
-    socket = push_navigate(socket, to: ~p"/scoringtest?ruleset=#{socket.assigns.ruleset}&lang=#{socket.assigns.lang}")
-    {:noreply, socket}
-  end
-  
-  def handle_event("goto_logs", _assigns, socket) do
-    socket = push_navigate(socket, to: ~p"/log?nickname=#{socket.assigns.nickname}&lang=#{socket.assigns.lang}")
+    ruleset = if socket.assigns.ruleset == "custom" do "riichi" else socket.assigns.ruleset end
+    socket = push_navigate(socket, to: ~p"/scoringtest?ruleset=#{ruleset}&lang=#{socket.assigns.lang}")
     {:noreply, socket}
   end
 

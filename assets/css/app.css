@@ -3702,6 +3702,26 @@ div.kamicha div.saki-card.tsuruta-himeko::after {
 
 
 
+/* index page */
+div.index-bottom-buttons {
+  position: absolute;
+  white-space: nowrap;
+  right: 0;
+  bottom: 0;
+}
+div.index-bottom-buttons > button {
+  font-size: calc(0.6 * var(--tile-size));
+}
+div.index-version,
+div.index-version a {
+  position: absolute;
+  font-size: calc(0.5 * var(--tile-size));
+  color: white;
+  left: 0;
+  bottom: 0;
+  text-decoration: none;
+}
+
 /* index/title screen and log menu screen */
 div.title {
   text-align: center;
@@ -3765,29 +3785,15 @@ div.title > div.title-advanced::before {
   background-repeat: no-repeat;
   z-index: -1;
 }
-div#container > div.index-version,
-div#container > div.index-version a {
-  position: absolute;
-  font-size: calc(0.5 * var(--tile-size));
-  color: white;
-  left: 0;
-  bottom: 0;
-  text-decoration: none;
+div:is(#index-page, #about-page, #log-menu-page) {
+  width: 100%;
+  height: 100%;
 }
-div#container > div.index-bottom-buttons {
+div:is(#index-page, #about-page, #log-menu-page) > form {
   position: absolute;
-  white-space: nowrap;
-  right: 0;
-  bottom: 0;
-}
-div#container > div.index-bottom-buttons > button {
-  font-size: calc(0.6 * var(--tile-size));
-}
-div#container > form {
-  position: absolute;
-  width: calc(16.75 * var(--tile-size));
-  height: calc(8.25 * var(--tile-size));
-  padding: calc(0.125 * var(--tile-size));
+  width: 100%;
+  height: calc(7.5 * var(--tile-size));
+  padding: calc(0.5 * var(--tile-size));
   top: calc(50% - 1.75 * var(--tile-size));
   left: calc(-0.5 * var(--tile-size));
   color: white;
@@ -3799,7 +3805,7 @@ div#container > form {
   align-items: space-around;
   gap: 0;
 }
-div#container > form.ruleset-selection-form::before {
+div:is(#index-page, #about-page, #log-menu-page) > form::before {
   content: "";
   position: absolute;
   width: calc(16.5 * var(--tile-size));
@@ -3810,21 +3816,25 @@ div#container > form.ruleset-selection-form::before {
   z-index: -1;
   background: var(--bg-color-light);
 }
-div#container > form.ruleset-selection-form input, div#container > form.ruleset-selection-form button {
+div#index-page > form {
+  height: calc(8.25 * var(--tile-size));
+  padding: calc(0.125 * var(--tile-size));
+}
+div#index-page > form input, div#index-page > form button {
   font-size: calc(0.75 * var(--tile-size));
 }
-div#container > form.ruleset-selection-form > div.form-error {
+div#index-page > form > div.form-error {
   font-size: calc(0.5 * var(--tile-size));
   color: white;
 }
-div#container > form.ruleset-selection-form > input.nickname-input {
+div#index-page > form > input.nickname-input {
   width: calc(15.375 * var(--tile-size));
   margin-left: calc(0.5 * var(--tile-size));
   font-size: calc(0.75 * var(--tile-size));
   height: 1.5em;
 }
 /* enter buttons for index and lobby */
-div#container div.enter-buttons {
+div#index-page div.enter-buttons {
   width: calc(15.75 * var(--tile-size));
   margin: calc(0.25 * var(--tile-size));
   margin-left: calc(0.5 * var(--tile-size));
@@ -3834,11 +3844,11 @@ div#container div.enter-buttons {
   justify-content: stretch;
   column-gap: calc(0.25 * var(--tile-size));
 }
-div#container div.enter-buttons > button {
+div#index-page div.enter-buttons > button {
   font-size: calc(0.8 * var(--tile-size));
   flex-grow: 1;
 }
-div#container > form.ruleset-selection-form > div.ruleset-selection {
+div#index-page > form > div.ruleset-selection {
   display: flex;
   flex-flow: row wrap;
   justify-content: center;
@@ -3852,6 +3862,7 @@ div#container > form.ruleset-selection-form > div.ruleset-selection {
   padding: 0 calc(0.25 * var(--tile-size));
   scrollbar-color: var(--bg-color) transparent;
   scrollbar-gutter: stable;
+  width: 100%;
   column-gap: 1%;
   & > div.ruleset-box {
     display: flex;
@@ -3860,7 +3871,7 @@ div#container > form.ruleset-selection-form > div.ruleset-selection {
     align-items: center;
     gap: calc(0.0625 * var(--tile-size));
     &.riichi-ruleset-selection { max-width: 50%; flex-basis: 50%; text-align: right; justify-content: flex-end; }
-    &.other-ruleset-selection { max-width: 47.5%; flex-basis: 47.5%; text-align: left; justify-content: flex-start; }
+    &.other-ruleset-selection { max-width: 49%; flex-basis: 49%; text-align: left; justify-content: flex-start; }
     &.unimplemented-selection {
       margin-left: calc(0.75 * var(--tile-size)); 
       padding: 0 calc(0.5 * var(--tile-size));
@@ -3877,40 +3888,23 @@ div#container > form.ruleset-selection-form > div.ruleset-selection {
     & > input[disabled] + label { opacity: 0.4; }
   }
 }
-div#container > form.log-selection-form {
+div#log-menu-page > form {
   display: flex;
   flex-flow: column nowrap;
   justify-content: center;
   align-items: center;
   row-gap: calc(0.25 * var(--tile-size));
 }
-div#container > form.log-selection-form > input,
-div#container > form.log-selection-form > button {
-  width: 100%;
+div#log-menu-page > form > input,
+div#log-menu-page > form > button {
+  left: calc(0.5 * var(--tile-size));
+  width: calc(100% - 1 * var(--tile-size));
 }
-div#container > form.log-selection-form > input {
+div#log-menu-page > form > input {
   font-size: 150%;
 }
 /* about page */
-div#container > form.about-page {
-  position: absolute;
-  margin: auto;
-  width: calc(100% - 0.25 var(--tile-size));
-  height: calc(7.5 * var(--tile-size));
-  top: calc(50% - 1.5 * var(--tile-size));
-  left: 0;
-  padding: calc(0.5 * var(--tile-size));
-  border-radius: calc(0.25 * var(--tile-size));
-  background: var(--bg-color-light);
-  color: white;
-  font-size: calc(0.5 * var(--tile-size));
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: space-around;
-  overflow-y: scroll;
-}
-div#container > form.about-page > ul.beta-testers {
+div#about-page > form > ul.beta-testers {
   display: flex;
   flex-flow: row wrap;
   justify-content: space-around;
@@ -3920,8 +3914,8 @@ div#container > form.about-page > ul.beta-testers {
   margin: 0.5em;
   user-select: text;
 }
-div#container > form.about-page > ul.beta-testers > li { padding: 0.1em 0.25em; }
-div#container > form.about-page > ul.beta-testers > li:nth-child(2n) { transform: translateY(-0.25em); }
+div#about-page > form > ul.beta-testers > li { padding: 0.1em 0.25em; }
+div#about-page > form > ul.beta-testers > li:nth-child(2n) { transform: translateY(-0.25em); }
 
 /* room code modal */
 div.room-code-modal {
@@ -4370,8 +4364,8 @@ div.mods > div.mods-inner-container form.mod-config-slider > datalist > option {
 }
 
 
-/* expand button for rulesets, mods, and custom ruleset entry */
-div#container > input.expand-checkbox + label {
+/* expand button for rulesets */
+div#index-page > input.expand-checkbox + label {
   position: absolute;
   font-size: calc(0.6 * var(--tile-size));
   color: white;
@@ -4386,30 +4380,30 @@ div#container > input.expand-checkbox + label {
   align-items: center;
   transition: top 0.5s, right 0.5s;
 }
-div#container > input.expand-checkbox.for-rulesets + label {
-  right: calc(-0.5 * var(--tile-size));
+div#index-page > input.expand-checkbox.for-rulesets + label {
+  left: calc(-0.5 * var(--tile-size));
   top: calc(6 * var(--tile-size));
 }
-div#container > input.expand-checkbox.for-rulesets:checked + label {
+div#index-page > input.expand-checkbox.for-rulesets:checked + label {
   top: calc(-0.5 * var(--tile-size));
 }
-div#container > input.expand-checkbox + label::before { content: "+"; }
-div#container > input.expand-checkbox:checked + label::before { content: "–"; }
-div#container > form,
-div#container > div.mods,
-div#container > div.custom-json {
+div#index-page > input.expand-checkbox + label::before { content: "+"; }
+div#index-page > input.expand-checkbox:checked + label::before { content: "–"; }
+div#index-page > form,
+div#index-page > div.mods,
+div#index-page > div.custom-json {
   transition: width 0.5s, height 0.5s, top 0.5s, left 0.5s;
   &::before { transition: width 0.5s, height 0.5s, top 0.5s, left 0.5s; }
 }
-div#container > input.expand-checkbox:checked ~ form {
+div#index-page > input.expand-checkbox:checked ~ form {
   height: calc(14.75 * var(--tile-size));
   top: calc(50% - 8.25 * var(--tile-size));
   &::before {
     height: calc(15 * var(--tile-size));
   }
 }
-div#container > input.expand-checkbox:checked ~ div.mods,
-div#container > input.expand-checkbox:checked ~ div.custom-json {
+div#index-page > input.expand-checkbox:checked ~ div.mods,
+div#index-page > input.expand-checkbox:checked ~ div.custom-json {
   height: calc(100% - 1.5 * var(--tile-size));
   width: calc(100% - 1 * var(--tile-size));
   top: calc(-1.25 * var(--tile-size));

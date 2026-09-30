@@ -49,9 +49,7 @@ defmodule RiichiAdvancedWeb.Router do
       live "/tutorial/:ruleset", TutorialMenuLive
       live "/tutorial/:ruleset/:sequence", GameLive
       live "/tutorial_creator", TutorialCreatorLive
-      live "/log", LogMenuLive
       live "/log/:log_id", LogLive
-      live "/about", AboutLive
       live "/majstest", MajsTestLive
       live "/scoringtest", ScoringTestLive
       live "/trainer", TrainerLive
