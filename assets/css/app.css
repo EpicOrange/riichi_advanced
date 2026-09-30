@@ -2898,6 +2898,10 @@ div.winning-hand-container {
 }
 div.winning-hand-container:not(:hover) div.hand.winning-hand:not(.separated-hand) { display: flex; }
 div.winning-hand-container:hover div.hand.winning-hand.separated-hand { display: flex; }
+div.winning-hand-container:has(~ div.yakus > div.yaku:hover) div.hand.winning-hand {
+  &:not(.separated-hand) { display: none; }
+  &.separated-hand { display: flex; }
+}
 div.hand.winning-hand {
   width: 100%;
   justify-content: center;
@@ -2954,10 +2958,16 @@ div.yaku > div.yaku-text::before {
   padding-right: calc(0.5 * var(--tile-size));
   border-radius: calc(0.125 * var(--tile-size));
   white-space: nowrap;
+  pointer-events: all;
 }
 div.yaku > div.yaku-text::before {
   filter: drop-shadow(calc(var(--tile-size) / -8) calc(var(--tile-size) / -16) 0 var(--tile-front-side))
           drop-shadow(calc(var(--tile-size) / -8) calc(var(--tile-size) / -16) 0 var(--tile-back-side));
+}
+div.yaku:hover > div.yaku-text::before {
+  filter: drop-shadow(calc(var(--tile-size) / -8) calc(var(--tile-size) / -16) 0 var(--tile-front-side))
+          drop-shadow(calc(var(--tile-size) / -8) calc(var(--tile-size) / -16) 0 var(--tile-back-side))
+          brightness(75%);
 }
 div.yaku {
   display: flex;

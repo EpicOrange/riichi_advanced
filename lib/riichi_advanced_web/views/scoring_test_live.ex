@@ -189,7 +189,8 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
             timer={@state.timer}
             waiting_on_timer={@waiting_on_timer}
             visible_screen={@state.visible_screen}
-            winner={Map.get(@state.winners, Enum.at(@state.winner_seats, @state.winner_index), nil)} />
+            winner={Map.get(@state.winners, Enum.at(@state.winner_seats, @state.winner_index), nil)}
+            yaku_hover_info={@yaku_hover_info} />
           <.score_window
             lang={@lang}
             client_settings={@client_settings}

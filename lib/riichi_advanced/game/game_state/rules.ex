@@ -203,6 +203,48 @@ defmodule RiichiAdvanced.GameState.Rules do
     :ets.insert(rules_ref, {:yaku_by_key, Enum.group_by(toposorted_yaku, & &1.key)})
     :ets.insert(rules_ref, {:yaku_skip_map, skip_map})
 
+    yaku_hints = for %{"when" => condition, :value_num => _value, "display_name" => display_name} <- toposorted_yaku do
+      ret = %RiichiAdvancedWeb.GameModalComponents.YakuHoverInfo{
+        display_name: display_name
+      }
+      ret = for c <- List.flatten(condition), reduce: ret do
+        nil -> nil
+        ret ->
+          case c do
+            %{"name" => "match", "opts" => [targets, defns]} ->
+              defns = Enum.flat_map(defns, fn defn ->
+                if is_binary(defn) do
+                  case get(rules_ref, defn <> "_definition", nil) do
+                    nil -> [defn]
+                    defns -> defns
+                  end
+                else [defn] end
+              end)
+              split_defns = Enum.map(defns, fn defn ->
+                {highlight, rest} = for elem <- defn, reduce: {[], []} do
+                  {highlight, rest} -> case elem do
+                    [groups, _] -> if groups == ["mentsu"] or groups == ["pair"] do
+                        {highlight, [elem | rest]}
+                      else
+                        {[elem | highlight], rest}
+                      end
+                    _ -> {[elem | highlight], [elem | rest]} # keyword
+                  end
+                end
+                highlight = translate_match_definitions(rules_ref, [Enum.reverse(highlight)]) |> Enum.at(0)
+                rest = translate_match_definitions(rules_ref, [Enum.reverse(rest)]) |> Enum.at(0)
+                {highlight, rest}
+              end)
+              %{ret | targets: targets, split_defns: split_defns}
+            _ -> ret
+          end
+      end
+      {display_name, ret}
+    end
+    |> Enum.reject(fn {_name, ret} -> Enum.empty?(ret.targets) end)
+    |> Map.new()
+    :ets.insert(rules_ref, {:yaku_hints, yaku_hints})
+
     # get all attributes used in the entire ruleset
     all_attrs = rules
     |> Enum.map(fn {_k, v} -> v end)

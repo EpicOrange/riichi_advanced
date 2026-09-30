@@ -20,7 +20,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
     # for <.score_window>
     |> assign(:waiting_on_timer, false)
     |> assign(:arrow_hovered, nil)
-    |> assign(:is_last_round, %{})
+    |> assign(:yaku_hover_info, %RiichiAdvancedWeb.GameModalComponents.YakuHoverInfo{})
     {:cont, socket}
   end
 
@@ -151,7 +151,8 @@ defmodule RiichiAdvancedWeb.GameComponents do
           timer={@state.timer}
           waiting_on_timer={@waiting_on_timer}
           visible_screen={@state.visible_screen}
-          winner={Map.get(@state.winners, Enum.at(@state.winner_seats, @state.winner_index), nil)} />
+          winner={Map.get(@state.winners, Enum.at(@state.winner_seats, @state.winner_index), nil)}
+          yaku_hover_info={@yaku_hover_info} />
         <.score_window
           lang={@lang}
           client_settings={@client_settings}

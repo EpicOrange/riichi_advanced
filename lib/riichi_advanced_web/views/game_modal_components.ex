@@ -1,10 +1,22 @@
 defmodule RiichiAdvancedWeb.GameModalComponents do
   alias RiichiAdvanced.GameState.Payment
+  alias RiichiAdvanced.GameState.Rules
+  alias RiichiAdvanced.Match
   alias RiichiAdvanced.Riichi
   alias RiichiAdvanced.Utils
   use Phoenix.Component
   use Gettext, backend: RiichiAdvancedWeb.Gettext
   import RiichiAdvancedWeb.Translations
+
+  defmodule YakuHoverInfo do
+    defstruct [
+      display_name: "",
+      hand_ixs: [],
+      call_ixs: [],
+      targets: [],
+      split_defns: [],
+    ]
+  end
 
   # TODO is it possible to not push diffs when a window is inactive?
   # can't just use :if because we want to have an opacity transition in (but not out)
@@ -16,6 +28,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
   attr :waiting_on_timer, :any, required: true
   attr :visible_screen, :any, required: true
   attr :winner, :any, required: true
+  attr :yaku_hover_info, :any, required: true
   def win_window(assigns) do
     ~H"""
     <div class={["game-modal-container", @visible_screen != :winner && "inactive"]}>
@@ -36,25 +49,26 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
               </div>
             </div>
             <div class="hand winning-hand separated-hand">
-              <%= for {tile, i} <- Enum.with_index(@winner.separated_hand) do %>
+              <%= for {tile, i} <- index_separated_hand(@winner.separated_hand) do %>
                 <%= if Utils.has_attr?(tile, ["winning_tile"]) do %>
                   <div class="winning-tile-container">
-                    <div class={Utils.get_tile_class(tile, i, assigns)}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
+                    <div class={Utils.get_tile_class(tile, i, assigns, [@yaku_hover_info && i in @yaku_hover_info.hand_ixs && "highlight"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
                     <div class="winning-tile-text"><%= dt(@lang, @winner.winning_tile_text) %></div>
                   </div>
                 <% else %>
-                  <div class={Utils.get_tile_class(tile, i, assigns)}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
+                  <div class={Utils.get_tile_class(tile, i, assigns, [@yaku_hover_info && i in @yaku_hover_info.hand_ixs && "highlight"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
                 <% end %>
               <% end %>
               <%= for {{name, call}, i} <- Enum.with_index(process_calls(@winner.separated_calls)) do %>
                 <div class={["call", (name == "_flowers" and length(call) > 3) && "winning-flowers"]}>
                   <div class="flower-count" :if={name == "_flowers" and length(call) > 3}>&#215;<%= length(call) %></div>
-                  <div class={Utils.get_tile_class(tile, i, assigns)} :for={tile <- call}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
+                  <div class={Utils.get_tile_class(tile, i, assigns, [@yaku_hover_info && i in @yaku_hover_info.call_ixs && "highlight"])} :for={tile <- call}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
                 </div>
               <% end %>
               <%= if not Enum.any?(@winner.separated_hand, &Utils.has_attr?(&1, ["winning_tile"])) do %>
+                <% i = length(@winner.arranged_hand) + Enum.sum(Enum.map(@winner.arranged_calls, fn {_name, call} -> length(call) end)) %>
                 <div class="winning-tile-container call">
-                  <div class={Utils.get_tile_class(@winner.winning_tile, nil, assigns, ["winning-tile"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(@winner.winning_tile) %></div>
+                  <div class={Utils.get_tile_class(@winner.winning_tile, i, assigns, ["winning-tile", @yaku_hover_info && i in @yaku_hover_info.hand_ixs && "highlight"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(@winner.winning_tile) %></div>
                   <div class="winning-tile-text"><%= dt(@lang, @winner.winning_tile_text) %></div>
                 </div>
               <% end %>
@@ -62,7 +76,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
           </div>
           <div class="yakus">
             <%= for {name, points} <- @winner.yaku do %>
-              <div class="yaku">
+              <div class="yaku" phx-hover="yaku_hover" phx-hover-off="yaku_hover_off" phx-value-name={name}>
                 <% name = dt(@lang, name) %>
                 <div class={["yaku-text", String.length(name) >= 12 && "small", String.length(name) >= 20 && "tiny"]}><%= name %></div>
                 <div class="han-counter"><%= display_points(@lang, points) %></div>
@@ -109,6 +123,12 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
     Enum.reverse(calls) ++ [{"_flowers", Enum.flat_map(flowers, &Utils.call_to_tiles/1)}]
   end
 
+  def index_separated_hand(hand) do
+    {ret, _} = for tile <- hand, reduce: {[], 0} do
+      {ret, i} -> {[{tile, i} | ret], if tile != :"7x" do i + 1 else i end}
+    end
+    Enum.reverse(ret)
+  end
 
 
 
@@ -563,6 +583,63 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
 
   def handle_modal_event("arrow_hover_off", _assigns, socket) do
     socket = assign(socket, :arrow_hovered, nil);
+    {:halt, socket}
+  end
+
+  def handle_modal_event("yaku_hover", %{"name" => name}, socket) do
+    yaku_hints = Rules.get(socket.assigns.state.rules_ref, :yaku_hints, %YakuHoverInfo{}) |> Map.get(name, nil)
+    socket = if yaku_hints != nil and not Enum.empty?(yaku_hints.targets) do
+      state = socket.assigns.state
+      winner = Map.get(state.winners, Enum.at(state.winner_seats, state.winner_index), nil)
+      hand = winner.arranged_hand ++ [winner.winning_tile]
+      calls = winner.arranged_calls
+      tile_behavior = winner.player.tile_behavior
+      hand_length = 1 + length(winner.arranged_hand) + Enum.sum(Enum.map(winner.arranged_calls, fn {_name, call} -> length(call) end))
+      {hand_ixs, call_ixs} = Enum.reduce_while(yaku_hints.split_defns, {[], []}, fn {highlight, _rest}, _ -> # TODO check remainder against rest via match_hand
+        case Match.remove_match_definition(hand, calls, highlight, tile_behavior) do
+          [] -> {:cont, {[], []}}
+          [[remaining_hand | remaining_calls] | _] ->
+            # convert into indices into separated hand/calls
+            hand = Enum.reject(winner.separated_hand, & &1 == :"7x")
+            |> Enum.with_index()
+            |> Enum.reverse()
+            hand = hand ++ [{winner.winning_tile, hand_length - 1}]
+            calls = winner.separated_calls
+            |> Enum.map(fn {name, call} -> {name, Utils.to_salient_attrs(call)} end)
+            |> Enum.with_index()
+            |> Enum.reverse()
+            {_, hand_ixs} = for tile <- remaining_hand, reduce: {hand, []} do
+              {hand, ixs} ->
+                case Enum.find_index(hand, fn {tile2, _i} -> tile == tile2 end) do
+                  nil -> {hand, ixs}
+                  pos ->
+                    {{_, ix}, hand} = List.pop_at(hand, pos)
+                    {hand, [ix | ixs]}
+                end
+            end
+            {_, call_ixs} = for call <- remaining_calls, reduce: {calls, []} do
+              {calls, ixs} ->
+                case Enum.find_index(calls, fn {{_name, tiles}, _i} -> tiles == call end) do
+                  nil -> {calls, ixs}
+                  pos ->
+                    {{_, ix}, calls} = List.pop_at(calls, pos)
+                    {calls, [ix | ixs]}
+                end
+            end
+            {:halt, {hand_ixs, call_ixs}}
+        end
+      end)
+
+      assign(socket, :yaku_hover_info, %{yaku_hints |
+        hand_ixs: hand_ixs,
+        call_ixs: call_ixs,
+      })
+    else socket end
+    {:halt, socket}
+  end
+
+  def handle_modal_event("yaku_hover_off", _assigns, socket) do
+    socket = assign(socket, :yaku_hover_info, nil);
     {:halt, socket}
   end
 
