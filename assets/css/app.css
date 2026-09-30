@@ -2997,12 +2997,14 @@ div.total-points-display::before,
 div.total-score-display::before,
 div.total-score-name-display::before {
   background-color: var(--tile-back);
-  mask: url(/images/brush-bg.svg) no-repeat center / contain;
+  mask: url(/images/brush-bg.svg) no-repeat center / 100% 100%;
   background-size: 100% 100%;
   background-repeat: no-repeat;
 }
 div.total-points-display:not(:first-of-type)::before,
 div.total-score-display::before {
+  background-color: transparent;
+  mask: none;
   background-image: url(/images/brush-bg2.svg);
 }
 div.yaku > div.han-counter::before {
@@ -3093,7 +3095,7 @@ div.game-modal > div.delta-score-reason::before {
   position: absolute;
   content: "";
   background-color: var(--tile-back);
-  mask: url(/images/brush-bg.svg) no-repeat center / contain;
+  mask: url(/images/brush-bg.svg) no-repeat center / 100% 100%;
   background-size: 100% 100%;
   background-repeat: no-repeat;
   transform-origin: 50% calc(50% + var(--tile-size));
@@ -3414,7 +3416,7 @@ div.placement > div.placement-place::before {
   position: absolute;
   content: "";
   background-color: var(--tile-back);
-  mask: url(/images/brush-bg.svg) no-repeat center / contain;
+  mask: url(/images/brush-bg.svg) no-repeat center / 100% 100%;
   background-size: 100% 100%;
   background-repeat: no-repeat;
   left: -40%;
@@ -3775,7 +3777,7 @@ div.title > div.title-advanced::before {
 }
 div.title > div.title-riichi::before {
   background-color: var(--tile-back);
-  mask: url(/images/brush-bg.svg) no-repeat center / contain;
+  mask: url(/images/brush-bg.svg) no-repeat center / 100% 100%;
   background-size: 100% 100%;
   background-repeat: no-repeat;
   z-index: -1;
