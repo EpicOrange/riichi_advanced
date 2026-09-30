@@ -51,11 +51,11 @@ pub fn _check_equivalence(l: &Tile, r: &Tile, aliases: &Aliases) -> bool {
   if l == r || check_tile_match(l, r) { return true; }
   if let Some(entries) = aliases.get(&r.0) {
     if entries.iter().any(|(battrs, aliases)| {
-        (r.1 & *battrs == *battrs) && aliases.iter().any(|t| check_tile_match(l, &(t.0, t.1 | r.1)))
+        (r.1 & *battrs == r.1) && aliases.iter().any(|t| check_tile_match(l, &(t.0, t.1 | r.1)))
     }) { return true; }}
   if let Some(entries) = aliases.get(&ANY_PRIME) {
     if entries.iter().any(|(battrs, aliases)| {
-        (r.1 & *battrs == *battrs) && aliases.iter().any(|t| check_tile_match(l, &(t.0, t.1 | r.1)))
+        (r.1 & *battrs == r.1) && aliases.iter().any(|t| check_tile_match(l, &(t.0, t.1 | r.1)))
     }) { return true; }}
   false
 }

@@ -1,0 +1,161 @@
+require "aka_base"
+apply set_append, "set_definitions.aka", ~s"01m|02m|03m|04m|05m|06m|07m|08m|09m|010m|01p|02p|03p|04p|05p|06p|07p|08p|09p|010p|01s|02s|03s|04s|05s|06s|07s|08s|09s|010s|01t|02t|03t|04t|05t|06t|07t|08t|09t|010t|01z|02z|03z|04z|05z|06z|07z|00z"
+
+replace all, "wall", "1m", "01m"
+replace all, "wall", "1p", "01p"
+replace all, "wall", "1s", "01s"
+replace all, "wall", "1t", "01t"
+replace all, "wall", "2m", "02m"
+replace all, "wall", "2p", "02p"
+replace all, "wall", "2s", "02s"
+replace all, "wall", "2t", "02t"
+replace all, "wall", "3m", "03m"
+replace all, "wall", "3p", "03p"
+replace all, "wall", "3s", "03s"
+replace all, "wall", "3t", "03t"
+replace all, "wall", "4m", "04m"
+replace all, "wall", "4p", "04p"
+replace all, "wall", "4s", "04s"
+replace all, "wall", "4t", "04t"
+replace all, "wall", "5m", "05m"
+replace all, "wall", "5p", "05p"
+replace all, "wall", "5s", "05s"
+replace all, "wall", "5t", "05t"
+replace all, "wall", "6m", "06m"
+replace all, "wall", "6p", "06p"
+replace all, "wall", "6s", "06s"
+replace all, "wall", "6t", "06t"
+replace all, "wall", "7m", "07m"
+replace all, "wall", "7p", "07p"
+replace all, "wall", "7s", "07s"
+replace all, "wall", "7t", "07t"
+replace all, "wall", "8m", "08m"
+replace all, "wall", "8p", "08p"
+replace all, "wall", "8s", "08s"
+replace all, "wall", "8t", "08t"
+replace all, "wall", "9m", "09m"
+replace all, "wall", "9p", "09p"
+replace all, "wall", "9s", "09s"
+replace all, "wall", "9t", "09t"
+replace all, "wall", "10m", "010m"
+replace all, "wall", "10p", "010p"
+replace all, "wall", "10s", "010s"
+replace all, "wall", "10t", "010t"
+replace all, "wall", "1z", "01z"
+replace all, "wall", "2z", "02z"
+replace all, "wall", "3z", "03z"
+replace all, "wall", "4z", "04z"
+replace all, "wall", "5z", "05z"
+replace all, "wall", "6z", "06z"
+replace all, "wall", "7z", "07z"
+replace all, "wall", "0z", "00z"
+
+on after_initialization do
+  add_rule("Tiles", "Aka", "Every standard tile is replaced with a red \"aka dora\" version worth 1 extra han each.", -99)
+end
+
+on after_start do
+  set_tile_alias_all(["01m"], ["1m"])
+  set_tile_alias_all(["02m"], ["2m"])
+  set_tile_alias_all(["03m"], ["3m"])
+  set_tile_alias_all(["04m"], ["4m"])
+  set_tile_alias_all(["05m"], ["5m"])
+  set_tile_alias_all(["06m"], ["6m"])
+  set_tile_alias_all(["07m"], ["7m"])
+  set_tile_alias_all(["08m"], ["8m"])
+  set_tile_alias_all(["09m"], ["9m"])
+  set_tile_alias_all(["010m"], ["10m"])
+  set_tile_alias_all(["01p"], ["1p"])
+  set_tile_alias_all(["02p"], ["2p"])
+  set_tile_alias_all(["03p"], ["3p"])
+  set_tile_alias_all(["04p"], ["4p"])
+  set_tile_alias_all(["05p"], ["5p"])
+  set_tile_alias_all(["06p"], ["6p"])
+  set_tile_alias_all(["07p"], ["7p"])
+  set_tile_alias_all(["08p"], ["8p"])
+  set_tile_alias_all(["09p"], ["9p"])
+  set_tile_alias_all(["010p"], ["10p"])
+  set_tile_alias_all(["01s"], ["1s"])
+  set_tile_alias_all(["02s"], ["2s"])
+  set_tile_alias_all(["03s"], ["3s"])
+  set_tile_alias_all(["04s"], ["4s"])
+  set_tile_alias_all(["05s"], ["5s"])
+  set_tile_alias_all(["06s"], ["6s"])
+  set_tile_alias_all(["07s"], ["7s"])
+  set_tile_alias_all(["08s"], ["8s"])
+  set_tile_alias_all(["09s"], ["9s"])
+  set_tile_alias_all(["010s"], ["10s"])
+  set_tile_alias_all(["01t"], ["1t"])
+  set_tile_alias_all(["02t"], ["2t"])
+  set_tile_alias_all(["03t"], ["3t"])
+  set_tile_alias_all(["04t"], ["4t"])
+  set_tile_alias_all(["05t"], ["5t"])
+  set_tile_alias_all(["06t"], ["6t"])
+  set_tile_alias_all(["07t"], ["7t"])
+  set_tile_alias_all(["08t"], ["8t"])
+  set_tile_alias_all(["09t"], ["9t"])
+  set_tile_alias_all(["010t"], ["10t"])
+  set_tile_alias_all(["01z"], ["1z"])
+  set_tile_alias_all(["02z"], ["2z"])
+  set_tile_alias_all(["03z"], ["3z"])
+  set_tile_alias_all(["04z"], ["4z"])
+  set_tile_alias_all(["05z"], ["5z"])
+  set_tile_alias_all(["06z"], ["6z"])
+  set_tile_alias_all(["07z"], ["7z"])
+  set_tile_alias_all(["00z"], ["0z"])
+  tag_tiles("dora", ["01m","02m","03m","04m","05m","06m","07m","08m","09m","010m","01p","02p","03p","04p","05p","06p","07p","08p","09p","010p","01s","02s","03s","04s","05s","06s","07s","08s","09s","010s","01t","02t","03t","04t","05t","06t","07t","08t","09t","010t","01z","02z","03z","04z","05z","06z","07z","00z"])
+end
+
+# make sure they indicate dora
+apply set_merge, "dora_indicators", %{
+  "01m": ["2m"],
+  "02m": ["3m"],
+  "03m": ["4m"],
+  "04m": ["5m"],
+  "05m": ["6m"],
+  "06m": ["7m"],
+  "07m": ["8m"],
+  "08m": ["9m"],
+  "09m": ["1m"],
+  "01p": ["2p"],
+  "02p": ["3p"],
+  "03p": ["4p"],
+  "04p": ["5p"],
+  "05p": ["6p"],
+  "06p": ["7p"],
+  "07p": ["8p"],
+  "08p": ["9p"],
+  "09p": ["1p"],
+  "01s": ["2s"],
+  "02s": ["3s"],
+  "03s": ["4s"],
+  "04s": ["5s"],
+  "05s": ["6s"],
+  "06s": ["7s"],
+  "07s": ["8s"],
+  "08s": ["9s"],
+  "09s": ["1s"],
+  "01z": ["2z"],
+  "02z": ["3z"],
+  "03z": ["4z"],
+  "04z": ["1z"],
+  "05z": ["6z"],
+  "06z": ["7z"],
+  "07z": ["5z"],
+}
+
+# add tile indices for stars, tens, and so on
+apply set_merge, "custom_style.tile_indices", %{
+  "01t": "1",
+  "02t": "2",
+  "03t": "3",
+  "04t": "4",
+  "05t": "5",
+  "06t": "6",
+  "07t": "7",
+  "08t": "8",
+  "09t": "9",
+  "010t": "10",
+  "0t": "5",
+  "00z": "B",
+}

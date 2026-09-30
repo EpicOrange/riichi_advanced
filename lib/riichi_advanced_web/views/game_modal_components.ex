@@ -152,6 +152,12 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
       winner = Map.get(state.winners, Enum.at(state.winner_seats, state.winner_index), nil)
       tile_behavior = winner.player.tile_behavior
       value = yaku_hints.value |> Enum.at(0)
+      separated_hand = Utils.to_salient_attrs(winner.separated_hand)
+      separated_calls = Enum.map(winner.separated_calls, fn {name, call} -> {name, Utils.to_salient_attrs(call)} end)
+      winning_tile = winner.separated_winning_tile
+      hand = Enum.reject(separated_hand, & &1 == :"7x") ++ [winning_tile]
+      calls = separated_calls
+      # {hand, calls} |> IO.inspect(label: "Start", charlists: :as_lists, limit: :infinity)
       {hand_ixs, call_ixs} = cond do
         value in ~w"dora ura" ->
           indicators = case value do
@@ -162,17 +168,17 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
           dora_tiles = Enum.flat_map(indicators, fn indicator ->
             Map.get(indicator_map, Utils.tile_to_string(indicator), []) |> Enum.map(&Utils.to_tile/1)
           end)
-          {hand, calls, winning_tile} = {winner.arranged_hand, winner.arranged_calls, winner.winning_tile}
           hand_ixs = Enum.with_index(hand ++ Enum.flat_map(calls, &Utils.call_to_tiles/1) ++ [winning_tile])
           |> Enum.reject(fn {tile, _i} -> Enum.any?(dora_tiles, &Utils.same_tile(tile, &1, tile_behavior)) end)
           |> Enum.map(fn {_tile, i} -> i end)
           {hand_ixs, []}
+        value == "aka" ->
+          aka_tiles = Rules.get(state.rules_ref, "set_definitions", %{}) |> Map.get("aka", []) |> Enum.map(&Utils.to_tile/1)
+          hand_ixs = Enum.with_index(hand ++ Enum.flat_map(calls, &Utils.call_to_tiles/1) ++ [winning_tile])
+          |> Enum.reject(fn {tile, _i} -> Enum.any?(aka_tiles, &Utils.same_tile(tile, &1)) end)
+          |> Enum.map(fn {_tile, i} -> i end)
+          {hand_ixs, []}
         not Enum.empty?(yaku_hints.targets) and not Enum.empty?(yaku_hints.split_defns) ->
-          separated_hand = Utils.to_salient_attrs(winner.separated_hand)
-          separated_calls = Enum.map(winner.separated_calls, fn {name, call} -> {name, Utils.to_salient_attrs(call)} end)
-          hand = Enum.reject(separated_hand, & &1 == :"7x") ++ [winner.separated_winning_tile]
-          calls = separated_calls
-          # {hand, calls} |> IO.inspect(label: "Start", charlists: :as_lists, limit: :infinity)
           Enum.map(yaku_hints.split_defns, fn {highlight, rest} ->
             # highlight |> IO.inspect(label: "Removing", charlists: :as_lists, limit: :infinity)
             # tile_behavior.aliases |> IO.inspect(label: "Aliases", charlists: :as_lists, limit: :infinity)

@@ -1,4 +1,5 @@
 require "aka_base"
+apply set_append, "set_definitions.aka", ~s"04m|04p|04s|04t"
 
 on after_initialization do
   add_rule("Tiles", "Aka", "%{man}x %{4m}, %{pin}x %{4p}, and %{sou}x %{4s} are replaced with red \"aka dora\" fours %{akadora_fours} that are worth one extra han each.", %{man: !man, pin: !pin, sou: !sou, "4m": ["4m"], "4p": ["4p"], "4s": ["4s"], akadora_fours: ["04m", "04p", "04s"]}, -99)
@@ -15,12 +16,6 @@ on after_start do
   set_tile_alias_all(["04s"], ["4s"])
   set_tile_alias_all(["04t"], ["4t"])
   tag_tiles("dora", ["04m", "04p", "04s", "04t"])
-end
-
-# count aka
-on before_win do
-  # use add_counter to be compatible with other aka mods
-  add_counter("aka", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, (04m 04p 04s 04t):1")
 end
 
 apply set_merge, "dora_indicators", %{

@@ -21,9 +21,9 @@ on after_start do
 end
 
 # count aka
+apply set_append, "set_definitions.aka", ~s"0m|0p|0s|0t"
 on before_win do
-  # use add_counter to be compatible with other aka mods
-  add_counter("aka", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, (0m 0p 0s 0t):1")
+  set_counter("aka", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, aka:1")
 end
 
 # remove extra_yaku "Aka" if it already exists beforehand, so there should only ever be one copy of "Aka" extra_yaku
@@ -39,5 +39,5 @@ apply set_merge, "dora_indicators", %{
 
 # add tile indices for stars, tens, and so on
 apply set_merge, "custom_style.tile_indices", %{
-    "0t": "5"
+  "0t": "5"
 }
