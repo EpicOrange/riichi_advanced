@@ -68,6 +68,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
         revealed?={@viewer == seat or @state.players[seat].hand_revealed or @state.log_seeking_mode}
         your_hand?={@viewer == seat}
         your_turn?={@seat == @state.turn}
+        awaiting_discard?={@state.awaiting_discard and player.last_discard == nil}
         seat={seat}
         viewer={@viewer}
         hand={player.hand}

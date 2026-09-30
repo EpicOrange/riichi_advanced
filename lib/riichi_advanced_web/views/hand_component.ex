@@ -7,6 +7,7 @@ defmodule RiichiAdvancedWeb.HandComponent do
   def mount(socket) do
     socket = assign(socket, :your_hand?, false)
     socket = assign(socket, :revealed?, false)
+    socket = assign(socket, :awaiting_discard?, nil)
     socket = assign(socket, :hover_index, nil) # 0-99 = hand/draw, 100- = call
     socket = assign(socket, :played_tile, nil)
     socket = assign(socket, :played_tile_index, nil)
@@ -62,14 +63,14 @@ defmodule RiichiAdvancedWeb.HandComponent do
               <%= cond do %>
                 <% removed -> %>
                   <div class={["tile", Utils.strip_attrs(tile), "removed"]} data-id={i}><%= raw debug_tile(tile) %></div>
-                <% not @your_turn? or i in @playable_indices -> %>
+                <% not (@your_turn? and not @awaiting_discard?) or i in @playable_indices -> %>
                   <div phx-cancellable-click="play_tile" phx-target={@myself} phx-value-index={i} class={Utils.get_tile_class(tile, i, assigns, [highlight && "highlight"], true)} data-id={i}><%= raw debug_tile(tile) %></div>
                 <% true -> %>
                   <div class={Utils.get_tile_class(tile, i, assigns, ["inactive", highlight && "highlight"], true)} data-id={i}><%= raw debug_tile(tile) %></div>
               <% end %>
             <% end %>
             <%= for {tile, i} <- prepare_draw(assigns) do %>
-              <%= if not @your_turn? or i in @playable_indices do %>
+              <%= if not (@your_turn? and not @awaiting_discard?) or i in @playable_indices do %>
                 <div phx-cancellable-click="play_tile" phx-target={@myself} phx-value-index={i} class={Utils.get_tile_class(tile, i, assigns, ["draw"], true)} data-id={i}><%= raw debug_tile(tile) %></div>
               <% else %>
                 <div class={Utils.get_tile_class(tile, i, assigns, ["draw", "inactive"], true)} data-id={i}><%= raw debug_tile(tile) %></div>
