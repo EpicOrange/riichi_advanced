@@ -131,6 +131,7 @@ defmodule RiichiAdvancedWeb.LogLive do
       display_riichi_sticks={@display_riichi_sticks}
       display_honba={@display_honba}
       waiting_on_timer={@waiting_on_timer}
+      arrow_hovered={@arrow_hovered}
       marking={@marking}
       revealed_tiles={@revealed_tiles}
       loading={@loading}

@@ -152,7 +152,6 @@ defmodule RiichiAdvancedWeb.GameLive do
     |> assign(:loading, true)
     |> assign(:marking, false)
     |> assign(:revealed_tiles, nil)
-    |> assign(:waiting_on_timer, false)
     |> assign(:prev_timer, 0)
     |> assign(:tutorial_state, nil)
     |> assign(:interaction_state, %InteractionState{})
@@ -255,6 +254,7 @@ defmodule RiichiAdvancedWeb.GameLive do
       display_riichi_sticks={@display_riichi_sticks}
       display_honba={@display_honba}
       waiting_on_timer={@waiting_on_timer}
+      arrow_hovered={@arrow_hovered}
       marking={@marking}
       revealed_tiles={@revealed_tiles}
       loading={@loading}
@@ -417,21 +417,6 @@ defmodule RiichiAdvancedWeb.GameLive do
 
   def handle_event("cancel_marked_objects", _assigns, socket) do
     GenServer.cast(socket.assigns.game_state, {:reset_marking, socket.assigns.seat})
-    {:noreply, socket}
-  end
-
-  def handle_event("ready_for_next_round", _assigns, socket) do
-    if socket.assigns.seat != :spectator do
-      GenServer.cast(socket.assigns.game_state, {:ready_for_next_round, socket.assigns.seat})
-    end
-    socket = assign(socket, :waiting_on_timer, true)
-    socket = assign(socket, :prev_timer, socket.assigns.state.timer)
-    {:noreply, socket}
-  end
-
-  def handle_event("toggle_next_dealer", _assigns, socket) do
-    status = socket.assigns.state.players[socket.assigns.seat].status
-    GenServer.cast(socket.assigns.game_state, {:toggle_next_dealer, socket.assigns.seat, "renchan" in status})
     {:noreply, socket}
   end
 

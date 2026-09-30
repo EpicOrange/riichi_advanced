@@ -1,53 +1,60 @@
-defmodule RiichiAdvancedWeb.ScoreWindowComponent do
-  alias RiichiAdvanced.GameState.Payment, as: Payment
-  alias RiichiAdvanced.GameState.Rules, as: Rules
-  alias RiichiAdvanced.Riichi, as: Riichi
-  alias RiichiAdvanced.Utils, as: Utils
-  use RiichiAdvancedWeb, :live_component
+defmodule RiichiAdvancedWeb.GameModalComponents do
+  alias RiichiAdvanced.GameState.Payment
+  alias RiichiAdvanced.Riichi
+  alias RiichiAdvanced.Utils
+  use Phoenix.Component
+  use Gettext, backend: RiichiAdvancedWeb.Gettext
   import RiichiAdvancedWeb.Translations
 
-  def mount(socket) do
-    socket = assign(socket, :hovered, nil)
-    socket = assign(socket, :txns, [])
-    socket = assign(socket, :renchan_choice, false)
-    socket = assign(socket, :is_last_round, false)
-    {:ok, socket}
-  end
-
-  @spec render(any()) :: Phoenix.LiveView.Rendered.t()
-  def render(assigns) do
+  attr :lang, :any, required: true
+  attr :client_settings, :any, required: true
+  attr :seat, :any, required: true
+  attr :players, :any, required: true
+  attr :winners, :any, required: true
+  attr :delta_scores, :any, required: true
+  attr :delta_scores_reason, :any, required: true
+  attr :timer, :any, required: true
+  attr :arrow_hovered, :any, required: true
+  attr :waiting_on_timer, :any, required: true
+  attr :visible_screen, :any, required: true
+  attr :available_seats, :any, required: true
+  attr :txns, :any, required: true
+  attr :kyoku, :any, required: true
+  attr :next_dealer, :any, required: true
+  attr :rules_ref, :any, required: true
+  def score_window(assigns) do
     ~H"""
     <div class={["game-modal-container", @visible_screen != :scores && "inactive"]}>
       <div class={["game-modal", "game-modal-hide"] ++ get_arrow_classes(@seat, @txns)}>
-        <svg class="arrow t2u" phx-hover="hover" phx-focus="hover" phx-hover-off="hover_off" phx-blur="hover_off" phx-target={@myself} phx-value-key="t2u" style="--xpos: 6.875; --ypos: 3; --rotate: 90; --length: 7.5;"><use href="#arrow"/></svg>
-        <svg class="arrow u2t" phx-hover="hover" phx-focus="hover" phx-hover-off="hover_off" phx-blur="hover_off" phx-target={@myself} phx-value-key="u2t" style="--xpos: 6.875; --ypos: 10.5; --rotate: -90; --length: 7.5;"><use href="#arrow"/></svg>
-        <svg class="arrow k2s" phx-hover="hover" phx-focus="hover" phx-hover-off="hover_off" phx-blur="hover_off" phx-target={@myself} phx-value-key="k2s" style="--xpos: 4.5; --ypos: 6.625; --rotate: 0; --length: 5;"><use href="#arrow"/></svg>
-        <svg class="arrow s2k" phx-hover="hover" phx-focus="hover" phx-hover-off="hover_off" phx-blur="hover_off" phx-target={@myself} phx-value-key="s2k" style="--xpos: 9.25; --ypos: 6.625; --rotate: 180; --length: 5;"><use href="#arrow"/></svg>
-        <svg class="curve k2u" phx-hover="hover" phx-focus="hover" phx-hover-off="hover_off" phx-blur="hover_off" phx-target={@myself} phx-value-key="k2u" style="--xscale: 1; --yscale: 1; --xpos: 2.25; --ypos: 8;"><use href="#curve"/></svg>
-        <svg class="curve s2u" phx-hover="hover" phx-focus="hover" phx-hover-off="hover_off" phx-blur="hover_off" phx-target={@myself} phx-value-key="s2u" style="--xscale: -1; --yscale: 1; --xpos: 8.75; --ypos: 8;"><use href="#curve"/></svg>
-        <svg class="curve s2t" phx-hover="hover" phx-focus="hover" phx-hover-off="hover_off" phx-blur="hover_off" phx-target={@myself} phx-value-key="s2t" style="--xscale: -1; --yscale: -1; --xpos: 8.75; --ypos: 1.5;"><use href="#curve"/></svg>
-        <svg class="curve k2t" phx-hover="hover" phx-focus="hover" phx-hover-off="hover_off" phx-blur="hover_off" phx-target={@myself} phx-value-key="k2t" style="--xscale: 1; --yscale: -1; --xpos: 2.25; --ypos: 1.5;"><use href="#curve"/></svg>
-        <svg class="curve u2k" phx-hover="hover" phx-focus="hover" phx-hover-off="hover_off" phx-blur="hover_off" phx-target={@myself} phx-value-key="u2k" style="--xscale: 1; --yscale: 1; --xpos: 2.25; --ypos: 8;"><use href="#curve2"/></svg>
-        <svg class="curve u2s" phx-hover="hover" phx-focus="hover" phx-hover-off="hover_off" phx-blur="hover_off" phx-target={@myself} phx-value-key="u2s" style="--xscale: -1; --yscale: 1; --xpos: 8.75; --ypos: 8;"><use href="#curve2"/></svg>
-        <svg class="curve t2s" phx-hover="hover" phx-focus="hover" phx-hover-off="hover_off" phx-blur="hover_off" phx-target={@myself} phx-value-key="t2s" style="--xscale: -1; --yscale: -1; --xpos: 8.75; --ypos: 1.5;"><use href="#curve2"/></svg>
-        <svg class="curve t2k" phx-hover="hover" phx-focus="hover" phx-hover-off="hover_off" phx-blur="hover_off" phx-target={@myself} phx-value-key="t2k" style="--xscale: 1; --yscale: -1; --xpos: 2.25; --ypos: 1.5;"><use href="#curve2"/></svg>
+        <svg class="arrow t2u" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="t2u" style="--xpos: 6.875; --ypos: 3; --rotate: 90; --length: 7.5;"><use href="#arrow"/></svg>
+        <svg class="arrow u2t" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="u2t" style="--xpos: 6.875; --ypos: 10.5; --rotate: -90; --length: 7.5;"><use href="#arrow"/></svg>
+        <svg class="arrow k2s" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="k2s" style="--xpos: 4.5; --ypos: 6.625; --rotate: 0; --length: 5;"><use href="#arrow"/></svg>
+        <svg class="arrow s2k" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="s2k" style="--xpos: 9.25; --ypos: 6.625; --rotate: 180; --length: 5;"><use href="#arrow"/></svg>
+        <svg class="curve k2u" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="k2u" style="--xscale: 1; --yscale: 1; --xpos: 2.25; --ypos: 8;"><use href="#curve"/></svg>
+        <svg class="curve s2u" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="s2u" style="--xscale: -1; --yscale: 1; --xpos: 8.75; --ypos: 8;"><use href="#curve"/></svg>
+        <svg class="curve s2t" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="s2t" style="--xscale: -1; --yscale: -1; --xpos: 8.75; --ypos: 1.5;"><use href="#curve"/></svg>
+        <svg class="curve k2t" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="k2t" style="--xscale: 1; --yscale: -1; --xpos: 2.25; --ypos: 1.5;"><use href="#curve"/></svg>
+        <svg class="curve u2k" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="u2k" style="--xscale: 1; --yscale: 1; --xpos: 2.25; --ypos: 8;"><use href="#curve2"/></svg>
+        <svg class="curve u2s" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="u2s" style="--xscale: -1; --yscale: 1; --xpos: 8.75; --ypos: 8;"><use href="#curve2"/></svg>
+        <svg class="curve t2s" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="t2s" style="--xscale: -1; --yscale: -1; --xpos: 8.75; --ypos: 1.5;"><use href="#curve2"/></svg>
+        <svg class="curve t2k" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="t2k" style="--xscale: 1; --yscale: -1; --xpos: 2.25; --ypos: 1.5;"><use href="#curve2"/></svg>
         <%= if not Enum.empty?(@delta_scores) do %>
           <div class="delta-score-reason" style={"--width: #{String.length(@delta_scores_reason)}"} :if={@delta_scores_reason}><%= dt(@lang, @delta_scores_reason) %></div>
+          <% placements = calculate_placements(@players, @delta_scores) %>
           <%= for dir <- [:self, :shimocha, :toimen, :kamicha] do %>
             <.live_component module={RiichiAdvancedWeb.ScoreBadgeComponent}
               id={"score-badge-#{dir}"}
               dir={dir}
               lang={@lang}
               seat={Utils.get_seat(@seat, dir)}
-              placement={@placements[Utils.get_seat(@seat, dir)]}
+              placement={placements[Utils.get_seat(@seat, dir)]}
               name={@players[Utils.get_seat(@seat, dir)].nickname}
               score={@players[Utils.get_seat(@seat, dir)].score}
               delta_score={@delta_scores[Utils.get_seat(@seat, dir)]}
-              parent_cid={@myself}
               :if={Utils.get_seat(@seat, dir) in @available_seats} />
           <% end %>
         <% end %>
-        <div class={["score-ledger-container"] ++ [@hovered]} :if={@txns != nil and @players != nil}>
+        <div class={["score-ledger-container"] ++ [@arrow_hovered]} :if={@txns != nil and @players != nil}>
           <%= for {key, _total, line_items} <- format_txns(@txns, @seat, @players) do %>
             <table class={["score-ledger", key]}>
               <thead><tr>
@@ -76,10 +83,10 @@ defmodule RiichiAdvancedWeb.ScoreWindowComponent do
           <% end %>
         </div>
       </div>
-      <div class="renchan-choice-container" :if={@renchan_choice}>
+      <div class="renchan-choice-container" :if={@seat == Riichi.get_east_player_seat(@kyoku, @available_seats) and "renchan_choice" in @players[@seat].status}>
         <input id="renchan-choice" type="checkbox" phx-click="toggle_next_dealer" checked={@renchan}>
         <label for="renchan-choice" class="renchan-choice">
-          <%= if @renchan do %>
+          <%= if "renchan" in @players[@seat].status do %>
             <%= t(@lang, "Keeping dealership") %>
           <% else %>
             <%= if @is_last_round do %>
@@ -299,39 +306,38 @@ defmodule RiichiAdvancedWeb.ScoreWindowComponent do
     end
   end
 
-  def update(assigns, socket) do
-    socket = assigns
-    |> Map.drop([:flash])
-    |> Enum.reduce(socket, fn {key, value}, acc_socket -> assign(acc_socket, key, value) end)
-
-    # TODO don't calculate every tick, e.g. if only the skip counter changes
-    placements = socket.assigns.players
-      |> Enum.map(fn {seat, player} -> {seat, player.score + Map.get(assigns.delta_scores, seat, 0)} end)
-      |> Enum.sort_by(fn {_seat, score} -> -score end)
-      |> Enum.zip(["1st", "2nd", "3rd", "4th"])
-      |> Map.new(fn {{seat, _score}, place} -> {seat, place} end)
-    socket = assign(socket, :placements, placements)
-
-    max_rounds = Rules.get(socket.assigns.rules_ref, "max_rounds", :infinity)
-    is_last_round = socket.assigns.kyoku >= max_rounds
-    socket = assign(socket, :is_last_round, is_last_round)
-
-    dealer = Riichi.get_east_player_seat(socket.assigns.kyoku, socket.assigns.available_seats)
-    socket = if socket.assigns.seat == dealer do
-      assign(socket, :renchan_choice, "renchan_choice" in socket.assigns.players[socket.assigns.seat].status)
-    else socket end
-    socket = assign(socket, :renchan, "renchan" in socket.assigns.players[socket.assigns.seat].status)
-
-    {:ok, socket}
+  def calculate_placements(players, delta_scores) do
+    players
+    |> Enum.map(fn {seat, player} -> {seat, player.score + Map.get(delta_scores, seat, 0)} end)
+    |> Enum.sort_by(fn {_seat, score} -> -score end)
+    |> Enum.zip(["1st", "2nd", "3rd", "4th"])
+    |> Map.new(fn {{seat, _score}, place} -> {seat, place} end)
   end
 
-  def handle_event("hover", %{"key" => key}, socket) do
-    socket = assign(socket, :hovered, key)
-    {:noreply, socket}
+  def handle_modal_event("ready_for_next_round", _assigns, socket) do
+    if socket.assigns.seat != :spectator do
+      GenServer.cast(socket.assigns.game_state, {:ready_for_next_round, socket.assigns.seat})
+    end
+    socket = assign(socket, :waiting_on_timer, true)
+    socket = assign(socket, :prev_timer, socket.assigns.state.timer)
+    {:halt, socket}
   end
 
-  def handle_event("hover_off", _assigns, socket) do
-    socket = assign(socket, :hovered, nil);
-    {:noreply, socket}
+  def handle_modal_event("toggle_next_dealer", _assigns, socket) do
+    status = socket.assigns.state.players[socket.assigns.seat].status
+    GenServer.cast(socket.assigns.game_state, {:toggle_next_dealer, socket.assigns.seat, "renchan" in status})
+    {:halt, socket}
   end
+
+  def handle_modal_event("arrow_hover", %{"key" => key}, socket) do
+    socket = assign(socket, :arrow_hovered, key)
+    {:halt, socket}
+  end
+
+  def handle_modal_event("arrow_hover_off", _assigns, socket) do
+    socket = assign(socket, :arrow_hovered, nil);
+    {:halt, socket}
+  end
+
+  def handle_modal_event(_event, _assigns, socket), do: {:cont, socket}
 end

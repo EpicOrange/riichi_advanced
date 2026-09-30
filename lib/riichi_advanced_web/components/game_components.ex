@@ -8,13 +8,19 @@ defmodule RiichiAdvancedWeb.GameComponents do
   use Phoenix.Component
   use Gettext, backend: RiichiAdvancedWeb.Gettext
   import Phoenix.LiveView
+  import RiichiAdvancedWeb.GameModalComponents
   import RiichiAdvancedWeb.Translations
 
   def on_mount(:default, assigns, _session, socket) do
     socket = socket
+    |> attach_hook(__MODULE__, :handle_event, &handle_event/3)
+    |> attach_hook(RiichiAdvancedWeb.GameModalComponents, :handle_event, &handle_modal_event/3)
     |> assign(:lang, Map.get(assigns, "lang", "en"))
     |> assign(:client_settings, %{})
-    |> attach_hook(__MODULE__, :handle_event, &handle_event/3)
+    # for <.score_window>
+    |> assign(:waiting_on_timer, false)
+    |> assign(:arrow_hovered, nil)
+    |> assign(:is_last_round, %{})
     {:cont, socket}
   end
 
@@ -28,6 +34,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
   attr :display_riichi_sticks, :any, required: true
   attr :display_honba, :any, required: true
   attr :waiting_on_timer, :any, required: true
+  attr :arrow_hovered, :any, required: true
   attr :marking, :any, required: true
   attr :revealed_tiles, :any, required: true
   attr :loading, :any, required: true
@@ -139,7 +146,23 @@ defmodule RiichiAdvancedWeb.GameComponents do
         is_bot={Map.new([:east, :south, :west, :north], fn seat -> {seat, is_pid(Map.get(@state, seat))} end)} />
       <%= if @state.visible_screen != nil do %>
         <.live_component module={RiichiAdvancedWeb.WinWindowComponent} id="win-window" game_state={@game_state} seat={@seat} lang={@lang} winner={Map.get(@state.winners, Enum.at(@state.winner_seats, @state.winner_index), nil)} timer={@state.timer} waiting_on_timer={@waiting_on_timer} visible_screen={@state.visible_screen}/>
-        <.live_component module={RiichiAdvancedWeb.ScoreWindowComponent} id="score-window" game_state={@game_state} seat={@seat} lang={@lang} players={@state.players} winners={@state.winners} delta_scores={@state.delta_scores} delta_scores_reason={@state.delta_scores_reason} timer={@state.timer} waiting_on_timer={@waiting_on_timer} visible_screen={@state.visible_screen} available_seats={@state.available_seats} txns={@state.txns} kyoku={@state.kyoku} next_dealer={@state.next_dealer} rules_ref={@state.rules_ref}/>
+        <.score_window
+          lang={@lang}
+          client_settings={@client_settings}
+          seat={@seat}
+          players={@state.players}
+          winners={@state.winners}
+          delta_scores={@state.delta_scores}
+          delta_scores_reason={@state.delta_scores_reason}
+          timer={@state.timer}
+          arrow_hovered={@arrow_hovered}
+          waiting_on_timer={@waiting_on_timer}
+          visible_screen={@state.visible_screen}
+          available_seats={@state.available_seats}
+          txns={@state.txns}
+          kyoku={@state.kyoku}
+          next_dealer={@state.next_dealer}
+          rules_ref={@state.rules_ref}/>
         <.live_component module={RiichiAdvancedWeb.EndWindowComponent} id="end-window" game_state={@game_state} seat={@seat} lang={@lang} players={@state.players} visible_screen={@state.visible_screen}/>
       <% end %>
       <%= if @state.error != nil do %>
