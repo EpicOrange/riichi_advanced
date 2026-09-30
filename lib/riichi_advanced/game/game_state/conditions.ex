@@ -800,7 +800,9 @@ defmodule RiichiAdvanced.GameState.Conditions do
       cond_spec when is_list(cond_spec) -> {cond_spec, :infinity}
     end
     atomic = Enum.at(cond_spec, 1) == nil # length == 1
-    case Map.get(clause_cache, {:dnf, clause, context.key}, nil) do
+    clause_type = if atomic do :atomic else :dnf end
+    clause_key = if atomic do Enum.at(cond_spec, 0) else clause end
+    case Map.get(clause_cache, {clause_type, clause_key, context.key}, nil) do
       nil ->
         {num_trues, clause_cache} = Enum.reduce_while(cond_spec, {0, clause_cache},
           fn clause, {num_trues, clause_cache} ->
@@ -811,8 +813,7 @@ defmodule RiichiAdvanced.GameState.Conditions do
             end
           end)
         result = 1 <= num_trues && num_trues <= allowed_trues
-        clause_cache = Map.put(clause_cache, {:dnf, clause, context.key}, result)
-        clause_cache = if atomic do Map.put(clause_cache, {:cnf, clause, context.key}, result) else clause_cache end
+        clause_cache = if atomic do clause_cache else Map.put(clause_cache, {clause_type, clause_key, context.key}, result) end
         {result, clause_cache}
       b -> {b, clause_cache}
     end
@@ -822,10 +823,10 @@ defmodule RiichiAdvanced.GameState.Conditions do
   def cached_check_dnf_condition(state, clause, context, clause_cache) when is_binary(clause) do
     negated = String.starts_with?(clause, "not_")
     clause = if negated do String.replace_leading(clause, "not_", "") else clause end
-    case Map.get(clause_cache, {:cnf, clause, context.key}, nil) do
+    case Map.get(clause_cache, {:atomic, clause, context.key}, nil) do
       nil ->
         result = check_condition(state, clause, context)
-        clause_cache = Map.put(clause_cache, {:cnf, clause, context.key}, result)
+        clause_cache = Map.put(clause_cache, {:atomic, clause, context.key}, result)
         {if negated do not result else result end, clause_cache}
       b when negated -> {not b, clause_cache}
       b -> {b, clause_cache}
@@ -834,11 +835,11 @@ defmodule RiichiAdvanced.GameState.Conditions do
   def cached_check_dnf_condition(state, clause, context, clause_cache) when is_map(clause) do
     negated = String.starts_with?(clause["name"], "not_")
     clause = if negated do Map.put(clause, "name", String.replace_leading(clause["name"], "not_", "")) else clause end
-    case Map.get(clause_cache, {:cnf, clause, context.key}, nil) do
+    case Map.get(clause_cache, {:atomic, clause, context.key}, nil) do
       nil ->
         new_context = if Map.has_key?(clause, "as") do %{context | seat: from_seat_spec(state, context, clause["as"])} else context end
         result = check_condition(state, clause["name"], new_context, clause["opts"])
-        clause_cache = Map.put(clause_cache, {:cnf, clause, context.key}, result) # use old context
+        clause_cache = Map.put(clause_cache, {:atomic, clause, context.key}, result) # use old context
         {if negated do not result else result end, clause_cache}
       b when negated -> {not b, clause_cache}
       b -> {b, clause_cache}
@@ -859,7 +860,9 @@ defmodule RiichiAdvanced.GameState.Conditions do
       cond_spec when is_list(cond_spec) -> {cond_spec, 0}
     end
     atomic = Enum.at(cond_spec, 1) == nil # length == 1
-    {result, clause_cache, debug_clause} = case Map.get(clause_cache, {:cnf, clause, context.key}, nil) do
+    clause_type = if atomic do :atomic else :cnf end
+    clause_key = if atomic do Enum.at(cond_spec, 0) else clause end
+    {result, clause_cache, debug_clause} = case Map.get(clause_cache, {clause_type, clause_key, context.key}, nil) do
       nil ->
         {num_falses, clause_cache, debug_clause} = Enum.reduce_while(cond_spec, {0, clause_cache, nil},
           fn clause, {num_falses, clause_cache, _} ->
@@ -875,8 +878,7 @@ defmodule RiichiAdvanced.GameState.Conditions do
             end
           end)
         result = num_falses <= allowed_falses
-        clause_cache = Map.put(clause_cache, {:cnf, clause, context.key}, result)
-        clause_cache = if atomic do Map.put(clause_cache, {:dnf, clause, context.key}, result) else clause_cache end
+        clause_cache = if atomic do clause_cache else Map.put(clause_cache, {clause_type, clause_key, context.key}, result) end
         {result, clause_cache, debug_clause}
       b -> {b, clause_cache, cond_spec}
     end
@@ -896,10 +898,10 @@ defmodule RiichiAdvanced.GameState.Conditions do
   def cached_check_cnf_condition(state, clause, context, clause_cache, _debug_label, _toplevel) when is_binary(clause) do
     negated = String.starts_with?(clause, "not_")
     clause = if negated do String.replace_leading(clause, "not_", "") else clause end
-    case Map.get(clause_cache, {:cnf, clause, context.key}, nil) do
+    case Map.get(clause_cache, {:atomic, clause, context.key}, nil) do
       nil ->
         result = check_condition(state, clause, context)
-        clause_cache = Map.put(clause_cache, {:cnf, clause, context.key}, result)
+        clause_cache = Map.put(clause_cache, {:atomic, clause, context.key}, result)
         {if negated do not result else result end, clause_cache}
       b when negated -> {not b, clause_cache}
       b -> {b, clause_cache}
@@ -908,11 +910,11 @@ defmodule RiichiAdvanced.GameState.Conditions do
   def cached_check_cnf_condition(state, clause, context, clause_cache, _debug_label, _toplevel) when is_map(clause) do
     negated = String.starts_with?(clause["name"], "not_")
     clause = if negated do Map.put(clause, "name", String.replace_leading(clause["name"], "not_", "")) else clause end
-    case Map.get(clause_cache, {:cnf, clause, context.key}, nil) do
+    case Map.get(clause_cache, {:atomic, clause, context.key}, nil) do
       nil ->
         new_context = if Map.has_key?(clause, "as") do %{context | seat: from_seat_spec(state, context, clause["as"])} else context end
         result = check_condition(state, clause["name"], new_context, clause["opts"])
-        clause_cache = Map.put(clause_cache, {:cnf, clause, context.key}, result) # use old context
+        clause_cache = Map.put(clause_cache, {:atomic, clause, context.key}, result) # use old context
         {if negated do not result else result end, clause_cache}
       b when negated -> {not b, clause_cache}
       b -> {b, clause_cache}

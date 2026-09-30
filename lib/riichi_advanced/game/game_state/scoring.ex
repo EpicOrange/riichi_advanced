@@ -109,10 +109,26 @@ defmodule RiichiAdvanced.GameState.Scoring do
               IO.puts("Yaku #{inspect(yaku.key)}: failed check, clauses:")
               key = Map.take(context, [:seat, :calls_spec])
               for clause <- yaku["when"] do
-                case Map.get(clause_cache, {:dnf, clause, key}, nil) do
-                  true -> IO.puts("- Passed: #{inspect(clause)}")
-                  false -> IO.puts("- Failed: #{inspect(clause)}")
-                  nil -> IO.puts("- Skipped: #{inspect(clause)}")
+                atomic = not is_list(clause) or Enum.at(clause, 1) == nil # length == 1
+                clause = if is_list(clause) and atomic do Enum.at(clause, 0) else clause end
+                orig_clause = clause
+                {negated, clause} = cond do
+                  is_map(clause) ->
+                    negated = String.starts_with?(clause["name"], "not_")
+                    {negated, if negated do Map.put(clause, "name", String.replace_leading(clause["name"], "not_", "")) else clause end}
+                  is_binary(clause) ->
+                    negated = String.starts_with?(clause, "not_")
+                    {negated, if negated do String.replace_leading(clause, "not_", "") else clause end}
+                  true -> {false, clause}
+                end
+                clause_type = if atomic do :atomic else :cnf end
+                clause_key = if is_list(clause) and atomic do Enum.at(clause, 0) else clause end
+                case Map.get(clause_cache, {clause_type, clause_key, key}, nil) do
+                  false when negated -> IO.puts("- Passed: #{inspect(orig_clause)}")
+                  true when negated -> IO.puts("- Failed: #{inspect(orig_clause)}")
+                  true -> IO.puts("- Passed: #{inspect(orig_clause)}")
+                  false -> IO.puts("- Failed: #{inspect(orig_clause)}")
+                  nil -> IO.puts("- Skipped: #{inspect(orig_clause)}")
                 end
               end
             end
