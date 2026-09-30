@@ -96,7 +96,15 @@ defmodule RiichiAdvancedWeb.CustomStyleComponent do
       }
       """
     else "" end
-    css = Enum.join([tile_index_css, tile_index_css, tile_back_css, tile_back_side_css, tablecloth_css], "\n")
+    tablecloth_css_2 = if Map.has_key?(socket.assigns.style, "tablecloth_color_2") do
+      color = sanitize_color(socket.assigns.style["tablecloth_color_2"])
+      """
+      main {
+        --bg-color-light: #{color};
+      }
+      """
+    else "" end
+    css = Enum.join([tile_index_css, tile_index_css, tile_back_css, tile_back_side_css, tablecloth_css, tablecloth_css_2], "\n")
 
     socket = push_event(socket, "set-style", %{css: css})
 

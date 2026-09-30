@@ -3163,7 +3163,7 @@ div.game-modal > div.score-ledger-container > table.score-ledger {
   position: absolute;
   z-index: 3;
   opacity: 0.9;
-  background: #0f6f2f;
+  background: var(--bg-color);
   color: white;
   border: calc(0.0625 * var(--tile-size)) solid white;
   border-radius: calc(0.5 * var(--tile-size));
