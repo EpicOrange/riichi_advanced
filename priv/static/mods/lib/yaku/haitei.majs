@@ -16,5 +16,5 @@ on after_initialization do
   end
 end
 
-define_yaku !haitei_list, !haitei_name, [!haitei_value, !han], no_tiles_remaining and won_by_draw and not status("kan")
-define_yaku !houtei_list, !houtei_name, [!houtei_value, !han], no_tiles_remaining and not_won_by_draw and not status("kan")
+define_yaku !haitei_list, !haitei_name, [!haitei_value, !han], no_tiles_remaining and won_by_draw and status_missing("kan", "no_haitei")
+define_yaku !houtei_list, !houtei_name, [!houtei_value, !han], no_tiles_remaining and not_won_by_draw and status_missing("kan", "no_haitei")

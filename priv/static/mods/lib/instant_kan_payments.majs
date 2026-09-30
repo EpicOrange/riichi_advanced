@@ -1,0 +1,95 @@
+default daiminkan, 2000
+default kakan, 1000
+default ankan, 2000
+default ankan_name, !kan_name
+default daiminkan_name, !kan_name
+default kakan_name, !kan_name
+default return_kan_payments, true
+
+on after_initialization do
+  add_rule("Rules", "Instant Payments", "If you declare a concealed %{kan}, you are paid %{ankan_pts} point(s) by each other player.", %{kan: !kan_name, ankan_pts: !ankan})
+  add_rule("Rules", "Instant Payments", "If you declare an open %{kan}, you are paid %{daiminkan_pts} point(s) by the discarder.", %{kan: !kan_name, daiminkan_pts: !daiminkan})
+  add_rule("Rules", "Instant Payments", "If you declare an added %{kan} using your drawn tile, you are paid %{kakan_pts} point(s) by each other player.", %{kan: !kan_name, kakan_pts: !kakan})
+end
+
+def do_kan_payment_single do
+  unless is_winner(as: "$seat") do
+    add_score("$score")
+    as "$seat" do
+      subtract_score("$score")
+      big_text("  -$score  ", %{score: "$score"})
+    end
+    # scuffed string comparison technique
+    set_status("$seat")
+    cond do
+      status("shimocha") -> owes_shimocha += "$score"
+      status("toimen")   -> owes_toimen   += "$score"
+      status("kamicha")  -> owes_kamicha  += "$score"
+    end
+    unset_status("$seat")
+  end
+end
+
+def do_kan_payment do
+  do_kan_payment_single(score: "$score", seat: "shimocha")
+  do_kan_payment_single(score: "$score", seat: "toimen")
+  do_kan_payment_single(score: "$score", seat: "kamicha")
+end
+
+on before_turn_change, prepend: true do
+  if status("kan") do
+    set_status("kan_payment")
+  end
+end
+
+# instant kan payments
+apply prepend, "buttons.kakan.actions" do add_attr(["draw"], "_kakan") end
+define_set kakan_tile, ~s"any@kakan"
+def discard_passed, append: true do
+  as kamicha do
+    if status("kan_payment") do
+      cond do
+        last_call_is("kakan") ->
+          if match(["hand"], ~m"kakan_tile:1") do
+            push_system_message("No %{kong} payment since the added tile came from hand, not draw", %{kong: !kakan_name})
+            remove_attr_hand("_kakan")
+          else
+            do_kan_payment(score: !kakan)
+          end
+        last_call_is("ankan") -> do_kan_payment(score: !ankan)
+        last_call_is("daiminkan") -> do_kan_payment_single(score: !daiminkan, seat: "callee")
+      end
+    end
+    unset_status("kan_payment")
+  end
+end
+
+if !return_kan_payments do
+  # returning instant kan payments if not tenpai (or if holding void suit)
+  define_scoring ryuukyoku, append: true do
+    as everyone do
+      if (status_missing("tenpai") or status("void_penalty")) and (owes_shimocha > 0 or owes_toimen > 0 or owes_kamicha > 0) do
+        set_status("owes_kan_payments")
+        push_message("must return kan payments due to not being ready at the end of the round")
+      end
+      as others do
+        as prev_seat do
+          total = 0
+          # return kan payments
+          if status("owes_kan_payments") do
+            cond do
+              seat_is("prev_seat", as: "shimocha") -> if owes_shimocha > 0 do total += owes_shimocha :: "Kong payment return" end
+              seat_is("prev_seat", as: "toimen") -> if owes_toimen > 0 do total += owes_toimen :: "Kong payment return" end
+              seat_is("prev_seat", as: "kamicha") -> if owes_kamicha > 0 do total += owes_kamicha :: "Kong payment return" end
+            end
+          end
+        end
+      end
+    end
+  end
+end
+
+# need to unset kan for everyone after a win
+# this is because if you call kan and subsequently deal in,
+# you don't get the kan payout (kan call still goes through though)
+on after_win do as everyone do unset_status("kan", "double_kan") end end

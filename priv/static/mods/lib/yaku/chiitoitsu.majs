@@ -16,13 +16,13 @@ on after_initialization do
     add_rule("Rules", "Win Condition", "- Seven pairs (repeated pairs OK).", -100)
     if !value > 0 do
       add_rule("$value $han", !name, "%{value} %{han} if your hand consists of seven pairs (repeated pairs OK).", %{value: !value, han: !han})
-      update_rule("$value $han", !name, "%{example_hand}", %{example_hand: ~t"2266m999p4477s33z 9p"})
+      update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"2266m999p4477s33z 9p"})
     end
   else
     add_rule("Rules", "Win Condition", "- Seven pairs (no repeated pairs).", -100)
     if !value > 0 do
       add_rule("$value $han", !name, "%{value} %{han} if your hand consists of seven pairs (no repeated pairs).", %{value: !value, han: !han})
-      update_rule("$value $han", !name, "%{example_hand}", %{example_hand: ~t"2266m339p4477s33z 9p"})
+      update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"2266m339p4477s33z 9p"})
     end
   end
 end

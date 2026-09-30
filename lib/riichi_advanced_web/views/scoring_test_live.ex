@@ -315,6 +315,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
       |> Actions.register_discard(:west, :"1m", true, true) # invalidate tenhou
       |> GameState.update_player(:east, &%{ &1 | hand: hand, calls: calls, draw: [winning_tile] })
     end
+    |> Map.put(:wall_index, div(length(state.wall) + length(state.available_seats) * 13, 2)) # avoid haitei/houtei/early win
     win_source = if is_ron? do :discard else :draw end
     scoring_key = case Rules.get(state.rules_ref, "scoring_logic", %{}) do
       %{"ron" => _} -> if is_ron? do "ron" else "tsumo" end

@@ -9,11 +9,10 @@ def discard_passed, prepend: true do
   end
 end
 
-# additional furiten check
+# additional furiten check for chankan
 def discard_passed, append: true do
   as everyone do
-    if (last_call_is("kakan") and match(["hand", "calls", "last_called_tile"], ["win"]))
-       or (last_call_is("ankan") and match(["hand", "calls"], ["kokushi_tenpai"]) and match(["hand", "calls", "last_called_tile"], ["win"])) do
+    if @can_chankan and match(["hand", "calls", "last_called_tile"], ["win"]) do
       set_status("furiten")
     end
   end
@@ -28,6 +27,7 @@ define_button daiminkan,
     and not_no_tiles_remaining
     and someone_else_just_discarded
     and tile_not_drawn(-4)
+    and not_is_winner # for bloody end mod
     and call_available,
   precedence_over: ["chii", "pon", "daiminkan"],
   call: [[0, 0, 0]],
@@ -55,6 +55,7 @@ define_button ankan,
     and not_just_discarded
     and not_just_called
     and tile_not_drawn(-4)
+    and not_is_winner # for bloody end mod
     and self_call_available,
   call: [[0, 0, 0]],
   call_style: %{self: [["1x", 2], 0, 1, ["1x", 3]]}
@@ -76,6 +77,7 @@ define_button kakan,
     and not_just_discarded
     and not_just_called
     and tile_not_drawn(-4)
+    and not_is_winner # for bloody end mod
     and can_upgrade_call,
   precedence_over: ["chii", "pon", "daiminkan"],
   call: [[0, 0, 0]],
@@ -104,9 +106,9 @@ define_button chankan,
     and someone_else_just_called
     and status_missing("furiten", "just_reached")
     and +@can_chankan
+    and not_is_winner # for bloody end mod
     and match(["hand", "calls"], ["tenpai"])
-    and match(["hand", "calls", "last_called_tile"], ["win"])
-    and not_is_winner, # for bloody end mod
+    and match(["hand", "calls", "last_called_tile"], ["win"]),
   precedence_over: ["chii", "pon", "daiminkan"]
   do
     big_text("Ron")

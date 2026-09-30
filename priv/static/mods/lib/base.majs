@@ -43,26 +43,20 @@ on before_call do unset_status_all("discards_empty") end
 define_play_effect any do unset_status("discards_empty") end
 
 define_const can_draw_condition, not_anyone_status("match_start") and not_anyone_status("initial_flowers")
-def discard_passed do end
+def discard_passed do end # note: this runs with seat = the player after the discarder
 define_scoring ryuukyoku do end
 define_const ryuukyoku, ryuukyoku("Exhaustive Draw", "ryuukyoku")
 on after_turn_change do
-  if is_winner do
-    advance_turn
+  if no_tiles_remaining do
+    pause(1000)
+    @ryuukyoku
   else
-    if no_tiles_remaining do
-      pause(1000)
-      @ryuukyoku
-    else
-      if not_game_start do discard_passed end
-      if @can_draw_condition do draw end
-    end
+    if not_game_start do discard_passed end
+    if @can_draw_condition do draw end
   end
 end
 
-on before_continue do
-  advance_turn
-end
+on before_continue do advance_turn end
 
 set starting_tiles, 13
 set max_rounds, 16

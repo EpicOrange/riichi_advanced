@@ -1,0 +1,160 @@
+default void_penalty, 4000
+default reveal_tiles, false
+
+on after_initialization do
+  add_rule("Rules", "Voided Suit", "At the start of the game, you must declare a voided suit (one of Bams, Chars, Dots).")
+  add_rule("Rules", "Voided Suit", "You may not win if any tiles of the voided suit are in your hand.")
+  add_rule("Rules", "Voided Suit", "If you still have a tile of that suit in hand when the wall is exhausted, you pay a penalty of %{penalty} points to each player. This is waived if every tile you discarded is in your voided suit.", %{penalty: !void_penalty}, -30)
+  add_rule("Rules", "Voided Suit", "Voided suits for each player are shown at the top left of the screen.")
+end
+
+on after_start do
+  set_status_all("choose_void")
+end
+
+# prevent recalculate_buttons from firing 4 times
+def recalculate_buttons_after_consensus do
+  set_status("_recalculate_after_consensus")
+  if everyone_status("_recalculate_after_consensus") do
+    unset_status_all("_recalculate_after_consensus")
+    recalculate_buttons
+  end
+end
+
+define_button void_manzu,
+  display_name: "No Chars",
+  show_when: status("choose_void") and status_missing("charleston_left", "charleston_across", "charleston_right"),
+  unskippable: true,
+  cancellable: false
+  do
+    big_text("No Chars")
+    set_status("void_manzu")
+    unset_status("choose_void")
+    move_tiles("draw", "hand")
+    recalculate_buttons_after_consensus
+  end
+
+define_button void_pinzu,
+  display_name: "No Dots",
+  show_when: status("choose_void") and status_missing("charleston_left", "charleston_across", "charleston_right"),
+  unskippable: true,
+  cancellable: false
+  do
+    big_text("No Dots")
+    set_status("void_pinzu")
+    unset_status("choose_void")
+    move_tiles("draw", "hand")
+    recalculate_buttons_after_consensus
+  end
+
+define_button void_souzu,
+  display_name: "No Bams",
+  show_when: status("choose_void") and status_missing("charleston_left", "charleston_across", "charleston_right"),
+  unskippable: true,
+  cancellable: false
+  do
+    big_text("No Bams")
+    set_status("void_souzu")
+    unset_status("choose_void")
+    move_tiles("draw", "hand")
+    recalculate_buttons_after_consensus
+  end
+
+if defined("star_suit") do
+  define_button void_stars,
+    display_name: "No Stars",
+    show_when: status("choose_void") and status_missing("charleston_left", "charleston_across", "charleston_right"),
+    unskippable: true,
+    cancellable: false
+    do
+      big_text("No Stars")
+      set_status("void_stars")
+      unset_status("choose_void")
+      move_tiles("draw", "hand")
+      recalculate_buttons_after_consensus
+    end
+end
+
+define_const no_voided_calls,
+     (status("void_manzu") and not_call_contains(["1m", "2m", "3m", "4m", "5m", "6m", "7m", "8m", "9m", "10m"], 1))
+  or (status("void_pinzu") and not_call_contains(["1p", "2p", "3p", "4p", "5p", "6p", "7p", "8p", "9p", "10p"], 1))
+  or (status("void_souzu") and not_call_contains(["1s", "2s", "3s", "4s", "5s", "6s", "7s", "8s", "9s", "10s"], 1))
+  or (status("void_stars") and not_call_contains(["1t", "2t", "3t", "4t", "5t", "6t", "7t", "8t", "9t", "10t"], 1))
+
+define_set manzu, ~s"1m|2m|3m|4m|5m|6m|7m|8m|9m|10m"
+define_set pinzu, ~s"1p|2p|3p|4p|5p|6p|7p|8p|9p|10p"
+define_set souzu, ~s"1s|2s|3s|4s|5s|6s|7s|8s|9s|10s"
+define_set stars, ~s"1t|2t|3t|4t|5t|6t|7t|8t|9t|10t"
+define_const no_voided_tiles,
+     (status("void_manzu") and not_match(["hand", "calls"], ~m"nojoker, manzu:1"))
+  or (status("void_pinzu") and not_match(["hand", "calls"], ~m"nojoker, pinzu:1"))
+  or (status("void_souzu") and not_match(["hand", "calls"], ~m"nojoker, souzu:1"))
+  or (status("void_stars") and not_match(["hand", "calls"], ~m"nojoker, stars:1"))
+
+apply append, "buttons.chii.call_conditions", +@no_voided_calls
+apply append, "buttons.pon.call_conditions", +@no_voided_calls
+apply append, "buttons.daiminkan.call_conditions", +@no_voided_calls
+apply append, "buttons.kakan.call_conditions", +@no_voided_calls
+apply append, "buttons.ankan.call_conditions", +@no_voided_calls
+apply append, "buttons.ron.show_when", +@no_voided_tiles
+apply append, "buttons.chankan.show_when", +@no_voided_tiles
+apply append, "buttons.tsumo.show_when", +@no_voided_tiles
+
+define_auto_button _5_auto_discard_void,
+  display_name: "V",
+  desc: "Automatically discard your drawn tile if it's of your voided suit.",
+  enabled_at_start: true
+  do
+    if    (status("void_manzu") and match(["draw"], ~m"manzu:1"))
+       or (status("void_pinzu") and match(["draw"], ~m"pinzu:1"))
+       or (status("void_souzu") and match(["draw"], ~m"souzu:1"))
+       or (status("void_stars") and match(["draw"], ~m"stars:1")) do
+      discard_draw
+    end
+  end
+
+# check for void penalty
+on before_exhaustive_draw do
+  as everyone do
+    if     (status("void_manzu") and match(["hand", "calls"], ~m"nojoker, manzu:1") and match(["discards"], ~m"(pinzu manzu stars):1"))
+        or (status("void_pinzu") and match(["hand", "calls"], ~m"nojoker, pinzu:1") and match(["discards"], ~m"(manzu souzu stars):1"))
+        or (status("void_souzu") and match(["hand", "calls"], ~m"nojoker, souzu:1") and match(["discards"], ~m"(manzu pinzu stars):1"))
+        or (status("void_stars") and match(["hand", "calls"], ~m"nojoker, stars:1") and match(["discards"], ~m"(manzu pinzu souzu):1")) do
+      reveal_hand
+      set_status("void_penalty")
+    end
+  end
+end
+
+# apply void penalty
+define_scoring ryuukyoku, append: true do
+  as everyone do
+    if status("void_penalty") do
+      push_message("must pay %{penalty} to each player for having voided tiles in hand at the end of the round", %{penalty: !void_penalty})
+    end
+    as others do
+      as prev_seat do
+        total = 0
+        # apply void penalty
+        if status("void_penalty") do
+          total += !void_penalty :: "Voided Tile Penalty"
+        end
+      end
+    end
+  end
+end
+
+if !reveal_tiles do
+  def reveal_seat do
+    cond do
+      seat_is("east") -> reveal_tile("1z")
+      seat_is("south") -> reveal_tile("2z")
+      seat_is("west") -> reveal_tile("3z")
+      seat_is("north") -> reveal_tile("4z")
+    end
+  end
+  apply prepend, "buttons.void_manzu.actions" do reveal_seat; reveal_tile("1m"); reveal_tile("3x") end
+  apply prepend, "buttons.void_pinzu.actions" do reveal_seat; reveal_tile("1p"); reveal_tile("3x") end
+  apply prepend, "buttons.void_souzu.actions" do reveal_seat; reveal_tile("1s"); reveal_tile("3x") end
+  apply prepend, "buttons.void_stars.actions" do reveal_seat; reveal_tile("1t"); reveal_tile("3x") end
+end

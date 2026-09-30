@@ -525,6 +525,13 @@ defmodule RiichiAdvanced.AIPlayer do
             "chii" in player.buttons -> "chii"
             true -> Enum.random(player.buttons)
           end
+        state.ruleset == "bloody30faan" ->
+          cond do
+            "ron" in player.buttons and Match.match_hand(player.hand ++ [last_discard], player.calls, state.win_defn, player.tile_behavior) -> "ron"
+            "tsumo" in player.buttons and Match.match_hand(player.hand ++ player.draw, player.calls, state.win_defn, player.tile_behavior) -> "tsumo"
+            "ankan" in player.buttons -> "ankan"
+            true -> "skip"
+          end
         "ron" in player.buttons and Match.match_hand(player.hand ++ [last_discard], player.calls, state.shanten_definitions.win, player.tile_behavior) -> "ron"
         "chankan" in player.buttons and Match.match_hand(player.hand ++ [last_called_tile], player.calls, state.shanten_definitions.win, player.tile_behavior) -> "chankan"
         "tsumo" in player.buttons and Match.match_hand(player.hand ++ player.draw, player.calls, state.shanten_definitions.win, player.tile_behavior) -> "tsumo"

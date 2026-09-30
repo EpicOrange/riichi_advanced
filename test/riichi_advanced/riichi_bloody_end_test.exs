@@ -3,7 +3,7 @@ defmodule RiichiAdvanced.RiichiBloodyEnd do
   alias RiichiAdvanced.TestUtils, as: TestUtils
 
   test "riichi - bloody end three winners" do
-    TestUtils.test_yaku_advanced("riichi", ["bloody_end"], [], """
+    TestUtils.test_yaku_advanced("riichi", ["lib/bloody_end"], [], """
     {
       "starting_hand": {
         "east": ["2m", "3m", "4m", "4m", "5m", "6m", "7p", "7p", "7p", "8s", "8s", "8s", "6p"],
@@ -40,7 +40,7 @@ defmodule RiichiAdvanced.RiichiBloodyEnd do
   end
 
   test "riichi - bloody end chankan doesn't cancel kan" do
-    TestUtils.test_yaku_advanced("riichi", ["bloody_end"], [], """
+    TestUtils.test_yaku_advanced("riichi", ["lib/bloody_end"], [], """
     {
       "starting_hand": {
         "east": ["1m", "4m", "7m", "2p", "5p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],

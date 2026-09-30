@@ -7,7 +7,7 @@ apply set_append, "default_mods", [
   "chombo",
   %{name: "lib/tobi", config: %{below: 0}},
   %{name: "lib/yaku/riichi_renhou", config: %{is: "Yakuman"}},
-  "no_honors"
+  "lib/no_honors"
 ]
 
 set wall, ["1s", "1s", "1s", "1s",

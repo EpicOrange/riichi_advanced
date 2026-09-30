@@ -1,17 +1,20 @@
 define "sichuan"
 
+# remove chii
+apply delete_key, "buttons", "chii"
+
 def calculate_fu do end # disable fu
-def apply_ron_scoring do end # disable ron bonus
-def apply_tsumo_scoring do
-  total += 1000 :: "Self-Draw Bonus"
-end
 def calculate_base_score do
-  print_counters
   total = points - 1 :: "Han - 1"
   total = 2 ** total :: "Multiplier"
   total *= 1000 :: "Base Score"
   base_score = total # save base_score for mods to use
-  print_counters
+end
+def apply_ron_scoring do end # disable ron bonus
+def apply_tsumo_scoring do
+  if status_missing("no_self_draw_bonus", as: "winner") do
+    total += 1000 :: "Self-Draw Bonus"
+  end
 end
 
 apply merge, "score_calculation", %{
@@ -66,10 +69,9 @@ define_yaku meta_yaku, "Pure Seven Pairs With One Duplicate", [6, "Han"], has_ex
 define_yaku meta_yaku, "Pure Four Quads", [6, "Han"], has_existing_yaku("Full Flush", "Four Quads"), ["Full Flush", "Four Quads", "Root"]
 
 # count roots
-on before_win do
+on before_scoring do
   # use add_counter to be compatible with other aka mods
-  root = 0
-  add_counter("root", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"quad:1")
+  set_counter("root", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"quad:1")
 end
 
 # these can be scored alongside any of the above
@@ -78,10 +80,10 @@ on after_initialization do
   update_rule("$value $han", "Root", "%{example_hand}", %{value: 1, han: !han, example_hand: ~t"456789p12378s 8P88p 9s"})
 end
 define_yaku extra_yaku, "Root", ["root", "Han"], root >= 1
-require "yaku/rinshan", %{list: "extra_yaku", name: "After a Kan", value: 1}
+require "yaku/rinshan", %{list: "extra_yaku", name: "After A Kan", value: 1}
 require "yaku/kanburi", %{list: "extra_yaku", name: "Dealing Into Win After Kan", value: 1}
-require "yaku/chankan", %{list: "extra_yaku", name: "Robbing a Kan", value: 1}
+require "yaku/chankan", %{list: "extra_yaku", name: "Robbing A Kan", value: 1}
 require "yaku/haitei", %{
-  haitei_list: "extra_yaku", haitei_name: "Under the Sea", haitei_value: 1,
-  houtei_list: "extra_yaku", houtei_name: "Under the Sea", houtei_value: 1
+  haitei_list: "extra_yaku", haitei_name: "Under The Sea", haitei_value: 1,
+  houtei_list: "extra_yaku", houtei_name: "Under The Sea", houtei_value: 1
 }

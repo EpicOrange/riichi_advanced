@@ -1,0 +1,39 @@
+default scoring_key, "tsumo"
+
+on after_initialization do
+  add_rule("Rules", "Bloody End", "If the game ends due to there being no more tiles in the wall, players in tenpai gain score based off their best wait.")
+end
+
+on before_exhaustive_draw do
+  # mark who should pay for tenpai at draw
+  as everyone do
+    if not_is_winner do
+      set_status("pays_for_tenpai")
+    else
+      clear_responsibilities
+    end
+  end
+  as everyone do
+    # now actually declare wins for tenpai players (who haven't won yet)
+    as everyone do
+      if status("tenpai") and not_is_winner do
+        # make pays_for_tenpai players responsible for this tenpai player's "win"
+        as others do
+          if status("pays_for_tenpai") do
+            make_responsible_for("prev_seat", "all", as: "prev_seat")
+          end
+        end
+        # have them draw an invisible joker and win
+        reveal_hand
+        set_status("no_haitei") # don't score haitei
+        set_status("no_self_draw_bonus")
+        change_turn("self")
+        draw(1, "4x")
+        set_tile_alias(["4x"], ["any"])
+        win_by_draw(!scoring_key)
+        modify_winner("winning_tile_text", "Best")
+        replace_winning_hand_jokers # replace the invisible 4x with its best winning tile
+      end
+    end
+  end
+end

@@ -2099,17 +2099,6 @@ defmodule RiichiAdvanced.GameState do
     {:noreply, state}
   end
 
-  # # for log replays only
-  # def handle_cast({:put_marking, seat, marking}, state) do
-  #   state = put_in(state.marking[seat], Log.decode_marking(marking))
-  #   state = Marking.adjudicate_marking(state)
-  #   if Marking.needs_marking?(state, seat) do
-  #     notify_ai_marking(state, seat)
-  #   end
-  #   state = broadcast_state_change(state)
-  #   {:noreply, state}
-  # end
-
   def handle_cast({:declare_yaku, seat, yakus}, state) do
     state = update_player(state, seat, &%{ &1 | declared_yaku: yakus })
     button_name = state.players[seat].choice.name

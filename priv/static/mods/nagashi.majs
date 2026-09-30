@@ -56,9 +56,10 @@ end
 # run nagashi as a tsumo win
 on before_scoring do
   if equals(!counts_as, "tsumo") and ended_by_exhaustive_draw and anyone_status("nagashi") do
-    make_responsible_for("others")
+    setup_responsibilities
   end
 end
+
 on before_exhaustive_draw do
   if anyone_status("nagashi") do
     if equals(!counts_as, "tsumo") do

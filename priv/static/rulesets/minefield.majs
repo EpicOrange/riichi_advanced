@@ -116,7 +116,7 @@ apply set, "auto_buttons._4_auto_discard.enabled_at_start", true
 apply subtract, "score_calculation.extra_yaku_lists", ["extra_yaku"]
 
 # remove incompatible mods
-remove_mod charleston
-remove_mod voided_suit
+remove_mod "lib/charleston"
+remove_mod "lib/voided_suit"
 remove_mod nobekan
 remove_mod grand_cross

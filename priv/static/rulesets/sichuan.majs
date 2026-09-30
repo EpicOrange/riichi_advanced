@@ -1,93 +1,43 @@
 set display_name, "Sichuan Bloody"
 set tutorial_link, "https://github.com/EpicOrange/riichi_advanced/blob/main/documentation/sichuan.md"
-define_global han, "Han"
-define_global ankan_name, "Ankan"
-define_global chii_name, "Chii"
-define_global kan_name, "Kan"
-define_global pon_name, "Pon"
+define_global han, "Fan"
+define_global ankan_name, "Concealed Kong"
+define_global kan_name, "Kong"
+define_global pon_name, "Pong"
+define_global ron_name, "Hu"
+define_global chankan_name, "Hu"
+define_global tsumo_name, "Zimo"
+require "base"
+require "standard_sets"
+require "standard_wall"
+require "standard_win"
+require "no_honors"
 require "global_mods"
 require "default_auto_buttons"
-require_after "sichuan_star_suit"
-apply set_append, "default_mods", ["show_waits"]
+require "tenpai_check"
+require "pon", %{style: "riichi"}
+require "kan", %{style: "riichi", ankan_name: !ankan_name, replace_from_dead_wall: false}
+require "ron", %{scoring_key: "win"}
+require "tsumo", %{scoring_key: "win"}
+require "bloody_end", %{hide_winning_hands: false, winner_is_next_dealer: true, noten_payment: 0}
+require "instant_kan_payments", %{daiminkan: 2, kakan: 1, ankan: 2}
+require "score_takame_at_draw", %{scoring_key: "win"}
+require_after "voided_suit", %{reveal_tiles: true, void_penalty: 16}
 
 define "sichuan"
 
-set wall, ["1m", "1m", "1m", "1m",
-           "2m", "2m", "2m", "2m",
-           "3m", "3m", "3m", "3m",
-           "4m", "4m", "4m", "4m",
-           "5m", "5m", "5m", "5m",
-           "6m", "6m", "6m", "6m",
-           "7m", "7m", "7m", "7m",
-           "8m", "8m", "8m", "8m",
-           "9m", "9m", "9m", "9m",
-           "1p", "1p", "1p", "1p",
-           "2p", "2p", "2p", "2p",
-           "3p", "3p", "3p", "3p",
-           "4p", "4p", "4p", "4p",
-           "5p", "5p", "5p", "5p",
-           "6p", "6p", "6p", "6p",
-           "7p", "7p", "7p", "7p",
-           "8p", "8p", "8p", "8p",
-           "9p", "9p", "9p", "9p",
-           "1s", "1s", "1s", "1s",
-           "2s", "2s", "2s", "2s",
-           "3s", "3s", "3s", "3s",
-           "4s", "4s", "4s", "4s",
-           "5s", "5s", "5s", "5s",
-           "6s", "6s", "6s", "6s",
-           "7s", "7s", "7s", "7s",
-           "8s", "8s", "8s", "8s",
-           "9s", "9s", "9s", "9s"]
-
-define_set pair, ~s"0 0"
-define_set shuntsu, ~s"0 1 2"
-define_set koutsu, ~s"0 0 0"
-define_set mentsu, ~s"0 0 0 | 0 1 2"
-define_set quad, ~s"0 0 0 0"
-define_set taatsu, ~s"0 0 | 0 1 | 0 2"
-define_set manzu, ~s"1m|2m|3m|4m|5m|6m|7m|8m|9m|10m"
-define_set pinzu, ~s"1p|2p|3p|4p|5p|6p|7p|8p|9p|10p"
-define_set souzu, ~s"1s|2s|3s|4s|5s|6s|7s|8s|9s|10s"
-define_set stars, ~s"1t|2t|3t|4t|5t|6t|7t|8t|9t|10t"
-
-define_match standard_tenpai, ~m"exhaustive, mentsu:3, taatsu:1, pair:1 | exhaustive, mentsu:4"
-define_match chiitoitsu_tenpai, ~m"(daiminkan kakan ankan):-1, pair:6"
-define_match tenpai, "standard_tenpai", "chiitoitsu_tenpai"
-define_match standard_win, ~m"exhaustive, mentsu:4, pair:1"
-define_match chiitoitsu_win, ~m"(daiminkan kakan ankan):-1, pair:7"
-define_match win, "standard_win", "chiitoitsu_win"
-
-define_yaku yaku, "Root", 1, match(["hand", "call_tiles", "winning_tile"], ~m"quad:1")
-define_yaku yaku, "Root", 1, match(["hand", "call_tiles", "winning_tile"], ~m"quad:2")
-define_yaku yaku, "Root", 1, match(["hand", "call_tiles", "winning_tile"], ~m"quad:3")
-define_yaku yaku, "Root", 1, match(["hand", "call_tiles", "winning_tile"], ~m"quad:4")
-define_yaku yaku, "All Triplets", 1, match(["hand", "calls", "winning_tile"], ~m"koutsu:4, pair:1")
-define_yaku yaku, "Full Flush", 2,
-     winning_hand_consists_of("1m","2m","3m","4m","5m","6m","7m","8m","9m","10m")
-  or winning_hand_consists_of("1p","2p","3p","4p","5p","6p","7p","8p","9p","10p")
-  or winning_hand_consists_of("1s","2s","3s","4s","5s","6s","7s","8s","9s","10s")
-  or winning_hand_consists_of("1t","2t","3t","4t","5t","6t","7t","8t","9t","10t")
-define_yaku yaku, "Seven Pairs", 2, match(["hand", "winning_tile"], ~m"(daiminkan kakan ankan):-1, pair:7")
-define_yaku yaku, "Golden Single Wait", 2, match(["calls"], ~m"(pon daiminkan ankan kakan):4")
-define_yaku yaku, "Win After Kong", 1, status("kan")
-define_yaku yaku, "Robbing The Kong", 1, won_by_call
-define_yaku yaku, "Shoot After Kong", 1, discarder_status("kan")
-define_yaku yaku, "Under The Sea", 1, no_tiles_remaining and status_missing("tenpai_at_draw")
-define_yaku_precedence "Golden Single Wait", ["All Triplets"]
-
 set score_calculation, %{
-    yaku_lists: ["yaku"],
-    point_name: "Fan",
-    win_by_discard_label: "Hu",
-    win_by_draw_label: "Zimo",
-    win_by_discard_name: "Hu",
-    win_by_discard_name_2: "Double Hu",
-    win_by_discard_name_3: "Triple Hu",
-    win_by_draw_name: "Zimo",
-    win_with_pao_name: "Hu", # scoring engine sometimes thinks pao is on, so this is needed
-    exhaustive_draw_name: "Draw"
-  }
+  yaku_lists: ["yaku"],
+  point_name: "Fan",
+  win_by_discard_label: "Hu",
+  win_by_draw_label: "Zimo",
+  win_by_discard_name: "Hu",
+  win_by_discard_name_2: "Double Hu",
+  win_by_discard_name_3: "Triple Hu",
+  win_by_draw_name: "Zimo",
+  win_with_pao_name: "Hu", # scoring engine sometimes thinks pao is on, so this is needed
+  exhaustive_draw_name: "Draw"
+}
 
 on after_initialization do
   add_rule_tab("Tiles")
@@ -99,563 +49,72 @@ on after_initialization do
   add_rule("Tiles", "Tiles", "- Four each of the 1 to 9 of Dots %{pinzu}", %{pinzu: ["1p", "2p", "3p", "4p", "5p", "6p", "7p", "8p", "9p"]})
   add_rule("Tiles", "Tiles", "- Four each of the 1 to 9 of Bams %{souzu}", %{souzu: ["1s", "2s", "3s", "4s", "5s", "6s", "7s", "8s", "9s"]})
   add_rule("Tiles", "Tiles", "- Four each of the 1 to 9 of Chars %{manzu}", %{manzu: ["1m", "2m", "3m", "4m", "5m", "6m", "7m", "8m", "9m"]})
-  add_rule("Rules", "Win Condition", "You may win with one of the following:", -100)
-  add_rule("Rules", "Win Condition", "- Four sets (sequences or triplets) and a pair.", -100)
-  add_rule("Rules", "Win Condition", "- (Seven Pairs) Seven distinct pairs.", -100)
-  add_rule("Rules", "Charleston", "At the start of the game, before declaring your voided suit, you must select three tiles to pass to another player (determined by the dice).")
-  add_rule("Rules", "Voided Suit", "At the start of the game, you must declare a voided suit (one of Bams, Chars, Dots).")
-  add_rule("Rules", "Voided Suit", "You may not win if any tiles of the voided suit are in your hand.")
-  add_rule("Rules", "Voided Suit", "You must pay a 16 point penalty to everyone if you have any tiles of the voided suit in hand, and at least one tile of a different suit in your discards.")
-  add_rule("Rules", "Voided Suit", "Voided suits for each player are shown at the top left of the screen.")
-  add_rule("Rules", "Bloody End", "After a player wins, the remaining players at the table continue to play. The game ends either when three players have won, or there are no more tiles in the wall.")
-  add_rule("Rules", "Bloody End", "Players only receive payments from opponents who haven't yet won.")
-  add_rule("Rules", "Bloody End", "If the game ends due to there being no more tiles in the wall, players in tenpai gain score based off their best wait.")
+  delete_rule("Tiles", "No Honors")
   add_rule("Rules", "No Chow", "Calling Chow to complete a sequence of three is forbidden.")
-  add_rule("Rules", "Pong", "When any player discards a tile you can use to complete a triplet, you may call Pong to take that tile. Then it becomes your turn to discard.")
-  add_rule("Rules", "Kong", """
-  You may declare Kong to set aside four tiles in three situations:
-  - (open) If you have three of a kind, you can claim the fourth if someone discarded it.
-  - (added) If you previously called Pong, you can add the fourth tile to it but only if you draw the tile yourself.
-  - (concealed) If you have four of a kind, you can declare them as Concealed Kong.
-  - In each case, you must then draw a replacement tile from the back of the wall.
-  """)
-    # Instant payments
-  add_rule("Instant", "Concealed Kong", "You are paid 2 points by each other player for declaring a concealed kong.")
-  add_rule("Instant", "Open Kong", "You are paid 2 points by the discarder for declaring an open kong.")
-  add_rule("Instant", "Added Kong", "You are paid 1 points by each other player for declaring an added kong with the tile you just drew.")
-    # 1 Fan
-  add_rule("1 Fan", "Root", "You get one Fan for using all four copies of any given tile. Repeatable.")
-  add_rule("1 Fan", "All Triplets", "You get 1 Fan if your hand comprises four triplets and a pair.")
-  add_rule("1 Fan", "Win After Kong", "You get 1 Fan for winning off the replacement draw from declaring a Kong.")
-  add_rule("1 Fan", "Robbing The Kong", "You get 1 Fan for Robbing a Kong.")
-  add_rule("1 Fan", "Shoot After Kong", "You get 1 Fan if you win off another player's discard immediately after they declare a Kong.")
-  add_rule("1 Fan", "Under The Sea", "You get 1 Fan by winning by drawing the last tile in the wall.")
-    # 2 Fan
-  add_rule("2 Fan", "Full Flush", "You get 2 Fan if your hand comprises only tiles of one suit.")
-  add_rule("2 Fan", "Seven Pairs", "You get 1 Fan if your hand comprises seven pairs. Pairs may be repeated.")
-  add_rule("2 Fan", "Golden Single Wait", "You get 2 Fan if you have called four times, and are waiting on a single tile.")
 end
 
-on after_start do
-  if dice_equals(3, 6, 9, 12) do
-    set_status_all("charleston_left")
-  end
-  if dice_equals(2, 5, 8, 11) do
-    set_status_all("charleston_across")
-  end
-  if dice_equals(4, 7, 10) do
-    set_status_all("charleston_right")
-  end
-  # debug
-  # set_status_all("round_start")
+# count roots
+on before_scoring do
+  root = 0
+  add_counter("root", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"quad:1")
 end
 
-on before_turn_change do
-  unset_status("first_turn")
-  if match(["hand", "calls", "draw"], ["tenpai"]) do
-    set_status("tenpai")
-  else
-    unset_status("tenpai")
-  end
+on after_initialization do
+  add_rule("$value $han", "Root", "%{value} %{han} if you have 4 of the same tile in your winning hand, regardless of how it's arranged. Can be scored multiple times.", %{value: 1, han: !han})
+  update_rule("$value $han", "Root", "%{example_hand}", %{value: 1, han: !han, example_hand: ~t"456789p12378s 8P88p 9s"})
 end
-
-on after_turn_change do
-  if is_winner do
-    advance_turn
-  else
-    if no_tiles_remaining do
-      pause(1000)
-      ryuukyoku("Draw", "ryuukyoku")
-    else
-      if not_anyone_status("round_start") do
-        discard_passed
-        draw
-      end
-    end
-  end
-end
-
-on before_continue do
-  advance_turn
-end
-
-on after_scoring do
-  # deny kan payments after a win
-  unset_status_all("kan", "daiminkan", "kakan", "ankan")
-  as east do
-    if status("ended_by_draw") do
-      before_bloody_end
-    else
-      if num_winners >= 3 do
-        before_bloody_end
-      end
-    end
-  end
-end
-
-on before_win do
-  # set responsibilities depending on win method
-  # unless the win was triggered at ryuukyoku
-  unless status("ended_by_draw") do
-    if won_by_draw do
-      as others do
-        unless is_winner do
-          as prev_seat do
-            make_responsible_for("prev_seat", "all")
-          end
-        end
-      end
-    else
-      if won_by_discard do
-        make_responsible_for("last_discarder", "all")
-      else
-        make_responsible_for("last_caller", "all")
-      end
-    end
-  end
-end
-on after_win do as everyone do clear_responsibilities end end
+define_yaku yaku, "Root", ["root", "Fan"], root >= 1
+require "yaku/toitoi", %{name: "All Triplets", value: 1}
+require "yaku/honitsu", %{chin_name: "Full Flush", chin_value: 2}
+require "yaku/chiitoitsu", %{name: "Seven Pairs", value: 2, kansai: true}
+require "yaku/shiiaru_raotai", %{name: "Golden Single Wait", value: 2}
+require "yaku/rinshan", %{name: "Win After Kong", value: 1}
+require "yaku/chankan", %{name: "Robbing The Kong", value: 1, scoring_key: "win"}
+require "yaku/kanburi", %{name: "Shoot After Kong", value: 1}
+require "yaku/haitei", %{
+  haitei_name: "Under The Sea", haitei_value: 1,
+  houtei_name: "Under The Sea", houtei_value: 1
+}
+define_yaku_precedence "Golden Single Wait", ["All Triplets"]
 
 define_scoring win do
   # print("define_scoring win")
   total = points :: "Fan"
-  total = 0
   cond do
     points >= 3 -> total = 8 :: "3+ Fan → 8 pts"
     points >= 2 -> total = 4 :: "2 Fan → 4 pts"
     points >= 1 -> total = 2 :: "1 Fan → 2 pts"
     true        -> total = 1 :: "0 Fan → 1 pts"
   end
-  if won_by_draw do
-    if status("tenpai_at_draw", as: "winner") do
-      as winner do
-        # upon exhaustive draw, every tenpai player scores takame
-        # so label the takame wait as "Best"
-        # also replace jokers with their values (namely the 4x joker we use)
-        replace_winning_hand_jokers
-      end
-    else
-      total += 1 :: "Self-draw bonus"
-    end
+  if won_by_draw and status_missing("no_self_draw_bonus", as: "winner") do
+    total += 1 :: "Self-Draw Bonus"
   end
-  set_counter_all("total", "total")
-  modify_winner("score", total)
+  set_counter_for("winner", "total", "total")
+  as winner do
+    display_total += total
+    modify_winner("score", "display_total")
+  end
   if not_anyone_status("first_winner") do
     set_status("first_winner", as: "winner") # will be next dealer
   end
 end
-
-def before_bloody_end do
-  # change dealership to first winner
-  as everyone do
-    if status("first_winner") do
-      change_dealership("self")
-    end
-  end
-end
-
-on before_exhaustive_draw do
-  # `win_by_draw("win")` below will retrigger this event, so add a reentry check
-  if status_missing("ended_by_draw") do
-    # print("before_exhaustive_draw")
-    set_status_all("ended_by_draw")
-    # for every non-winner, mark them as tenpai or noten at draw
-    as everyone do
-      # check for void penalty
-      if     (status("void_manzu") and match(["hand", "calls"], ~m"nojoker, manzu:1") and match(["discards"], ~m"(pinzu souzu):1"))
-          or (status("void_pinzu") and match(["hand", "calls"], ~m"nojoker, pinzu:1") and match(["discards"], ~m"(manzu souzu):1"))
-          or (status("void_souzu") and match(["hand", "calls"], ~m"nojoker, souzu:1") and match(["discards"], ~m"(manzu pinzu):1")) do
-        reveal_hand
-        set_status("void_penalty")
-      else
-        unless is_winner do
-          if match(["hand", "calls"], ["tenpai"]) do
-            reveal_hand
-            set_status("tenpai_at_draw")
-          else
-            set_status("noten_at_draw")
-          end
-        end
-      end
-    end
-
-    # now actually declare wins for tenpai players
-    as everyone do
-      if status("tenpai_at_draw") do
-        # make noten players responsible for this tenpai player's "win"
-        as others do
-          if status("noten_at_draw") do
-            make_responsible_for("prev_seat", "all", as: "prev_seat")
-          else
-            clear_responsibilities
-          end
-        end
-        # have them draw an invisible joker and win
-        change_turn("self")
-        draw(1, "4x")
-        set_tile_alias(["4x"], ["any"])
-        win_by_draw("win")
-        modify_winner("winning_tile_text", "Best")
-        replace_winning_hand_jokers
-      end
-    end
-  end
-end
-
-define_scoring ryuukyoku do
-  # print("define_scoring ryuukyoku")
-  as everyone do
-    if status("void_penalty") do
-      push_message("must pay 16 to each player for having voided tiles in hand at the end of the round")
-    end
-    if (status("noten_at_draw") or status("void_penalty")) and (owes_shimocha > 0 or owes_toimen > 0 or owes_kamicha > 0) do
-      set_status("owes_kong_payments")
-      push_message("must return kong payments due to not being ready at the end of the round")
-    end
-    as others do
-      as prev_seat do
-        total = 0
-        # apply void penalty
-        if status("void_penalty") do
-          total += 16 :: "Voided Tile Penalty"
-        end
-        # return kong payments
-        if status("owes_kong_payments") do
-          cond do
-            seat_is("prev_seat", as: "shimocha") -> if owes_shimocha > 0 do total += owes_shimocha :: "Kong payment return" end
-            seat_is("prev_seat", as: "toimen") -> if owes_toimen > 0 do total += owes_toimen :: "Kong payment return" end
-            seat_is("prev_seat", as: "kamicha") -> if owes_kamicha > 0 do total += owes_kamicha :: "Kong payment return" end
-          end
-        end
-      end
-    end
-  end
-end
-
-on after_charleston do
-  unset_status_all("charleston_left", "charleston_across", "charleston_right")
-  set_status_all("round_start")
-  recalculate_buttons
-end
-
-define_button charleston_left,
-  display_name: "Select three tiles to pass left",
-  show_when: status("charleston_left"),
-  unskippable: true,
-  cancellable: false
-  do
-    mark([["hand", 3, ["self"]]])
-    charleston_left
-  end
-
-define_button charleston_across,
-  display_name: "Select three tiles to pass across",
-  show_when: status("charleston_across"),
-  unskippable: true,
-  cancellable: false
-  do
-    mark([["hand", 3, ["self"]]])
-    charleston_across
-  end
-
-define_button charleston_right,
-  display_name: "Select three tiles to pass right",
-  show_when: status("charleston_right"),
-  unskippable: true,
-  cancellable: false
-  do
-    mark([["hand", 3, ["self"]]])
-    charleston_right
-  end
-
-define_button void_manzu,
-  display_name: "No Chars",
-  show_when: status("round_start"),
-  unskippable: true,
-  cancellable: false
-  do
-    big_text("No Chars")
-    set_status("void_manzu")
-    if seat_is("east") do reveal_tile("1z") end
-    if seat_is("south") do reveal_tile("2z") end
-    if seat_is("west") do reveal_tile("3z") end
-    if seat_is("north") do reveal_tile("4z") end
-    reveal_tile("1m")
-    reveal_tile("3x")
-    unset_status("round_start")
-    move_tiles("draw", "hand")
-    recalculate_buttons
-  end
-
-define_button void_pinzu,
-  display_name: "No Dots",
-  show_when: status("round_start"),
-  unskippable: true,
-  cancellable: false
-  do
-    big_text("No Dots")
-    set_status("void_pinzu")
-    if seat_is("east") do reveal_tile("1z") end
-    if seat_is("south") do reveal_tile("2z") end
-    if seat_is("west") do reveal_tile("3z") end
-    if seat_is("north") do reveal_tile("4z") end
-    reveal_tile("1p")
-    reveal_tile("3x")
-    unset_status("round_start")
-    move_tiles("draw", "hand")
-    recalculate_buttons
-  end
-
-define_button void_souzu,
-  display_name: "No Bams",
-  show_when: status("round_start"),
-  unskippable: true,
-  cancellable: false
-  do
-    big_text("No Bams")
-    set_status("void_souzu")
-    if seat_is("east") do reveal_tile("1z") end
-    if seat_is("south") do reveal_tile("2z") end
-    if seat_is("west") do reveal_tile("3z") end
-    if seat_is("north") do reveal_tile("4z") end
-    reveal_tile("1s")
-    reveal_tile("3x")
-    unset_status("round_start")
-    move_tiles("draw", "hand")
-    recalculate_buttons
-  end
-
-define_const no_voided_calls,
-     (status("void_manzu") and not_call_contains(["1m", "2m", "3m", "4m", "5m", "6m", "7m", "8m", "9m", "10m"], 1))
-  or (status("void_pinzu") and not_call_contains(["1p", "2p", "3p", "4p", "5p", "6p", "7p", "8p", "9p", "10p"], 1))
-  or (status("void_souzu") and not_call_contains(["1s", "2s", "3s", "4s", "5s", "6s", "7s", "8s", "9s", "10s"], 1))
-  or (status("void_stars") and not_call_contains(["1t", "2t", "3t", "4t", "5t", "6t", "7t", "8t", "9t", "10t"], 1))
-
-define_button pon,
-  display_name: "Pong",
-  show_when: not_our_turn
-    and not_no_tiles_remaining
-    and someone_else_just_discarded
-    and call_available
-    and not_is_winner,
-  precedence_over: ["chii"],
-  call: [[0, 0]],
-  call_style: %{
-    kamicha: ["call_sideways", 0, 1],
-    toimen: [0, "call_sideways", 1],
-    shimocha: [0, 1, "call_sideways"]
-  },
-  call_conditions: @no_voided_calls
-  do
-    big_text("Pong")
-    call
-    change_turn("self")
-  end
-
-def do_kong_payment_single do
-  unless is_winner(as: "$seat") do
-    add_score("$score")
-    as "$seat" do
-      subtract_score("$score")
-      big_text("  -$score  ", %{score: "$score"})
-    end
-    # scuffed string comparison technique
-    set_status("$seat")
-    cond do
-      status("shimocha") -> owes_shimocha += "$score"
-      status("toimen")   -> owes_toimen   += "$score"
-      status("kamicha")  -> owes_kamicha  += "$score"
-    end
-    unset_status("$seat")
-  end
-end
-
-def do_kong_payment do
-  do_kong_payment_single(score: "$score", seat: "shimocha")
-  do_kong_payment_single(score: "$score", seat: "toimen")
-  do_kong_payment_single(score: "$score", seat: "kamicha")
-end
-
-define_set kakan_tile, ~s"any@kakan"
-def discard_passed do
-  as others do
-    if status("kan") do
-      unset_status("kan")
-      if status("kakan") do
-        if match(["hand"], ~m"kakan_tile:1") do
-          push_system_message("No kong payment is awarded since the added tile came from hand, not draw")
-          remove_attr_hand("_kakan")
-        else
-          do_kong_payment(score: 1)
-        end
-        unset_status("kakan")
-      end
-      if status("ankan") do
-        do_kong_payment(score: 2)
-        unset_status("ankan")
-      end
-      if status("daiminkan") do
-        do_kong_payment_single(score: 2, seat: "callee")
-        unset_status("daiminkan")
-      end
-    end
-  end
-end
-
-# need to unset kan for everyone after a win
-# this is because if you call kong and subsequently deal in,
-# you don't get the kong payout (kong still goes through though)
-on after_win do as everyone do unset_status("kan", "double_kan") end end
-
-define_button daiminkan,
-  display_name: "Kong",
-  show_when: not_our_turn
-    and not_no_tiles_remaining
-    and someone_else_just_discarded
-    and call_available
-    and not_is_winner,
-  precedence_over: ["pon"],
-  call: [[0, 0, 0]],
-  call_style: %{
-    kamicha: ["call_sideways", 0, 1, 2],
-    toimen: [0, "call_sideways", 1, 2],
-    shimocha: [0, 1, 2, "call_sideways"]
-  },
-  call_conditions: @no_voided_calls
-  do
-    big_text("Kong")
-    call
-    change_turn("self")
-    set_status("kan", "daiminkan")
-    draw
-  end
-
-define_button ankan,
-  display_name: "Concealed Kong",
-  show_when: our_turn
-    and status_missing("round_start")
-    and not_no_tiles_remaining
-    and not_just_discarded
-    and not_just_called
-    and self_call_available
-    and not_is_winner,
-  precedence_over: ["pon"],
-  call: [[0, 0, 0]],
-  call_style: %{self: [["1x", 2], 0, 1, ["1x", 3]]},
-  call_conditions: @no_voided_calls
-  do
-    big_text("Kong")
-    self_call
-    set_status("kan", "ankan")
-    draw
-  end
-
-define_button kakan,
-  display_name: "Kong",
-  show_when: our_turn
-    and status_missing("round_start")
-    and not_no_tiles_remaining
-    and not_just_discarded
-    and not_just_called
-    and can_upgrade_call
-    and not_is_winner,
-  precedence_over: ["pon"],
-  call: [[0, 0, 0]],
-  upgrades: "pon",
-  call_style: %{
-    kamicha: [["sideways", 0], "call_sideways", 1, 2],
-    toimen: [0, ["sideways", 1], "call_sideways", 2],
-    shimocha: [0, 1, ["sideways", 2], "call_sideways"]
-  },
-  call_conditions: @no_voided_calls
-  do
-    big_text("Kong")
-    add_attr(["draw"], "_kakan")
-    upgrade_call
-    set_status("kan", "kakan")
-    draw
-  end
-
-define_button ron,
-  display_name: "Hu",
-  show_when: not_our_turn
-    and someone_else_just_discarded
-    and not_is_winner
-    and match(["hand", "calls"], ["tenpai"])
-    and match(["hand", "calls", "last_discard"], ["win"])
-    and ((status("void_manzu") and not_match(["hand", "calls", "last_discard"], ~m"manzu:1"))
-      or (status("void_pinzu") and not_match(["hand", "calls", "last_discard"], ~m"pinzu:1"))
-      or (status("void_souzu") and not_match(["hand", "calls", "last_discard"], ~m"souzu:1"))
-      or (status("void_stars") and not_match(["hand", "calls", "last_discard"], ~m"stars:1"))),
-  precedence_over: ["pon", "daiminkan"]
-  do
-    big_text("Hu")
-    pause(1000)
-    reveal_hand
-    win_by_discard("win")
-  end
-
-define_button chankan,
-  display_name: "Hu",
-  show_when: not_our_turn
-    and someone_else_just_called
-    and not_is_winner
-    and last_call_is("kakan")
-    and match(["hand", "calls"], ["tenpai"])
-    and match(["hand", "calls", "last_called_tile"], ["win"])
-    and ((status("void_manzu") and not_match(["hand", "calls", "last_called_tile"], ~m"manzu:1"))
-      or (status("void_pinzu") and not_match(["hand", "calls", "last_called_tile"], ~m"pinzu:1"))
-      or (status("void_souzu") and not_match(["hand", "calls", "last_called_tile"], ~m"souzu:1"))
-      or (status("void_stars") and not_match(["hand", "calls", "last_called_tile"], ~m"stars:1"))),
-  precedence_over: ["pon", "daiminkan"]
-  do
-    big_text("Hu")
-    pause(1000)
-    reveal_hand
-    win_by_call("win")
-  end
-
-define_button tsumo,
-  display_name: "Zimo",
-  show_when: our_turn
-    and status_missing("round_start")
-    and not_is_winner
-    and match(["hand", "calls"], ["tenpai"])
-    and match(["hand", "calls", "draw"], ["win"])
-    and ((status("void_manzu") and not_match(["hand", "calls", "draw"], ~m"manzu:1"))
-      or (status("void_pinzu") and not_match(["hand", "calls", "draw"], ~m"pinzu:1"))
-      or (status("void_souzu") and not_match(["hand", "calls", "draw"], ~m"souzu:1"))
-      or (status("void_stars") and not_match(["hand", "calls", "draw"], ~m"stars:1")))
-  do
-    big_text("Zimo")
-    pause(1000)
-    reveal_hand
-    win_by_draw("win")
-  end
-
-define_auto_button _5_auto_discard_void,
-  display_name: "V",
-  desc: "Automatically discard your drawn tile if it's of your voided suit.",
-  enabled_at_start: true
-  do
-    if    (status("void_manzu") and match(["draw"], ~m"manzu:1"))
-       or (status("void_pinzu") and match(["draw"], ~m"pinzu:1"))
-       or (status("void_souzu") and match(["draw"], ~m"souzu:1"))
-       or (status("void_stars") and match(["draw"], ~m"stars:1")) do
-      discard_draw
-    end
-  end
 
 set interruptible_actions, ["play_tile", "draw", "advance_turn", "self_call", "upgrade_call", "recalculate_buttons"]
 set display_wall, true
 set initial_score, 0
 set starting_tiles, 13
 set four_rows_discards, true
-set bloody_end, true
 set max_rounds, 16
 
+set default_mods, [
+  "show_waits",
+  %{name: "lib/charleston", config: %{same_suit: false, dice: true}},
+]
+
 define_mod_category "Rules"
-define_mod sichuan_no_charleston, name: "No Charleston", desc: "Disables the initial tile pass."
+define_mod "lib/charleston", name: "Charleston", desc: "At the beginning of each hand, each player chooses three tiles to swap with other players."
+config_mod "lib/charleston", name: "same_suit", values: [false], default: false
+config_mod "lib/charleston", name: "dice", values: [true], default: true
 define_mod ten, name: "Ten", order: 2, desc: "Adds 10m, 10p, and 10s."
 define_mod star_suit, name: "Star Suit", order: 1, desc: "Adds a fourth suit (stars). Can combine with Ten mod."
 define_mod "lib/space", name: "Space Mahjong", desc: "Sequences can wrap (891, 912)."

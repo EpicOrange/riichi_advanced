@@ -4,6 +4,7 @@ default hide_ankans, false
 default ankan_only, false
 default ankan_name, !kan_name
 default kakan_name, !kan_name
+default style, "none"
 
 on after_initialization do
   cond do
@@ -23,6 +24,25 @@ on after_initialization do
   end
 end
 
+cond do
+  equals(!style, "riichi") ->
+    define_const daiminkan_call_style, %{
+      kamicha: ["call_sideways", 0, 1, 2],
+      toimen: [0, "call_sideways", 1, 2],
+      shimocha: [0, 1, 2, "call_sideways"]
+    }
+    define_const ankan_call_style, %{self: [["1x", 2], 0, 1, ["1x", 3]]}
+    define_const kakan_call_style, %{
+      kamicha: [["sideways", 0], "call_sideways", 1, 2],
+      toimen: [0, ["sideways", 1], "call_sideways", 2],
+      shimocha: [0, 1, ["sideways", 2], "call_sideways"]
+    }
+  true ->
+    define_const daiminkan_call_style, %{}
+    define_const ankan_call_style, %{}
+    define_const kakan_call_style, %{}
+end
+
 unless !ankan_only do
   define_button daiminkan,
     display_name: !kan_name,
@@ -33,7 +53,8 @@ unless !ankan_only do
       and not_is_winner # for bloody end mod
       and call_available,
     precedence_over: ["chii", "pon"],
-    call: [[0, 0, 0]]
+    call: [[0, 0, 0]],
+    call_style: @daiminkan_call_style
     do
       big_text(!kan_name)
       call
@@ -60,7 +81,8 @@ define_button ankan,
     and status_missing("initial_flowers") # for default_flowers mod
     and not_is_winner # for bloody end mod
     and self_call_available,
-  call: [[0, 0, 0]]
+  call: [[0, 0, 0]],
+  call_style: @ankan_call_style
   do
     big_text(!kan_name)
     self_call
@@ -84,10 +106,11 @@ unless !ankan_only do
       and not_no_tiles_remaining
       and not_just_discarded
       and not_just_called
-      # and status_missing("initial_flowers") # can't have calls in initial flower phase anyways
+      and status_missing("initial_flowers") # for default_flowers mod
       and not_is_winner # for bloody end mod
       and can_upgrade_call,
     call: [[0, 0, 0]],
+    call_style: @kakan_call_style,
     upgrades: "pon"
     do
       big_text(!kan_name)
@@ -97,6 +120,7 @@ unless !ankan_only do
       set_status("kan", "can_chankan")
       upgrade_call
       unset_status("can_chankan")
+      discard_passed
       if no_tiles_remaining do
         advance_turn
       else
@@ -114,10 +138,10 @@ if !hide_ankans do
   on after_initialization do
     add_rule("Rules", !kan_name, "%{ankan} are hidden: its tiles are not visible for the rest of the table until the end of the round.", %{ankan: !ankan_name})
   end
-  apply initialize, "buttons.ankan.call_style", %{self: [["1x", 0], ["1x", 1], ["1x", 2], ["1x", 3]]}
+  apply set, "buttons.ankan.call_style", %{self: [["1x", 0], ["1x", 1], ["1x", 2], ["1x", 3]]}
   on before_win do flip_all_calls_faceup end
   on before_exhaustive_draw do flip_all_calls_faceup end
   on before_abortive_draw do flip_all_calls_faceup end
 end
 
-apply append, "interruptible_actions", ["play_tile"]
+apply set_append, "interruptible_actions", ["play_tile", "draw", "self_call", "upgrade_call"]

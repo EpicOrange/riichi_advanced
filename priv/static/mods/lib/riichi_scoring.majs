@@ -147,7 +147,7 @@ on before_scoring do
   if fu == 0 do calculate_fu end
 end
 
-on before_win, prepend: true do
+def setup_responsibilities do
   if won_by_draw do
     make_responsible_for("others", "remaining")
   else
@@ -157,6 +157,10 @@ on before_win, prepend: true do
       make_responsible_for("last_caller", "all")
     end
   end
+end
+
+on before_win, prepend: true do
+  setup_responsibilities
 end
 
 # for kiriage mod to modify
@@ -259,8 +263,10 @@ end
 define_const honba_mult, 3
 def finalize_score do
   # store total winnings without honba, for display
-  display_total += total
-  set_counter_all("display_total", "display_total")
+  set_counter_for("winner", "total", "total")
+  as winner do
+    display_total += total
+  end
   if honba > 0 do
     if won_by_draw(as: "winner") do
       total += honba * @honba_value :: "Honba"
@@ -272,7 +278,6 @@ end
 
 on after_win do
   modify_winner("score", "display_total") # before honba and riichi sticks
-  set_counter_all("display_total", 0) # reset for later winners (bloody end rules)
   # gather riichi sticks for the first winner
   as winners do
     riichi_stick_payment = pot

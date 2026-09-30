@@ -1,13 +1,36 @@
 default same_suit, false
+default dice, false
 
-on after_start do
-  cond do
-    num_players == 2 -> set_status_all("charleston_across")
-    num_players == 3 and mod(kyoku, 2) == 0 -> set_status_all("charleston_right")
-    num_players == 3 -> set_status_all("charleston_left")
-    mod(kyoku, 3) == 1 -> set_status_all("charleston_right")
-    mod(kyoku, 3) == 2 -> set_status_all("charleston_left")
-    true -> set_status_all("charleston_across")
+if !dice do
+  on after_initialization do
+    add_rule("Rules", "Charleston", "At the start of the game, you must select three tiles to pass to another player (determined by the dice).")
+  end
+  on after_start do
+    if dice_equals(3, 6, 9, 12) do
+      set_status_all("charleston_left")
+    end
+    if dice_equals(2, 5, 8, 11) do
+      set_status_all("charleston_across")
+    end
+    if dice_equals(4, 7, 10) do
+      set_status_all("charleston_right")
+    end
+    # debug
+    # set_status_all("round_start")
+  end
+else
+  on after_initialization do
+    add_rule("Rules", "Charleston", "At the start of the game, you must select three tiles to pass to another player.")
+  end
+  on after_start do
+    cond do
+      num_players == 2 -> set_status_all("charleston_across")
+      num_players == 3 and mod(kyoku, 2) == 0 -> set_status_all("charleston_right")
+      num_players == 3 -> set_status_all("charleston_left")
+      mod(kyoku, 3) == 1 -> set_status_all("charleston_right")
+      mod(kyoku, 3) == 2 -> set_status_all("charleston_left")
+      true -> set_status_all("charleston_across")
+    end
   end
 end
 
@@ -65,6 +88,9 @@ if !same_suit do
   apply set, "buttons.charleston_right.display_name", "Select 3 same-suit tiles to pass right"
 end
 
+apply append, "buttons.void_manzu.show_when", status_missing("charleston_right", "charleston_left", "charleston_across")
+apply append, "buttons.void_pinzu.show_when", status_missing("charleston_right", "charleston_left", "charleston_across")
+apply append, "buttons.void_souzu.show_when", status_missing("charleston_right", "charleston_left", "charleston_across")
 apply append, "buttons.tsumo.show_when", status_missing("charleston_right", "charleston_left", "charleston_across")
 apply append, "buttons.ankan.show_when", status_missing("charleston_right", "charleston_left", "charleston_across")
 apply append, "buttons.riichi.show_when", status_missing("charleston_right", "charleston_left", "charleston_across")
