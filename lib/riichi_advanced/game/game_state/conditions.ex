@@ -103,9 +103,13 @@ defmodule RiichiAdvanced.GameState.Conditions do
               if TileBehavior.is_any_joker?(tile, player.tile_behavior) do [] else [{hand ++ [tile], calls}] end
             end)
           "self_joker_meld_tiles" ->
-            # used in malaysian, this selects one nonjoker tile from own exposed calls containing a joker
+            # used in vietnamese and malaysian, this selects one nonjoker tile from own exposed nonflower calls containing a joker
+            tile_behavior = state.players[context.seat].tile_behavior
+            jokers = Map.keys(tile_behavior.mappings)
             state.players[context.seat].calls
-            |> Enum.map(&Utils.get_joker_meld_tile(&1, state.players[context.seat].tile_behavior))
+            |> Enum.reject(fn {call_name, _call} -> call_name in Riichi.flower_names() end)
+            |> Enum.filter(fn {_call_name, call} -> Enum.any?(call, & &1 in jokers) end)
+            |> Enum.map(&Utils.get_joker_meld_tile(&1, tile_behavior))
             |> Enum.reject(&is_nil/1)
             |> Enum.flat_map(fn tile -> [{hand ++ [tile], calls}] end)
           "anyone_joker_meld_tiles" ->

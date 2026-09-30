@@ -221,7 +221,7 @@ define_button joker_swap,
     and not_no_tiles_remaining
   do
     big_text("Bounce")
-    mark([["call", 1, ["call_has_joker", "match_call_to_marked_hand"]], ["hand", 1, ["self", "not_joker", "match_hand_to_marked_call"]]])
+    mark([["call", 1, ["not_flower_call", "call_has_joker", "match_call_to_marked_hand"]], ["hand", 1, ["self", "not_joker", "match_hand_to_marked_call"]]])
     set_status("can_rob_bounce")
     swap_out_joker(@all_jokers, "call")
     unset_status("can_rob_bounce")
