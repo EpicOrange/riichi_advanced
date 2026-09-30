@@ -155,8 +155,9 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
     if yaku_hints != nil do
       winner = Map.get(state.winners, Enum.at(state.winner_seats, state.winner_index), nil)
       tile_behavior = winner.player.tile_behavior
-      point_name = Rules.get(state.rules_ref, "score_calculation")["point_name"]
-      value = Utils.get_from_points_list(yaku_hints.value, point_name)
+      score_rules = Rules.get(state.rules_ref, "score_calculation")
+      value = Utils.get_from_points_list(yaku_hints.value, score_rules["point_name"])
+      value = if value == 0 do Utils.get_from_points_list(yaku_hints.value, score_rules["shuugi_name"]) else value end
       separated_hand = Utils.to_salient_attrs(winner.separated_hand)
       separated_calls = Enum.map(winner.separated_calls, fn {name, call} -> {name, Utils.to_salient_attrs(call)} end)
       winning_tile = winner.separated_winning_tile |> Utils.add_attr(["winning_tile"])
@@ -178,10 +179,16 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
           |> Enum.reject(fn {tile, _i} -> Enum.any?(dora_tiles, &Utils.same_tile(tile, &1, tile_behavior)) end)
           |> Enum.map(fn {_tile, i} -> i end)
           {hand_ixs, []}
-        value == "aka" ->
+        value == "aka" or name == "Mondeikou" ->
           aka_tiles = Rules.get(state.rules_ref, "set_definitions", %{}) |> Map.get("aka", []) |> Enum.map(&Utils.to_tile/1)
           hand_ixs = Enum.with_index(Enum.drop(hand, -1) ++ Enum.flat_map(calls, &Utils.call_to_tiles/1) ++ [winning_tile])
           |> Enum.reject(fn {tile, _i} -> Enum.any?(aka_tiles, &Utils.same_tile(tile, &1)) end)
+          |> Enum.map(fn {_tile, i} -> i end)
+          {hand_ixs, []}
+        value == "galaxy_shuugi" ->
+          # count tiles with attr "original"
+          hand_ixs = Enum.with_index(Enum.drop(hand, -1) ++ Enum.flat_map(calls, &Utils.call_to_tiles/1) ++ [winning_tile])
+          |> Enum.reject(fn {tile, _i} -> Utils.has_attr?(tile, "original") end)
           |> Enum.map(fn {_tile, i} -> i end)
           {hand_ixs, []}
         not Enum.empty?(yaku_hints.targets) and not Enum.empty?(yaku_hints.split_defns) ->
