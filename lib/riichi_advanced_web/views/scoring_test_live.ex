@@ -105,7 +105,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     <div id="container" phx-hook="ClickListener">
       <input id="tile-numbers-checkbox" type="checkbox" class="tile-numbers-checkbox" phx-update="ignore">
       <label for="tile-numbers-checkbox" class="game-bottom-element">123</label>
-      <div class="scoringtest-container">
+      <div id="scoringtest-container" class="scoringtest-container" phx-hook="LoadHand">
         <input id="show-yaku" name="scoringtest-header" type="radio" phx-update="ignore">
         <input id="show-mods" name="scoringtest-header" type="radio" phx-update="ignore">
         <input id="show-config" name="scoringtest-header" type="radio" phx-update="ignore">
@@ -588,8 +588,8 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     end
   end
 
-  def load_pregenerated_hand(socket) when not socket.assigns.generating, do: socket
-  def load_pregenerated_hand(socket) do
+  defp load_pregenerated_hand(socket) when not socket.assigns.generating, do: socket
+  defp load_pregenerated_hand(socket) do
     # IO.puts("loading pregenerated hand")
     case socket.assigns.generated_hands do
       [] ->
@@ -605,8 +605,8 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
         assign(socket, :hand_str, Utils.serialize_hand(Enum.drop(hand, -1), calls, Enum.take(hand, -1)))
     end
   end
-  def load_generated_hand(socket, result) when not is_map_key(result, :hand), do: socket
-  def load_generated_hand(socket, result) do
+  defp load_generated_hand(socket, result) when not is_map_key(result, :hand), do: socket
+  defp load_generated_hand(socket, result) do
     rules_ref = Map.get(result, :rules_ref)
     socket = assign(socket, :generating_processes, & &1 - 1)
     socket = if rules_ref != socket.assigns.generated_hands_rules_ref do
@@ -618,11 +618,33 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     # IO.puts("Have #{length(socket.assigns.generated_hands)} hands stored")
     socket
   end
+  defp save_hand(socket, hand_str) do
+    IO.inspect(hand_str, label: "Saving")
+    socket
+    |> assign(:hand_str, hand_str)
+    |> push_event("save-hand", %{hand_str: hand_str})
+  end
+  defp load_hand(socket, hand_str) do
+    if hand_str != socket.assigns.hand_str do
+      IO.inspect(hand_str, label: "Loading")
+      {hand, calls, winning_tile} = Utils.deserialize_hand(hand_str, socket.assigns.rules_ref)
+      hand_length = min(17, Rules.get(socket.assigns.rules_ref, "starting_tiles", 13))
+      hand_length = hand_length - Enum.sum(Enum.map(calls, &call_repr_size(length(elem(&1, 1)))))
+      hand = Enum.take(hand, hand_length) ++ if winning_tile != nil do [winning_tile] else [] end
+      socket
+      |> assign(:hand, hand)
+      |> assign(:calls, calls)
+      |> assign(:selected_call_button, nil)
+      |> assign(:call_selection_ixs, [])
+      |> assign(:hand_length, hand_length)
+      |> save_hand(hand_str)
+    else socket end
+  end
 
   # how many hand tiles should a length n call represent?
-  def call_repr_size(1), do: 0
-  def call_repr_size(2), do: 2
-  def call_repr_size(_), do: 3
+  defp call_repr_size(1), do: 0
+  defp call_repr_size(2), do: 2
+  defp call_repr_size(_), do: 3
 
   def handle_event("back", _assigns, socket) do
     socket = push_navigate(socket, to: ~p"/?nickname=#{socket.assigns.nickname}&lang=#{socket.assigns.lang}&ruleset=#{socket.assigns.ruleset}")
@@ -644,7 +666,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     else Utils.serialize_hand(hand, socket.assigns.calls) end
     socket = socket
     |> assign(:hand, hand)
-    |> assign(:hand_str, hand_str)
+    |> save_hand(hand_str)
     {:noreply, socket}
   end
   def handle_event("remove_hand_tile", %{"index" => index}, socket) do
@@ -653,7 +675,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     hand_str = Utils.serialize_hand(hand, socket.assigns.calls)
     socket = socket
     |> assign(:hand, hand)
-    |> assign(:hand_str, hand_str)
+    |> save_hand(hand_str)
     {:noreply, socket}
   end
   def handle_event("include_hand_tile", %{"index" => index}, socket) when socket.assigns.selected_call_button != nil do
@@ -680,7 +702,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
       socket = socket
       |> assign(:hand, hand)
       |> assign(:calls, calls)
-      |> assign(:hand_str, hand_str)
+      |> save_hand(hand_str)
       |> assign(:selected_call_button, nil)
       |> assign(:call_selection_ixs, [])
       |> assign(:hand_length, hand_length)
@@ -725,7 +747,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     |> assign(:hand_length, hand_length)
     |> assign(:hand, hand)
     |> assign(:calls, calls)
-    |> assign(:hand_str, hand_str)
+    |> save_hand(hand_str)
     {:noreply, socket}
   end
 
@@ -784,23 +806,14 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
       :error -> {:noreply, socket}
     end
   end
-
+  def handle_event("load_hand", hand_str, socket) do
+    socket = load_hand(socket, hand_str)
+    {:noreply, socket}
+  end
   def handle_event("submit_hand", assigns, socket) do
     # load the hand from hand_str if it differs
     hand_str = Map.get(assigns, "hand_str")
-    socket = if hand_str != socket.assigns.hand_str do
-      {hand, calls, winning_tile} = Utils.deserialize_hand(hand_str, socket.assigns.rules_ref)
-      hand_length = min(17, Rules.get(socket.assigns.rules_ref, "starting_tiles", 13))
-      hand_length = hand_length - Enum.sum(Enum.map(calls, &call_repr_size(length(elem(&1, 1)))))
-      hand = Enum.take(hand, hand_length) ++ if winning_tile != nil do [winning_tile] else [] end
-      socket
-      |> assign(:hand, hand)
-      |> assign(:calls, calls)
-      |> assign(:selected_call_button, nil)
-      |> assign(:call_selection_ixs, [])
-      |> assign(:hand_length, hand_length)
-      |> assign(:hand_str, hand_str)
-    else socket end
+    socket = load_hand(socket, hand_str)
     cond do
       Map.has_key?(assigns, "clear") ->
         socket = assign(socket, :hand_str, "")
@@ -854,8 +867,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
         else
           {:noreply, socket}
         end
-      true ->
-        {:noreply, socket}
+      true -> {:noreply, socket}
     end
   end
 
@@ -934,7 +946,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
 
       hand_length = min(17, Rules.get(rules_ref, "starting_tiles", 13))
       calls_length = socket.assigns.calls
-      |> Enum.map(fn {name, call} -> call_repr_size(length(call)) end)
+      |> Enum.map(fn {_name, call} -> call_repr_size(length(call)) end)
       |> Enum.sum()
       hand_length = hand_length - calls_length
       socket = socket

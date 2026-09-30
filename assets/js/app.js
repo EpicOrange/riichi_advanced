@@ -442,6 +442,16 @@ window.addEventListener("phx:set-style", e => {
   if (css != "") document.getElementById("custom-style-head").innerHTML += css;
 });
 
+Hooks.LoadHand = {
+  mounted() {
+    this.pushEvent("load_hand", localStorage.getItem("ra_scorer_hand") || "");
+  }
+}
+window.addEventListener("phx:save-hand", e => {
+  console.log(e.detail.hand_str);
+  localStorage.setItem("ra_scorer_hand", e.detail.hand_str);
+});
+
 // Include phoenix_html to handle method=PUT/DELETE in forms and buttons.
 import "phoenix_html"
 // Establish Phoenix Socket and LiveView configuration.
