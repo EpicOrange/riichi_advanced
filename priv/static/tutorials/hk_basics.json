@@ -62,7 +62,7 @@
       ["clear_objects"],
       ["add_object", "focus", {"width": 0.75, "hand_index": 3}],
       ["add_object", "text", {"size": 0.4, "width": 5, "x": 10, "y": 6.25,
-        "text": "Go ahead and discard the 2 of circles. Note that you can also double click (mobile: double tap) to discard the drawn tile. You can also right click (mobile: hold down) to discard the drawn tile."
+        "text": "Go ahead and discard the 2 of circles."
       }],
       ["force_event", ["play_tile", "east", 3]],
       ["clear_objects"],
@@ -90,7 +90,7 @@
       ["add_object", "focus", {"width": 4, "x": 4.25, "y": 4.375}],
       ["add_object", "focus", {"width": 0.75, "x": 13, "y": 2.75}],
       ["add_object", "text", {"size": 0.4, "width": 5, "x": 10, "y": 9,
-        "text": "And our flower tile gives us the 1 Fan we need to achieve the 3 Fan minimum. So we happen to meet the 3 Fan minimum.\n(Click to continue.)"
+        "text": "And having a flower tile matching our seat (East = 1) gives us the 1 Fan we need to achieve the 3 Fan minimum. So we happen to meet the 3 Fan minimum.\n(Click to continue.)"
       }],
       ["await_click"],
       ["clear_objects"],
