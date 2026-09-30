@@ -147,7 +147,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
     |> Log.finalize_kyoku()
 
     # finish or initialize new round if needed
-    state = if do_next_round? or should_end_game? do
+    state = if do_next_round? do
       if should_end_game? do
         finalize_game(state)
       else
