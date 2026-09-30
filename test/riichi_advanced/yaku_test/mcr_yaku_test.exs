@@ -106,7 +106,7 @@ defmodule RiichiAdvanced.YakuTest.MCRYaku do
   end
 
   test "mcr - big three dragons" do
-    test_mcr(hand: ~t"000z11m99p1m pon:777z pon:666z", yaku: ["Big Three Dragons", "All Terminals and Honors"])
+    test_mcr(hand: ~t"000z11m99p1m pon:777z pon:666z", yaku: ["Big Three Dragons", "All Terminals and Honors", "Voided Suit"])
   end
 
 

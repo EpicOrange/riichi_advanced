@@ -115,6 +115,7 @@
   "Mixed Shifted Linked Sequences": "三色巧連環",
   "Pure Shifted Linked Sequences": "一色巧連環",
   "Chicken Hand": "雞糊",
+  "Faan": "飜",
 }
 |
 .score_calculation.point_name = "飜"

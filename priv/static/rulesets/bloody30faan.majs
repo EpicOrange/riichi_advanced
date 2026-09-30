@@ -25,38 +25,6 @@ require "standard_win"
 require "kuikae_nashi"
 require "bloody_end", %{hide_winning_hands: false, winner_is_next_dealer: false, noten_payment: 0}
 require "bloody30faan_yaku"
-require "yaku/tsuuiisou", %{name: "All Honours", value: 30}
-require "yaku/yakuhai", %{round_wind_name: "Round Wind", value: 1}
-require "yaku/shousangen", %{dai_name: "Big Three Dragons", dai_value: 15, shou_name: "Little Three Dragons", shou_value: 8}
-require "yaku/sanpuukou", %{dai_name: "Big Three Winds", dai_value: 10, shou_name: "Little Three Winds", shou_value: 5}
-require "yaku/shousuushii", %{dai_name: "Big Four Winds", dai_value: 30, shou_name: "Little Four Winds", shou_value: 20}
-require "yaku/tanyao", %{name: "All Simples", value: 2}
-require "yaku/chanta", %{chanta_name: "Mixed Outside Hand", chanta_value: 5, junchan_name: "Pure Outside Hand", junchan_value: 8}
-require "yaku/honroutou", %{chin_name: "Pure Terminals", chin_value: 30, hon_name: "Mixed Terminals", hon_value: 10}
-require "yaku/uumensai", %{name: "All Types", value: 5}
-require "yaku/honitsu", %{chin_name: "Full Flush", chin_value: 10, hon_name: "Mixed Flush", hon_value: 5}
-require "yaku/chuurenpoutou", %{name: "Nine Gates", value: 30}
-require "yaku/ryankantsu", %{name: "Two Kongs", value: 5}
-require "yaku/sankantsu", %{name: "Three Kongs", value: 15}
-require "yaku/suukantsu", %{name: "Four Kongs", value: 30}
-require "yaku/ryanankou", %{name: "Two Concealed Triplets", value: 2}
-require "yaku/sanankou", %{san_name: "Three Concealed Triplets", san_value: 8, suu_name: "Four Concealed Triplets", suu_value: 15}
-require "yaku/sanrenkou", %{san_name: "Three Pure Shifted Triplets", san_value: 10, suu_name: "Four Pure Shifted Triplets", suu_value: 20}
-require "yaku/sanshoku_shoudoukou", %{name: "Small Triple Triplets", value: 5}
-require "yaku/sanshoku_doukou", %{name: "Triple Triplets", value: 10}
-require "yaku/toitoi", %{name: "All Triplets", value: 5}
-require "yaku/sanshoku_doujun", %{name: "Triple Sequences", value: 5}
-require "yaku/isshoku_sanjun", %{san_name: "Pure Triple Sequence", san_value: 10, yon_name: "Pure Quadruple Sequence", yon_value: 30}
-require "yaku/iipeikou", %{name: "Identical Sequences", value: 2}
-require "yaku/ryanpeikou", %{name: "Double Identical Sequences", value: 10}
-require "yaku/pinghu", %{name: "All Sequences", value: 2, no_value_pair: false}
-require "yaku/rinshan", %{value: 2, name: "After a Kong"}
-require "yaku/chankan", %{name: "Robbing a Kong", value: 5, scoring_key: "win"}
-require "yaku/tenhou", %{chiihou_is_tsumo: true, chiihou_name: "Hand of Earth", chiihou_value: 30, renhou_name: "Hand of Man", renhou_value: 15, tenhou_name: "Hand of Heaven", tenhou_value: 30}
-require "yaku/menzenchin", %{name: "Concealed Hand", value: 1}
-require "yaku/menzentsumo", %{name: "Fully Concealed Hand", value: 2}
-require "yaku/chiitoitsu", %{name: "Seven Pairs", value: 5, kansai: false}
-require "yaku/kokushi", %{name: "Thirteen Orphans", value: 20}
 
 on after_initialization do
   add_rule("Tiles", "Jokers", "There are 8 jokers in the game: %{jokers}.", %{jokers: ~T"10j12j3j14j15j6j17j18j"}, -10)
@@ -127,22 +95,22 @@ define_set sanshoku_doukou, ~s"0 0 0, 10 10 10, 20 20 20"
 define_set manzu, ~s"1m|2m|3m|4m|5m|6m|7m|8m|9m"
 define_set pinzu, ~s"1p|2p|3p|4p|5p|6p|7p|8p|9p"
 define_set souzu, ~s"1s|2s|3s|4s|5s|6s|7s|8s|9s"
-define_set orphans_any, ~s"1m|9m|1p|9p|1s|9s|1z|2z|3z|4z|0z|6z|7z"
-define_set orphans_all, ~s"1m 9m 1p 9p 1s 9s 1z 2z 3z 4z 0z 6z 7z"
+define_set orphans_any, ~s"1m|9m|1p|9p|1s|9s|1z|2z|3z|4z|5z|6z|7z"
+define_set orphans_all, ~s"1m 9m 1p 9p 1s 9s 1z 2z 3z 4z 5z 6z 7z"
 define_set chuurenpoutou, ~s"0 0 0 1 2 3 4 5 6 7 8 8 8"
-define_set knit1, ~s"1m|4m|7m|1p|4p|7p|1s|4s|7s|1z|2z|3z|4z|0z|6z|7z"
-define_set knit2, ~s"1m|4m|7m|2p|5p|8p|3s|6s|9s|1z|2z|3z|4z|0z|6z|7z"
-define_set knit3, ~s"1m|4m|7m|3p|6p|9p|2s|5s|8s|1z|2z|3z|4z|0z|6z|7z"
-define_set knit4, ~s"2m|5m|8m|1p|4p|7p|3s|6s|9s|1z|2z|3z|4z|0z|6z|7z"
-define_set knit5, ~s"2m|5m|8m|2p|5p|8p|2s|5s|8s|1z|2z|3z|4z|0z|6z|7z"
-define_set knit6, ~s"2m|5m|8m|3p|6p|9p|1s|4s|7s|1z|2z|3z|4z|0z|6z|7z"
-define_set knit7, ~s"3m|6m|9m|1p|4p|7p|2s|5s|8s|1z|2z|3z|4z|0z|6z|7z"
-define_set knit8, ~s"3m|6m|9m|2p|5p|8p|1s|4s|7s|1z|2z|3z|4z|0z|6z|7z"
-define_set knit9, ~s"3m|6m|9m|3p|6p|9p|3s|6s|9s|1z|2z|3z|4z|0z|6z|7z"
+define_set knit1, ~s"1m|4m|7m|1p|4p|7p|1s|4s|7s|1z|2z|3z|4z|5z|6z|7z"
+define_set knit2, ~s"1m|4m|7m|2p|5p|8p|3s|6s|9s|1z|2z|3z|4z|5z|6z|7z"
+define_set knit3, ~s"1m|4m|7m|3p|6p|9p|2s|5s|8s|1z|2z|3z|4z|5z|6z|7z"
+define_set knit4, ~s"2m|5m|8m|1p|4p|7p|3s|6s|9s|1z|2z|3z|4z|5z|6z|7z"
+define_set knit5, ~s"2m|5m|8m|2p|5p|8p|2s|5s|8s|1z|2z|3z|4z|5z|6z|7z"
+define_set knit6, ~s"2m|5m|8m|3p|6p|9p|1s|4s|7s|1z|2z|3z|4z|5z|6z|7z"
+define_set knit7, ~s"3m|6m|9m|1p|4p|7p|2s|5s|8s|1z|2z|3z|4z|5z|6z|7z"
+define_set knit8, ~s"3m|6m|9m|2p|5p|8p|1s|4s|7s|1z|2z|3z|4z|5z|6z|7z"
+define_set knit9, ~s"3m|6m|9m|3p|6p|9p|3s|6s|9s|1z|2z|3z|4z|5z|6z|7z"
 
 # NOTE: replacing the knit# sets with numeric offsets like this:
-#   define_set knit1, ~s"0|3|6|11|14|17|22|25|28|1z|2z|3z|4z|0z|6z|7z"
-#   define_set knit2, ~s"0|3|6|12|15|18|21|24|27|1z|2z|3z|4z|0z|6z|7z"
+#   define_set knit1, ~s"0|3|6|11|14|17|22|25|28|1z|2z|3z|4z|5z|6z|7z"
+#   define_set knit2, ~s"0|3|6|12|15|18|21|24|27|1z|2z|3z|4z|5z|6z|7z"
 # turns out to make it really hard for the smt solver to solve even one joker, so don't do it
 
 define_match knitted_tenpai, ~m"""
@@ -157,15 +125,15 @@ define_match knitted_tenpai, ~m"""
   | unique, knit9:12, knit9:1
   """
 define_match knitted_win, ~m"""
-    (unique knit1):13, knit1:1, restart, pair:1, restart, manzu:1, pinzu:1, souzu:1, (1z 2z 3z 4z):1, (0z 6z 7z):1
-  | (unique knit2):13, knit2:1, restart, pair:1, restart, manzu:1, pinzu:1, souzu:1, (1z 2z 3z 4z):1, (0z 6z 7z):1
-  | (unique knit3):13, knit3:1, restart, pair:1, restart, manzu:1, pinzu:1, souzu:1, (1z 2z 3z 4z):1, (0z 6z 7z):1
-  | (unique knit4):13, knit4:1, restart, pair:1, restart, manzu:1, pinzu:1, souzu:1, (1z 2z 3z 4z):1, (0z 6z 7z):1
-  | (unique knit5):13, knit5:1, restart, pair:1, restart, manzu:1, pinzu:1, souzu:1, (1z 2z 3z 4z):1, (0z 6z 7z):1
-  | (unique knit6):13, knit6:1, restart, pair:1, restart, manzu:1, pinzu:1, souzu:1, (1z 2z 3z 4z):1, (0z 6z 7z):1
-  | (unique knit7):13, knit7:1, restart, pair:1, restart, manzu:1, pinzu:1, souzu:1, (1z 2z 3z 4z):1, (0z 6z 7z):1
-  | (unique knit8):13, knit8:1, restart, pair:1, restart, manzu:1, pinzu:1, souzu:1, (1z 2z 3z 4z):1, (0z 6z 7z):1
-  | (unique knit9):13, knit9:1, restart, pair:1, restart, manzu:1, pinzu:1, souzu:1, (1z 2z 3z 4z):1, (0z 6z 7z):1
+    (unique knit1):13, knit1:1, restart, pair:1, restart, manzu:1, pinzu:1, souzu:1, (1z 2z 3z 4z):1, (5z 6z 7z):1
+  | (unique knit2):13, knit2:1, restart, pair:1, restart, manzu:1, pinzu:1, souzu:1, (1z 2z 3z 4z):1, (5z 6z 7z):1
+  | (unique knit3):13, knit3:1, restart, pair:1, restart, manzu:1, pinzu:1, souzu:1, (1z 2z 3z 4z):1, (5z 6z 7z):1
+  | (unique knit4):13, knit4:1, restart, pair:1, restart, manzu:1, pinzu:1, souzu:1, (1z 2z 3z 4z):1, (5z 6z 7z):1
+  | (unique knit5):13, knit5:1, restart, pair:1, restart, manzu:1, pinzu:1, souzu:1, (1z 2z 3z 4z):1, (5z 6z 7z):1
+  | (unique knit6):13, knit6:1, restart, pair:1, restart, manzu:1, pinzu:1, souzu:1, (1z 2z 3z 4z):1, (5z 6z 7z):1
+  | (unique knit7):13, knit7:1, restart, pair:1, restart, manzu:1, pinzu:1, souzu:1, (1z 2z 3z 4z):1, (5z 6z 7z):1
+  | (unique knit8):13, knit8:1, restart, pair:1, restart, manzu:1, pinzu:1, souzu:1, (1z 2z 3z 4z):1, (5z 6z 7z):1
+  | (unique knit9):13, knit9:1, restart, pair:1, restart, manzu:1, pinzu:1, souzu:1, (1z 2z 3z 4z):1, (5z 6z 7z):1
   """
 apply set_append, "tenpai_definition", ["knitted_tenpai"]
 apply set_append, "win_definition", ["knitted_win"]
@@ -229,7 +197,7 @@ on after_call do set_status("call_made") end
 
 define_match any_joker, ~m"nojoker, (10j 12j 3j 14j 15j 16j 17j 18j):1"
 on before_win do
-  set_counter("jokers", "count_matches", ["hand", "calls", "draw"], ["any_joker"])
+  set_counter("jokers", "count_matches", ["hand", "calls", "winning_tile"], ["any_joker"])
   cond do
     won_by_discard -> add_attr(["last_discard"], "highlight")
     won_by_draw -> add_attr(["draw"], "highlight")
@@ -247,8 +215,8 @@ on after_start do
   set_status_all("first_turn", "discards_empty")
   set_tile_alias_all(["10j"], ["any"])
   set_tile_alias_all(["12j"], ["1m","2m","3m","4m","5m","6m","7m","8m","9m","1p","2p","3p","4p","5p","6p","7p","8p","9p","1s","2s","3s","4s","5s","6s","7s","8s","9s"])
-  set_tile_alias_all(["3j"], ["1z","2z","3z","4z","0z","6z","7z"])
-  set_tile_alias_all(["14j"], ["0z","6z","7z"])
+  set_tile_alias_all(["3j"], ["1z","2z","3z","4z","5z","6z","7z"])
+  set_tile_alias_all(["14j"], ["5z","6z","7z"])
   set_tile_alias_all(["15j"], ["1z","2z","3z","4z"])
   set_tile_alias_all(["16j"], ["1p","2p","3p","4p","5p","6p","7p","8p","9p"])
   set_tile_alias_all(["17j"], ["1s","2s","3s","4s","5s","6s","7s","8s","9s"])

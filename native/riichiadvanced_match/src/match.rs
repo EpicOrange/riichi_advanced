@@ -208,7 +208,7 @@ fn remove_match_group<'a>(
         blossom = false;
         match o {
           MatchOffset::TileOrKeyword(s) => {
-            if *s == "unique" { unique = true; }
+            if *s == "unique" { unique = true; exact = false; }
             else if *s == "nojoker" {} // no-op
             else if FIXED_OFFSETS.contains_key(s) { exact = false; }
             else if TILE_TABLE.contains_key(s) {} // no-op

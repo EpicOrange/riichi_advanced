@@ -24,10 +24,15 @@ end
 define_yaku yaku, "Flower", ["called_jokers", "Faan"], called_jokers >= 1
 define_yaku yaku, "No Honors or Flowers", [2, "Faan"], not_match(["hand", "calls", "winning_tile"], ~m"jihai:1") and called_jokers == 0
 # yaku/tsuuiisou.majs adds All Honours (30 faan)
+require "yaku/tsuuiisou", %{name: "All Honours", value: 30}
 # yaku/yakuhai.majs adds all 5 yakuhai yaku (1 Faan each)
+require "yaku/yakuhai", %{round_wind_name: "Round Wind", value: 1}
 # yaku/shousangen.majs adds Little Three Dragons (8 Faan) and Big Three Dragons (15 Faan)
+require "yaku/shousangen", %{dai_name: "Big Three Dragons", dai_value: 15, shou_name: "Little Three Dragons", shou_value: 8}
 # yaku/sanpuukou.majs adds Little Three Winds (5 Faan) and Big Three Winds (10 Faan)
+require "yaku/sanpuukou", %{dai_name: "Big Three Winds", dai_value: 10, shou_name: "Little Three Winds", shou_value: 5}
 # yaku/shousuushii.majs adds Little Four Winds (20 Faan) and Big Four Winds (30 Faan)
+require "yaku/shousuushii", %{dai_name: "Big Four Winds", dai_value: 30, shou_name: "Little Four Winds", shou_value: 20}
 define_yaku_precedence "No Honours or Flowers", ["Flower"]
 define_yaku_precedence "All Honours", ["No Honours or Flowers"]
 define_yaku_precedence "Big Four Winds", ["Little Four Winds"]
@@ -55,8 +60,11 @@ define_yaku yaku, "Terminal Sequences", [1, "Faan"], match(["hand", "calls", "wi
 define_yaku yaku, "Double Terminal Sequences", [10, "Faan"], match(["hand", "calls", "winning_tile"], ["老少雙順"])
 define_yaku yaku, "Pure Double Terminal Sequences", [20, "Faan"], match(["hand", "calls", "winning_tile"], ["一色老少雙順"])
 # yaku/tanyao.majs adds All Simples (2 Faan)
+require "yaku/tanyao", %{name: "All Simples", value: 2}
 # yaku/chanta.majs adds Mixed Outside Hand (5 Faan) and Pure Outside Hand (8 Faan)
+require "yaku/chanta", %{chanta_name: "Mixed Outside Hand", chanta_value: 5, junchan_name: "Pure Outside Hand", junchan_value: 8}
 # yaku/honroutou.majs adds Mixed Terminals (10 Faan) and Pure Terminals (30 Faan)
+require "yaku/honroutou", %{chin_name: "Pure Terminals", chin_value: 30, hon_name: "Mixed Terminals", hon_value: 10}
 define_yaku_precedence "Double Terminal Sequences", ["Terminal Sequences"]
 define_yaku_precedence "Pure Double Terminal Sequences", ["Pure Double Identical Sequences", "Double Terminal Sequences", "Double Identical Sequences", "Identical Sequences"]
 define_yaku_precedence "Pure Double Identical Sequences", ["Double Terminal Sequences", "Double Identical Sequences", "Identical Sequences"]
@@ -148,7 +156,9 @@ define_yaku yaku, "One Voided Suit", [2, "Faan"],
   or winning_hand_consists_of("1m","2m","3m","4m","5m","6m","7m","8m","9m","1s","2s","3s","4s","5s","6s","7s","8s","9s","1z","2z","3z","4z","0z","6z","7z")
   or winning_hand_consists_of("1p","2p","3p","4p","5p","6p","7p","8p","9p","1s","2s","3s","4s","5s","6s","7s","8s","9s","1z","2z","3z","4z","0z","6z","7z")
 # yaku/uumensai.majs adds All Types (5 Faan)
+require "yaku/uumensai", %{name: "All Types", value: 5}
 # yaku/honitsu.majs adds Mixed Flush (5 Faan) and Full Flush (10 Faan)
+require "yaku/honitsu", %{chin_name: "Full Flush", chin_value: 10, hon_name: "Mixed Flush", hon_value: 5}
 define_set 副露九子連環, ~s"""
     0 0 0, 0 1 2, 3 4 5, 6 7 8, 8 8
   | 0 0 0, 1 1, 2 3 4, 5 6 7, 8 8 8
@@ -163,6 +173,7 @@ define_set 副露九子連環, ~s"""
 define_match 副露九子連環, ~m"副露九子連環:1"
 define_yaku yaku, "Open Nine Gates", [20, "Faan"], match(["hand", "calls", "winning_tile"], ["副露九子連環"])
 # yaku/chuurenpoutou.majs adds Nine Gates (30 Faan)
+require "yaku/chuurenpoutou", %{name: "Nine Gates", value: 30}
 
 # (1) 刻/槓子類
 
@@ -195,10 +206,15 @@ end
 define_yaku yaku, "Open Kong", [1, "Faan"], match(["calls"], ~m"(daiminkan kakan):1")
 define_yaku yaku, "Concealed Kong", [2, "Faan"], match(["calls"], ~m"ankan:1")
 # yaku/ryankantsu.majs adds Two Kongs (5 Faan)
+require "yaku/ryankantsu", %{name: "Two Kongs", value: 5}
 # yaku/sankantsu.majs adds Three Kongs (15 Faan)
+require "yaku/sankantsu", %{name: "Three Kongs", value: 15}
 # yaku/suukantsu.majs adds Four Kongs (30 Faan)
+require "yaku/suukantsu", %{name: "Four Kongs", value: 30}
 # yaku/ryanankou.majs adds Two Concealed Triplets (2 Faan)
+require "yaku/ryanankou", %{name: "Two Concealed Triplets", value: 2}
 # yaku/sanankou.majs adds Three Concealed Triplets (8 Faan) and Four Concealed Triplets (15 Faan)
+require "yaku/sanankou", %{san_name: "Three Concealed Triplets", san_value: 8, suu_name: "Four Concealed Triplets", suu_value: 15}
 define_set 兩連刻, ~s"0 0 0, 1 1 1|0 0 0, 11 11 11|0 0 0, 21 21 21"
 define_match 兩連刻, ~m"exhaustive, 兩連刻:1, mentsu:2, pair:1"
 define_yaku yaku, "Two Shifted Triplets", [2, "Faan"], match(["hand", "calls", "winning_tile"], ["兩連刻"])
@@ -234,6 +250,7 @@ define_set 小三連刻, ~s"""
 define_match 小三連刻, ~m"小三連刻:1, mentsu:2"
 define_yaku yaku, "Three Small Shifted Triplets", [5, "Faan"], match(["hand", "calls", "winning_tile"], ["小三連刻"])
 # yaku/sanrenkou.majs adds Three Pure Shifted Triplets (10 Faan) and Four Pure Shifted Triplets (20 Faan)
+require "yaku/sanrenkou", %{san_name: "Three Pure Shifted Triplets", san_value: 10, suu_name: "Four Pure Shifted Triplets", suu_value: 20}
 define_set 小一色四連刻, ~s"""
     0 0 0, 1 1 1, 2 2 2, 3 3
   | 0 0 0, 1 1 1, 2 2, 3 3 3
@@ -253,12 +270,8 @@ define_set 小三色連刻, ~s"""
 define_match 小三色連刻, ~m"小三色連刻:1, mentsu:2"
 define_yaku yaku, "Three Mixed Small Shifted Triplets", [5, "Faan"], match(["hand", "calls", "winning_tile"], ["小三色連刻"])
 define_set 三色連刻, ~s"""
-    0 0 0, 11 11 11, 22 22
-  | 0 0 0, 21 21 21, 12 12
-  | 0 0 0, 11 11, 22 22 22
-  | 0 0 0, 21 21, 12 12 12
-  | 0 0, 11 11 11, 22 22 22
-  | 0 0, 21 21 21, 12 12 12
+    0 0 0, 11 11 11, 22 22 22
+  | 0 0 0, 21 21 21, 12 12 12
   """
 define_match 三色連刻, ~m"三色連刻:1, mentsu:1, pair:1"
 define_yaku yaku, "Three Mixed Shifted Triplets", [8, "Faan"], match(["hand", "calls", "winning_tile"], ["三色連刻"])
@@ -295,7 +308,9 @@ define_set 兩同刻, ~s"0 0 0, 10 10 10|0 0 0, 20 20 20"
 define_match 兩同刻, ~m"兩同刻:1, mentsu:2, pair:1"
 define_yaku yaku, "Double Triplets", [2, "Faan"], match(["hand", "calls", "winning_tile"], ["兩同刻"])
 # yaku/sanshoku_shoudoukou.majs adds Small Triple Triplets (5 Faan)
+require "yaku/sanshoku_shoudoukou", %{name: "Small Triple Triplets", value: 5}
 # yaku/sanshoku_doukou.majs adds Triple Triplets (10 Faan)
+require "yaku/sanshoku_doukou", %{name: "Triple Triplets", value: 10}
 define_set 四同刻, ~s"""
     0 0 0, 10 10 10, 20 20 20, 0 0 0
   | 0 0 0, 10 10 10, 20 20 20, 10 10 10
@@ -304,6 +319,7 @@ define_set 四同刻, ~s"""
 define_match 四同刻, ~m"四同刻:1, pair:1"
 define_yaku yaku, "Quadruple Triplets", [30, "Faan"], match(["hand", "calls", "winning_tile"], ["四同刻"])
 # yaku/toitoi.majs adds All Triplets (5 Faan)
+require "yaku/toitoi", %{name: "All Triplets", value: 5}
 
 # (2) 順子類
 
@@ -342,7 +358,9 @@ define_match 雙兩相逢, ~m"無雙兩相逢:-1, 兩相逢:2, pair:1"
 define_yaku yaku, "Double Sequences", [1, "Faan"], match(["hand", "calls", "winning_tile"], ["兩相逢"])
 define_yaku yaku, "Double Sequences", [1, "Faan"], match(["hand", "calls", "winning_tile"], ["雙兩相逢"])
 # yaku/sanshoku_doujun.majs adds Triple Sequences (5 Faan)
+require "yaku/sanshoku_doujun", %{name: "Triple Sequences", value: 5}
 # yaku/isshoku_sanjun.majs adds Pure Triple Sequence (10 Faan) and Pure Quadruple Sequence (30 Faan)
+require "yaku/isshoku_sanjun", %{san_name: "Pure Triple Sequence", san_value: 10, yon_name: "Pure Quadruple Sequence", yon_value: 30}
 define_set 連六, ~s"0 1 2, 3 4 5"
 define_match 連六, ~m"連六:1, mentsu:2, pair:1"
 define_match 雙連六, ~m"連六:2, pair:1"
@@ -355,7 +373,9 @@ define_set 一色連六雙順, ~s"0 1 2, 0 1 2, 3 4 5, 3 4 5"
 define_match 一色連六雙順, ~m"一色連六雙順:1, pair:1"
 define_yaku yaku, "Pure Double Short Straight", [20, "Faan"], match(["hand", "calls", "winning_tile"], ["一色連六雙順"])
 # yaku/iipeikou.majs adds Identical Sequences (2 Faan)
+require "yaku/iipeikou", %{name: "Identical Sequences", value: 2}
 # yaku/ryanpeikou.majs adds Double Identical Sequences (10 Faan)
+require "yaku/ryanpeikou", %{name: "Double Identical Sequences", value: 10}
 define_set 清般高, ~s"""
     0 0 1 1 2 2 0 0 1 1 2 2
   | 0 0 1 1 2 2 1 1 2 2 3 3
@@ -393,7 +413,9 @@ define_set 雜龍, ~s"0 1 2, 13 14 15, 26 27 28|0 1 2, 23 24 25, 16 17 18"
 define_match 雜龍, ~m"雜龍:1, mentsu:1, pair:1"
 define_yaku yaku, "Mixed Straight", [5, "Faan"], match(["hand", "calls", "winning_tile"], ["雜龍"])
 # yaku/ittsuu.majs adds Pure Straight (8 Faan)
+require "yaku/ittsuu", %{name: "Pure Straight", value: 8}
 # yaku/pinghu.majs adds All Sequences (2 Faan)
+require "yaku/pinghu", %{name: "All Sequences", value: 2, no_value_pair: false}
 
 # (3) 四歸類
 
@@ -443,15 +465,15 @@ on after_initialization do
   update_rule("10 Faan", "Two Number Hand", "%{example_hand}", %{example_hand: ~t"333m333p2233s 2p2P2p 2s"})
 end
 on before_win do
-   add_attr(["hand", "calls", "winning_tile"], ["n1"], ["1"])
-   add_attr(["hand", "calls", "winning_tile"], ["n2"], ["2"])
-   add_attr(["hand", "calls", "winning_tile"], ["n3"], ["3"])
-   add_attr(["hand", "calls", "winning_tile"], ["n4"], ["4"])
-   add_attr(["hand", "calls", "winning_tile"], ["n5"], ["5"])
-   add_attr(["hand", "calls", "winning_tile"], ["n6"], ["6"])
-   add_attr(["hand", "calls", "winning_tile"], ["n7"], ["7"])
-   add_attr(["hand", "calls", "winning_tile"], ["n8"], ["8"])
-   add_attr(["hand", "calls", "winning_tile"], ["n9"], ["9"])
+   add_attr(["hand", "calls", "winning_tile"], ["_n1"], ["1"])
+   add_attr(["hand", "calls", "winning_tile"], ["_n2"], ["2"])
+   add_attr(["hand", "calls", "winning_tile"], ["_n3"], ["3"])
+   add_attr(["hand", "calls", "winning_tile"], ["_n4"], ["4"])
+   add_attr(["hand", "calls", "winning_tile"], ["_n5"], ["5"])
+   add_attr(["hand", "calls", "winning_tile"], ["_n6"], ["6"])
+   add_attr(["hand", "calls", "winning_tile"], ["_n7"], ["7"])
+   add_attr(["hand", "calls", "winning_tile"], ["_n8"], ["8"])
+   add_attr(["hand", "calls", "winning_tile"], ["_n9"], ["9"])
 end
 define_set 滿庭芳_1, ~s"0@n1 0 0 | 0@n1 1 2 | 0 1@n1 2 | 0 1 2@n1"
 define_set 滿庭芳_2, ~s"0@n2 0 0 | 0@n2 1 2 | 0 1@n2 2 | 0 1 2@n2"
@@ -512,11 +534,14 @@ on after_initialization do
 end
 define_yaku yaku, "After a Flower", [1, "Faan"], status("joker")
 # yaku/rinshan.majs adds After a Kong (2 Faan)
+require "yaku/rinshan", %{value: 2, name: "After a Kong"}
 # yaku/chankan.majs adds Robbing a Kong (5 Faan)
+require "yaku/chankan", %{name: "Robbing a Kong", value: 5, scoring_key: "win"}
 define_yaku yaku, "Under the Sea", [2, "Faan"], no_tiles_remaining
 define_yaku yaku, "Within Ten Tiles", [5, "Faan"], tiles_remaining(82)
 define_yaku yaku, "Within Seven Tiles", [8, "Faan"], tiles_remaining(85)
 # yaku/tenhou.majs adds Hand of Heaven (30 Faan), Hand of Earth (30 Faan), Hand of Man (15 Faan)
+require "yaku/tenhou", %{chiihou_is_tsumo: true, chiihou_name: "Hand of Earth", chiihou_value: 30, renhou_name: "Hand of Man", renhou_value: 15, tenhou_name: "Hand of Heaven", tenhou_value: 30}
 
 # (6) 狀態類
 
@@ -530,7 +555,9 @@ on after_initialization do
   update_rule("2 Faan", "No Jokers", "%{example_hand}", %{example_hand: ~t"11234m456p88899s 3j 1m"})
 end
 # yaku/menzenchin.majs adds Concealed Hand (1 Faan)
+require "yaku/menzenchin", %{name: "Concealed Hand", value: 1}
 # yaku/menzentsumo.majs adds Fully Concealed Hand (2 Faan)
+require "yaku/menzentsumo", %{name: "Fully Concealed Hand", value: 2}
 define_yaku yaku, "Self Drawn Melded Hand", [2, "Faan"], won_by_draw and match(["calls"], ~m"(chii pon daiminkan ankan kakan):4")
 define_yaku yaku, "Melded Hand", [5, "Faan"], not_won_by_draw and match(["calls"], ~m"(chii pon daiminkan ankan kakan):4")
 define_yaku yaku, "Hell Wait", [2, "Faan"], has_hell_wait("win")
@@ -553,6 +580,7 @@ on after_initialization do
   update_rule("10 Faan", "Four Winds Seven Pairs", "%{example_hand}", %{example_hand: ~t"22m99s112233446z 6z"})
 end
 # yaku/chiitoitsu.majs adds Seven Pairs (5 Faan)
+require "yaku/chiitoitsu", %{name: "Seven Pairs", value: 5, kansai: false}
 define_set 三連對, ~s"0 0 1 1 2 2"
 define_match 三連對, ~m"三連對:1, pair:4"
 define_yaku meta_yaku, "Three Consecutive Pairs", [2, "Faan"], has_existing_yaku("Seven Pairs") and match(["hand", "winning_tile"], ["三連對"])
@@ -601,19 +629,19 @@ define_match 十三不搭, ~m"""
   | pair:1, restart, unique, knit8:13
   | pair:1, restart, unique, knit9:13
   """
-define_yaku yaku, "Thirteen Unconnected", [5, "Faan"], match(["hand", "winning_tile"], ["十三不搭"])
+define_yaku yaku, "Thirteen Unconnected", [5, "Faan"], has_existing_yaku("All Types") and match(["hand", "winning_tile"], ["十三不搭"]), ["All Types"]
 define_set 不搭連六, ~s"0 3, 11 14, 22 25|0 3, 21 24, 12 15"
 define_match 不搭連六, ~m"不搭連六:1"
-define_yaku yaku, "Knitted Short Straight", [5, "Faan"], match(["hand", "winning_tile"], ["不搭連六"])
+define_yaku yaku, "Knitted Short Straight", [5, "Faan"], has_existing_yaku("Thirteen Unconnected") and match(["hand", "winning_tile"], ["不搭連六"])
 define_set 不搭老少, ~s"0 6, 11 17, 22 28|0 6, 21 27, 12 18"
 define_match 不搭老少, ~m"knit_terminal_seqs:1"
-define_yaku yaku, "Knitted Terminal Sequences", [5, "Faan"], match(["hand", "winning_tile"], ["不搭老少"])
+define_yaku yaku, "Knitted Terminal Sequences", [5, "Faan"], has_existing_yaku("Thirteen Unconnected") and match(["hand", "winning_tile"], ["不搭老少"])
 define_set 不搭雜龍, ~s"0 3 6, 11 14 17, 22 25 28|0 3 6, 21 24 27, 12 15 18"
 define_match 不搭雜龍, ~m"不搭雜龍:1"
-define_yaku yaku, "Knitted Straight", [5, "Faan"], match(["hand", "winning_tile"], ["不搭雜龍"])
+define_yaku yaku, "Knitted Straight", [5, "Faan"], has_existing_yaku("Thirteen Unconnected") and match(["hand", "winning_tile"], ["不搭雜龍"])
 define_set 不搭三相逢, ~s"0 3 6, 10 13 16, 20 23 26"
 define_match 不搭三相逢, ~m"不搭三相逢:1"
-define_yaku yaku, "Knitted Triplets", [5, "Faan"], match(["hand", "winning_tile"], ["不搭三相逢"])
+define_yaku yaku, "Knitted Triplets", [5, "Faan"], has_existing_yaku("Thirteen Unconnected") and match(["hand", "winning_tile"], ["不搭三相逢"])
 define_set suji1, ~s"1m|4m|7m|1p|4p|7p|1s|4s|7s"
 define_set suji2, ~s"1m|4m|7m|2p|5p|8p|3s|6s|9s"
 define_set suji3, ~s"1m|4m|7m|3p|6p|9p|2s|5s|8s"
@@ -634,7 +662,7 @@ define_match 不搭七星, ~m"""
   | unique, (1z 2z 3z 4z 0z 6z 7z):7, restart, manzu:1, souzu:1, pinzu:1, restart, suji1:6
   | unique, (1z 2z 3z 4z 0z 6z 7z):7, restart, manzu:1, souzu:1, pinzu:1, restart, suji1:6
   """
-define_yaku yaku, "Knitted Honors", [5, "Faan"], match(["hand", "winning_tile"], ["不搭七星"])
+define_yaku yaku, "Knitted Honors", [5, "Faan"], has_existing_yaku("Thirteen Unconnected") and match(["hand", "winning_tile"], ["不搭七星"])
 
 # (9) 其他
 
@@ -687,6 +715,7 @@ define_set 清龍, ~s"0 1 2, 3 4 5, 6 7 8"
 define_match 科大列車, ~m"((7z 7z)):1, 清龍:1, ((0@3 0 0)):1, ((0@4 0 0 0)):1"
 define_yaku yaku, "University Train", [20, "Faan"], match(["hand", "calls", "winning_tile"], ["科大列車"])
 # yaku/kokushi.majs adds Thirteen Orphans (20 Faan)
+require "yaku/kokushi", %{name: "Thirteen Orphans", value: 20}
 define_yaku meta_yaku, "Thirteen Orphans", [5, "Faan"], has_existing_yaku("Thirteen Orphans") and jokers <= 3
 define_yaku meta_yaku, "Thirteen Orphans", [5, "Faan"], has_existing_yaku("Thirteen Orphans") and jokers <= 1
 define_yaku meta_yaku, "Mixed Shifted Linked Sequences", [8, "Faan"], has_existing_yaku("Three Mixed Shifted Sequences", "Three Mixed Linked Sequences")

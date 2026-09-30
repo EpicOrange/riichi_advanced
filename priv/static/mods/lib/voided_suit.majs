@@ -116,10 +116,10 @@ define_auto_button _5_auto_discard_void,
 # check for void penalty
 on before_exhaustive_draw do
   as everyone do
-    if     (status("void_manzu") and match(["hand", "calls"], ~m"nojoker, manzu:1") and match(["discards"], ~m"(pinzu manzu stars):1"))
-        or (status("void_pinzu") and match(["hand", "calls"], ~m"nojoker, pinzu:1") and match(["discards"], ~m"(manzu souzu stars):1"))
-        or (status("void_souzu") and match(["hand", "calls"], ~m"nojoker, souzu:1") and match(["discards"], ~m"(manzu pinzu stars):1"))
-        or (status("void_stars") and match(["hand", "calls"], ~m"nojoker, stars:1") and match(["discards"], ~m"(manzu pinzu souzu):1")) do
+    if     (status("void_manzu") and match(["hand", "calls"], ~m"nojoker, manzu:1") and match(["any_discard"], ~m"(pinzu manzu stars):1"))
+        or (status("void_pinzu") and match(["hand", "calls"], ~m"nojoker, pinzu:1") and match(["any_discard"], ~m"(manzu souzu stars):1"))
+        or (status("void_souzu") and match(["hand", "calls"], ~m"nojoker, souzu:1") and match(["any_discard"], ~m"(manzu pinzu stars):1"))
+        or (status("void_stars") and match(["hand", "calls"], ~m"nojoker, stars:1") and match(["any_discard"], ~m"(manzu pinzu souzu):1")) do
       reveal_hand
       set_status("void_penalty")
     end

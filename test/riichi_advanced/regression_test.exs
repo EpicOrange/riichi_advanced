@@ -60,4 +60,26 @@ defmodule RiichiAdvanced.RegressionTest do
     })
   end
 
+  test "bloody30faan - translation mod translates correctly" do
+    TestUtils.test_yaku_advanced("bloody30faan", ["b30fj_zh"], [], """
+    {
+      "starting_hand": {
+        "east": ["6j", "4m", "4m", "5m", "6m", "4p", "5p", "5p", "6p", "7p", "2s", "3s", "4s"],
+        "south": ["1m", "2m", "3m", "2p", "3p", "4p", "2s", "3s", "4s", "6s", "7s", "8s", "2z"],
+        "west": ["1m", "2m", "3m", "2p", "3p", "4p", "2s", "3s", "4s", "6s", "7s", "8s", "3z"],
+        "north": ["1m", "2m", "3m", "2p", "3p", "4p", "2s", "3s", "4s", "6s", "7s", "8s", "4z"]
+      },
+      "starting_draws": ["7z", "18j"]
+    }
+    """, [
+      %{"type" => "discard", "tile" => "7z", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "18j", "player" => 1, "tsumogiri" => true},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]},
+    ], %{
+      east: %{
+        yaku: [{"七字內", [8, "飜"]}, {"無字花", [2, "飜"]}, {"平胡", [2, "飜"]}, {"兩相逢", [1, "飜"]}, {"門清", [1, "飜"]}, {"斷么九", [2, "飜"]}],
+      }
+    })
+  end
+
 end

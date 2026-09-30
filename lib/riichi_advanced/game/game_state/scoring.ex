@@ -312,7 +312,7 @@ defmodule RiichiAdvanced.GameState.Scoring do
       IO.puts("checking assignment, hand: #{inspect(assigned_winning_hand)}, tile: #{inspect(winning_tile)}, yaku: #{inspect(yaku)}")
     end
     denoms = [score_rules["point_name"], score_rules["point2_name"], score_rules["shuugi_name"]]
-    yaku = Enum.map(yaku, fn {name, value} -> {translate(state, name), value} end)
+    yaku = Enum.map(yaku, fn {name, value} -> {translate(state, name), Enum.map(value, &translate(state, &1))} end)
     |> dedup_yaku()
     |> Enum.map(fn {name, value} -> {name, Utils.sort_points_list_by_denominations(value, denoms)} end)
     points = Enum.map(yaku, fn {_name, value} -> value end)
