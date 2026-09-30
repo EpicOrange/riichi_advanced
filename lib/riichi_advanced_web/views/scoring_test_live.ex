@@ -253,10 +253,6 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
       room_code: socket.assigns.uuid,
     } |> RoomState.start_update_rules_task())
     socket = assign(socket, :state, %{ socket.assigns.state | ruleset: ruleset })
-    # pregenerate a hand
-    state = socket.assigns.state
-    hand_length = socket.assigns.hand_length
-    socket = start_async(socket, :load_generated_hand, fn -> generate_new_hand_v2(state, hand_length) end)
     socket
   end
   def switch_to_ruleset(socket, _ruleset), do: socket
@@ -1021,6 +1017,11 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
 
       socket = assign(socket, :rules_ref, rules_ref)
       # IO.puts("Adding new rules_ref (length #{String.length(Rules.get(socket.assigns.rules_ref, :ruleset_json, "{}"))})")
+
+      hand_length = min(17, Rules.get(rules_ref, "starting_tiles", 13))
+      socket = socket
+      |> assign(:hand_length, hand_length)
+      |> assign(:hand, socket.assigns.hand |> Enum.take(hand_length + 1))
 
       wall = Rules.get(rules_ref, "wall", [])
       socket = assign(socket, :tiles, Utils.sort_tiles(Enum.uniq(Enum.map(wall, &Utils.to_tile/1))))
