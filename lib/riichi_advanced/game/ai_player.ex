@@ -719,6 +719,7 @@ defmodule RiichiAdvanced.AIPlayer do
                 IO.puts(" >> #{state.seat}: Unfortunately I cannot mark anything")
                 IO.puts(" >> #{state.seat}: My choices were: #{inspect(choices)}")
                 IO.puts(" >> #{state.seat}: My marking state was: #{inspect(marked_objects)}")
+                IO.puts(" >> #{state.seat}: My playable indices were: #{inspect(state.player.cache.playable_indices)}")
                 if state.ruleset == "minefield" do
                   IO.puts(" >> #{state.seat}: My minefield hand was: #{inspect(state.minefield_hand)}")
                 end

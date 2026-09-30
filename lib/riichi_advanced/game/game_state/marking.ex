@@ -58,16 +58,29 @@ defmodule RiichiAdvanced.GameState.Marking do
     state
   end
 
+  # for debug_status
+  def num_marks_needed?(marked_objects) do
+    {marked, needed} = marked_objects
+    |> Enum.filter(fn {source, mark_info} -> source not in @special_keys end)
+    |> Enum.map(fn {source, mark_info} -> {length(mark_info.marked), mark_info.needed} end)
+    |> Enum.unzip()
+    [Enum.sum(marked), Enum.sum(needed)] # can't be a tuple since HEEx doesn't allow it
+  end
+
   def marked_enough_objects?(marked_objects) do
     not Enum.any?(marked_objects, fn {source, mark_info} -> (source not in @special_keys) and length(mark_info.marked) < mark_info.needed end)
   end
 
-  defp has_marked_enough?(state, seat) do
+  def has_marked_enough?(state, seat) do
     marked_enough_objects?(state.marking[seat])
   end
 
+  def confirmed?(marked_objects, default) do
+    not Keyword.get(marked_objects, :needs_confirm, not default)
+  end
+
   defp has_confirmed?(state, seat, default \\ true) do
-    not Keyword.get(state.marking[seat], :needs_confirm, not default)
+    confirmed?(state.marking[seat], default)
   end
 
   def needs_marking?(state, seat) do
@@ -108,9 +121,12 @@ defmodule RiichiAdvanced.GameState.Marking do
     |> Enum.sum()
   end
 
+  # used to determine whether we should run mark actions now
   def is_done?(state, marking_player) do
-    [{:done, val}] = get_mark_infos(state.marking[marking_player], :done)
-    val
+    case get_mark_infos(state.marking[marking_player], :done) do
+      [{:done, val}] -> val
+      _              -> false
+    end
   end
 
   def mark_done(state, marking_player) do
@@ -177,7 +193,7 @@ defmodule RiichiAdvanced.GameState.Marking do
         "not_joker"         -> not TileBehavior.is_joker?(tile, state.players[marking_player].tile_behavior)
         "call_has_joker"    -> Enum.any?(Utils.call_to_tiles(tile), &TileBehavior.is_joker?(&1, state.players[marking_player].tile_behavior))
         "not_riichi"        -> "riichi" not in state.players[marking_player].status or index >= length(state.players[marking_player].hand)
-        "can_discard"       -> index in state.players[marking_player].cache.playable_indices or is_playable?(state, seat, tile, true)
+        "can_discard"       -> index in state.players[marking_player].cache.playable_indices or is_playable?(state, marking_player, tile, true)
         "last_discard"      ->
           case source do
             :discard ->
@@ -261,6 +277,7 @@ defmodule RiichiAdvanced.GameState.Marking do
     if not has_confirmed?(state, marking_player) and has_marked_enough?(state, marking_player) do
       update_in(state.marking[marking_player], &Keyword.put(&1, :needs_confirm, false))
       |> Log.log(marking_player, :confirm_mark, %{})
+      |> adjudicate_marking()
     else state end
   end
 

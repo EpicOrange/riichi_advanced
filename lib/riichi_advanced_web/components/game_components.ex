@@ -1,5 +1,6 @@
 defmodule RiichiAdvancedWeb.GameComponents do
   alias RiichiAdvanced.GameState
+  alias RiichiAdvanced.GameState.Marking
   alias RiichiAdvanced.GameState.Rules
   alias RiichiAdvanced.Utils
   use Phoenix.Component
@@ -136,7 +137,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
         <div class="buttons" :if={not @interaction_state.hide_buttons and @state.players[@seat].declared_yaku != []}>
           <%= if @marking and not Enum.empty?(@state.marking[@seat]) do %>
             <button phx-cancellable-click="confirm_marked_objects" :if={Keyword.has_key?(@state.marking[@seat], :needs_confirm)}><%= t(@lang, "Confirm") %></button>
-            <button phx-cancellable-click="clear_marked_objects" :if={RiichiAdvanced.GameState.Marking.num_objects_needed(@state.marking[@seat]) > 1}><%= t(@lang, "Clear") %></button>
+            <button phx-cancellable-click="clear_marked_objects" :if={Marking.num_objects_needed(@state.marking[@seat]) > 1}><%= t(@lang, "Clear") %></button>
             <button phx-cancellable-click="cancel_marked_objects" :if={Keyword.get(@state.marking[@seat], :cancellable)}><%= t(@lang, "Cancel") %></button>
           <% else %>
             <%= if not Enum.empty?(@state.players[@seat].call_buttons) do %>
@@ -272,6 +273,13 @@ defmodule RiichiAdvancedWeb.GameComponents do
           <div class="status-text" :for={{name, value} <- player.counters}><%= "#{name}: #{value}" %></div>
           <div class="status-text" :for={button_name <- player.buttons}><%= "[#{button_name}]" %></div>
           <div class="status-text" :if={not Enum.empty?(player.call_buttons)}><%= "{#{get_in(player.choice.name)}}" %></div>
+          <div class="status-text" :if={@state.marking[@seat] != []}>
+            <%= [marked, needed] = Marking.num_marks_needed?(@state.marking[@seat]) %>
+            <%= cond do %>
+            <%    Marking.confirmed?(@state.marking[@seat], false) -> %><%= "<marking #{marked}/#{needed} confirmed>" %>
+            <%    true -> %><%= "<marking #{marked}/#{needed}>" %>
+            <%= end %>
+          </div>
         </div>
       <% else %>
         <div class={["status-line", Utils.get_relative_seat(@seat, seat)]} :for={{seat, player} <- @state.players}>

@@ -179,7 +179,8 @@ defmodule RiichiAdvanced.GameState.Buttons do
       all_buttons = Map.new(new_button_choices, fn {seat, button_choices} -> {seat, to_buttons(state, seat, button_choices)} end)
       state = update_all_players(state, fn seat, player ->
         if Map.has_key?(all_buttons, seat) do
-          %{ player | buttons: all_buttons[seat], button_choices: new_button_choices[seat] }
+          # need to reset choice, since ai can send skip action before buttons are done calculating
+          %{ player | buttons: all_buttons[seat], button_choices: new_button_choices[seat], call_buttons: %{}, choice: nil }
         else player end
       end)
 

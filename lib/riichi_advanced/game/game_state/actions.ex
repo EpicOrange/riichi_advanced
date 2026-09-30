@@ -985,32 +985,37 @@ defmodule RiichiAdvanced.GameState.Actions do
     end
   end
 
-  defp do_charleston(state, dir, seat, marked_objects) do
-    marked = Marking.get_marked(marked_objects, :hand)
-    {_, hand_seat, _} = Enum.at(marked, 0)
-    {hand_indices, hand_tiles} = marked
-    |> Enum.map(fn {tile, _seat, ix} -> {ix, tile} end)
-    |> Enum.sort(:desc)
-    |> Enum.unzip()
-    # IO.inspect({"marked", marked_objects, "hand", state.players[hand_seat].hand, "draw", state.players[hand_seat].draw, "removing", hand_tiles, hand_indices}, charlists: :as_lists)
-    # remove specified tiles from hand, and nuke playable_indices
-    state = for ix <- hand_indices, reduce: state do
-      state ->
-        hand_length = length(state.players[hand_seat].hand)
-        if ix < hand_length do
-          update_player(state, hand_seat, &%{ &1 | hand: List.delete_at(&1.hand, ix), cache: %{ &1.cache | playable_indices: [] } })
-        else
-          update_player(state, hand_seat, &%{ &1 | draw: List.delete_at(&1.draw, ix - hand_length), cache: %{ &1.cache | playable_indices: [] } })
-        end
-    end
-    # send the tiles we saved according to dir
-    state = update_player(state, Utils.get_seat(hand_seat, dir), &%{ &1 | hand: &1.hand ++ Utils.remove_attr(&1.draw, ["_draw"]), draw: hand_tiles, status: MapSet.put(&1.status, "_charleston_completed") })
-    state = Marking.mark_done(state, seat)
-
-    # if everyone has charleston completed then we run after_charleston actions
-    state = if Enum.all?(state.players, fn {_seat, player} -> "_charleston_completed" in player.status end) do
-      state = update_all_players(state, fn _seat, player -> %{ player | status: MapSet.delete(player.status, "_charleston_completed") } end)
-      trigger_event(state, "after_charleston", %{seat: seat})
+  defp do_charleston(state, dir, seat) do
+    state = update_player(state, seat, &%{ &1 | status: MapSet.put(&1.status, "_awaiting_charleston") })
+    # if everyone has _awaiting_charleston then we do the exchange
+    # also run after_charleston actions
+    state = if Enum.all?(state.players, fn {_seat, player} -> "_awaiting_charleston" in player.status end) do
+      state = update_all_players(state, fn _seat, player -> %{ player |
+        hand: player.hand ++ player.draw,
+        draw: [],
+        status: MapSet.delete(player.status, "_awaiting_charleston"),
+      } end)
+      all_src_targets = state.available_seats
+      |> Enum.reject(fn seat -> Enum.empty?(state.marking[seat]) end)
+      |> Enum.map(fn seat ->
+        marked_objects = state.marking[seat]
+        marked = Marking.get_marked(marked_objects, :hand)
+        marked = marked
+        |> Enum.sort_by(fn {tile, _seat, ix} -> {ix, tile} end, :desc)
+        |> Enum.map(fn {tile, seat, ix} -> {"hand", tile, seat, ix} end)
+        {seat, marked}
+      end)
+      state = for {seat, src_targets} <- all_src_targets, reduce: state do
+        state -> move_all_tiles(state, seat, src_targets, {Utils.get_seat(seat, dir), "draw"})
+      end
+      state = for {seat, _} <- all_src_targets, reduce: state do
+        state -> Marking.mark_done(state, seat)
+      end
+      state = state
+      |> resume_deferred_actions() # trigger any mark action
+      |> trigger_event("after_charleston", %{seat: :east})
+      |> broadcast_state_change()
+      state
     else state end
     state
   end
@@ -1081,7 +1086,7 @@ defmodule RiichiAdvanced.GameState.Actions do
     end
   end
 
-  defp move_all_tiles(state, seat, src_targets, destination, destination_ix, delete_src \\ true, copy_dst \\ true) do
+  defp move_all_tiles(state, seat, src_targets, destination, destination_ix \\ nil, delete_src \\ true, copy_dst \\ true) do
     # remove tiles from source (in reverse ordering)
     state = if delete_src do
       src_targets
@@ -1108,6 +1113,10 @@ defmodule RiichiAdvanced.GameState.Actions do
     # add tiles to dst (in original ordering)
     state = if copy_dst do
       Enum.reduce(src_targets, state, fn {_source, tile, _seat, _ix}, state ->
+        {seat, destination} = case destination do
+          {seat, destination} -> {seat, destination}
+          destination         -> {seat, destination}
+        end
         case destination do
           "hand" -> update_player(state, seat, &%{ &1 | hand: &1.hand ++ [Utils.remove_attr(tile, ["_draw"])] })
           "draw" -> update_player(state, seat, &%{ &1 | draw: &1.draw ++ [tile] })
@@ -1987,9 +1996,9 @@ defmodule RiichiAdvanced.GameState.Actions do
             [tile | aside] -> update_player(state, context.seat, &%{ &1 | draw: &1.draw ++ [Utils.add_attr(tile, ["_draw"])], aside: aside })
           end
           state
-        "charleston_left" -> do_charleston(state, :kamicha, context.seat, marked_objects)
-        "charleston_across" -> do_charleston(state, :toimen, context.seat, marked_objects)
-        "charleston_right" -> do_charleston(state, :shimocha, context.seat, marked_objects)
+        "charleston_left" -> do_charleston(state, :kamicha, context.seat)
+        "charleston_across" -> do_charleston(state, :toimen, context.seat)
+        "charleston_right" -> do_charleston(state, :shimocha, context.seat)
         "shift_tile_to_dead_wall" -> 
           amount = interpret_amount(state, context, Enum.at(opts, 0, 1))
           {wall, tiles} = Enum.split(state.wall, -amount)
@@ -2000,7 +2009,8 @@ defmodule RiichiAdvanced.GameState.Actions do
         "cancel_deferred_actions" -> update_all_players(state, fn _seat, player -> %{ player | deferred_context_actions: [] } end)
         "recalculate_buttons" -> Buttons.recalculate_buttons(state, Enum.at(opts, 0, 0))
         "recalculate_playables" -> 
-          GenServer.cast(self(), :calculate_playable_indices)
+          ignore_buttons? = Enum.at(opts, 0, true)
+          GenServer.cast(self(), {:calculate_playable_indices, context.seat, ignore_buttons?})
           state
         "draw_last_discard" ->
           last_discard_action = get_last_discard_action(state)
@@ -2547,7 +2557,7 @@ defmodule RiichiAdvanced.GameState.Actions do
             if (is_later or strictly_supercedes) and all_choices_superceded do
               if Debug.debug_actions() do
                 cond do
-                  all_choices_superceded -> IO.puts("Player #{dir} must skip due to having choices superceded by #{seat}, original choices were: #{inspect(player.buttons ++ Map.keys(player.button_choices))}")
+                  all_choices_superceded -> IO.puts("Player #{dir} must skip due to having choices #{inspect(our_choices)} superceded by #{seat}, original choices were: #{inspect(player.buttons ++ Map.keys(player.button_choices))}")
                   true -> :ok
                 end
               end

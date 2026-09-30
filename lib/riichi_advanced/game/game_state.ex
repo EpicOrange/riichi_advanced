@@ -1228,14 +1228,14 @@ defmodule RiichiAdvanced.GameState do
     if state.ruleset == "american" do GenServer.cast(self(), {:calculate_closest_american_hands, state.available_seats}) end
   end
 
-  def async_calculate_playable_indices(state) do
-    if state.calculate_playable_indices_pids[state.turn] do
-      Process.exit(state.calculate_playable_indices_pids[state.turn], :kill)
+  def async_calculate_playable_indices(state, seat, ignore_buttons?) do
+    if state.calculate_playable_indices_pids[seat] do
+      Process.exit(state.calculate_playable_indices_pids[seat], :kill)
     end
     self = self()
     Task.start(fn ->
-      player = state.players[state.turn]
-      GenServer.cast(self, {:set_playable_indices, state.turn, for {tile, ix} <- Enum.with_index(player.hand ++ player.draw), is_playable?(state, state.turn, tile) do ix end})
+      player = state.players[seat]
+      GenServer.cast(self, {:set_playable_indices, seat, for {tile, ix} <- Enum.with_index(player.hand ++ player.draw), is_playable?(state, seat, tile, ignore_buttons?) do ix end})
     end)
   end
 
@@ -1600,7 +1600,9 @@ defmodule RiichiAdvanced.GameState do
 
     # if not in log loading mode, recalculate playable indices
     if not state.log_loading_mode do
-      {:ok, _pid} = async_calculate_playable_indices(state)
+      for seat <- state.available_seats do
+        async_calculate_playable_indices(state, seat, false)
+      end
     end
 
     {:noreply, state}
@@ -2125,12 +2127,22 @@ defmodule RiichiAdvanced.GameState do
   end
 
   def handle_cast(:calculate_playable_indices, state) do
-    {:ok, pid} = async_calculate_playable_indices(state)
+    {:ok, pid} = async_calculate_playable_indices(state, state.turn, false)
     # set interim playable indices to include every tile
     state = state
     |> update_player(state.turn, &%{ &1 | cache: %{ &1.cache | playable_indices: Enum.with_index(&1.hand ++ &1.draw) |> Enum.map(fn {_, i} -> i end) } })
     |> Map.update!(:calculate_playable_indices_pids, &Map.put(&1, state.turn, pid))
     # IO.puts("done calculating playable indices for #{state.turn}")
+    {:noreply, state}
+  end
+
+  def handle_cast({:calculate_playable_indices, seat, ignore_buttons?}, state) do
+    {:ok, pid} = async_calculate_playable_indices(state, seat, ignore_buttons?)
+    # set interim playable indices to include every tile
+    state = state
+    |> update_player(seat, &%{ &1 | cache: %{ &1.cache | playable_indices: Enum.with_index(&1.hand ++ &1.draw) |> Enum.map(fn {_, i} -> i end) } })
+    |> Map.update!(:calculate_playable_indices_pids, &Map.put(&1, seat, pid))
+    # IO.puts("done calculating playable indices for #{seat}")
     {:noreply, state}
   end
 
