@@ -1,9 +1,9 @@
 
 # chanta is 3/4 han, junchan is 4/6 han
-replace_yaku yaku, "Chanta", [3, "Han"], match(["hand", "calls", "winning_tile"], ["chanta"])
-replace_yaku yaku, "Junchan", [4, "Han"], match(["hand", "calls", "winning_tile"], ["junchan"])
-replace_yaku meta_yaku, "Chanta", [1, "Han"], @closed_hand and has_existing_yaku("Chanta")
-replace_yaku meta_yaku, "Junchan", [2, "Han"], @closed_hand and has_existing_yaku("Junchan")
+replace_yaku yaku, "Chanta", [3, "Han"]
+replace_yaku yaku, "Junchan", [4, "Han"]
+replace_yaku meta_yaku, "Chanta", [1, "Han"]
+replace_yaku meta_yaku, "Junchan", [2, "Han"]
 
 # kansai chiitoitsu is 4/8/yakuman
 define_yaku meta_yaku, "Kansai Chiitoitsu", [4, "Han"], has_existing_yaku("Chiitoitsu") and match(["hand", "calls", "winning_tile"], ~m"quad:1"), ["Chiitoitsu"]
