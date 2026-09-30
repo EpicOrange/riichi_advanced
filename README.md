@@ -51,6 +51,8 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 ## Supported rulesets
 
+Riichi variants:
+
 - [__Riichi__](documentation/riichi.md): The classic riichi ruleset, now with an assortment of mods to pick and choose at your liking.
 - [__Sanma__](documentation/sanma.md): Three-player Riichi.
 - __Space Mahjong__: Riichi, but sequences can wrap (891, 912), and you can make sequences from winds and dragons. In addition, you can chii from any direction, and form open kokushi (3 han).
@@ -58,11 +60,18 @@ See [CHANGELOG.md](CHANGELOG.md).
 - [__Galaxy Mahjong__](documentation/galaxy.md): Riichi, but one of each tile is replaced with a blue galaxy tile that acts as a wildcard of its number. Galaxy winds are wind wildcards, and galaxy dragons are dragon wildcards.
 - [__Kansai Sanma__](documentation/kansai.md): Sanma, but you draw until the last visible dora indicator. In addition, all fives are akadora, fu is fixed at 30, there is no tsumo loss, and scores are rounded to the nearest 1000. Flowers act as nukidora in place of north winds, which are now yakuhai. Exhaustive draws in south round always result in a repeat regardless of who's tenpai.
 - [__Zan Sanma__](documentation/Zansanma.md): Kansai Sanma, with rules focused entirely on winning shuugi (chips).
-- [__Speed Tonpuu__](https://peterish.com/riichi-docs/speed-tonpuu-rules): A house variant of riichi with red fives, blue sevens, a gold five, and three shiro pocchi tiles. Everything earns chips.
-- [__Super Bingo__](https://fansubbing.com/2024/03/10/super-bingo-sanma-rules): A wild sanma variant where the sevens in the deck are doubled, and there are also rainbow sevens which are worth lots of chips. In addition, winning with riichi or yakuman lets you continuously flip tiles from the wall, gaining chips for flipped tile matching your discards.
 - [__Chinitsu__](documentation/chinitsu_challenge.md): Two-player variant where the only tiles are bamboo tiles. Try not to chombo!
 - __Minefield__: Two-player variant where you start with 34 tiles to make a mangan+ hand, and your remaining tiles are your discards.
+- [__Speed Tonpuu__](https://peterish.com/riichi-docs/speed-tonpuu-rules): A house variant of riichi with red fives, blue sevens, a gold five, and three shiro pocchi tiles. Everything earns chips.
+- [__Super Bingo__](https://fansubbing.com/2024/03/10/super-bingo-sanma-rules): A wild sanma variant where the sevens in the deck are doubled, and there are also rainbow sevens which are worth lots of chips. In addition, winning with riichi or yakuman lets you continuously flip tiles from the wall, gaining chips for flipped tile matching your discards.
 - __Sakicards v1.3__: Riichi, but everyone gets a different Saki power, which changes the game quite a bit. Some give you bonus han every time you use your power. Some let you recover dead discards. Some let you swap tiles around the entire board, including the dora indicator.
+- __Arushiiaru__: Predecessor of Riichi mahjong, which is basically the same thing except scores are 4 times smaller and max out at 2000 (Mangan).
+- __Hochi Rules__: The oldest written ruleset for Riichi, featuring 300 point riichi bets and no fu rounding.
+- __Tokyo Rules__: Tokyo rules introduces the 1 han minimum, with 100 point riichi bets, dora, and dice providing bonus han.
+- __Mini Mahjong__: Standard riichi mahjong except you have 7 tiles and win on 8.
+
+Other variants:
+
 - [__Hong Kong__](documentation/hk.md): Hong Kong Old Style mahjong. Three point minimum, everyone pays for a win, and win instantly if you have seven flowers.
 - [__Sichuan Bloody__](documentation/sichuan.md): Sichuan Bloody mahjong. Trade tiles, void a suit, and play until three players win (bloody end rules).
 - [__MCR__](documentation/mcr.md): Mahjong Competition Rules. Has a scoring system of a different kind of complexity than Riichi.
@@ -72,9 +81,14 @@ See [CHANGELOG.md](CHANGELOG.md).
 - [__Vietnamese__](documentation/vietnamese.md): Mahjong with eight differently powerful joker tiles.
 - __Malaysian__: Three-player mahjong with 16 flowers, a unique joker tile, and instant payouts.
 - __Singaporean__: Mahjong with various instant payouts and various unique ways to get penalized by pao.
+- __Filipino__: 16-tile mahjong where all honor tiles are flower tiles.
+- __Chinese Classical__: Mahjong but every pung and kong gives you points, and every hand pattern doubles your points.
+- __Fuzhou__: 16-tile mahjong with a version of dora that doesn't give you han, but becomes a unique winning condition by itself.
 - __Tianjin__: Mahjong except the dora indicator actually indicates joker tiles.
 - __Ningbo__: Includes Tianjin mahjong joker tiles, but adds more winning patterns and played with a 4-tai minimum.
 - __Hefei__: Mahjong with no honor tiles, but you must have at least eight tiles of a single suit to win.
+- __Shenyang__: Mahjong, but every hand must be open, contain every suit, contain a terminal/honor, and contain either a triplet, kan, or dragon pair.
+- __Zung Jung__: Mahjong with an additive (rather than multiplicative) scoring system.
 - __Custom__: Create and play your own custom ruleset. (See [documentation.md](documentation/documentation.md) for a tutorial.)
 
 Each ruleset has optional mods like chombo and aotenjo, you'll have to check out each one to discover its variants!
