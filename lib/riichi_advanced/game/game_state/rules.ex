@@ -217,7 +217,7 @@ defmodule RiichiAdvanced.GameState.Rules do
               split_defns = Enum.map(defns, fn defn ->
                 {highlight, rest} = for elem <- defn, reduce: {[], []} do
                   {highlight, rest} -> case elem do
-                    [groups, num] -> if groups == ["mentsu"] or (groups == ["pair"] and num == 1) do
+                    [groups, num] -> if groups == ["mentsu"] or [groups, num] == ["pair", 1] do
                         {highlight, [elem | rest]}
                       else
                         {[elem | highlight], rest}
@@ -225,7 +225,7 @@ defmodule RiichiAdvanced.GameState.Rules do
                     _ -> {[elem | highlight], [elem | rest]} # keyword
                   end
                 end
-                if not Enum.empty?(highlight) and not Enum.empty?(rest) do
+                if not Enum.empty?(highlight) do
                   highlight = translate_match_definitions(rules_ref, [Enum.reverse(highlight)])
                   highlight = Enum.map(highlight, &["exhaustive" | &1])
                   rest = translate_match_definitions(rules_ref, [Enum.reverse(rest)])
