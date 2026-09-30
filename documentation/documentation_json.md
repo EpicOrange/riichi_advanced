@@ -737,7 +737,8 @@ Colors are specified as CSS color strings like `"#808080"` or `"lightblue"`. Exa
   + `"pot"`: The number of points in the pot.
   + `"honba"`: The number of honba (repeats) for the current round.
   + `"minipoints", action1, action2, ...`: Only usable during or after `before_win`. Calculates minipoints for the winning hand using the following actions. See [Calculating fu](./documentation.md#calculating-fu) for how the actions are specified.
-- `["set_counter_all", counter_name, amount or spec, ...opts]`: Same as `set_counter`, but calculates the amount once and sets every player's `counter_name`. Right now this is the only way to pass counters between players.
+- `["set_counter_all", counter_name, amount or spec, ...opts]`: Same as `set_counter`, but calculates the amount once and sets every player's `counter_name`.
+- `["set_counter_for", seats_spec, counter_name, amount or spec, ...opts]`: Same as `set_counter`, but calculates the amount once and sets it for the specified seat(s). For example, `set_counter_for("all", "foo", 1)` sets everybody's `foo` counter to 1.
 - `["add_counter", counter_name, amount or spec, ...opts]`: Same as `set_counter`, but adds to the existing counter instead. For nonexistent counters this is the same as `set_counter` since nonexistent counters are considered to be at zero.
 - `["subtract_counter", counter_name, amount or spec, ...opts]`: Same as `add_counter`, but subtracts.
 - `["multiply_counter", counter_name, amount or spec, ...opts]`: Same as `add_counter`, but multiplies.

@@ -934,6 +934,14 @@ defmodule RiichiAdvanced.GameState.Actions do
     end
   end
 
+  defp set_counter_for(state, context, seats_spec, counter_name, amt_spec) do
+    warn_counter(counter_name)
+    amount = interpret_amount(state, context, amt_spec)
+    for dir <- Conditions.from_seats_spec(state, context, seats_spec), reduce: state do
+      state -> put_in(state.players[dir].counters[counter_name], amount)
+    end
+  end
+
   defp add_counter(state, context, counter_name, amt_spec) do
     warn_counter(counter_name)
     amount = interpret_amount(state, context, amt_spec)
@@ -1524,6 +1532,7 @@ defmodule RiichiAdvanced.GameState.Actions do
         "_set_counter"          -> set_counter(state, context, Enum.at(opts, 0, "counter"), Enum.drop(opts, 1))
         "_counter_assignment"   -> counter_assignment(state, context, Enum.at(opts, 0, "Counter"), Enum.at(opts, 1, "counter"), Enum.at(opts, 2, "+"), Enum.at(opts, 3, 0))
         "set_counter_all"       -> set_counter_all(state, context, Enum.at(opts, 0, "counter"), Enum.drop(opts, 1))
+        "set_counter_for"       -> set_counter_for(state, context, Enum.at(opts, 0, "self"), Enum.at(opts, 1, "counter"), Enum.drop(opts, 2))
         "add_counter"           -> add_counter(state, context, Enum.at(opts, 0, "counter"), Enum.drop(opts, 1))
         "subtract_counter"      -> subtract_counter(state, context, Enum.at(opts, 0, "counter"), Enum.drop(opts, 1))
         "multiply_counter"      -> multiply_counter(state, context, Enum.at(opts, 0, "counter"), Enum.drop(opts, 1))
