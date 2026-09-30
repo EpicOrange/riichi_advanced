@@ -2,6 +2,7 @@ defmodule RiichiAdvancedWeb.TutorialCreatorLive do
   alias RiichiAdvanced.Constants, as: Constants
   use RiichiAdvancedWeb, :live_view
   use Gettext, backend: RiichiAdvancedWeb.Gettext
+  import RiichiAdvancedWeb.GameComponents
   import RiichiAdvancedWeb.Translations
 
   @initial_sequence_json """
@@ -80,7 +81,7 @@ defmodule RiichiAdvancedWeb.TutorialCreatorLive do
         </button>
       </form>
       <div class="top-right-container">
-        <.live_component module={RiichiAdvancedWeb.MenuButtonsComponent} id="menu-buttons" lang={@lang} />
+        <.menu_buttons lang={@lang} back_button={true}/>
       </div>
       <.live_component module={RiichiAdvancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
     </div>
@@ -112,7 +113,6 @@ defmodule RiichiAdvancedWeb.TutorialCreatorLive do
     {:noreply, socket}
   end
 
-  def handle_event("change_language", %{"lang" => lang}, socket), do: {:noreply, assign(socket, :lang, lang)}
 
   def handle_event(_event, _assigns, socket) do
     {:noreply, socket}

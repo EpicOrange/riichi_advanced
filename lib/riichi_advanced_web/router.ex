@@ -41,7 +41,7 @@ defmodule RiichiAdvancedWeb.Router do
     pipe_through [:browser, :auth]
     get "/room/:ruleset", RedirectController, :lobby
     get "/game/:ruleset", RedirectController, :lobby
-    live_session :default do
+    live_session :default, on_mount: RiichiAdvancedWeb.GameComponents do
       live "/", IndexLive
       live "/lobby/:ruleset", LobbyLive
       live "/room/:ruleset/:room_code", RoomLive

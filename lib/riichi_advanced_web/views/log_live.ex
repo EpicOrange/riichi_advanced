@@ -281,7 +281,6 @@ defmodule RiichiAdvancedWeb.LogLive do
     {:noreply, socket}
   end
 
-  def handle_event("change_language", %{"lang" => lang}, socket), do: {:noreply, assign(socket, :lang, lang)}
 
   def handle_event("tutorial_overlay_clicked", _assigns, socket), do: {:noreply, update_tutorial_state(socket, &Tutorial.handle_click(&1))}
 

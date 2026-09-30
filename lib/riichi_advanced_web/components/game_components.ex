@@ -1,11 +1,17 @@
 defmodule RiichiAdvancedWeb.GameComponents do
+  alias RiichiAdvanced.Constants
   alias RiichiAdvanced.GameState
   alias RiichiAdvanced.GameState.Marking
   alias RiichiAdvanced.GameState.Rules
   alias RiichiAdvanced.Utils
   use Phoenix.Component
   use Gettext, backend: RiichiAdvancedWeb.Gettext
+  import Phoenix.LiveView
   import RiichiAdvancedWeb.Translations
+
+  def on_mount(:default, _assigns, _session, socket) do
+    {:cont, attach_hook(socket, __MODULE__, :handle_event, &handle_event/3)}
+  end
 
   attr :state, :any, required: true
   attr :ruleset, :any, required: true
@@ -340,7 +346,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
           riichi_sticks={Utils.try_integer(@state.pot / max(1, Rules.get(@state.rules_ref, "score_calculation", %{}) |> Map.get("riichi_value", 1)))}
           display_riichi_sticks={@display_riichi_sticks}
           display_honba={@display_honba} />
-        <.live_component module={RiichiAdvancedWeb.MenuButtonsComponent} id="menu-buttons" log_button={true} lang={@lang} />
+        <.menu_buttons back_button={true} log_button={true} lang={@lang}/>
       </div>
       <.live_component module={RiichiAdvancedWeb.RulesPopoverComponent} id="rules-popover" rules_text={@state.rules_text} rules_text_order={@state.rules_text_order} lang={@lang} />
       <.live_component module={RiichiAdvancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
@@ -361,5 +367,42 @@ defmodule RiichiAdvancedWeb.GameComponents do
     auto_buttons = Rules.get(rules_ref, "auto_buttons", %{})
     get_in(auto_buttons[name]["display_name"]) || ""
   end
+
+  attr :back_button, :boolean, default: false
+  attr :log_button, :boolean, default: false
+  attr :lang, :string, required: true
+  def menu_buttons(assigns) do
+    ~H"""
+    <div class="menu-buttons">
+      <button class="language-dropdown-container">
+        <form class="language-dropdown" phx-change="change_language">
+          <select id="language-dropdown" name="lang">
+            <%= for {name, code} <- Constants.langs() do %>
+              <%= if code == @lang do %>
+                <option value={code} selected><%= name %></option>
+              <% else %>
+                <option value={code}><%= name %></option>
+              <% end %>
+            <% end %>
+          </select>
+        </form>
+        <div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" stroke="#000000" fill="#f4f0eb" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m13 19 3.5-9 3.5 9m-6.125-2h5.25M3 7h7m0 0h2m-2 0c0 1.63-.793 3.926-2.239 5.655M7.5 6.818V5m.261 7.655C6.79 13.82 5.521 14.725 4 15m3.761-2.345L5 10m2.761 2.655L10.2 15"/>
+          </svg>
+        </div>
+      </button>
+      <%= if @back_button do %>
+        <button class="back" phx-cancellable-click="back"><%= t(@lang, "Back") %></button>
+      <% end %>
+      <%= if @log_button do %>
+        <button class="log" phx-cancellable-click="log"><%= t(@lang, "Copy log") %></button>
+      <% end %>
+    </div>
+    """
+  end
+
+  defp handle_event("change_language", %{"lang" => lang}, socket), do: {:halt, assign(socket, :lang, lang)}
+  defp handle_event(_event, _assigns, socket), do: {:cont, socket}
 
 end

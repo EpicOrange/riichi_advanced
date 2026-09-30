@@ -5,6 +5,7 @@ defmodule RiichiAdvancedWeb.MajsTestLive do
   alias RiichiAdvanced.ModLoader.ModState, as: ModState
   alias RiichiAdvanced.RoomState, as: RoomState
   use RiichiAdvancedWeb, :live_view
+  import RiichiAdvancedWeb.GameComponents
   import RiichiAdvancedWeb.Translations
 
   def mount(params, session, socket) do
@@ -64,7 +65,7 @@ defmodule RiichiAdvancedWeb.MajsTestLive do
         </form>
       </div>
       <div class="top-right-container">
-        <.live_component module={RiichiAdvancedWeb.MenuButtonsComponent} id="menu-buttons" lang={@lang} />
+        <.menu_buttons lang={@lang} back_button={true}/>
       </div>
       <.live_component module={RiichiAdvancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
     </div>
@@ -106,7 +107,6 @@ defmodule RiichiAdvancedWeb.MajsTestLive do
 
   def handle_event("double_clicked", _assigns, socket), do: {:noreply, socket}
   def handle_event("right_clicked", _assigns, socket), do: {:noreply, socket}
-  def handle_event("change_language", %{"lang" => lang}, socket), do: {:noreply, assign(socket, :lang, lang)}
   
   def handle_event("switch_ruleset", assigns, socket) do
     socket = switch_mods_to_ruleset(socket, assigns["ruleset"])
