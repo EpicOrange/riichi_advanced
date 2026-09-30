@@ -35,9 +35,9 @@ else
 end
 
 if !same_suit do
-  define_const charleston_restriction, ["self", "match_suit"]
+  define_const charleston_restriction, ["self", "can_discard", "match_suit"]
 else
-  define_const charleston_restriction, ["self"]
+  define_const charleston_restriction, ["self", "can_discard"]
 end
 
 define_button charleston_left,

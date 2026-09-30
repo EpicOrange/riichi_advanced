@@ -401,6 +401,7 @@ config_mod shiro_pocchi, name: "ippatsu_only", values: [false, true], default: f
 define_mod golden_chun, order: 5, deps: ["aka", "lib/yaku/riichi", "shiro_pocchi"], conflicts: ["lib/no_honors", "chinitsu"], name: "Golden Chun", desc: "One of each dragon tile is a special tile. The special white dragon is shiro pocchi, which acts a joker tile when drawn while in riichi. The special green dragon is an aka dora. The special red dragon is the golden chun, which can be used as a five of any suit, and grants 1 han when used as a five. Completing a hand via shiro pocchi while using the golden chun as a five and having the aka green dragon scores yakuman. If playing with shuugi, a golden chun used as a five scores 2 shuugi."
 define_mod blue_dragon, conflicts: ["lib/no_honors", "chinitsu"], name: "Blue Dragon", desc: "Adds the Chinese blue-framed white dragon as a fourth dragon tile (hakuban). Yaku treats it as an honor tile. Shousangen is reduced to 1 han (+2 from dragons) and Daisangen is reduced to 2 han (+3 from dragons). Adds Shousuugen (3 dragons + dragon pair) as yakuman and Daisuugen (4 dragons) as double yakuman."
 define_mod shouhai, order: 3, name: "Shouhai", desc: "Reduces tiles in hand from 13 to 12. The goal is to achieve a tenpai hand rather than a winning hand. The idea is that your 13th tile is replaced with an invisible 'joker' tile that can be used to complete any hand."
+config_mod shouhai, order: 3, name: "joker", values: ["invisible", "visible"], default: "invisible"
 define_mod chinitsu, order: -2, conflicts: ["lib/galaxy", "fifth_tile", "shiro_pocchi", "golden_chun", "blue_dragon", "star_suit", "lib/yaku/uumensai"], name: "Chinitsu", desc: "Replace the wall with 16 copies of each bamboo tile. Includes 10s if Ten is enabled."
 define_mod washizu, order: 3.5, conflicts: ["called_game"], name: "Washizu", desc: "Each tile in the wall is transparent and visible to all, except for one copy. Unflipped dora indicators are not visible."
 config_mod washizu, name: "transparents", values: [1,2,3,4], default: 3
@@ -611,41 +612,38 @@ define_preset "Mahjong Soul", "Battle of Darkness", [
   "shiny_dora",
   "first_gets_riichi_sticks"
 ]
-# define_preset "Mahjong Soul", "Limitless Asura", [
-#   # TODO:
-#   # - charleston at start, but which direction?
-#   # - visible wildcard in hand on the left. can't use to call, can be 5th tile, can be dora, can't be aka
-#   # - bloody rules, yaku is scored and points exchanged immediately, but hands hidden
-#   # - noten payment is flat 1000 to all tenpai players
-#   +@standard_riichi_yaku,
-#   %{name: "honba", config: %{value: 100}},
-#   %{name: "nagashi", config: %{is: "Mangan", counts_as: "draw"}},
-#   %{name: "lib/tobi", config: %{below: 0}},
-#   %{name: "uma", config: %{_1st: 15, _2nd: 5, _3rd: -5, _4th: -15}},
-#   "lib/agarirenchan",
-#   "tenpairenchan",
-#   %{name: "agariyame", config: %{first_place_only: true, may_choose: false, round: "all_last"}},
-#   %{name: "tenpaiyame", config: %{first_place_only: true, may_choose: false, round: "all_last"}},
-#   %{name: "sudden_death", config: %{goal: 30000}},
-#   "lib/kuikae_nashi",
-#   "double_wind_4_fu",
-#   "lib/riichi_furiten",
-#   "lib/pao_standard",
-#   "kokushi_ankan_chankan",
-#   %{name: "suufon_renda", config: %{name: "Suufon Renda"}},
-#   "suucha_riichi",
-#   "lib/suukaikan",
-#   %{name: "kyuushu_kyuuhai", config: %{name: "Kyuushu Kyuuhai"}},
-#   %{name: "dora", config: %{start_indicators: 1}},
-#   "ura",
-#   "kandora",
-#   "show_waits",
-#   %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
-#   "cancellable_riichi",
-#   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
-#   "shiny_dora",
-#   "first_gets_riichi_sticks"
-# ]
+define_preset "Mahjong Soul", "Limitless Asura", [
+  +@standard_riichi_yaku,
+  %{name: "nagashi", config: %{is: "Mangan", counts_as: "draw"}},
+  %{name: "lib/tobi", config: %{below: 0}},
+  %{name: "uma", config: %{_1st: 15, _2nd: 5, _3rd: -5, _4th: -15}},
+  "lib/agarirenchan",
+  "tenpairenchan",
+  %{name: "agariyame", config: %{first_place_only: true, may_choose: false, round: "all_last"}},
+  %{name: "tenpaiyame", config: %{first_place_only: true, may_choose: false, round: "all_last"}},
+  %{name: "starting_score", config: %{points: 25000}},
+  "lib/tonpuu",
+  "lib/kuikae_nashi",
+  "double_wind_4_fu",
+  "lib/riichi_furiten",
+  "kokushi_ankan_chankan",
+  %{name: "suufon_renda", config: %{name: "Suufon Renda"}},
+  "suucha_riichi",
+  "lib/suukaikan",
+  %{name: "kyuushu_kyuuhai", config: %{name: "Kyuushu Kyuuhai"}},
+  %{name: "dora", config: %{start_indicators: 1}},
+  "ura",
+  "kandora",
+  %{name: "lib/charleston", config: %{same_suit: false, dice: false}},
+  %{name: "lib/bloody_end", config: %{hide_winning_hands: true, winner_is_next_dealer: false, noten_payment: 1000}},
+  "show_waits",
+  %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
+  "cancellable_riichi",
+  %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
+  %{name: "shouhai", config: %{joker: "visible"}},
+  "shiny_dora",
+  "first_gets_riichi_sticks"
+]
 define_preset "Mahjong Soul", "Dora Eclipse", [
   +@standard_riichi_yaku,
   %{name: "honba", config: %{value: 100}},
