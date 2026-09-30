@@ -38,7 +38,7 @@ replace 1, "wall", "1z", "11z"
 replace 1, "wall", "2z", "12z"
 replace 1, "wall", "3z", "13z"
 replace 1, "wall", "4z", "14z"
-replace 1, "wall", "5z", "15z"
+replace 1, "wall", "5z", "10z"
 replace 1, "wall", "6z", "16z"
 replace 1, "wall", "7z", "17z"
 if defined("star_suit") do
@@ -97,7 +97,7 @@ on after_start do
   set_tile_alias_all(["12z"], ["1z",["2z","original"],"3z","4z"])
   set_tile_alias_all(["13z"], ["1z","2z",["3z","original"],"4z"])
   set_tile_alias_all(["14z"], ["1z","2z","3z",["4z","original"]])
-  set_tile_alias_all(["15z"], [["5z","original"],"6z","7z","0z"])
+  set_tile_alias_all(["10z"], [["5z","original"],"6z","7z","0z"])
   set_tile_alias_all(["16z"], ["5z",["6z","original"],"7z","0z"])
   set_tile_alias_all(["17z"], ["5z","6z",["7z","original"],"0z"])
 end
@@ -320,7 +320,7 @@ if defined("dora") do
     "12z": ["1z", "2z", "3z", "4z"],
     "13z": ["1z", "2z", "3z", "4z"],
     "14z": ["1z", "2z", "3z", "4z"],
-    "15z": ["5z", "6z", "7z", "0z"],
+    "10z": ["5z", "6z", "7z", "0z"],
     "16z": ["5z", "6z", "7z", "0z"],
     "17z": ["5z", "6z", "7z", "0z"]
   }
@@ -371,7 +371,7 @@ if defined("blue_dragon") do
 end
 
 # define the set of galaxy tiles
-define_set galaxy_tile, ~s"11m|12m|13m|14m|15m|16m|17m|18m|19m|110m|11p|12p|13p|14p|15p|16p|17p|18p|19p|110p|11s|12s|13s|14s|15s|16s|17s|18s|19s|110s|10z|11z|12z|13z|14z|15z|16z|17z"
+define_set galaxy_tile, ~s"11m|12m|13m|14m|15m|16m|17m|18m|19m|110m|11p|12p|13p|14p|15p|16p|17p|18p|19p|110p|11s|12s|13s|14s|15s|16s|17s|18s|19s|110s|10z|11z|12z|13z|14z|10z|16z|17z"
 if defined("star_suit") do
   apply append, "set_definitions.galaxy_tile", ~s"11t|12t|13t|14t|15t|16t|17t|18t|19t"
   if defined("ten") do

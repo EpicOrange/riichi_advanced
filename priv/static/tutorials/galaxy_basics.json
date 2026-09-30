@@ -9,7 +9,7 @@
       "north": ["1m", "2m", "4m", "1p", "3p", "7p", "8p", "9p", "1s", "2s", "6s", "3z", "4z"]
     },
     "starting_draws": ["2z", "4s", "14z", "14s"],
-    "starting_dead_wall": ["7z", "11p", "12p", "13p", "18p", "15z"],
+    "starting_dead_wall": ["7z", "11p", "12p", "13p", "18p", "10z"],
     "tsumogiri_bots": true,
     "win_timer": 300
   },
