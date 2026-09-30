@@ -1,14 +1,8 @@
 defmodule RiichiAdvancedWeb.IndexComponents do
   alias Phoenix.LiveView.JS
   alias RiichiAdvanced.Constants
-  alias RiichiAdvanced.GameState
-  alias RiichiAdvanced.GameState.Marking
-  alias RiichiAdvanced.GameState.Rules
-  alias RiichiAdvanced.RoomState
-  alias RiichiAdvanced.Utils
   use Phoenix.Component
   use Gettext, backend: RiichiAdvancedWeb.Gettext
-  import RiichiAdvancedWeb.GameComponents
   import RiichiAdvancedWeb.Translations
 
   attr :lang, :any, required: true

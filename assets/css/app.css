@@ -104,6 +104,7 @@ main div.messages-container {
 }
 main div.messages-container > div.messages {
   display: flex;
+  flex-flow: column;
   color: white;
   font-size: calc(0.4 * var(--tile-size));
   user-select: text;
@@ -4426,7 +4427,7 @@ div.menu-buttons {
   flex-direction: row-reverse;
   column-gap: calc(0.25 * var(--tile-size));
 }
-div.menu-buttons > :is(button, .button) {
+div.menu-buttons > :is(button, .button, label) {
   height: calc(0.8 * var(--tile-size));
   font-size: calc(0.5 * var(--tile-size));
   line-height: 1.6;
