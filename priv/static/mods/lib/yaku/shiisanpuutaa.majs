@@ -1,6 +1,7 @@
 default list, "yaku"
 default name, "Shiisanpuutaa"
 default value, 1
+default han, "★"
 
 on after_initialization do
   if equals(!name, "Shiisanpuutaa") do
