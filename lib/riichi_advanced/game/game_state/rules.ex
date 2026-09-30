@@ -235,7 +235,7 @@ defmodule RiichiAdvanced.GameState.Rules do
       end
       {display_name, ret}
     end
-    |> Enum.reject(fn {_name, ret} -> Enum.empty?(ret.targets) end)
+    |> Enum.sort_by(fn {_name, ret} -> not Enum.empty?(ret.targets) end) # so yaku with targets win during the following merge
     |> Map.new()
     :ets.insert(rules_ref, {:yaku_hints, yaku_hints})
 
