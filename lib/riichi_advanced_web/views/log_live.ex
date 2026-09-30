@@ -222,6 +222,7 @@ defmodule RiichiAdvancedWeb.LogLive do
     GenServer.cast(socket.assigns.game_state, {:ready_for_next_round, :west})
     GenServer.cast(socket.assigns.game_state, {:ready_for_next_round, :north})
     socket = assign(socket, :timer, 0)
+    send_update(RiichiAdvancedWeb.LogControlComponent, id: "log-control", next_round: true)
     {:noreply, socket}
   end
 

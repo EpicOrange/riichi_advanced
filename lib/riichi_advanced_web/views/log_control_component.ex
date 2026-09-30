@@ -9,8 +9,9 @@ defmodule RiichiAdvancedWeb.LogControlComponent do
     socket = assign(socket, :event_index, -1)
     socket = assign(socket, :autoplay_active, false)
     socket = assign(socket, :timer, nil)
-    socket = assign(socket, :auto_play, true)
     socket = assign(socket, :autoplay_delay, 800)
+    socket = assign(socket, :auto_play, true) # dummy variable for update()
+    socket = assign(socket, :next_round, true) # dummy variable for update()
     {:ok, socket}
   end
 
@@ -78,7 +79,7 @@ defmodule RiichiAdvancedWeb.LogControlComponent do
 
   def advance(socket, skip \\ false) do
     if skip do
-      # only proceed if the current event is something we care about
+      # keep going if the current event is not something we care about
       curr_event = get_current_event(socket)
       if curr_event != nil and curr_event["type"] not in ["discard", "buttons_pressed", "mark", "unmark", "confirm_mark"] do
         advance(socket, false)
@@ -93,7 +94,7 @@ defmodule RiichiAdvancedWeb.LogControlComponent do
 
   def rewind(socket, skip \\ false) do
     if skip do
-      # only proceed if the current event is something we care about
+      # keep going if the current event is not something we care about
       curr_event = get_current_event(socket)
       if curr_event != nil and curr_event["type"] not in ["discard", "buttons_pressed", "mark", "unmark", "confirm_mark"] do
         rewind(socket, false)
@@ -241,11 +242,14 @@ defmodule RiichiAdvancedWeb.LogControlComponent do
       if socket.assigns.timer != nil do Process.cancel_timer(socket.assigns.timer) end
       timer = send_update_after(self(), __MODULE__, [id: "log-control", auto_play: true], socket.assigns.autoplay_delay)
       socket = assign(socket, :timer, timer)
-      socket = if advance(socket).assigns.event_index <= 0 do
+      socket = if advance(socket).assigns.event_index == -1 do
         # went to a new kyoku, restore old socket and stop
         assign(socket, :autoplay_active, false)
       else advance_state(socket) end
       socket
+    else socket end
+    socket = if Map.get(assigns, :next_round, false) do
+      advance_state(socket)
     else socket end
 
     {:ok, socket}
