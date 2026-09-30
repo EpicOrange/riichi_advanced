@@ -465,7 +465,6 @@ defmodule RiichiAdvanced.GameState.Kyoku do
 
     # arrange the hand for display on yaku screen
     arranged_hand = Utils.sort_tiles(state.players[seat].hand, cxt.joker_assignment)
-    arranged_calls = Enum.map(state.players[seat].calls, fn {name, call} -> {name, Utils.sort_tiles(call, cxt.joker_assignment)} end)
 
     # we need to take the attributes from the assigned (no jokers) hand/calls and put them onto actual (jokers) hand/calls
     smt_hand = for {t1, t2} <- Enum.zip(cxt.smt_hand, cxt.assigned_hand ++ [cxt.assigned_winning_tile]) do

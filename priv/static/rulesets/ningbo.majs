@@ -36,8 +36,8 @@ require "yaku/yakuhai", %{rules_name: "Value Pung"}
 require "yaku/tsuuiisou", %{name: "All Honours", value: 10}
 require "yaku/tenhou", %{chiihou_is_tsumo: false, chiihou_name: "Earthly Hand", chiihou_value: 10, tenhou_name: "Heavenly Hand", tenhou_value: 10}
 
-define_match edge_wait, ~m"exhaustive, mentsu:3, pair:1, penchan:1"
-define_match closed_wait, ~m"exhaustive, mentsu:3, pair:1, kanchan:1"
+define_match edge_wait, ~m"exhaustive, mentsu:3, penchan:1, pair:1"
+define_match closed_wait, ~m"exhaustive, mentsu:3, kanchan:1, pair:1"
 define_match single_wait, ~m"exhaustive, mentsu:4, tanki:1"
 define_yaku yaku, "Edge Wait", [1, "Tai"], match(["hand", "calls", "winning_tile"], ["edge_wait"]), ["Single Wait"]
 define_yaku yaku, "Closed Wait", [1, "Tai"], match(["hand", "calls", "winning_tile"], ["closed_wait"])
@@ -70,7 +70,7 @@ def flip_baida do
   reveal_tile(-2)
   add_attr([-2], ["_skip_draw", "_hidden"])
   add_attr_tagged("baida", ["_dora", "baida"])
-  set_tile_alias_all([["any", "baida"]], [["any", "is_baida"]])
+  set_tile_alias_all([["any", "baida"]], ["any", ["any", "is_baida"]])
 end
 on after_start do flip_baida end
 
@@ -140,15 +140,15 @@ set display_wall, true
 set initial_dead_wall_length, 14
 
 # welcome to the baida zone
-define_set baida, ~s"any@is_baida"
-define_set baida_pair, ~s"0@is_baida, 0@is_baida"
+define_set baida, ~s"any@baida"
+define_set baida_pair, ~s"0@baida, 0@baida"
 define_set baida_reuse, ~s"0@is_baida, 0@baida"
 define_set baida_pair_win, ~s"0@is_baida&winning_tile, 0@is_baida"
 on before_scoring do
   add_counter("baida_reuse", "count_matches", ["orig_hand", "hand", "orig_winning_tile", "winning_tile"], ~m"nojoker, baida_reuse:1")
 end
-define_yaku yaku, "No Baida", [1, "Tai"], not_match(["hand", "calls", "winning_tile"], ~m"baida:1")
-define_yaku yaku, "Win On Baida", [1, "Tai"], match(["winning_tile"], ~m"baida:1")
+define_yaku yaku, "No Baida", [1, "Tai"], not_match(["orig_hand", "orig_calls", "orig_winning_tile"], ~m"baida:1")
+define_yaku yaku, "Win On Baida", [1, "Tai"], match(["orig_winning_tile"], ~m"baida:1")
 define_yaku yaku, "Baida Reuse", ["baida_reuse", "Tai"], baida_reuse >= 1
 define_yaku yaku, "Baida Pair Win", [1, "Tai"], won_by_draw and match(["hand", "calls", "winning_tile"], ~m"nojoker, baida_pair_win:1")
 
