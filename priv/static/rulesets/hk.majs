@@ -139,7 +139,8 @@ define_mod hk_payment, name: "Payment", desc: "By default, discarders pay 2x, no
 config_mod hk_payment, name: "discarder_pays", values: [0, 1, 2, 3, 4, 5, 6, 7, 8], default: 2
 config_mod hk_payment, name: "nondiscarders_pay", values: [0, 1, 2, 3, 4, 5, 6, 7, 8], default: 0
 config_mod hk_payment, name: "self_pick_pay", values: [0, 1, 2, 3, 4, 5, 6, 7, 8], default: 1
-define_mod hk_three_point_minimum, name: "Three Fan Minimum", desc: "Only allow wins worth 3+ fan."
+define_mod "lib/min_han", name: "Fan Minimum", desc: "Only allow wins worth 1, 2, or 3 fan. Flowers count towards this minimum."
+config_mod "lib/min_han", name: "min", values: [1, 2, 3], default: 3
 define_mod seven_flower_win, name: "Seven Flower Bonus", conflicts: ["remove_flowers"], desc: "Adds bonuses for obtaining 7 or 8 flowers. You can also allow instant win upon obtaining 7 or 8 flowers."
 config_mod seven_flower_win, name: "win_on", values: ["7 flowers", "8 flowers", "none"]
 config_mod seven_flower_win, name: "seven_value", values: [3]
@@ -172,7 +173,7 @@ config_mod "lib/yaku/isshoku_sanjun", name: "yon_value", values: [13]
 
 set default_mods, [
   %{name: "hk_payment", config: %{discarder_pays: 2, self_pick_pay: 1, nondiscarders_pay: 0}},
-  "hk_three_point_minimum",
+  %{name: "lib/min_han", config: %{min: 3}},
   %{name: "seven_flower_win", config: %{win_on: "7 flowers", seven_value: 3, eight_value: 8}},
   "pao_12_tile"
 ]
