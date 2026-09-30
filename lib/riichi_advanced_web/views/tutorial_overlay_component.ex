@@ -49,6 +49,12 @@ defmodule RiichiAdvancedWeb.TutorialOverlayComponent do
       "unpause" ->
         GenServer.cast(socket.assigns.game_state, :unpause)
         socket
+      "trigger_auto_button" ->
+        seat = Enum.at(opts, 0, "east") |> String.to_existing_atom()
+        auto_button_name = Enum.at(opts, 1, "_5_auto_flower")
+        |> IO.inspect(label: "asdf", charlists: :as_lists, limit: :infinity)
+        GenServer.cast(socket.assigns.game_state, {:trigger_auto_button, seat, auto_button_name})
+        socket
       "sleep" ->
         duration = Enum.at(opts, 0, 0)
         send_update_after(self(), __MODULE__, [id: "tutorial-overlay", actions: actions], duration)
@@ -98,7 +104,7 @@ defmodule RiichiAdvancedWeb.TutorialOverlayComponent do
         %{"width" => width, "x" => x, "y" => "buttons"} when mobile? -> {width, x, 14}
         %{"width" => width, "x" => x, "y" => "buttons"}              -> {width, x, 14.5}
         %{"width" => width, "x" => x, "y" => y}                      -> {width, x, y}
-        %{"width" => width, "hand_index" => i} when mobile?          -> {1.5 * width, 0.9375 + 1.5 * 0.75 * i, 15.625}
+        %{"width" => width, "hand_index" => i} when mobile?          -> {1.5 * width, 1 + 1.5 * 0.75 * i, 15.625}
         %{"width" => width, "hand_index" => i}                       -> {width, 2.875 + 0.75 * i, 15.875}
         %{"width" => width, "draw_index" => i} when mobile?          -> {1.5 * width, 1.5 + 1.5 * 0.75 * i, 15.625}
         %{"width" => width, "draw_index" => i}                       -> {width, 3.25 + 0.75 * i, 15.875}

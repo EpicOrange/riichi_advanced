@@ -4640,9 +4640,9 @@ div.tutorial-focus.mobile { display: none; }
   input.mobile-zoom-checkbox:not(:checked) ~ div.tutorial-overlay div.tutorial-focus.mobile { display: block; }
   input.mobile-zoom-checkbox:not(:checked) ~ div.tutorial-overlay div.tutorial-text {
     font-size: calc(0.75 * var(--tile-size));
-    --actual-x: max(0, calc(var(--y) - 6.5));
-    --actual-y: max(0, calc(var(--y) - 8));
-    --actual-width: calc(var(--y) + 4);
+    --actual-x: max(0, calc(var(--x) - 2));
+    --actual-y: max(0, calc(var(--y) - 4));
+    --actual-width: calc(var(--width) + 2);
   }
 }
 

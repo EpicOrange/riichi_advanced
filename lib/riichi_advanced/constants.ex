@@ -623,6 +623,9 @@ defmodule RiichiAdvanced.Constants do
       {"galaxy_basics", "Intro to galaxy mahjong", :west},
       {"galaxy_milky_way", "Milky Way", :south}
     ],
+    "hk" => [
+      {"hk_basics", "Intro to Hong Kong mahjong", :east},
+    ],
     "mcr" => [
       {"mcr_basics", "Intro to MCR", :west},
     ],
