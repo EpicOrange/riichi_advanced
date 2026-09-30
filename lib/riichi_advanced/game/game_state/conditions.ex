@@ -664,7 +664,6 @@ defmodule RiichiAdvanced.GameState.Conditions do
       "shimocha_exists"     -> Utils.get_seat(context.seat, :shimocha) in state.available_seats
       "toimen_exists"       -> Utils.get_seat(context.seat, :toimen) in state.available_seats
       "kamicha_exists"      -> Utils.get_seat(context.seat, :kamicha) in state.available_seats
-      "three_winners"       -> map_size(state.winners) == 3
       "hand_length_at_least" -> length(state.players[context.seat].hand ++ state.players[context.seat].draw) >= Enum.at(opts, 0, 0)
       "current_turn_is"     -> state.turn == from_seat_spec(state, context, Enum.at(opts, 0, "self"))
       "hand_is_dead"        ->

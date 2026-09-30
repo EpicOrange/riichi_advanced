@@ -11,7 +11,6 @@ define_button flower,
   show_when: our_turn
     and has_draw
     and not_just_discarded
-    and status_missing("just_called")
     and match(["hand", "draw"], ~m"(1f 2f 3f 4f):1"),
   unskippable: true
   do
