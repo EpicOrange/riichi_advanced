@@ -44,15 +44,9 @@ on after_win do
   display_total /= 10
   modify_winner("score", "display_total")
 end
-def noten_payments, append: true do
-  as everyone do
-    tenpai_points *= -0.9
-    noten_points *= -0.9
-    if status("tenpai") do
-      modify_payout("self", "tenpai_points")
-    else
-      modify_payout("self", "noten_points")
-    end
-  end
+def setup_noten_payments, append: true do
+  noten_payment /= 10
+  noten_penalty /= 10
+  set_counter_all("noten_payment", "noten_payment")
+  set_counter_all("noten_penalty", "noten_penalty")
 end
-
