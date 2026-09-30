@@ -60,4 +60,4 @@ on before_win do
 end
 define_yaku shuugi, "Shiro Pocchi", ["pocchi", "⛀"], pocchi > 0
 
-apply set_append, "buttons.tsumo.unskippable", status("riichi", "shiro_pocchi", "no_discard")
+apply append, "buttons.tsumo.unskippable", status("riichi", "shiro_pocchi", "no_discard")

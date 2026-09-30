@@ -71,11 +71,11 @@ define_const no_voided_calls,
   or (status("void_souzu") and not_call_contains(["1s", "2s", "3s", "4s", "5s", "6s", "7s", "8s", "9s", "10s"], 1))
   or (status("void_stars") and not_call_contains(["1t", "2t", "3t", "4t", "5t", "6t", "7t", "8t", "9t", "10t"], 1))
 
-apply set_append, "buttons.chii.call_conditions", [@no_voided_calls]
-apply set_append, "buttons.pon.call_conditions", [@no_voided_calls]
-apply set_append, "buttons.daiminkan.call_conditions", [@no_voided_calls]
-apply set_append, "buttons.kakan.call_conditions", [@no_voided_calls]
-apply set_append, "buttons.ankan.call_conditions", [@no_voided_calls]
+apply append, "buttons.chii.call_conditions", [@no_voided_calls]
+apply append, "buttons.pon.call_conditions", [@no_voided_calls]
+apply append, "buttons.daiminkan.call_conditions", [@no_voided_calls]
+apply append, "buttons.kakan.call_conditions", [@no_voided_calls]
+apply append, "buttons.ankan.call_conditions", [@no_voided_calls]
 
 define_set manzu, ~s"1m|2m|3m|4m|5m|6m|7m|8m|9m|10m"
 define_set pinzu, ~s"1p|2p|3p|4p|5p|6p|7p|8p|9p|10p"

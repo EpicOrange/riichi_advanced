@@ -191,21 +191,21 @@ define_yaku yaku, "Red Joker Set", [1, "Mủn"], match(["flowers", "jokers"], ~m
 define_yaku yaku, "Win on Discarded Joker", [1, "Mủn"], won_by_discard and match(["last_discard"], "any_joker")
 
 # can't use too many jokers in calls
-apply set_append, "buttons.chii.call_conditions", not_call_contains([+@all_jokers], 2)
-apply set_append, "buttons.pon.call_conditions", not_call_contains([+@all_jokers], 2)
-apply set_append, "buttons.daiminkan.call_conditions", not_call_contains([+@all_jokers], 1)
-apply set_append, "buttons.kakan.call_conditions", not_call_contains([+@all_jokers], 1)
-apply set_append, "buttons.ankan.call_conditions", not_call_contains([+@all_jokers], 1)
+apply append, "buttons.chii.call_conditions", not_call_contains([+@all_jokers], 2)
+apply append, "buttons.pon.call_conditions", not_call_contains([+@all_jokers], 2)
+apply append, "buttons.daiminkan.call_conditions", not_call_contains([+@all_jokers], 1)
+apply append, "buttons.kakan.call_conditions", not_call_contains([+@all_jokers], 1)
+apply append, "buttons.ankan.call_conditions", not_call_contains([+@all_jokers], 1)
 
 # for a simultaneous call, no jokers wins over weak jokers, weak jokers win over strong jokers
-apply set_append, "buttons.pon.call_priority_list", not_call_choice_contains([+@all_jokers], 1)
-apply set_append, "buttons.pon.call_priority_list", call_choice_contains([+@all_jokers_1], 1)
-apply set_append, "buttons.pon.call_priority_list", call_choice_contains([+@all_jokers_2], 1)
-apply set_append, "buttons.pon.call_priority_list", call_choice_contains([+@all_jokers_3], 1)
-apply set_append, "buttons.daiminkan.call_priority_list", not_call_choice_contains([+@all_jokers], 1)
-apply set_append, "buttons.daiminkan.call_priority_list", call_choice_contains([+@all_jokers_1], 1)
-apply set_append, "buttons.daiminkan.call_priority_list", call_choice_contains([+@all_jokers_2], 1)
-apply set_append, "buttons.daiminkan.call_priority_list", call_choice_contains([+@all_jokers_3], 1)
+apply append, "buttons.pon.call_priority_list", not_call_choice_contains([+@all_jokers], 1)
+apply append, "buttons.pon.call_priority_list", call_choice_contains([+@all_jokers_1], 1)
+apply append, "buttons.pon.call_priority_list", call_choice_contains([+@all_jokers_2], 1)
+apply append, "buttons.pon.call_priority_list", call_choice_contains([+@all_jokers_3], 1)
+apply append, "buttons.daiminkan.call_priority_list", not_call_choice_contains([+@all_jokers], 1)
+apply append, "buttons.daiminkan.call_priority_list", call_choice_contains([+@all_jokers_1], 1)
+apply append, "buttons.daiminkan.call_priority_list", call_choice_contains([+@all_jokers_2], 1)
+apply append, "buttons.daiminkan.call_priority_list", call_choice_contains([+@all_jokers_3], 1)
 
 # bouncing jokers
 on after_initialization do
