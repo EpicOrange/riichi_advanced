@@ -4,7 +4,6 @@ defmodule RiichiAdvanced.GameState.JokerSolver do
   alias RiichiAdvanced.Riichi, as: Riichi
   alias RiichiAdvanced.Utils, as: Utils
 
-  # TODO type these
   def is_dealer?(seat, kyoku, available_seats) do
     Riichi.get_east_player_seat(kyoku, available_seats) == seat
   end

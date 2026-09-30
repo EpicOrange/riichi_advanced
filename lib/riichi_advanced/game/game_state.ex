@@ -944,7 +944,6 @@ defmodule RiichiAdvanced.GameState do
     end
   end
 
-  # TODO replace these calls
   def notify_ai(_state) do
     # IO.puts("Notifying ai")
     # IO.inspect(Process.info(self(), :current_stacktrace))

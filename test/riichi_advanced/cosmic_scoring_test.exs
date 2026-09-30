@@ -49,7 +49,4 @@ defmodule RiichiAdvanced.CosmicScoringTest do
       }
     })
   end
-
-  # TODO: fu tests
-
 end

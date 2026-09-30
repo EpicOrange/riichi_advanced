@@ -215,11 +215,6 @@ def score_flip do
       print("warning, tile didn't match anything")
   end
   diff = arisu_matches - prev_arisu_matches
-
-  # TODO rainbow sevens mod:
-  # if you have both rainbow 7s, +1 tier
-  # revealing a rainbow 7 is the same as regular 7 but doubles the shuugi gained
-  # shiro pocchi can select rainbow 7
 end
 
 def process_post_flip do

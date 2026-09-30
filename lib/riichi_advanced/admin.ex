@@ -68,8 +68,6 @@ defmodule RiichiAdvanced.Admin do
 
       # get event list
       events = kyoku["events"]
-      # |> Enum.reduce({[], []}, fn event, {ret, skips} -> TODO end)
-      # |> Enum.reverse()
       |> Enum.filter(& &1["type"] in ["discard", "buttons_pressed"]) # mark tiles not yet supported
       |> Enum.map(&Map.take(&1, ["type", "buttons", "tile", "tsumogiri"] ++ if &1["type"] == "buttons_pressed" do [] else ["player"] end))
       |> Enum.map_join(",\n  ", &inspect/1)

@@ -797,7 +797,7 @@ defmodule RiichiAdvanced.GameState.American do
     |> Enum.map(fn {_task, {:ok, res}} -> res end)
     # remove results where some index in missing_tiles is nil
     |> Enum.reject(&Utils.has_matching_tile?(&1.missing_tiles, [nil]))
-    # sort by number of matching tiles (TODO: make this sort by difficulty)
+    # sort by number of matching tiles
     |> Enum.sort_by(&{-&1.difficulty, map_size(&1.pairing_r)}, :desc)
     # |> then(fn x -> IO.inspect(Stream.map(x, fn {a, p, _} -> {a, map_size(p)} end)); x end)
     # remove empty matches (where 0 tiles match)
@@ -820,7 +820,6 @@ defmodule RiichiAdvanced.GameState.American do
       missing_tiles = Enum.reject(missing_tiles, &Utils.has_attr?(&1, ["_call"]))
       fixed_hand = kept_tiles ++ Utils.add_attr(missing_tiles, ["inactive"])
       if length(fixed_hand) < length(hand) do
-        # TODO prevent this from ever happening
         # IO.puts("Warning: fixed hand #{inspect(fixed_hand)} generated with #{length(fixed_hand)} tiles and can never be arranged to match #{am_match_definition}")
       end
       arranged_hand = arrange_american_hand([am_match_definition], fixed_hand, calls, tile_behavior)

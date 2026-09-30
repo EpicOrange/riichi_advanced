@@ -31,7 +31,8 @@ end
 on after_win do
   # need to unset pao counters
   # (so if bloody end is on, later winners aren't respsonsible for any pao)
-  # (TODO this might not be the correct behavior)
+  # (TODO this is not the correct behavior, we only want to reset if it's the yakuman player who won)
+  # (this means we should use a second counter, like set_counter_all("pao_han_won", "pao_han") instead
   set_counter_all("pao_han", 0)
   set_counter_all("pao_yakuman", 0)
   as everyone do clear_responsibilities end

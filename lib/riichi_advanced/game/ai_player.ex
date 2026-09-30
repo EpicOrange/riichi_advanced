@@ -429,8 +429,6 @@ defmodule RiichiAdvanced.AIPlayer do
       # pick the last button
       # button_name = Enum.at(player.buttons, -1)
 
-      # TODO clear thinking upon pressing a button
-      # GenServer.cast(state.game_state, {:ai_thinking, state.seat})
       button_name = cond do
         state.tsumogiri_bot -> cond do
           "skip" in player.buttons -> "skip"

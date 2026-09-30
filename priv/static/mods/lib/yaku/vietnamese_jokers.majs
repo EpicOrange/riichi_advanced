@@ -169,7 +169,6 @@ on before_win do
   multiply_counter("hop_value", "count_matches", ["jokers"], ~m"nojoker, (2j 02j 52j 82j):1")
 end
 
-# TODO need to be consistent abt what's in English and what's in Vietnamese
 # set-aside blue jokers
 define_yaku yaku, "Anything Joker (縂)", ["tong_value", "Phán"], tong_value > 0
 define_yaku yaku, "Dot Joker (筒)", ["thung_value", "Phán"], thung_value > 0

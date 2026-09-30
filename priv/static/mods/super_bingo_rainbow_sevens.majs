@@ -46,12 +46,15 @@ def calculate_tulips_tier, append: true do
   end
 end
 
+# revealing a rainbow 7 is the same as regular 7 but doubles the shuugi gained
 def score_flip, append: true do
   if diff > 0 and tiles_match(["flipped"], ["47p", "47s"]) do
     arisu_matches += matches
     diff += matches
   end
 end
+
+# TODO shiro pocchi can select rainbow 7 if not visible
 
 
 

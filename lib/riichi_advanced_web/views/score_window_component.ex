@@ -304,7 +304,7 @@ defmodule RiichiAdvancedWeb.ScoreWindowComponent do
     |> Map.drop([:flash])
     |> Enum.reduce(socket, fn {key, value}, acc_socket -> assign(acc_socket, key, value) end)
 
-    # TODO don't caclulate every tick, e.g. if only the skip counter changes
+    # TODO don't calculate every tick, e.g. if only the skip counter changes
     placements = socket.assigns.players
       |> Enum.map(fn {seat, player} -> {seat, player.score + Map.get(assigns.delta_scores, seat, 0)} end)
       |> Enum.sort_by(fn {_seat, score} -> -score end)

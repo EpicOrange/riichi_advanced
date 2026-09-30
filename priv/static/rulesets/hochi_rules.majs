@@ -1,7 +1,3 @@
-# TODO:
-# - ryuukyoku should divide riichi sticks among players; riichi sticks are never carried over to the next round
-# - not sure how different mangans combine
-
 define_base_ruleset riichi
 set display_name, "Hochi Rules (c. 1952)"
 set tutorial_link, "https://riichi.wiki/Hochi_rules"

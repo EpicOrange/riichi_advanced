@@ -940,7 +940,7 @@ defmodule RiichiAdvanced.Match do
             acc -> Map.put(acc, base_suit, {hands, if unique do List.delete_at(remaining_groups, i) else remaining_groups end, base_suit})
           end
           |> Map.values()
-          # |> Enum.take(1) # TODO see if correctness holds with this line uncommented
+          # |> Enum.take(1) # need to see if correctness holds with this line uncommented
         end
 
         if debug do

@@ -1,7 +1,7 @@
 defmodule RiichiAdvanced.TutorialTest do
   use ExUnit.Case, async: true
-  alias RiichiAdvanced.Constants
-  alias RiichiAdvanced.TutorialTestUtils
+  # alias RiichiAdvanced.Constants
+  # alias RiichiAdvanced.TutorialTestUtils
 
   # this file is just random uncategorized tests for specific bugs that came up
 

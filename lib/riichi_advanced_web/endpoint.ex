@@ -7,7 +7,7 @@ defmodule RiichiAdvancedWeb.Endpoint do
   @session_options [
     store: :cookie,
     key: "_riichi_advanced_key",
-    # TODO store signing_salt as a secret
+    # at some point we'll have to store signing_salt as a secret
     # not a big deal though, it's not like we care about impersonation rn
     signing_salt: "sHBZn5OF",
     same_site: "Lax",

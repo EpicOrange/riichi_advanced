@@ -414,8 +414,6 @@ defmodule RiichiAdvanced.GameState.Conditions do
         tile_behavior = cxt_player.tile_behavior
         Enum.any?(hand_calls, fn {hand, calls} -> Match.match_hand(hand, calls, match_definitions, tile_behavior) end)
       "winning_hand_consists_of" ->
-        # TODO do we really need tile_mapping here if winning_hand is actually the assigned hand in yaku checks?
-        tile_mappings = cxt_player.tile_behavior.mappings
         tiles = Enum.map(opts, &Utils.to_tile/1)
         non_flower_calls = Enum.reject(cxt_player.calls, fn {call_name, _call} -> call_name in Riichi.flower_names() end)
         winning_hand = cxt_player.hand ++ Enum.flat_map(non_flower_calls, &Utils.call_to_tiles/1)
@@ -423,7 +421,7 @@ defmodule RiichiAdvanced.GameState.Conditions do
         winning_tile = if winning_tile == nil do context.winning_tile else winning_tile end
         winning_tile = if winning_tile == nil do [] else [winning_tile] end
         # IO.inspect({winning_hand ++ winning_tile, tiles}, label: "winning_hand_consists_of", limit: :infinity)
-        Enum.all?(winning_hand ++ winning_tile, &Utils.has_matching_tile?(Enum.concat([&1], Map.get(tile_mappings, &1, [])), tiles))
+        Enum.all?(winning_hand ++ winning_tile, &Utils.has_matching_tile?([&1], tiles))
       "winning_hand_not_tile_consists_of" ->
         tile_mappings = cxt_player.tile_behavior.mappings
         tiles = Enum.map(opts, &Utils.to_tile/1)
@@ -612,7 +610,6 @@ defmodule RiichiAdvanced.GameState.Conditions do
       "dice_equals"         -> Enum.sum(state.dice) in opts
       "die1_equals"         -> Enum.at(state.dice, 0) in opts
       "die2_equals"         -> Enum.at(state.dice, 1) in opts
-      # TODO turn these into just "equals" etc
       "counter_equals"      -> Map.get(cxt_player.counters, Enum.at(opts, 0, "counter"), 0) in Enum.map(Enum.drop(opts, 1), &Actions.interpret_amount(state, context, &1))
       "counter_at_least"    -> Map.get(cxt_player.counters, Enum.at(opts, 0, "counter"), 0) >= Actions.interpret_amount(state, context, Enum.at(opts, 1, 0))
       "counter_at_most"     -> Map.get(cxt_player.counters, Enum.at(opts, 0, "counter"), 0) <= Actions.interpret_amount(state, context, Enum.at(opts, 1, 0))

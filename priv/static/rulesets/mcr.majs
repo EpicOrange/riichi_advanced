@@ -427,10 +427,6 @@ define_scoring tsumo do
   total += points :: "Self-drawn payment"
 end
 
-# giant add-rules section, go!
-# TODO: prettify all the rules (in particular, we don't want rule section titles that span three lines)
-# TODO: add examples for all the yaku
-# TODO: add any other basic rules I've missed
 on after_initialization do
   add_rule("Rules", "Win Condition", "- (Knitted Straight) A knitted straight plus one set and a pair. A knitted straight consists of 147 of one suit, 258 of a second suit, and 369 of a third suit.", -100)
   add_rule("Rules", "Win Condition", "- (Knitted Hand) 14 unique tiles (no pair) from the following set of 16 tiles: 147 of one suit, 258 of a second suit, 369 of a third suit, all winds, and all dragons.", -100)
@@ -492,7 +488,6 @@ on after_initialization do
     round_wind_is("west")  -> add_rule("2 Fan", "Prevalent Wind", "You have a triplet of the prevalent (round) wind, currently %{round_wind} (west). Can stack with Seat Wind.", %{round_wind: ~t"333z"})
     round_wind_is("north") -> add_rule("2 Fan", "Prevalent Wind", "You have a triplet of the prevalent (round) wind, currently %{round_wind} (north). Can stack with Seat Wind.", %{round_wind: ~t"444z"})
   end
-  # TODO: clarify this one
   add_rule("2 Fan", "Double Pung", "You have two triplets of the same number (in different suits).")
   add_rule("2 Fan", "Double Pung", "%{example_hand}", %{example_hand: ~t"345m555p2311z 5s5S5s 4s"})
   add_rule("2 Fan", "Double Pung", "You can have two instances of this, for example:")

@@ -247,7 +247,7 @@ defmodule RiichiAdvanced.GameState.Actions do
             state
             |> Map.put(:wall_index, wall_index)
             |> draw_tile(seat, num, nil, to_aside)
-          else # TODO should we check tile != nil here?
+          else
             # if we're drawing a dead wall tile, replace it with an empty undrawable tile
             state = if is_integer(tile_name) and tile != nil do
               Map.update!(state, :dead_wall, &List.replace_at(&1, tile_name, Utils.add_attr(:"2x", ["_skip_draw"])))
