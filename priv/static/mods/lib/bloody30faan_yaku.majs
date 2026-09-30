@@ -167,15 +167,15 @@ require "yaku/pinghu", %{name: "All Sequences", value: 2, no_value_pair: false}
 define_yaku meta_yaku, "Mixed Shifted Linked Sequences", [8, "Faan"], has_existing_yaku("Three Mixed Shifted Sequences", "Three Mixed Linked Sequences")
 define_yaku meta_yaku, "Pure Shifted Linked Sequences", [20, "Faan"], has_existing_yaku("Three Pure Shifted Sequences", "Three Pure Linked Sequences")
 define_yaku_precedence "Pure Straight", ["Terminal Sequences", "Short Straight"]
-define_yaku_precedence "Double Terminal Sequences", ["Pure Straight", "Triple Sequences"]
+define_yaku_precedence "Double Terminal Sequences", ["Pure Straight"]
 define_yaku_precedence "Pure Double Terminal Sequences", ["Double Terminal Sequences", "Pure Double Identical Sequences"]
 define_yaku_precedence "Pure Outside Hand", ["Mixed Outside Hand"]
 define_yaku_precedence "Mixed Terminals", ["Pure Outside Hand"]
 define_yaku_precedence "Pure Terminals", ["Mixed Terminals"]
 define_yaku_precedence "Thirteen Orphans", ["Pure Terminals", "All Types"]
-define_yaku_precedence "Double Short Straight", ["Short Straight", "Pure Straight", "Triple Sequences"]
+define_yaku_precedence "Double Short Straight", ["Short Straight", "Pure Straight", "Triple Number Sequences"]
 define_yaku_precedence "Pure Double Short Straight", ["Double Short Straight", "Pure Double Identical Sequences"]
-define_yaku_precedence "Triple Sequences", ["Double Sequences"]
+define_yaku_precedence "Triple Number Sequences", ["Double Number Sequences"]
 define_yaku_precedence "Pure Triple Sequence", ["Identical Sequences"]
 define_yaku_precedence "Pure Quadruple Sequence", ["Pure Triple Sequence"]
 define_yaku_precedence "Double Identical Sequences", ["Identical Sequences"]
