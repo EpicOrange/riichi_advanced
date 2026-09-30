@@ -255,6 +255,7 @@ defmodule RiichiAdvancedWeb.GameLive do
       display_honba={@display_honba}
       waiting_on_timer={@waiting_on_timer}
       arrow_hovered={@arrow_hovered}
+      yaku_hover_info={@yaku_hover_info}
       marking={@marking}
       revealed_tiles={@revealed_tiles}
       loading={@loading}

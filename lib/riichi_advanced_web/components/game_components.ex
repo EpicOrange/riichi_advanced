@@ -35,6 +35,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
   attr :display_honba, :any, required: true
   attr :waiting_on_timer, :any, required: true
   attr :arrow_hovered, :any, required: true
+  attr :yaku_hover_info, :any, required: true
   attr :marking, :any, required: true
   attr :revealed_tiles, :any, required: true
   attr :loading, :any, required: true

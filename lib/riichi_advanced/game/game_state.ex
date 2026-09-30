@@ -2162,7 +2162,7 @@ defmodule RiichiAdvanced.GameState do
           notify_ai_marking(state, marking_player)
         end
         state |> finalize.()
-      else state end
+      else {:ok, state} end
     end)
     {:noreply, state}
   end
