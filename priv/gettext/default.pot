@@ -1,3 +1,72 @@
+msgid "\"Bamboo Forest\". Your closed winning hand is 22334455667788 of bamboo."
+msgstr ""
+
+msgid "\"Big Wheels\". Your closed winning hand is 22334455667788 of circles."
+msgstr ""
+
+msgid "\"Consecutive Blossom\". You called kan off on a kan replacement tile and tsumoed _that_ rinshan tile. Does not stack with rinshan."
+msgstr ""
+
+msgid "\"Five Suits Collected\". Your standard hand (4 sets and a pair) includes all five suits (character, circle, bamboo, wind, dragon). Mixed triplets (kontsu) of winds and dragons can be used, but not mixed triplets of suited tiles."
+msgstr ""
+
+msgid "\"Five-Heart Straight\". %{value} %{han} on top of ittsuu if the winning tile is the five needed for ittsuu."
+msgstr ""
+
+msgid "\"Four Consecutive Triplets\". You have four triplets of the same suit of increasing number, like 111 222 333 444."
+msgstr ""
+
+msgid "\"Gathering a Plum Blossom from the Roof\". %{value} %{han} if you win with rinshan on %{tile}."
+msgstr ""
+
+msgid "\"Gathering a Plum Blossom from the Roof\". Mangan if you win with rinshan on %{tile}."
+msgstr ""
+
+msgid "\"Golden Rooster Steals Food\". 4 han instead of the usual 2 han if you win ketsupaihou by chankan -- that is, you robbed a kan with an edge or middle wait."
+msgstr ""
+
+msgid "\"Missing Tile\". Win with an edge or middle wait on a tile for which three copies are already publicly visible in discards. (Tiles in hand don't count.)"
+msgstr ""
+
+msgid "\"Numerous Numbers\". Your closed winning hand is 22334455667788 of characters."
+msgstr ""
+
+msgid "\"Plucking the Moon from the Bottom of the Sea\". %{value} %{han} if you win with haitei (not houtei) on %{tile}."
+msgstr ""
+
+msgid "\"Plucking the Moon from the Bottom of the Sea\". Mangan if you win with haitei (not houtei) on %{tile}."
+msgstr ""
+
+msgid "\"Pure Quadruple Sequences\". You have four of the exact same sequence in one suit, like 123m 123m 123m 123m. Like iipeikou but four."
+msgstr ""
+
+msgid "\"Pure Triple Sequences\". %{value} %{han} if you have three of the exact same sequence in one suit, like 123 123 123. Like iipeikou but three. +%{bonus} %{han} if closed. Does not stack with iipeikou (123 123) or sanrenkou (111 222 333)."
+msgstr ""
+
+msgid "\"Scratching a Carrying Pole\". %{value} %{han} if you win with chankan on %{tile}."
+msgstr ""
+
+msgid "\"Scratching a Carrying Pole\". Mangan if you win with chankan on %{tile}."
+msgstr ""
+
+msgid "\"Thirteen Independent\". Yakuman if you start with 14 disconnected tiles. Calls invalidate."
+msgstr ""
+
+msgid "\"Thirteen Unconnected\". Your starting hand is made of 13 disconnected tiles, plus one forming a pair. Calls invalidate."
+msgstr ""
+
+msgid "\"Three Guest Wind Triplets\". You have triplets of three guest winds. This requires the round wind to match your seat wind."
+msgstr ""
+
+msgid "\"Twelve Tiles Down\". Win with four calls (so your hand is just one tile waiting for a pair). Ankans are allowed."
+msgstr ""
+
+msgid "\"Twice Double Triplets\". The four sets in your hand form two pairs of double triplets. A double triplet is when you have two triplets of the same number in different suits, like 333m 333p."
+msgstr ""
+
+msgid "\"Twice Double Triplets\". The four sets in your hand form two pairs of double triplets. A double triplet is when you have two triplets of the same number in different suits, like 333m 333p. Stacks with toitoi."
+msgstr ""
+
 msgid "#{tile}"
 msgstr ""
 
@@ -67,43 +136,43 @@ msgstr ""
 msgid "%{is} if you win off the first tile someone dropped before your first draw. Calls invalidate."
 msgstr ""
 
-msgid "%{man}x %{1m}, %{pin}x %{1p}, and %{sou}x %{1s} are replaced with red \\\"aka dora\\\" ones %{akadora_ones} that are worth one extra han each."
+msgid "%{man}x %{1m}, %{pin}x %{1p}, and %{sou}x %{1s} are replaced with red \"aka dora\" ones %{akadora_ones} that are worth one extra han each."
 msgstr ""
 
-msgid "%{man}x %{2m}, %{pin}x %{2p}, and %{sou}x %{2s} are replaced with red \\\"aka dora\\\" ones %{akadora_twos} that are worth one extra han each."
+msgid "%{man}x %{2m}, %{pin}x %{2p}, and %{sou}x %{2s} are replaced with red \"aka dora\" ones %{akadora_twos} that are worth one extra han each."
 msgstr ""
 
-msgid "%{man}x %{3m}, %{pin}x %{3p}, and %{sou}x %{3s} are replaced with red \\\"aka dora\\\" threes %{akadora_threes} that are worth one extra han each."
+msgid "%{man}x %{3m}, %{pin}x %{3p}, and %{sou}x %{3s} are replaced with red \"aka dora\" threes %{akadora_threes} that are worth one extra han each."
 msgstr ""
 
-msgid "%{man}x %{4m}, %{pin}x %{4p}, and %{sou}x %{4s} are replaced with red \\\"aka dora\\\" fours %{akadora_fours} that are worth one extra han each."
+msgid "%{man}x %{4m}, %{pin}x %{4p}, and %{sou}x %{4s} are replaced with red \"aka dora\" fours %{akadora_fours} that are worth one extra han each."
 msgstr ""
 
-msgid "%{man}x %{5m}, %{pin}x %{5p}, and %{sou}x %{5s} are replaced with blue \\\"ao dora\\\" fives %{aodora_fives} that are worth one extra han each."
+msgid "%{man}x %{5m}, %{pin}x %{5p}, and %{sou}x %{5s} are replaced with blue \"ao dora\" fives %{aodora_fives} that are worth one extra han each."
 msgstr ""
 
-msgid "%{man}x %{5m}, %{pin}x %{5p}, and %{sou}x %{5s} are replaced with gold \\\"kin dora\\\" fives %{kindora_fives} that are worth one extra han each."
+msgid "%{man}x %{5m}, %{pin}x %{5p}, and %{sou}x %{5s} are replaced with gold \"kin dora\" fives %{kindora_fives} that are worth one extra han each."
 msgstr ""
 
-msgid "%{man}x %{5m}, %{pin}x %{5p}, and %{sou}x %{5s} are replaced with red \\\"aka dora\\\" fives %{akadora_fives} that are worth one extra han each."
+msgid "%{man}x %{5m}, %{pin}x %{5p}, and %{sou}x %{5s} are replaced with red \"aka dora\" fives %{akadora_fives} that are worth one extra han each."
 msgstr ""
 
-msgid "%{man}x %{6m}, %{pin}x %{6p}, and %{sou}x %{6s} are replaced with red \\\"aka dora\\\" sixes %{akadora_sixes} that are worth one extra han each."
+msgid "%{man}x %{6m}, %{pin}x %{6p}, and %{sou}x %{6s} are replaced with red \"aka dora\" sixes %{akadora_sixes} that are worth one extra han each."
 msgstr ""
 
-msgid "%{man}x %{7m}, %{pin}x %{7p}, and %{sou}x %{7s} are replaced with red \\\"aka dora\\\" sevens %{akadora_sevens} that are worth one extra han each."
+msgid "%{man}x %{7m}, %{pin}x %{7p}, and %{sou}x %{7s} are replaced with red \"aka dora\" sevens %{akadora_sevens} that are worth one extra han each."
 msgstr ""
 
-msgid "%{man}x %{8m}, %{pin}x %{8p}, and %{sou}x %{8s} are replaced with red \\\"aka dora\\\" eights %{akadora_eights} that are worth one extra han each."
+msgid "%{man}x %{8m}, %{pin}x %{8p}, and %{sou}x %{8s} are replaced with red \"aka dora\" eights %{akadora_eights} that are worth one extra han each."
 msgstr ""
 
-msgid "%{man}x %{9m}, %{pin}x %{9p}, and %{sou}x %{9s} are replaced with red \\\"aka dora\\\" nines %{akadora_nines} that are worth one extra han each."
+msgid "%{man}x %{9m}, %{pin}x %{9p}, and %{sou}x %{9s} are replaced with red \"aka dora\" nines %{akadora_nines} that are worth one extra han each."
 msgstr ""
 
 msgid "%{mixed_triplet}"
 msgstr ""
 
-msgid "%{num} of each honor tile is replaced with a red \\\"aka dora\\\" honor tile %{aka_honors} that are worth one extra han each."
+msgid "%{num} of each honor tile is replaced with a red \"aka dora\" honor tile %{aka_honors} that are worth one extra han each."
 msgstr ""
 
 msgid "%{tiles}"
@@ -646,13 +715,13 @@ msgstr ""
 msgid "(Space Mahjong) Open kokushi musou is worth 3 han."
 msgstr ""
 
-msgid "(Speed Tonpuu) 1x %{5m}, 1x %{5p}, and 1x %{5s} are replaced with red \\\"aka dora\\\" fives %{aka} worth 1 han and one chip each."
+msgid "(Speed Tonpuu) 1x %{5m}, 1x %{5p}, and 1x %{5s} are replaced with red \"aka dora\" fives %{aka} worth 1 han and one chip each."
 msgstr ""
 
 msgid "(Speed Tonpuu) 1x %{5p} is replaced with a gold five %{kin} worth 1 han and one chip. This 1 han counts as yaku."
 msgstr ""
 
-msgid "(Speed Tonpuu) 1x %{7m}, 1x %{7p}, and 1x %{7s} are replaced with blue \\\"ao dora\\\" sevens %{ao} worth 1 han and 2 chips each."
+msgid "(Speed Tonpuu) 1x %{7m}, 1x %{7p}, and 1x %{7s} are replaced with blue \"ao dora\" sevens %{ao} worth 1 han and 2 chips each."
 msgstr ""
 
 msgid "(Stackable Limit) You may stack multiple instances of 10 Fan by achieving more than one of these. This is the only way to exceed the 10 Fan limit."
@@ -794,9 +863,6 @@ msgid "(grand cross override)"
 msgstr ""
 
 msgid "(ongoing)"
-msgstr ""
-
-msgid "(same)"
 msgstr ""
 
 msgid "(shou/dai)chikurin"
@@ -1261,13 +1327,10 @@ msgstr ""
 msgid "- White dragon: %{reversible_z}"
 msgstr ""
 
-msgid "- You draw the winning tile."
-msgstr ""
-
-msgid "- You have at least 2 fan from win patterns."
-msgstr ""
-
 msgid "- You have four sets (sequences or triplets) and a pair."
+msgstr ""
+
+msgid "- You have one of the five win patterns."
 msgstr ""
 
 msgid "- You may Kong a discard if you have three of the same tile in hand, forming a quad. The discarder immediately pays you 1 point."
@@ -1283,6 +1346,9 @@ msgid "- You may Pung a discard if you have two of the same tile in hand, formin
 msgstr ""
 
 msgid "- You may not call a tile to complete a sequence."
+msgstr ""
+
+msgid "- You self-draw the winning tile."
 msgstr ""
 
 msgid "- and so on."
@@ -1762,7 +1828,7 @@ msgstr ""
 msgid "15 Faan for having two of the exact same sequence in one suit, and two of another exact same sequence in the same suit."
 msgstr ""
 
-msgid "15 Faan if you have four sequences in hand (not calls) that all overlap, using up all four of a given tile. Does not stack with Tile Hog (5 Faan) or Tile Hog (2 Faan)."
+msgid "15 Faan if you have four sequences that all overlap, using up all four of a given tile. Does not stack with Tile Hog (5 Faan) or Tile Hog (2 Faan)."
 msgstr ""
 
 msgid "15 嘴 for winning using one of the last 4 tiles drawn from the wall."
@@ -1790,6 +1856,9 @@ msgid "17-19 Faan"
 msgstr ""
 
 msgid "19"
+msgstr ""
+
+msgid "1st"
 msgstr ""
 
 msgid "2"
@@ -1831,7 +1900,7 @@ msgstr ""
 msgid "2 Faan if you have a set of identical pairs in a seven-pair hand."
 msgstr ""
 
-msgid "2 Faan if you have a triplet and sequence in hand (not calls) that overlap and use up all four of a given tile."
+msgid "2 Faan if you have a triplet and sequence that overlap and use up all four of a given tile."
 msgstr ""
 
 msgid "2 Faan if you have four calls and won by self-draw."
@@ -1895,6 +1964,9 @@ msgid "2 Tai for having your final wait be on only one tile, forming a pair."
 msgstr ""
 
 msgid "2 Tai payment"
+msgstr ""
+
+msgid "2 additional Faan per replacement if you win after a chain of replacement tiles via calling Flower or Kong multiple times. One replacement also counts (2 faan). Stacks with After a Flower/Kong."
 msgstr ""
 
 msgid "2 fan if your final wait completes a pair with the wildcard (Hun'er)."
@@ -2224,6 +2296,9 @@ msgstr ""
 msgid "258"
 msgstr ""
 
+msgid "2nd"
+msgstr ""
+
 msgid "3 $han"
 msgstr ""
 
@@ -2260,7 +2335,7 @@ msgstr ""
 msgid "3 Tai payment"
 msgstr ""
 
-msgid "3 fan if your final wait is exactly %{kanchan} and you won by drawing %{five}. Wildcards can be used for any part of this."
+msgid "3 fan if your final wait is exactly 46 (e.g. %{kanchan}) and you won by drawing the 5 (e.g. %{five}). Wildcards can be used for any part of this."
 msgstr ""
 
 msgid "3 han 60 fu and 4 han 30 fu are worth mangan."
@@ -2302,7 +2377,7 @@ msgstr ""
 msgid "30 Faan if you have three sets of identical pairs in a seven-pair hand."
 msgstr ""
 
-msgid "30 Faan if your hand (not calls) use up all twelve of three different tiles. Without jokers, you can only get this via the shapes 111 123 33 345 555, 11 123 123 234 234, or 11 234 234 234 234 (closed pure quadruple sequence)."
+msgid "30 Faan if your four sets use up all twelve of three different tiles. This is only achievable with 123 111 222 333 or 123 123 123 123."
 msgstr ""
 
 msgid "30 Tai"
@@ -2348,6 +2423,9 @@ msgid "369 #7"
 msgstr ""
 
 msgid "37"
+msgstr ""
+
+msgid "3rd"
 msgstr ""
 
 msgid "4 $han"
@@ -2440,6 +2518,9 @@ msgstr ""
 msgid "46"
 msgstr ""
 
+msgid "4th"
+msgstr ""
+
 msgid "5"
 msgstr ""
 
@@ -2482,7 +2563,7 @@ msgstr ""
 msgid "5 Faan if you have four calls and won on someone's discard (or by robbing a kong)."
 msgstr ""
 
-msgid "5 Faan if you have two sequences in hand (not calls) that overlap your pair, using up all four of a given tile. Does not stack with Tile Hog (2 Faan)."
+msgid "5 Faan if you have two sequences that overlap your pair, using up all four of a given tile. Does not stack with Tile Hog (2 Faan)."
 msgstr ""
 
 msgid "5 Faan if you win before the eleventh tile is drawn."
@@ -2632,13 +2713,13 @@ msgstr ""
 msgid "8 Faan if all of your sets and your pair contain the same number."
 msgstr ""
 
+msgid "8 Faan if three of your sets uses up all eight of two different tiles. This is only achievable with 123 111 222, 123 111 333, or 123 222 333."
+msgstr ""
+
 msgid "8 Faan if you have two sets of identical pairs in a seven-pair hand."
 msgstr ""
 
 msgid "8 Faan if you win before the eighth tile is drawn."
-msgstr ""
-
-msgid "8 Faan if your hand (not calls) use up all eight of two different tiles."
 msgstr ""
 
 msgid "8 Fan"
@@ -2920,7 +3001,7 @@ msgstr ""
 msgid "Adds flower tiles to the game. Declaring flowers that match your seat is worth 4 points each, otherwise it's 2 points each. Completing a full set (1234) of either the flowers or the searcons is worth 10 points."
 msgstr ""
 
-msgid "Adds some \\\"Zombie Blanks\\\" to the wall, which may be swapped out for already-discarded tiles."
+msgid "Adds some \"Zombie Blanks\" to the wall, which may be swapped out for already-discarded tiles."
 msgstr ""
 
 msgid "Adds the 1 fan hand Two Identical Sequences where you have the same sequence twice (same numbers, same suit)."
@@ -2959,6 +3040,9 @@ msgstr ""
 msgid "After Multiple Kongs"
 msgstr ""
 
+msgid "After Multiple Replacements"
+msgstr ""
+
 msgid "After a Flower"
 msgstr ""
 
@@ -2966,6 +3050,9 @@ msgid "After a Gong"
 msgstr ""
 
 msgid "After a Kong"
+msgstr ""
+
+msgid "After a Replacement"
 msgstr ""
 
 msgid "After a concealed win, flip tiles on the wall starting from the visible dora indicator, and gain chips for each matching tile. Repeat until you get no match. Not recommended with joker mods, since it will flip tiles forever."
@@ -2983,7 +3070,7 @@ msgstr ""
 msgid "After a win, you can hover over (or tap) players and arrows in the point exchange screen to view a detailed breakdown of each point transferred."
 msgstr ""
 
-msgid "After all flowers have been declared, the \\\"gold tile\\\" is revealed (top left)."
+msgid "After all flowers have been declared, the \"gold tile\" is revealed (top left)."
 msgstr ""
 
 msgid "After issuing a challenge (or passing), you can see your hand and the game begins."
@@ -3601,6 +3688,9 @@ msgstr ""
 msgid "Blue Tunnel"
 msgstr ""
 
+msgid "Bonus"
+msgstr ""
+
 msgid "Bonus Tiles"
 msgstr ""
 
@@ -3722,12 +3812,6 @@ msgid "Change the arrangement of the discard pond past the 18th discard to accom
 msgstr ""
 
 msgid "Change the numbers of jokers and flowers. Note that this doesn't allow you to play by pre-1971 rules, where flowers are treated as jokers."
-msgstr ""
-
-msgid "Change the tablecloth color from its default green. You can set this to any color by uncommenting the lines at the bottom of the Config tab."
-msgstr ""
-
-msgid "Change the tile back color from its default orange. Also changes the theme of Riichi Advanced. You can set this to any color by uncommenting the lines at the bottom of the Config tab."
 msgstr ""
 
 msgid "Changes all standard tiles to aka."
@@ -3910,6 +3994,9 @@ msgstr ""
 msgid "Closed Wait"
 msgstr ""
 
+msgid "Color"
+msgstr ""
+
 msgid "Conceal"
 msgstr ""
 
@@ -3941,6 +4028,9 @@ msgid "Concealed kongs are completely hidden until the end of a round."
 msgstr ""
 
 msgid "Config"
+msgstr ""
+
+msgid "Confirm"
 msgstr ""
 
 msgid "Congrats, you have a chance at 912 sanshoku! Now go ahead and play the 3 of circles so you can wait on 39 bamboo. A 3 bamboo will give us sanshoku."
@@ -4073,6 +4163,15 @@ msgid "Daisuurin"
 msgstr ""
 
 msgid "Daisuushii"
+msgstr ""
+
+msgid "Dark Blue"
+msgstr ""
+
+msgid "Dark Gray"
+msgstr ""
+
+msgid "Dark Green"
 msgstr ""
 
 msgid "Dead Hand"
@@ -4519,7 +4618,7 @@ msgstr ""
 msgid "Each quad (Coong) of any type awards you 1 Phán each. If you have four Quads, you are instead awarded Four Quads (4 Mủn!)."
 msgstr ""
 
-msgid "Each round always starts with a flower declaration round. Starting from the East seat, each player replaces flowers in hand, or declares \\\"No Flowers\\\"."
+msgid "Each round always starts with a flower declaration round. Starting from the East seat, each player replaces flowers in hand, or declares \"No Flowers\"."
 msgstr ""
 
 msgid "Each round only ends after three winners. If the wall is exhausted, it counts as a draw, and noten players pay tenpai players 1000 points."
@@ -4597,13 +4696,13 @@ msgstr ""
 msgid "Enable called game. Once anyone's points reaches above 54999 (or the specified value), the game ends."
 msgstr ""
 
-msgid "Enable chantaiyaochuu (\\\"All Contains Honors/Terminals\\\") and junchantaiyaochuu (\\\"All Contains Terminals\\\"). 1 han if every set/pair in your hand contains an honor or terminal, +1 han if your hand is closed (no calls besides ankan). 2 han instead if each set/pair contains a terminal with no honor tiles, again +1 han if your hand is closed."
+msgid "Enable chantaiyaochuu (\"All Contains Honors/Terminals\") and junchantaiyaochuu (\"All Contains Terminals\"). 1 han if every set/pair in your hand contains an honor or terminal, +1 han if your hand is closed (no calls besides ankan). 2 han instead if each set/pair contains a terminal with no honor tiles, again +1 han if your hand is closed."
 msgstr ""
 
-msgid "Enable chiitoitsu. \\\"Seven Pairs\\\". Enables winning with a seven pair hand, which also scores 2 han."
+msgid "Enable chiitoitsu. \"Seven Pairs\". Enables winning with a seven pair hand, which also scores 2 han."
 msgstr ""
 
-msgid "Enable chuurenpoutou. \\\"Nine Connected Lanterns\\\". Yakuman if your hand (including winning tile) has no calls and looks like 1112345678999 of any suit, plus one additional tile of that suit. Double yakuman if your hand (no winning tile) contains exactly 1112345678999, which is a nine-sided wait."
+msgid "Enable chuurenpoutou. \"Nine Connected Lanterns\". Yakuman if your hand (including winning tile) has no calls and looks like 1112345678999 of any suit, plus one additional tile of that suit. Double yakuman if your hand (no winning tile) contains exactly 1112345678999, which is a nine-sided wait."
 msgstr ""
 
 msgid "Enable furiten. Furiten prevents you from winning on a discard if you have previously discarded that tile, or if you skipped winning on the same tile this turn."
@@ -4615,16 +4714,16 @@ msgstr ""
 msgid "Enable head bump. In case of multiple ron, only the person closest in turn order gets the win."
 msgstr ""
 
-msgid "Enable honitsu. \\\"Mixed One-Color\\\". 2 han if your hand consists of a single suit plus honor tiles, +1 han if your hand is closed (no calls besides ankan). Also enables chinitsu (\\\"Pure One-Color\\\"), which is 5 han if your hand consists of a single suit (no honor tiles), +1 han if your hand is closed."
+msgid "Enable honitsu. \"Mixed One-Color\". 2 han if your hand consists of a single suit plus honor tiles, +1 han if your hand is closed (no calls besides ankan). Also enables chinitsu (\"Pure One-Color\"), which is 5 han if your hand consists of a single suit (no honor tiles), +1 han if your hand is closed."
 msgstr ""
 
-msgid "Enable honroutou. \\\"Mixed Terminals and Honors\\\". 1 han if your hand is composed only of terminals (1,9 tiles) and honor tiles. Also enables chinroutou (\\\"Pure Terminals and Honors\\\") which is yakuman if your hand is composed only of terminals (no honors)."
+msgid "Enable honroutou. \"Mixed Terminals and Honors\". 1 han if your hand is composed only of terminals (1,9 tiles) and honor tiles. Also enables chinroutou (\"Pure Terminals and Honors\") which is yakuman if your hand is composed only of terminals (no honors)."
 msgstr ""
 
-msgid "Enable ikkitsuukan. \\\"Punch Through in One Go\\\". 1 han if your hand contains 123 456 789 in one suit, +1 han if your hand is closed (no calls besides ankan)."
+msgid "Enable ikkitsuukan. \"Punch Through in One Go\". 1 han if your hand contains 123 456 789 in one suit, +1 han if your hand is closed (no calls besides ankan)."
 msgstr ""
 
-msgid "Enable kokushi musou. \\\"Peerless Warriors\\\". Yakuman if your hand (including winning tile) contains all 13 terminals and honors, plus an extra one forming a pair. Double yakuman if your hand (no winning tile) contains all 13 terminals and honors, waiting on a 13-sided wait for a pair."
+msgid "Enable kokushi musou. \"Peerless Warriors\". Yakuman if your hand (including winning tile) contains all 13 terminals and honors, plus an extra one forming a pair. Double yakuman if your hand (no winning tile) contains all 13 terminals and honors, waiting on a 13-sided wait for a pair."
 msgstr ""
 
 msgid "Enable nagashi mangan. When you discards are all terminals and honors at exhaustive draw, and none of your discards have been called, then you are paid mangan tsumo at draw."
@@ -4633,49 +4732,49 @@ msgstr ""
 msgid "Enable oka. Everyone antes the given amount, and the total is awarded to first place at the end of the game."
 msgstr ""
 
-msgid "Enable renhou. \\\"Hand of Man\\\". Instant mangan or yakuman if you win off a discard before your first draw. Calls invalidate."
+msgid "Enable renhou. \"Hand of Man\". Instant mangan or yakuman if you win off a discard before your first draw. Calls invalidate."
 msgstr ""
 
 msgid "Enable riichi declarations. When you are tenpai with at least 1000 points (and it is not your last discard), you may declare riichi before discarding. If the discard passes, you automatically bet 1000 and can no longer change your hand. If you win under this condition, you get the riichi yaku (1 han). If you riichi on your first discard (calls invalidate), this is called Double Riichi and worth 2 han."
 msgstr ""
 
-msgid "Enable ryanankou. \\\"Two Concealed Triplets\\\". 2 han if your hand contains two closed triplets. A closed triplet is a triplet hidden in hand, or a triplet formed by self-draw."
+msgid "Enable ryanankou. \"Two Concealed Triplets\". 2 han if your hand contains two closed triplets. A closed triplet is a triplet hidden in hand, or a triplet formed by self-draw."
 msgstr ""
 
-msgid "Enable ryuuiisou. \\\"Green One-Color\\\". Yakuman if your hand is composed only of 23468 bamboo and/or green dragon."
+msgid "Enable ryuuiisou. \"Green One-Color\". Yakuman if your hand is composed only of 23468 bamboo and/or green dragon."
 msgstr ""
 
-msgid "Enable sanankou. \\\"Three Concealed Triplets\\\". 2 han if your hand contains three closed triplets. A closed triplet is a triplet hidden in hand, or a triplet formed by self-draw. Also enables the yakuman suuankou (\\\"Four Concealed Triplets\\\") and double yakuman suuankou tanki (\\\"Four Concealed Triplets Single-Wait\\\")."
+msgid "Enable sanankou. \"Three Concealed Triplets\". 2 han if your hand contains three closed triplets. A closed triplet is a triplet hidden in hand, or a triplet formed by self-draw. Also enables the yakuman suuankou (\"Four Concealed Triplets\") and double yakuman suuankou tanki (\"Four Concealed Triplets Single-Wait\")."
 msgstr ""
 
-msgid "Enable sankantsu (\\\"Three Kans\\\"). 2 han if you called three kans."
+msgid "Enable sankantsu (\"Three Kans\"). 2 han if you called three kans."
 msgstr ""
 
-msgid "Enable sanshoku doujun. \\\"Three-Colored Same Sequence\\\". 1 han if your hand contains the same numbered sequence in three suits, +1 han if your hand is closed (no calls besides ankan)."
+msgid "Enable sanshoku doujun. \"Three-Colored Same Sequence\". 1 han if your hand contains the same numbered sequence in three suits, +1 han if your hand is closed (no calls besides ankan)."
 msgstr ""
 
-msgid "Enable sanshoku doukou. \\\"Three-Colored Same Triplet\\\". 1 han if your hand contains the same numbered triplet in three suits, +1 han if your hand is closed (no calls besides ankan)."
+msgid "Enable sanshoku doukou. \"Three-Colored Same Triplet\". 1 han if your hand contains the same numbered triplet in three suits, +1 han if your hand is closed (no calls besides ankan)."
 msgstr ""
 
-msgid "Enable shousangen. \\\"Little Three Dragons\\\". 2 han (on top of yakuhai) if your hand contains two dragon triplets and a pair of the third. Also enables daisangen (\\\"Big Three Dragons\\\"), which is yakuman for having three dragon triplets."
+msgid "Enable shousangen. \"Little Three Dragons\". 2 han (on top of yakuhai) if your hand contains two dragon triplets and a pair of the third. Also enables daisangen (\"Big Three Dragons\"), which is yakuman for having three dragon triplets."
 msgstr ""
 
-msgid "Enable shousuushii. \\\"Little Four Happiness\\\". Yakuman if your hand contains three wind triplets/kans, with a pair of the fourth. Also enables daisuushii (\\\"Big Four Happiness\\\") which is double yakuman if your hand contains four wind triplets/kans."
+msgid "Enable shousuushii. \"Little Four Happiness\". Yakuman if your hand contains three wind triplets/kans, with a pair of the fourth. Also enables daisuushii (\"Big Four Happiness\") which is double yakuman if your hand contains four wind triplets/kans."
 msgstr ""
 
-msgid "Enable suukantsu (\\\"Four Kans\\\"). 2 han if you called three kans."
+msgid "Enable suukantsu (\"Four Kans\"). 2 han if you called three kans."
 msgstr ""
 
-msgid "Enable tenhou and chiihou. \\\"Heavenly/Earthly Win\\\". Yakuman if you win with your first draw as dealer (Tenhou) or as non-dealer (Chiihou). Calls invalidate."
+msgid "Enable tenhou and chiihou. \"Heavenly/Earthly Win\". Yakuman if you win with your first draw as dealer (Tenhou) or as non-dealer (Chiihou). Calls invalidate."
 msgstr ""
 
-msgid "Enable toitoihou. \\\"All Triplets\\\". 2 han if your hand consists of four triplets and a pair."
+msgid "Enable toitoihou. \"All Triplets\". 2 han if your hand consists of four triplets and a pair."
 msgstr ""
 
 msgid "Enable triple ron abortive draw."
 msgstr ""
 
-msgid "Enable tsuuiisou. \\\"One-Color Characters\\\". Yakuman if your hand is composed only of honor tiles."
+msgid "Enable tsuuiisou. \"One-Color Characters\". Yakuman if your hand is composed only of honor tiles."
 msgstr ""
 
 msgid "Enable uma. At the end of the game, points are awarded or deducted based on placement."
@@ -4690,7 +4789,7 @@ msgstr ""
 msgid "Enables ao dora (blue fives), worth 2 han each."
 msgstr ""
 
-msgid "Enables chankan. \\\"Robbing a Kan\\\". 1 han if you win off a player adding a drawn tile to an existing pon to form a kan."
+msgid "Enables chankan. \"Robbing a Kan\". 1 han if you win off a player adding a drawn tile to an existing pon to form a kan."
 msgstr ""
 
 msgid "Enables dora flip on kan."
@@ -4699,19 +4798,19 @@ msgstr ""
 msgid "Enables dora."
 msgstr ""
 
-msgid "Enables haitei (\\\"Under the Sea\\\") and houtei (\\\"Under the River\\\"). 1 han if you win by drawing the last tile (Haitei) or by claiming the last discard (Houtai)."
+msgid "Enables haitei (\"Under the Sea\") and houtei (\"Under the River\"). 1 han if you win by drawing the last tile (Haitei) or by claiming the last discard (Houtai)."
 msgstr ""
 
 msgid "Enables honba."
 msgstr ""
 
-msgid "Enables iipeikou (\\\"Identical Sequences\\\") and ryanpeikou (\\\"Twice Identical Sequences\\\"). 1 han if you have the exact same sequence twice, 3 han if you have two of those in your hand."
+msgid "Enables iipeikou (\"Identical Sequences\") and ryanpeikou (\"Twice Identical Sequences\"). 1 han if you have the exact same sequence twice, 3 han if you have two of those in your hand."
 msgstr ""
 
 msgid "Enables instant payments when declaring kan."
 msgstr ""
 
-msgid "Enables ippatsu. \\\"One-shot\\\". 1 han if you win before or during your next draw after riichi. Calls invalidate."
+msgid "Enables ippatsu. \"One-shot\". 1 han if you win before or during your next draw after riichi. Calls invalidate."
 msgstr ""
 
 msgid "Enables kansai yaku, namely: Three Consecutive Triplets (2 Han), Four Consecutive Triplets (Yakuman), Big Three Winds (2 Han), Manzu Chinitsu (Yakuman), Honitsu Chiitoitsu (6 Han), and Chinitsu Chiitoitsu (Yakuman). The last three don't stack with Honitsu/Chinitsu/Chiitoitsu."
@@ -4720,28 +4819,28 @@ msgstr ""
 msgid "Enables kin dora (gold fives), worth 3 han each."
 msgstr ""
 
-msgid "Enables menzentsumo. \\\"Closed Self-Draw\\\". 1 han if you win by self-draw without having called any tiles (except concealed kan)."
+msgid "Enables menzentsumo. \"Closed Self-Draw\". 1 han if you win by self-draw without having called any tiles (except concealed kan)."
 msgstr ""
 
 msgid "Enables nippatsu. 1 han if you win during the second go-around after riichi ippatsu. Calls invalidate."
 msgstr ""
 
-msgid "Enables pinfu. \\\"Minimal Fu\\\". 1 han if your hand is closed and only scores base fu (30 for ron and 20 for tsumo)."
+msgid "Enables pinfu. \"Minimal Fu\". 1 han if your hand is closed and only scores base fu (30 for ron and 20 for tsumo)."
 msgstr ""
 
-msgid "Enables rinshan kaihou. \\\"Flower Blooming on the Mountain Range\\\". 1 han if you tsumo on your kan replacement tile."
+msgid "Enables rinshan kaihou. \"Flower Blooming on the Mountain Range\". 1 han if you tsumo on your kan replacement tile."
 msgstr ""
 
 msgid "Enables shadow dora. This doubles the value of regular dora, but the dora indicator becomes shadow dora, which is worth negative 1 Han. This will not put your score below 1 Han."
 msgstr ""
 
-msgid "Enables tanyaochuu. \\\"Cut Honors And Terminals\\\". 1 han if your hand contains no terminals (1,9 tiles) or honor tiles."
+msgid "Enables tanyaochuu. \"Cut Honors And Terminals\". 1 han if your hand contains no terminals (1,9 tiles) or honor tiles."
 msgstr ""
 
 msgid "Enables ura dora."
 msgstr ""
 
-msgid "Enables yakuhai. \\\"Value Triplets\\\". 1 han for each dragon triplet or kan, 1 han for a wind triplet or kan matching the round wind, and 1 han for a wind triplet or kan matching your seat. If a wind triplet or kan matches both the round wind or seat wind, you score both (2 han)."
+msgid "Enables yakuhai. \"Value Triplets\". 1 han for each dragon triplet or kan, 1 han for a wind triplet or kan matching the round wind, and 1 han for a wind triplet or kan matching your seat. If a wind triplet or kan matches both the round wind or seat wind, you score both (2 han)."
 msgstr ""
 
 msgid "Endgames"
@@ -4928,6 +5027,12 @@ msgid "Exclusionary Rule"
 msgstr ""
 
 msgid "Export mods to clipboard"
+msgstr ""
+
+msgid "Exported mods to clipboard!"
+msgstr ""
+
+msgid "Exporting mods to clipboard..."
 msgstr ""
 
 msgid "Eyes of the General"
@@ -5200,6 +5305,18 @@ msgstr ""
 msgid "Fractional Han"
 msgstr ""
 
+msgid "From across"
+msgstr ""
+
+msgid "From left"
+msgstr ""
+
+msgid "From right"
+msgstr ""
+
+msgid "From self"
+msgstr ""
+
 msgid "Fu"
 msgstr ""
 
@@ -5363,6 +5480,9 @@ msgid "Greater Honors and Knitted Tiles"
 msgstr ""
 
 msgid "Greater Honors and Knitted Tiles (24 Fan)"
+msgstr ""
+
+msgid "Green"
 msgstr ""
 
 msgid "Green Dragon"
@@ -5662,7 +5782,7 @@ msgstr ""
 msgid "If someone kans your discard and tsumos off the replacement tile (rinshan), you pay the full amount."
 msgstr ""
 
-msgid "If someone's exposed melds indicate that they have no possible winning hand (e.g. they can only win if they have a pair of %{tile}%{tile} in hand, but three %{tile} are publicly visible), you can press the skull button for that player to declare their hand dead. If the declaration is correct, then the target player has a \\\"dead hand\\\" and can no longer draw or discard, and must sit out of the rest of the round. If the declaration is incorrect, then your own hand is declared dead."
+msgid "If someone's exposed melds indicate that they have no possible winning hand (e.g. they can only win if they have a pair of %{tile}%{tile} in hand, but three %{tile} are publicly visible), you can press the skull button for that player to declare their hand dead. If the declaration is correct, then the target player has a \"dead hand\" and can no longer draw or discard, and must sit out of the rest of the round. If the declaration is incorrect, then your own hand is declared dead."
 msgstr ""
 
 msgid "If the AI is stuck or missing, clicking the center compass will try to unstuck them."
@@ -5845,6 +5965,12 @@ msgstr ""
 msgid "Import mods from clipboard"
 msgstr ""
 
+msgid "Imported mods from clipboard!"
+msgstr ""
+
+msgid "Importing mods from clipboard..."
+msgstr ""
+
 msgid "In A Row #1"
 msgstr ""
 
@@ -5866,7 +5992,7 @@ msgstr ""
 msgid "In A Row #7"
 msgstr ""
 
-msgid "In MCR, the goal is to obtain 8 Fan, and this is usually done by going for a high-scoring \\\"main\\\" Fan (6+ Fan) and adding some minor Fan (1-2 Fan) to make up the difference."
+msgid "In MCR, the goal is to obtain 8 Fan, and this is usually done by going for a high-scoring \"main\" Fan (6+ Fan) and adding some minor Fan (1-2 Fan) to make up the difference."
 msgstr ""
 
 msgid "In addition, all yakuman now award 13 or 26 han, and having 18+ han awards haneyakuman (12000-24000). By the way, if you were wondering what score you get for having 1.5 han, guess you'll just have to play to find out!"
@@ -6014,9 +6140,6 @@ msgid "Issuing a challenge costs one of the two starting challenge tokens."
 msgstr ""
 
 msgid "It doesn't make sense to defend this early in MCR, so early flowers are always declared for a replacement tile. Do so now."
-msgstr ""
-
-msgid "It is possible to customize the color of the table using the \"Tablecloth Color\" and \"Tile Color\" mods in Room Settings."
 msgstr ""
 
 msgid "It's All Aka?"
@@ -6295,6 +6418,12 @@ msgstr ""
 msgid "Liability (self-draw)"
 msgstr ""
 
+msgid "Light Blue"
+msgstr ""
+
+msgid "Light Gray"
+msgstr ""
+
 msgid "Like Numbers #1"
 msgstr ""
 
@@ -6349,6 +6478,15 @@ msgstr ""
 msgid "Liuju"
 msgstr ""
 
+msgid "Load mods from browser"
+msgstr ""
+
+msgid "Loaded mods from browser!"
+msgstr ""
+
+msgid "Loading mods from browser..."
+msgstr ""
+
 msgid "Loading..."
 msgstr ""
 
@@ -6356,6 +6494,84 @@ msgid "Lobby"
 msgstr ""
 
 msgid "Local Yaku"
+msgstr ""
+
+msgid "Local yaku. \"Catching Fish from the Bottom of the River\". Mangan if you win with houtei (not haitei) on the 9p (9 circles)."
+msgstr ""
+
+msgid "Local yaku. \"Consecutive Blossom\". 2 han if you kan off the rinshan tile and win off of _that_ rinshan tile. Does not stack with rinshan."
+msgstr ""
+
+msgid "Local yaku. \"Fishing Alone in the Cold River Snow\". Mangan if you are waiting on 5z (white dragon) with four calls (open or closed)."
+msgstr ""
+
+msgid "Local yaku. \"Five Suits Collected\". 2 han if your hand includes all five suits (character, circle, bamboo, wind, dragon)."
+msgstr ""
+
+msgid "Local yaku. \"Five-Heart Straight\". 1 han on top of ittsuu if the winning tile is the five needed for ittsuu."
+msgstr ""
+
+msgid "Local yaku. \"Four Honor Triplets\". 2 han for having four honor tile triplets."
+msgstr ""
+
+msgid "Local yaku. \"Gathering a Plum Blossom from the Roof\". Mangan if you win with rinshan on the 5p (5 circles)."
+msgstr ""
+
+msgid "Local yaku. \"Golden Rooster Standing Alone\". Mangan if you are waiting on 1s (1 bamboo, the bird tile) with four calls. Can be open or closed."
+msgstr ""
+
+msgid "Local yaku. \"Golden Rooster Steals Food\". 4 han instead of the usual 2 han if you win ketsupaihou by chankan."
+msgstr ""
+
+msgid "Local yaku. \"Imitation Mangan\". If you copy any opponent's first five discards exactly, they will pay mangan if you win, but only if you win less than mangan. Calls invalidate."
+msgstr ""
+
+msgid "Local yaku. \"Little Mixed Triplets\". 2 han for having sanshoku doukou, except one of the triplets is a pair."
+msgstr ""
+
+msgid "Local yaku. \"Missing Tile\". 1 han if you have an edge (12, 89) or middle (24, 57) wait on a tile for which three are already publicly visible (so 12333 winning on 3 doesn't count)."
+msgstr ""
+
+msgid "Local yaku. \"Plucking the Moon from the Bottom of the Sea\". Mangan if you win with haitei (not houtei) on the 1p (1 circles)."
+msgstr ""
+
+msgid "Local yaku. \"Pure Triple Sequences\". 2 han if you have three of the exact same sequence in one suit, like 123 123 123. Like iipeikou but three. +1 han if closed. Does not stack with iipeikou (123 123) or sanrenkou (111 222 333)."
+msgstr ""
+
+msgid "Local yaku. \"Scratching a Carrying Pole\". Mangan if you win with chankan on the 2s (2 bamboo)."
+msgstr ""
+
+msgid "Local yaku. \"Seven Stars Disconnected\". Mangan if you have one of every honor tile, plus 7 of 9 tiles in different suji (e.g. 14m25p369s)."
+msgstr ""
+
+msgid "Local yaku. \"Shoot After Kan\". 1 han if you win off the tile discarded by a player who just called kan."
+msgstr ""
+
+msgid "Local yaku. \"Swallow Reversal\". 1 han if you win off a riichi declaration discard."
+msgstr ""
+
+msgid "Local yaku. \"Three Consecutive Triplets\". 2 han for having three triplets of the same suit in sequence, like 222 333 444."
+msgstr ""
+
+msgid "Local yaku. \"Three Guest Wind Triplets\". 2 han if you have three guest wind triplets. This requires the round wind to match your seat wind."
+msgstr ""
+
+msgid "Local yaku. \"Three Wind Triplets\". 2 han if you have three wind triplets."
+msgstr ""
+
+msgid "Local yaku. \"Twelve Tiles Down\". 1 han if you win with four calls (and therefore on a single tile wait). Closed kans are permitted."
+msgstr ""
+
+msgid "Local yaku. \"Twice Double Triplets\". A double triplet is when you have two triplets of the same number in different suits, like 333m 333p. 2 han for having two sets of double triplets."
+msgstr ""
+
+msgid "Local yaku. \"Twice Mixed Double Sequence\". A mixed double sequence is when you have two sequences of the same number in different suits, like 345m 345p. 2 han for having two mixed double sequences."
+msgstr ""
+
+msgid "Local yaku. \"Two Dragons Fighting Over Pearls\". Mangan if you have kyandonhou (two mixed double sequences) in manzu and souzu, plus a pinzu pair. For the manzu and souzu suits, your two sequences in that suit should not overlap."
+msgstr ""
+
+msgid "Local yaku. \"Win Without Red\". 2 han if your hand contains no red. This means you can have only 248p (2,4,8 circles), 23468s (2,3,4,6,8 bamboo), and any honors except red dragon. 5 han instead if no honor tiles (chintanfon). +1 han if closed."
 msgstr ""
 
 msgid "Local yaku. 1 han for having a three-color straight, like 123m 456p 789s. 2 han if closed."
@@ -6385,82 +6601,43 @@ msgstr ""
 msgid "Local yaku. Mangan if you have honitsu with dragon yakuhai matching the suit: manzu with chun, pinzu with hatsu (not a typo), or souzu with haku (also not a typo)."
 msgstr ""
 
-msgid "Local yaku. \\\"Catching Fish from the Bottom of the River\\\". Mangan if you win with houtei (not haitei) on the 9p (9 circles)."
+msgid "Local yakuman. \"A Little Red\". Like ryuuiisou, except instead of green dragon, it's red dragon (you must include red dragons)."
 msgstr ""
 
-msgid "Local yaku. \\\"Consecutive Blossom\\\". 2 han if you kan off the rinshan tile and win off of _that_ rinshan tile. Does not stack with rinshan."
+msgid "Local yakuman. \"All Black\". Like ryuuiisou but black: you can only have 248p and winds."
 msgstr ""
 
-msgid "Local yaku. \\\"Fishing Alone in the Cold River Snow\\\". Mangan if you are waiting on 5z (white dragon) with four calls (open or closed)."
+msgid "Local yakuman. \"First Kan Win\". If you kan (concealed or from a player) before discarding any tile, and win with rinshan, it's yakuman. Any call from an opponent invalidates this."
 msgstr ""
 
-msgid "Local yaku. \\\"Five Suits Collected\\\". 2 han if your hand includes all five suits (character, circle, bamboo, wind, dragon)."
+msgid "Local yakuman. \"Flower, Bird, Snow, Moon\". If your hand is 555p (5 circles) + 555z (white dragon) + triplet of round or seat wind + 111p (1 circles), it's yakuman."
 msgstr ""
 
-msgid "Local yaku. \\\"Five-Heart Straight\\\". 1 han on top of ittsuu if the winning tile is the five needed for ittsuu."
+msgid "Local yakuman. \"Flower, Bird, Wind, Moon\". If your hand is 555p (5 circles) + 111s (birds) + triplet of round or seat wind + 111p (1 circles), it's yakuman."
 msgstr ""
 
-msgid "Local yaku. \\\"Four Honor Triplets\\\". 2 han for having four honor tile triplets."
+msgid "Local yakuman. \"Four Consecutive Triplets\". If you have four triplets of the same suit of increasing number, like 111 222 333 444, it's yakuman. Pao is applied if the fourth triplet is called."
 msgstr ""
 
-msgid "Local yaku. \\\"Gathering a Plum Blossom from the Roof\\\". Mangan if you win with rinshan on the 5p (5 circles)."
+msgid "Local yakuman. \"Four Skipped Tile Triplets\". If you have four triplets of the same suit whose numbers step by 2, like 111 333 555 777, it's yakuman. Pao is applied if the fourth triplet is called."
 msgstr ""
 
-msgid "Local yaku. \\\"Golden Rooster Standing Alone\\\". Mangan if you are waiting on 1s (1 bamboo, the bird tile) with four calls. Can be open or closed."
+msgid "Local yakuman. \"One Million Stones\". If your hand is purely character tiles whose numbers sum up to at least 100, it's yakuman."
 msgstr ""
 
-msgid "Local yaku. \\\"Golden Rooster Steals Food\\\". 4 han instead of the usual 2 han if you win ketsupaihou by chankan."
+msgid "Local yakuman. \"Pure Quadruple Sequences\". If you have four of the exact same sequence in one suit, like 123m 123m 123m 123m, it's yakuman. Like iipeikou but four. Pao is applied if the fourth sequence is called."
 msgstr ""
 
-msgid "Local yaku. \\\"Imitation Mangan\\\". If you copy any opponent's first five discards exactly, they will pay mangan if you win, but only if you win less than mangan. Calls invalidate."
+msgid "Local yakuman. \"Red Peacock\". Like ryuuiisou but red bamboo only: you can only have 1579s and red dragon."
 msgstr ""
 
-msgid "Local yaku. \\\"Little Mixed Triplets\\\". 2 han for having sanshoku doukou, except one of the triplets is a pair."
+msgid "Local yakuman. \"Thirteen Independent\". If you start with 14 disconnected tiles, it's yakuman. Calls invalidate."
 msgstr ""
 
-msgid "Local yaku. \\\"Missing Tile\\\". 1 han if you have an edge (12, 89) or middle (24, 57) wait on a tile for which three are already publicly visible (so 12333 winning on 3 doesn't count)."
+msgid "Local yakuman. \"Thirteen Unconnected\". If you start with 13 disconnected tiles (with one forming a pair), it's yakuman. Calls invalidate."
 msgstr ""
 
-msgid "Local yaku. \\\"Plucking the Moon from the Bottom of the Sea\\\". Mangan if you win with haitei (not houtei) on the 1p (1 circles)."
-msgstr ""
-
-msgid "Local yaku. \\\"Pure Triple Sequences\\\". 2 han if you have three of the exact same sequence in one suit, like 123 123 123. Like iipeikou but three. +1 han if closed. Does not stack with iipeikou (123 123) or sanrenkou (111 222 333)."
-msgstr ""
-
-msgid "Local yaku. \\\"Scratching a Carrying Pole\\\". Mangan if you win with chankan on the 2s (2 bamboo)."
-msgstr ""
-
-msgid "Local yaku. \\\"Seven Stars Disconnected\\\". Mangan if you have one of every honor tile, plus 7 of 9 tiles in different suji (e.g. 14m25p369s)."
-msgstr ""
-
-msgid "Local yaku. \\\"Shoot After Kan\\\". 1 han if you win off the tile discarded by a player who just called kan."
-msgstr ""
-
-msgid "Local yaku. \\\"Swallow Reversal\\\". 1 han if you win off a riichi declaration discard."
-msgstr ""
-
-msgid "Local yaku. \\\"Three Consecutive Triplets\\\". 2 han for having three triplets of the same suit in sequence, like 222 333 444."
-msgstr ""
-
-msgid "Local yaku. \\\"Three Guest Wind Triplets\\\". 2 han if you have three guest wind triplets. This requires the round wind to match your seat wind."
-msgstr ""
-
-msgid "Local yaku. \\\"Three Wind Triplets\\\". 2 han if you have three wind triplets."
-msgstr ""
-
-msgid "Local yaku. \\\"Twelve Tiles Down\\\". 1 han if you win with four calls (and therefore on a single tile wait). Closed kans are permitted."
-msgstr ""
-
-msgid "Local yaku. \\\"Twice Double Triplets\\\". A double triplet is when you have two triplets of the same number in different suits, like 333m 333p. 2 han for having two sets of double triplets."
-msgstr ""
-
-msgid "Local yaku. \\\"Twice Mixed Double Sequence\\\". A mixed double sequence is when you have two sequences of the same number in different suits, like 345m 345p. 2 han for having two mixed double sequences."
-msgstr ""
-
-msgid "Local yaku. \\\"Two Dragons Fighting Over Pearls\\\". Mangan if you have kyandonhou (two mixed double sequences) in manzu and souzu, plus a pinzu pair. For the manzu and souzu suits, your two sequences in that suit should not overlap."
-msgstr ""
-
-msgid "Local yaku. \\\"Win Without Red\\\". 2 han if your hand contains no red. This means you can have only 248p (2,4,8 circles), 23468s (2,3,4,6,8 bamboo), and any honors except red dragon. 5 han instead if no honor tiles (chintanfon). +1 han if closed."
+msgid "Local yakuman. \"Three Years on a Rock\". If you win with double riichi and haitei/houtei, it's yakuman."
 msgstr ""
 
 msgid "Local yakuman. If you have kans of all four winds, it's quadruple yakuman. Doesn't stack with daisuushi and suukantsu."
@@ -6497,45 +6674,6 @@ msgid "Local yakuman. Like ryuuiisou, except you have a pair of 5s (5 bamboo)."
 msgstr ""
 
 msgid "Local yakuman. The eighth consecutive dealer win is worth yakuman. Exhaustive and abortive draws break the streak. After 5 wins, the minimum han required for the dealer becomes 2 han."
-msgstr ""
-
-msgid "Local yakuman. \\\"A Little Red\\\". Like ryuuiisou, except instead of green dragon, it's red dragon (you must include red dragons)."
-msgstr ""
-
-msgid "Local yakuman. \\\"All Black\\\". Like ryuuiisou but black: you can only have 248p and winds."
-msgstr ""
-
-msgid "Local yakuman. \\\"First Kan Win\\\". If you kan (concealed or from a player) before discarding any tile, and win with rinshan, it's yakuman. Any call from an opponent invalidates this."
-msgstr ""
-
-msgid "Local yakuman. \\\"Flower, Bird, Snow, Moon\\\". If your hand is 555p (5 circles) + 555z (white dragon) + triplet of round or seat wind + 111p (1 circles), it's yakuman."
-msgstr ""
-
-msgid "Local yakuman. \\\"Flower, Bird, Wind, Moon\\\". If your hand is 555p (5 circles) + 111s (birds) + triplet of round or seat wind + 111p (1 circles), it's yakuman."
-msgstr ""
-
-msgid "Local yakuman. \\\"Four Consecutive Triplets\\\". If you have four triplets of the same suit of increasing number, like 111 222 333 444, it's yakuman. Pao is applied if the fourth triplet is called."
-msgstr ""
-
-msgid "Local yakuman. \\\"Four Skipped Tile Triplets\\\". If you have four triplets of the same suit whose numbers step by 2, like 111 333 555 777, it's yakuman. Pao is applied if the fourth triplet is called."
-msgstr ""
-
-msgid "Local yakuman. \\\"One Million Stones\\\". If your hand is purely character tiles whose numbers sum up to at least 100, it's yakuman."
-msgstr ""
-
-msgid "Local yakuman. \\\"Pure Quadruple Sequences\\\". If you have four of the exact same sequence in one suit, like 123m 123m 123m 123m, it's yakuman. Like iipeikou but four. Pao is applied if the fourth sequence is called."
-msgstr ""
-
-msgid "Local yakuman. \\\"Red Peacock\\\". Like ryuuiisou but red bamboo only: you can only have 1579s and red dragon."
-msgstr ""
-
-msgid "Local yakuman. \\\"Thirteen Independent\\\". If you start with 14 disconnected tiles, it's yakuman. Calls invalidate."
-msgstr ""
-
-msgid "Local yakuman. \\\"Thirteen Unconnected\\\". If you start with 13 disconnected tiles (with one forming a pair), it's yakuman. Calls invalidate."
-msgstr ""
-
-msgid "Local yakuman. \\\"Three Years on a Rock\\\". If you win with double riichi and haitei/houtei, it's yakuman."
 msgstr ""
 
 msgid "Lock"
@@ -6626,6 +6764,9 @@ msgid "MCR"
 msgstr ""
 
 msgid "MIL rules"
+msgstr ""
+
+msgid "Magenta"
 msgstr ""
 
 msgid "Mah Jongg"
@@ -6824,6 +6965,9 @@ msgid "Minimum Tai"
 msgstr ""
 
 msgid "Minimum han required to win."
+msgstr ""
+
+msgid "Mint Green"
 msgstr ""
 
 msgid "Misc"
@@ -7225,6 +7369,9 @@ msgstr ""
 msgid "Note that if you are in East seat, East Winds are counted twice."
 msgstr ""
 
+msgid "Note that if you are waiting for a pair with the any-tile joker %{any} or the number-tile joker %{suit}, then you cannot win on a discard; you can only win by self-draw."
+msgstr ""
+
 msgid "Note that issuing a challenge costs one challenge token. You only get two per game."
 msgstr ""
 
@@ -7246,10 +7393,10 @@ msgstr ""
 msgid "Note that you cannot win on an opponent's discard or Kong."
 msgstr ""
 
-msgid "Note that you were not prompted to call ton on this white dragon. Since there's no way to orient the called tile to indicate \\\"across\\\", you can only call ton from your left or your right, not across."
+msgid "Note that you were not prompted to call ton on this white dragon. Since there's no way to orient the called tile to indicate \"across\", you can only call ton from your left or your right, not across."
 msgstr ""
 
-msgid "Note that your existing 3 of circles is grayed out -- it cannot be discarded. This is because we are playing with a rule called \\\"kuikae nashi\\\", i.e. no swap-calling. You cannot call with 45 of circles and subsequently discard 3 or 6 of circles."
+msgid "Note that your existing 3 of circles is grayed out -- it cannot be discarded. This is because we are playing with a rule called \"kuikae nashi\", i.e. no swap-calling. You cannot call with 45 of circles and subsequently discard 3 or 6 of circles."
 msgstr ""
 
 msgid "Noten (AI)"
@@ -7264,7 +7411,7 @@ msgstr ""
 msgid "Now that it's your turn, try issuing a challenge now with the leftmost button."
 msgstr ""
 
-msgid "Now that you are out of flowers, press No Flowers to pass the turn. (IRL you would say \\\"Pass\\\")."
+msgid "Now that you are out of flowers, press No Flowers to pass the turn. (IRL you would say \"Pass\")."
 msgstr ""
 
 msgid "Now you have four sets and a pair! Click Tsumo to declare a win!"
@@ -7285,7 +7432,7 @@ msgstr ""
 msgid "Number Joker (合)"
 msgstr ""
 
-msgid "Number of points each player starts with. You can also set this by writing the following in the Config tab: \\\"initial_score\\\": 100000"
+msgid "Number of points each player starts with. You can also set this by writing the following in the Config tab: \"initial_score\": 100000"
 msgstr ""
 
 msgid "OMM International 2026 Card"
@@ -7471,6 +7618,9 @@ msgstr ""
 msgid "Opposing winds are also round winds. So in East round, West is also a round wind."
 msgstr ""
 
+msgid "Orange"
+msgstr ""
+
 msgid "Original Galaxy Tile"
 msgstr ""
 
@@ -7486,7 +7636,7 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
-msgid "Other players might make inferences about your hand based on your calls. In addition, you may no longer discard these tiles -- they are \\\"locked in\\\" for your hand."
+msgid "Other players might make inferences about your hand based on your calls. In addition, you may no longer discard these tiles -- they are \"locked in\" for your hand."
 msgstr ""
 
 msgid "Otherwise, the gold tile is a joker for any tile, but it cannot be used in calls."
@@ -7624,6 +7774,9 @@ msgstr ""
 msgid "Pinfu"
 msgstr ""
 
+msgid "Pink"
+msgstr ""
+
 msgid "Pinzu"
 msgstr ""
 
@@ -7730,6 +7883,9 @@ msgid "Possible hand:"
 msgstr ""
 
 msgid "Pot"
+msgstr ""
+
+msgid "Powder Blue"
 msgstr ""
 
 msgid "Predecessor of Riichi mahjong, which is basically the same thing except scores are 4 times smaller and max out at 2000 (Mangan)."
@@ -7906,6 +8062,9 @@ msgstr ""
 msgid "Pure Triplets"
 msgstr ""
 
+msgid "Purple"
+msgstr ""
+
 msgid "Qianggang"
 msgstr ""
 
@@ -7982,6 +8141,9 @@ msgid "Ready Hand"
 msgstr ""
 
 msgid "Reclaim riichi bet"
+msgstr ""
+
+msgid "Red"
 msgstr ""
 
 msgid "Red Dragon"
@@ -8215,6 +8377,12 @@ msgstr ""
 msgid "Rulesets"
 msgstr ""
 
+msgid "Running joker solver..."
+msgstr ""
+
+msgid "Running tenhou solver..."
+msgstr ""
+
 msgid "Ryanankou"
 msgstr ""
 
@@ -8390,6 +8558,15 @@ msgid "Sanshoku Sujipaikou"
 msgstr ""
 
 msgid "Sashikomi (AI)"
+msgstr ""
+
+msgid "Save mods in browser"
+msgstr ""
+
+msgid "Saved mods in browser!"
+msgstr ""
+
+msgid "Saving mods in browser..."
 msgstr ""
 
 msgid "Sawamura Tomoki"
@@ -9055,10 +9232,10 @@ msgstr ""
 msgid "TML 2026 Big Card (beta)"
 msgstr ""
 
-msgid "Table Rules"
+msgid "Table"
 msgstr ""
 
-msgid "Tablecloth Color"
+msgid "Table Rules"
 msgstr ""
 
 msgid "Tai"
@@ -9080,6 +9257,9 @@ msgid "Takei Hisa"
 msgstr ""
 
 msgid "Takimi Haru"
+msgstr ""
+
+msgid "Tan"
 msgstr ""
 
 msgid "Tanfonhou"
@@ -9157,7 +9337,7 @@ msgstr ""
 msgid "The AI players for most variants, including Riichi, simply discards towards the closest win condition."
 msgstr ""
 
-msgid "The AI players for some variants will try to call tiles every opportunity they get. These variants are Fuzhou, and Vietnamese, Filipino, and Shenyang."
+msgid "The AI players for some variants will try to call tiles every opportunity they get. These variants are Fuzhou, Vietnamese, Filipino, and Shenyang."
 msgstr ""
 
 msgid "The Face, Animal, Flower, and Season tiles %{flowers} are all considered flower tiles. Their scoring is detailed in the Flowers tab. You also receive a bonus if you declare a set of 4 flowers, see the Rules tab for more details."
@@ -9469,9 +9649,6 @@ msgstr ""
 msgid "Tianjin Mahjong"
 msgstr ""
 
-msgid "Tile Color"
-msgstr ""
-
 msgid "Tile Hog"
 msgstr ""
 
@@ -9493,6 +9670,9 @@ msgstr ""
 msgid "Tip"
 msgstr ""
 
+msgid "To across"
+msgstr ""
+
 msgid "To be implemented:"
 msgstr ""
 
@@ -9502,7 +9682,16 @@ msgstr ""
 msgid "To join a private room, press \"Join private room\" in the main menu and enter the room code of the room you want to join. Then hit Play."
 msgstr ""
 
-msgid "To win, one must exactly match one of the hands on the preselected rules card. The 'nearest hands' button at the bottom can show all nearest hands, which is the easiest way to achieve a win as a beginner. You can also scroll down to see the ruleset's win definitions. The encoding for these definitions is described in the \\\"American hand match specifications\\\" section of 'documentation/documentation.json' on the Riichi Advanced GitHub page."
+msgid "To left"
+msgstr ""
+
+msgid "To right"
+msgstr ""
+
+msgid "To self"
+msgstr ""
+
+msgid "To win, one must exactly match one of the hands on the preselected rules card. The 'nearest hands' button at the bottom can show all nearest hands, which is the easiest way to achieve a win as a beginner. You can also scroll down to see the ruleset's win definitions. The encoding for these definitions is described in the \"American hand match specifications\" section of 'documentation/documentation.json' on the Riichi Advanced GitHub page."
 msgstr ""
 
 msgid "Tobi"
@@ -9644,6 +9833,9 @@ msgid "Tulips: Lives"
 msgstr ""
 
 msgid "Tulips: Tiers"
+msgstr ""
+
+msgid "Turn $turn"
 msgstr ""
 
 msgid "Tutorial"
@@ -9901,7 +10093,7 @@ msgstr ""
 msgid "Washizu"
 msgstr ""
 
-msgid "We are now in \\\"tenpai\\\": our hand is waiting for the 2 or 5 of characters in order to complete our remaining set and win. We could either self draw the tile..."
+msgid "We are now in \"tenpai\": our hand is waiting for the 2 or 5 of characters in order to complete our remaining set and win. We could either self draw the tile..."
 msgstr ""
 
 msgid "We are very close to winning: we just need one more tile. Go ahead and discard a 4 of characters."
@@ -9965,6 +10157,9 @@ msgid "When viewing the rules on the tabs on the left, you can hover/tap any til
 msgstr ""
 
 msgid "When you start a game, it will send a message saying \"Log ID:\" followed by a code. You can use this code at (main menu) > Logs to view a replay of this game afterwards."
+msgstr ""
+
+msgid "White"
 msgstr ""
 
 msgid "White Dragon"
@@ -10135,7 +10330,7 @@ msgstr ""
 msgid "Wins Are Forced"
 msgstr ""
 
-msgid "With the Show Waits mod on, you can hover over any revealed tenpai hand to see all the tiles it's waiting on. (On mobile: tap the opponent's hand.)Confirm"
+msgid "With the Show Waits mod on, you can hover over any revealed tenpai hand to see all the tiles it's waiting on. (On mobile: tap the opponent's hand.)"
 msgstr ""
 
 msgid "Within Five Discards"
@@ -10255,6 +10450,9 @@ msgstr ""
 msgid "Year of the Horse | 2026 #5"
 msgstr ""
 
+msgid "Yellow"
+msgstr ""
+
 msgid "Yes Riichi Ankan"
 msgstr ""
 
@@ -10336,7 +10534,7 @@ msgstr ""
 msgid "You drew a flower! When you draw a flower in the middle of a game, you can either declare them (like at the start of the round) or discard them (to avoid dealing a dangerous tile)."
 msgstr ""
 
-msgid "You drew a north wind! In sanma, north winds are akin to flower tiles in other variants -- you may declare them and draw a replacement tile. Each north wind (called \\\"pei\\\" or \\\"nukidora\\\") is worth one extra han, and is otherwise not counted as part of your hand."
+msgid "You drew a north wind! In sanma, north winds are akin to flower tiles in other variants -- you may declare them and draw a replacement tile. Each north wind (called \"pei\" or \"nukidora\") is worth one extra han, and is otherwise not counted as part of your hand."
 msgstr ""
 
 msgid "You drew the winning tile yourself."
@@ -10846,75 +11044,6 @@ msgstr ""
 msgid "Zung Jung"
 msgstr ""
 
-msgid "\\\"Bamboo Forest\\\". Your closed winning hand is 22334455667788 of bamboo."
-msgstr ""
-
-msgid "\\\"Big Wheels\\\". Your closed winning hand is 22334455667788 of circles."
-msgstr ""
-
-msgid "\\\"Consecutive Blossom\\\". You called kan off on a kan replacement tile and tsumoed _that_ rinshan tile. Does not stack with rinshan."
-msgstr ""
-
-msgid "\\\"Five Suits Collected\\\". Your standard hand (4 sets and a pair) includes all five suits (character, circle, bamboo, wind, dragon). Mixed triplets (kontsu) of winds and dragons can be used, but not mixed triplets of suited tiles."
-msgstr ""
-
-msgid "\\\"Five-Heart Straight\\\". %{value} %{han} on top of ittsuu if the winning tile is the five needed for ittsuu."
-msgstr ""
-
-msgid "\\\"Four Consecutive Triplets\\\". You have four triplets of the same suit of increasing number, like 111 222 333 444."
-msgstr ""
-
-msgid "\\\"Gathering a Plum Blossom from the Roof\\\". %{value} %{han} if you win with rinshan on %{tile}."
-msgstr ""
-
-msgid "\\\"Gathering a Plum Blossom from the Roof\\\". Mangan if you win with rinshan on %{tile}."
-msgstr ""
-
-msgid "\\\"Golden Rooster Steals Food\\\". 4 han instead of the usual 2 han if you win ketsupaihou by chankan -- that is, you robbed a kan with an edge or middle wait."
-msgstr ""
-
-msgid "\\\"Missing Tile\\\". Win with an edge or middle wait on a tile for which three copies are already publicly visible in discards. (Tiles in hand don't count.)"
-msgstr ""
-
-msgid "\\\"Numerous Numbers\\\". Your closed winning hand is 22334455667788 of characters."
-msgstr ""
-
-msgid "\\\"Plucking the Moon from the Bottom of the Sea\\\". %{value} %{han} if you win with haitei (not houtei) on %{tile}."
-msgstr ""
-
-msgid "\\\"Plucking the Moon from the Bottom of the Sea\\\". Mangan if you win with haitei (not houtei) on %{tile}."
-msgstr ""
-
-msgid "\\\"Pure Quadruple Sequences\\\". You have four of the exact same sequence in one suit, like 123m 123m 123m 123m. Like iipeikou but four."
-msgstr ""
-
-msgid "\\\"Pure Triple Sequences\\\". %{value} %{han} if you have three of the exact same sequence in one suit, like 123 123 123. Like iipeikou but three. +%{bonus} %{han} if closed. Does not stack with iipeikou (123 123) or sanrenkou (111 222 333)."
-msgstr ""
-
-msgid "\\\"Scratching a Carrying Pole\\\". %{value} %{han} if you win with chankan on %{tile}."
-msgstr ""
-
-msgid "\\\"Scratching a Carrying Pole\\\". Mangan if you win with chankan on %{tile}."
-msgstr ""
-
-msgid "\\\"Thirteen Independent\\\". Yakuman if you start with 14 disconnected tiles. Calls invalidate."
-msgstr ""
-
-msgid "\\\"Thirteen Unconnected\\\". Your starting hand is made of 13 disconnected tiles, plus one forming a pair. Calls invalidate."
-msgstr ""
-
-msgid "\\\"Three Guest Wind Triplets\\\". You have triplets of three guest winds. This requires the round wind to match your seat wind."
-msgstr ""
-
-msgid "\\\"Twelve Tiles Down\\\". Win with four calls (so your hand is just one tile waiting for a pair). Ankans are allowed."
-msgstr ""
-
-msgid "\\\"Twice Double Triplets\\\". The four sets in your hand form two pairs of double triplets. A double triplet is when you have two triplets of the same number in different suits, like 333m 333p."
-msgstr ""
-
-msgid "\\\"Twice Double Triplets\\\". The four sets in your hand form two pairs of double triplets. A double triplet is when you have two triplets of the same number in different suits, like 333m 333p. Stacks with toitoi."
-msgstr ""
-
 msgid "_1st"
 msgstr ""
 
@@ -11033,9 +11162,6 @@ msgid "closed_bonus"
 msgstr ""
 
 msgid "closed_only"
-msgstr ""
-
-msgid "color"
 msgstr ""
 
 msgid "correctly declared opposite player's hand dead"
@@ -11464,9 +11590,6 @@ msgstr ""
 msgid "pin"
 msgstr ""
 
-msgid "pink"
-msgstr ""
-
 msgid "points"
 msgstr ""
 
@@ -11528,9 +11651,6 @@ msgid "shou_name"
 msgstr ""
 
 msgid "shou_value"
-msgstr ""
-
-msgid "side_color"
 msgstr ""
 
 msgid "sou"

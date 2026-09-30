@@ -75,6 +75,32 @@ Calling tiles
 Differences from four-player
 Intro to space mahjong
 Intro to Tianjin Mahjong
+Orange
+Pink
+Red
+Tan
+Gold
+Mint Green
+Dark Green
+Light Blue
+Purple
+Magenta
+Green
+Pink
+Red
+Tan
+Yellow
+Gold
+Mint Green
+Dark Green
+Light Blue
+Powder Blue
+Dark Blue
+Purple
+Magenta
+Light Gray
+Dark Gray
+White
 Agarihouki (AI)
 Bakahon (AI)
 Betaori (AI)
@@ -109,7 +135,7 @@ Click/tap the rules tabs on the left to view the current rules in play.
 When viewing the rules on the tabs on the left, you can hover/tap any tile to enlarge it.
 You may apply any custom modifications to the ruleset by typing them in the Config tab of Game Settings. See the documentation link in the Custom gamemode for more details.
 The AI players for most variants, including Riichi, simply discards towards the closest win condition.
-The AI players for some variants will try to call tiles every opportunity they get. These variants are Fuzhou, and Vietnamese, Filipino, and Shenyang.
+The AI players for some variants will try to call tiles every opportunity they get. These variants are Fuzhou, Vietnamese, Filipino, and Shenyang.
 The AI players for Minefield, American, and Chinitsu Challenge are specialized for those rulesets.
 Choosing a ruleset (in the Room Settings menu) simply applies a preset set of mods in the Mods tab.
 Riichi Advanced attempts to be mobile-friendly and tries to support all major browsers. This isn't easy, so if you find something amiss, join the Discord!
@@ -117,8 +143,34 @@ Riichi Advanced is open-source, and is currently hosted on GitHub.
 If you want to play with every player showing their hands, enable the "Open Hands" mod in Room Settings.
 If the AI is too fast or too slow, try toggling the "Change AI Speed" mod in Room Settings.
 The endgame screen takes 30 seconds to advance. If you want it to take longer, toggle the "Win Timer" mod in Room Settings.
-It is possible to customize the color of the table using the "Tablecloth Color" and "Tile Color" mods in Room Settings.
-With the Show Waits mod on, you can hover over any revealed tenpai hand to see all the tiles it's waiting on. (On mobile: tap the opponent's hand.)Confirm
+With the Show Waits mod on, you can hover over any revealed tenpai hand to see all the tiles it's waiting on. (On mobile: tap the opponent's hand.)
+To be implemented:
+Nickname (optional)
+Play
+Tutorial
+Close
+Join private room
+About
+Source
+Discord
+Scorer
+Logs
+Created by Dani in their spare time.
+For more information, drop a message in our Discord!
+Special thanks to our beta testers:
+Back
+Source
+Discord
+Scorer
+Logs
+Log ID:
+View log
+About
+Source
+Discord
+Scorer
+Back
+Confirm
 Clear
 Cancel
 Cancel
@@ -127,6 +179,26 @@ Loading...
 Loading...
 Calculating waits...
 Ruleset:
+Toggle all
+Saving mods in browser...
+Saved mods in browser!
+Save mods in browser
+Loading mods from browser...
+Loaded mods from browser!
+Load mods from browser
+Exporting mods to clipboard...
+Exported mods to clipboard!
+Export mods to clipboard
+Importing mods from clipboard...
+Imported mods from clipboard!
+Import mods from clipboard
+Reset mods to default
+Randomize mods
+Color
+Table
+Back
+Back
+Copy log
 Room code
 Private
 Public
@@ -140,7 +212,6 @@ Mods
 Rulesets
 Mods
 Config
-Back
 &lt;disconnected&gt;
 Empty
 Shuffle seats on start?
@@ -161,31 +232,8 @@ Create a room
 Close
 Join private room
 Ruleset:
-Toggle all
-Import mods from clipboard
-Export mods to clipboard
-Reset mods to default
-Randomize mods
 Loading...
 Play
-To be implemented:
-Nickname (optional)
-Play
-Tutorial
-Close
-Join private room
-About
-Source
-Discord
-Scorer
-Logs
-Log ID:
-View log
-About
-Source
-Discord
-Scorer
-Back
 Log %{log_id} does not exist!
 Invalid log id!
 Tutorials for ruleset:
@@ -212,14 +260,6 @@ Ruleset:
 Dismiss
 Waiting...
 Skip
-Created by Dani in their spare time.
-For more information, drop a message in our Discord!
-Special thanks to our beta testers:
-Back
-Source
-Discord
-Scorer
-Logs
 Enter room code:
 Loading...
 Room not found!
@@ -246,14 +286,24 @@ Passing dealership
 Dismiss
 Waiting...
 Skip
-Back
-Copy log
 true
 false
 east
 south
 west
 north
+1st
+2nd
+3rd
+4th
+From self
+From right
+From across
+From left
+To self
+To right
+To across
+To left
 Rules
 1 Han
 2 Han
@@ -302,6 +352,8 @@ Sanchahou
 Ryuukyoku
 Nagashi Mangan
 Nagashi Yakuman
+Running tenhou solver...
+Running joker solver...
 Riichi
 Tsumo
 Ippatsu
@@ -758,8 +810,6 @@ Open Hands
 Four Rows Discards
 Win Timer
 Change AI Speed
-Tablecloth Color
-Tile Color
 Adds some \\\"Zombie Blanks\\\" to the wall, which may be swapped out for already-discarded tiles.
 Change the numbers of jokers and flowers. Note that this doesn't allow you to play by pre-1971 rules, where flowers are treated as jokers.
 Each player starts with a set amount of points. Players' point totals can't go negative. If a player runs out of points, they need not pay.
@@ -1095,8 +1145,6 @@ Everyone plays with tiles shown.
 Change the arrangement of the discard pond past the 18th discard to accommodate more discards.
 Change how long the win screen appears for (default 30 seconds).
 Make the AI faster or slower (default 4).
-Change the tablecloth color from its default green. You can set this to any color by uncommenting the lines at the bottom of the Config tab.
-Change the tile back color from its default orange. Also changes the theme of Riichi Advanced. You can set this to any color by uncommenting the lines at the bottom of the Config tab.
 Mahjong Soul
 Mahjong Soul
 Mahjong Soul
@@ -2588,6 +2636,8 @@ After a Flower
 Under the Sea
 Within Ten Tiles
 Within Seven Tiles
+After a Replacement
+After Multiple Replacements
 Self Drawn Melded Hand
 Melded Hand
 Hell Wait
@@ -3058,9 +3108,6 @@ list
 flower_value
 seconds
 factor
-color
-color
-side_color
 win
 7 flowers
 Pure Straight
@@ -3101,9 +3148,6 @@ Nine Terminals Draw
 Phán
 Double Triplet Wait
 yaku
-pink
-pink
-(same)
 No Jokers Mahjong League 2024
 Kansai Sanma
 Speed Mahjong
@@ -4657,8 +4701,6 @@ Open Hands
 Four Rows Discards
 Win Timer
 Change AI Speed
-Tablecloth Color
-Tile Color
 Grand Cross
 Flower
 F
@@ -4796,6 +4838,7 @@ Tiles
 Tiles
 Tiles
 Tiles
+Rules
 Rules
 Rules
 Rules
@@ -5336,14 +5379,14 @@ Win Patterns
 Win Patterns
 Win Patterns
 Win Patterns
-Win Patterns
-Win Patterns
-Win Patterns
-Win Patterns
-Win Patterns
-Win Patterns
-Win Patterns
-Win Patterns
+Bonus
+Bonus
+Bonus
+Bonus
+Bonus
+Bonus
+Bonus
+Bonus
 Rules
 Rules
 Rules
@@ -5584,6 +5627,7 @@ Rules
 2 Faan
 5 Faan
 8 Faan
+2 Faan
 2 Faan
 2 Faan
 5 Faan
@@ -6389,6 +6433,7 @@ Jokers
 Jokers
 Jokers
 Jokers
+Win Condition
 Scoring
 Sheung
 Pung
@@ -7174,6 +7219,7 @@ After a Flower
 Under the Sea
 Within Ten Tiles
 Within Seven Tiles
+After a Replacement
 Self Drawn Melded Hand
 Self Drawn Melded Hand
 Melded Hand
@@ -7711,6 +7757,7 @@ There are 8 jokers in the game: %{jokers}.
 - %{manzu} can represent any character tile.
 You can also replace jokers in hand with a replacement tile during your turn. Each joker declared this way earns 1 Faan.
 You can replace jokers in hand %{jokers} with a replacement tile during your turn. Each joker declared this way earns 1 Faan. Jokers declared in this manner cannot be robbed for a win.
+Note that if you are waiting for a pair with the any-tile joker %{any} or the number-tile joker %{suit}, then you cannot win on a discard; you can only win by self-draw.
 You cannot sheung a discarded joker.
 You cannot pung a discard using more than one joker.
 Concealed kongs are completely hidden until the end of a round.
@@ -8214,8 +8261,8 @@ The wall consists of:
 - 4x of each of the three Dragons (White, Green, Red) %{dragons}
 You may win if:
 - You have four sets (sequences or triplets) and a pair.
-- You have at least 2 fan from win patterns.
-- You draw the winning tile.
+- You have one of the five win patterns.
+- You self-draw the winning tile.
 Note that you cannot win on an opponent's discard or Kong.
 Upon winning, every player pays an amount equal to the winning hand's fan value.
 If you have multiple win patterns, you add their fan values and receive a bonus fan for each.
@@ -8241,7 +8288,7 @@ If the first discard for every non-dealer is the same as the dealer's first disc
 %{example_hand}
 2 fan if your final wait consists of a pair of wildcards (Hun'er).
 %{example_hand}
-3 fan if your final wait is exactly %{kanchan} and you won by drawing %{five}. Wildcards can be used for any part of this.
+3 fan if your final wait is exactly 46 (e.g. %{kanchan}) and you won by drawing the 5 (e.g. %{five}). Wildcards can be used for any part of this.
 %{example_hand}
 4 fan if your winning hand contains the sequences 123 456 789 of any suit.
 %{example_hand}
@@ -8466,15 +8513,15 @@ Another way to think about it is to have either 123 234 345 567 or 123 345 456 5
 %{example_hand}
 40 Faan for having four triplets of the same number. This requires some joker tomfoolery, since it must include 6 of the same tile in one of the three suits.
 %{example_hand}
-2 Faan if you have a triplet and sequence in hand (not calls) that overlap and use up all four of a given tile.
+2 Faan if you have a triplet and sequence that overlap and use up all four of a given tile.
 %{example_hand}
-5 Faan if you have two sequences in hand (not calls) that overlap your pair, using up all four of a given tile. Does not stack with Tile Hog (2 Faan).
+5 Faan if you have two sequences that overlap your pair, using up all four of a given tile. Does not stack with Tile Hog (2 Faan).
 %{example_hand}
-15 Faan if you have four sequences in hand (not calls) that all overlap, using up all four of a given tile. Does not stack with Tile Hog (5 Faan) or Tile Hog (2 Faan).
+15 Faan if you have four sequences that all overlap, using up all four of a given tile. Does not stack with Tile Hog (5 Faan) or Tile Hog (2 Faan).
 %{example_hand}
-8 Faan if your hand (not calls) use up all eight of two different tiles.
+8 Faan if three of your sets uses up all eight of two different tiles. This is only achievable with 123 111 222, 123 111 333, or 123 222 333.
 %{example_hand}
-30 Faan if your hand (not calls) use up all twelve of three different tiles. Without jokers, you can only get this via the shapes 111 123 33 345 555, 11 123 123 234 234, or 11 234 234 234 234 (closed pure quadruple sequence).
+30 Faan if your four sets use up all twelve of three different tiles. This is only achievable with 123 111 222 333 or 123 123 123 123.
 %{example_hand}
 8 Faan if all of your sets and your pair contain the same number.
 %{example_hand}
@@ -8492,6 +8539,7 @@ Another way to think about it is to have either 123 234 345 567 or 123 345 456 5
 2 Faan if you win off the last draw or last discard.
 5 Faan if you win before the eleventh tile is drawn.
 8 Faan if you win before the eighth tile is drawn.
+2 additional Faan per replacement if you win after a chain of replacement tiles via calling Flower or Kong multiple times. One replacement also counts (2 faan). Stacks with After a Flower/Kong.
 2 Faan if you have four calls and won by self-draw.
 %{example_hand}
 5 Faan if you have four calls and won on someone's discard (or by robbing a kong).
@@ -9856,6 +9904,7 @@ Discarder pays %{ron_chips} chips for a yakuman win (shuugi)
 Everyone pays 10 chips per rainbow seven
 Discarder pays 10 chips per rainbow seven
 Applied uma of %{_1st}/%{_2nd}/%{_3rd}/%{_4th}.
+Turn $turn
 Tiles
 Rules
 0.5 Han

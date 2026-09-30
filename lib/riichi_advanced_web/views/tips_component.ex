@@ -17,7 +17,7 @@ defmodule RiichiAdvancedWeb.TipsComponent do
     "When viewing the rules on the tabs on the left, you can hover/tap any tile to enlarge it.",
     "You may apply any custom modifications to the ruleset by typing them in the Config tab of Game Settings. See the documentation link in the Custom gamemode for more details.",
     "The AI players for most variants, including Riichi, simply discards towards the closest win condition.",
-    "The AI players for some variants will try to call tiles every opportunity they get. These variants are Fuzhou, and Vietnamese, Filipino, and Shenyang.",
+    "The AI players for some variants will try to call tiles every opportunity they get. These variants are Fuzhou, Vietnamese, Filipino, and Shenyang.",
     "The AI players for Minefield, American, and Chinitsu Challenge are specialized for those rulesets.",
     "Choosing a ruleset (in the Room Settings menu) simply applies a preset set of mods in the Mods tab.",
     "Riichi Advanced attempts to be mobile-friendly and tries to support all major browsers. This isn't easy, so if you find something amiss, join the Discord!",
