@@ -3,6 +3,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
   alias RiichiAdvanced.GameState
   alias RiichiAdvanced.GameState.Marking
   alias RiichiAdvanced.GameState.Rules
+  alias RiichiAdvanced.RoomState
   alias RiichiAdvanced.Utils
   use Phoenix.Component
   use Gettext, backend: RiichiAdvancedWeb.Gettext
@@ -373,6 +374,94 @@ defmodule RiichiAdvancedWeb.GameComponents do
     get_in(auto_buttons[name]["display_name"]) || ""
   end
 
+
+
+
+
+
+
+
+
+
+  attr :lang, :string, required: true
+  attr :ruleset, :any, required: true
+  attr :mods, :any, required: true
+  attr :categories, :any, required: true
+  def mod_selection(assigns) do
+    ~H"""
+    <div class={["mods", "mods-#{@ruleset}"]}>
+      <div class="mods-inner-container">
+        <%= for {category, mods} <- Enum.group_by(@mods, fn {_name, mod} -> mod.category end) |> Enum.sort_by(fn {category, _mods} -> Enum.find_index(@categories, & &1 == category) end) do %>
+          <div class="mod-category" :if={category}>
+            <%= dt(@lang, category) %>
+            <button class="mod-menu-button" phx-cancellable-click="toggle_category" phx-value-category={category}><%= t(@lang, "Toggle all") %></button>
+          </div>
+          <%= for {mod_id, mod} <- Enum.sort_by(mods, fn {_mod_name, mod} -> mod.index end) do %>
+            <input id={mod_id} type="checkbox" phx-click="toggle_mod" phx-value-mod={mod_id} phx-value-enabled={if @mods[mod_id].enabled do "true" else "false" end} checked={@mods[mod_id].enabled}>
+            <label for={mod_id} title={dt(@lang, mod.desc)} data-name={dt(@lang, mod.name)} tabindex={mod.index} class={["mod", mod.class]}>
+              <%= dt(@lang, mod.name) %>
+              <%= if mod.enabled and Enum.any?(mod.config, fn {_, config} -> length(config["values"]) >= 2 end) do %>
+                |
+                <%= for {config_name, config} <- mod.config do %>
+                  <% num_values = length(config["values"]) %>
+                  <%= case config["type"] do %>
+                    <% _ when num_values == 0 -> %>
+                      <input type="hidden" name={config_name}>
+                    <% _ when num_values == 1 -> %>
+                      <input type="hidden" name={config_name} value={Enum.at(config["values"], 0)}>
+                    <% "dropdown" -> %>
+                      <span class="mod-config-name"><%= dt(@lang, String.replace_prefix(config_name, "_", "")) %>:</span>
+                      <form class="mod-config-dropdown" phx-change="change_mod_config" phx-value-mod={mod_id} phx-value-name={config_name}>
+                        <select name={config_name}>
+                          <%= for {value, i} <- Enum.with_index(config["values"]) do %>
+                            <%= if value == config.value do %>
+                              <option value={i} selected><%= dt(@lang, to_string(value)) %></option>
+                            <% else %>
+                              <option value={i}><%= dt(@lang, to_string(value)) %></option>
+                            <% end %>
+                          <% end %>
+                        </select>
+                      </form>
+                    <% "slider" -> %>
+                      <span class="mod-config-name"><%= dt(@lang, String.replace_prefix(config_name, "_", "")) %>:</span>
+                      <form class="mod-config-slider" phx-change="change_mod_config" phx-value-mod={mod_id} phx-value-name={config_name}>
+                        <input type="range" name={config_name} list={"#{mod_id}-#{config_name}-list"} min="0" max={length(config["values"])-1}>
+                        <datalist id={"#{mod_id}-#{config_name}-list"}>
+                          <option value={i} :for={{value, i} <- Enum.with_index(config["values"])}><%= value %></option>
+                        </datalist>
+                      </form>
+                    <% _ -> %>
+                  <% end %>
+                <% end %>
+              <% end %>
+            </label>
+          <% end %>
+          <div class="mod-category-spacer"></div>
+        <% end %>
+        <div class="mods-bottom-buttons">
+          <button class="mod-menu-button" phx-cancellable-click="save_mods"><%= t(@lang, "Save mods in browser") %></button>
+          <button class="mod-menu-button" id="load-mods-button" phx-hook="LoadModsButton"><%= t(@lang, "Load mods from browser") %></button>
+          <br/>
+          <button class="mod-menu-button" phx-cancellable-click="export_mods"><%= t(@lang, "Export mods to clipboard") %></button>
+          <button class="mod-menu-button" id="import-mods-button" phx-hook="ImportModsButton"><%= t(@lang, "Import mods from clipboard") %></button>
+          <br/>
+          <button class="mod-menu-button" phx-cancellable-click="reset_mods_to_default"><%= t(@lang, "Reset mods to default") %></button>
+          <button class="mod-menu-button" phx-cancellable-click="randomize_mods"><%= t(@lang, "Randomize mods") %></button>
+        </div>
+      </div>
+    </div>
+    """
+  end
+
+
+
+
+
+
+
+
+
+
   attr :back_button, :boolean, default: false
   attr :log_button, :boolean, default: false
   attr :client_settings, :map, default: %{}
@@ -432,6 +521,116 @@ defmodule RiichiAdvancedWeb.GameComponents do
     </div>
     """
   end
+
+  defp handle_event("toggle_mod", %{"mod" => mod, "enabled" => enabled}, socket) do
+    enabled = enabled == "true"
+    if is_pid(socket.assigns.room_state) do
+      GenServer.cast(socket.assigns.room_state, {:toggle_mod, mod, not enabled})
+      {:halt, socket}
+    else
+      room_state = socket.assigns.room_state
+      |> RoomState.toggle_mod(mod, not enabled)
+      |> RoomState.start_update_rules_task()
+      socket = assign(socket, :room_state, room_state)
+      {:halt, socket}
+    end
+  end
+
+  defp handle_event("change_mod_config", assigns, socket) do
+    %{"mod" => mod, "name" => name} = assigns
+    ix = String.to_integer(assigns[name])
+    if is_pid(socket.assigns.room_state) do
+      GenServer.cast(socket.assigns.room_state, {:change_mod_config, mod, name, ix})
+      {:halt, socket}
+    else
+      room_state = socket.assigns.room_state
+      |> RoomState.change_mod_config(mod, name, ix)
+      |> RoomState.start_update_rules_task()
+      socket = assign(socket, :room_state, room_state)
+      {:halt, socket}
+    end
+  end
+
+  defp handle_event("toggle_category", %{"category" => category}, socket) do
+    if is_pid(socket.assigns.room_state) do
+      GenServer.cast(socket.assigns.room_state, {:toggle_category, category})
+      {:halt, socket}
+    else
+      room_state = socket.assigns.room_state
+      |> RoomState.toggle_category(category)
+      |> RoomState.start_update_rules_task()
+      socket = assign(socket, :room_state, room_state)
+      {:halt, socket}
+    end
+  end
+
+  defp handle_event("reset_mods_to_default", _assigns, socket) do # 
+    if is_pid(socket.assigns.room_state) do
+      GenServer.cast(socket.assigns.room_state, :reset_mods_to_default)
+      {:halt, socket}
+    else
+      room_state = socket.assigns.room_state
+      |> RoomState.reset_mods_to_default()
+      |> RoomState.start_update_rules_task()
+      socket = assign(socket, :room_state, room_state)
+      {:halt, socket}
+    end
+  end
+
+  defp handle_event("randomize_mods", _assigns, socket) do
+    if is_pid(socket.assigns.room_state) do
+      GenServer.cast(socket.assigns.room_state, :randomize_mods)
+      {:halt, socket}
+    else
+      room_state = socket.assigns.room_state
+      |> RoomState.randomize_mods()
+      |> RoomState.start_update_rules_task()
+      socket = assign(socket, :room_state, room_state)
+      {:halt, socket}
+    end
+  end
+
+  defp handle_event("save_mods", _assigns, socket) do
+    mods = if is_pid(socket.assigns.room_state) do
+      GenServer.call(socket.assigns.room_state, :export_mods)
+    else
+      RoomState.get_enabled_mods(socket.assigns.room_state)
+    end
+    socket = push_event(socket, "save-mods", %{mods: mods})
+    {:halt, socket}
+  end
+
+  defp handle_event("export_mods", _assigns, socket) do
+    mods = if is_pid(socket.assigns.room_state) do
+      GenServer.call(socket.assigns.room_state, :export_mods)
+    else
+      RoomState.get_enabled_mods(socket.assigns.room_state)
+    end
+    socket = push_event(socket, "export-mods", %{mods: mods})
+    {:halt, socket}
+  end
+
+  defp handle_event("import_mods", %{"mods" => mods_json}, socket) do
+    # silent 200kB limit
+    if mods_json != nil and byte_size(mods_json) <= 200 * 1024 do
+      case Jason.decode(mods_json) do
+        {:ok, mods} ->
+          if is_pid(socket.assigns.room_state) do
+            GenServer.cast(socket.assigns.room_state, {:import_mods, mods})
+            {:halt, socket}
+          else
+            room_state = socket.assigns.room_state
+            |> RoomState.import_mods(mods)
+            |> RoomState.start_update_rules_task()
+            socket = assign(socket, :room_state, room_state)
+            {:halt, socket}
+          end
+        _ -> {:halt, socket}
+      end
+    else {:halt, socket} end
+  end
+
+  ###
 
   defp handle_event("change_client_settings", assigns, socket) do
     socket = if not Map.has_key?(assigns, :client_settings) do

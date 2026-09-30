@@ -190,7 +190,7 @@ defmodule RiichiAdvancedWeb.RoomLive do
               </label>
             <% end %>
           </div>
-          <.live_component module={RiichiAdvancedWeb.ModSelectionComponent} id="room-mods" lang={@lang} ruleset={@ruleset} mods={@state.mods} categories={@state.categories} />
+          <.mod_selection lang={@lang} ruleset={@ruleset} mods={@state.mods} categories={@state.categories} />
           <div class="config">
             <.live_component module={RiichiAdvancedWeb.CollaborativeTextareaComponent} id="config-textarea" ruleset={@ruleset} room_code={@room_code} room_state={@room_state} />
           </div>
@@ -310,51 +310,6 @@ defmodule RiichiAdvancedWeb.RoomLive do
      {ix, String.to_integer(assigns["preset_dropdown"])}
     else {ix, 0} end
     GenServer.cast(socket.assigns.room_state, {:set_preset, ix})
-    {:noreply, socket}
-  end
-
-  def handle_event("toggle_mod", %{"mod" => mod, "enabled" => enabled}, socket) do
-    enabled = enabled == "true"
-    GenServer.cast(socket.assigns.room_state, {:toggle_mod, mod, not enabled})
-    {:noreply, socket}
-  end
-
-  def handle_event("change_mod_config", assigns, socket) do
-    %{"mod" => mod, "name" => name} = assigns
-    ix = String.to_integer(assigns[name])
-    GenServer.cast(socket.assigns.room_state, {:change_mod_config, mod, name, ix})
-    {:noreply, socket}
-  end
-
-  def handle_event("toggle_category", %{"category" => category}, socket) do
-    GenServer.cast(socket.assigns.room_state, {:toggle_category, category})
-    {:noreply, socket}
-  end
-
-  def handle_event("reset_mods_to_default", _assigns, socket) do
-    GenServer.cast(socket.assigns.room_state, :reset_mods_to_default)
-    {:noreply, socket}
-  end
-
-  def handle_event("randomize_mods", _assigns, socket) do
-    GenServer.cast(socket.assigns.room_state, :randomize_mods)
-    {:noreply, socket}
-  end
-
-  def handle_event("import_mods", %{"mods" => mods_json}, socket) do
-    # silent 200kB limit
-    if byte_size(mods_json) <= 200 * 1024 do
-      case Jason.decode(mods_json) do
-        {:ok, mods} -> GenServer.cast(socket.assigns.room_state, {:import_mods, mods})
-        _ -> nil
-      end
-    end
-    {:noreply, socket}
-  end
-
-  def handle_event("export_mods", _assigns, socket) do
-    mods = GenServer.call(socket.assigns.room_state, :export_mods)
-    socket = push_event(socket, "export-mods", %{mods: Jason.encode!(mods)})
     {:noreply, socket}
   end
 

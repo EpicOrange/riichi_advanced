@@ -331,6 +331,22 @@ window.addEventListener("phx:play-sound", e => {
 window.addEventListener("phx:copy-log", e => {
   navigator.clipboard.writeText(e.detail.log);
 });
+
+window.addEventListener("phx:save-mods", e => {
+  localStorage.setItem("ra_mods", JSON.stringify(e.detail.mods))
+});
+Hooks.LoadModsButton = {
+  mounted() {
+    this.el.addEventListener("click", e => {
+      const mods = localStorage.getItem("ra_mods");
+      this.pushEvent("import_mods", {mods: mods});
+    });
+  }
+}
+
+window.addEventListener("phx:export-mods", e => {
+  navigator.clipboard.writeText(JSON.stringify(e.detail.mods));
+});
 Hooks.ImportModsButton = {
   mounted() {
     this.el.addEventListener("click", async e => {
@@ -339,9 +355,6 @@ Hooks.ImportModsButton = {
     });
   }
 }
-window.addEventListener("phx:export-mods", e => {
-  navigator.clipboard.writeText(e.detail.mods);
-});
 
 Hooks.RAClientSettings = {
   mounted() {

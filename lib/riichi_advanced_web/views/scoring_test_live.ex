@@ -175,8 +175,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
             honba={@state.honba} />
         </div>
         <div class="mods-container">
-          <.live_component module={RiichiAdvancedWeb.ModSelectionComponent}
-            id="scoringtest-mods"
+          <.mod_selection
             lang={@lang}
             ruleset={@ruleset}
             mods={@room_state.mods}
@@ -647,64 +646,6 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
   def handle_event("right_clicked", _assigns, socket), do: {:noreply, socket}
   def handle_event("switch_ruleset", %{"ruleset" => ruleset}, socket), do: {:noreply, push_patch(socket, to: ~p"/scoringtest?ruleset=#{ruleset}")}
   def handle_event("save_config", %{"value" => value}, socket), do: {:noreply, socket |> assign(:config, value) |> assign(:room_state, RoomState.start_update_rules_task(socket.assigns.room_state))}
-
-  # reuse RoomState's functions for mod selection stuff
-  # ideally these functions would be in mod_selection_component.ex,
-  # but that would require passing in a lot of callbacks in order to update shared room state
-  # not sure if there is a cleaner way
-
-  def handle_event("toggle_mod", %{"mod" => mod, "enabled" => enabled}, socket) do
-    enabled = enabled == "true"
-    socket = assign(socket, :room_state, RoomState.toggle_mod(socket.assigns.room_state, mod, not enabled))
-    socket = assign(socket, :room_state, RoomState.start_update_rules_task(socket.assigns.room_state))
-    {:noreply, socket}
-  end
-
-  def handle_event("change_mod_config", assigns, socket) do
-    %{"mod" => mod, "name" => name} = assigns
-    ix = String.to_integer(assigns[name])
-    socket = assign(socket, :room_state, RoomState.change_mod_config(socket.assigns.room_state, mod, name, ix))
-    socket = assign(socket, :room_state, RoomState.start_update_rules_task(socket.assigns.room_state))
-    {:noreply, socket}
-  end
-
-  def handle_event("toggle_category", %{"category" => category}, socket) do
-    socket = assign(socket, :room_state, RoomState.toggle_category(socket.assigns.room_state, category))
-    socket = assign(socket, :room_state, RoomState.start_update_rules_task(socket.assigns.room_state))
-    {:noreply, socket}
-  end
-
-  def handle_event("reset_mods_to_default", _assigns, socket) do
-    socket = assign(socket, :room_state, RoomState.reset_mods_to_default(socket.assigns.room_state))
-    socket = assign(socket, :room_state, RoomState.start_update_rules_task(socket.assigns.room_state))
-    {:noreply, socket}
-  end
-
-  def handle_event("randomize_mods", _assigns, socket) do
-    socket = assign(socket, :room_state, RoomState.randomize_mods(socket.assigns.room_state))
-    socket = assign(socket, :room_state, RoomState.start_update_rules_task(socket.assigns.room_state))
-    {:noreply, socket}
-  end
-
-  def handle_event("import_mods", %{"mods" => mods_json}, socket) do
-    # silent 200kB limit
-    socket = if byte_size(mods_json) <= 200 * 1024 do
-      case Jason.decode(mods_json) do
-        {:ok, mods} ->
-          socket = assign(socket, :room_state, RoomState.import_mods(socket.assigns.room_state, mods))
-          socket = assign(socket, :room_state, RoomState.start_update_rules_task(socket.assigns.room_state))
-          socket
-        _ -> socket
-      end
-    else socket end
-    {:noreply, socket}
-  end
-
-  def handle_event("export_mods", _assigns, socket) do
-    mods = RoomState.get_enabled_mods(socket.assigns.room_state)
-    socket = push_event(socket, "export-mods", %{mods: Jason.encode!(mods)})
-    {:noreply, socket}
-  end
 
   # for hand selection component
   def handle_event("add_hand_tile", %{"tile" => serialized_tile}, socket) do

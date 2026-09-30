@@ -39,7 +39,7 @@ defmodule RiichiAdvancedWeb.MajsTestLive do
         <input id="show-mods" type="checkbox" phx-update="ignore">
         <label for="show-mods"><%= t(@lang, "Mods") %></label>
         <div class="mods-container">
-          <.live_component module={RiichiAdvancedWeb.ModSelectionComponent} id="majstest-mods" lang={@lang} ruleset={@ruleset} mods={@room_state.mods} categories={@room_state.categories} />
+          <.mod_selection lang={@lang} ruleset={@ruleset} mods={@room_state.mods} categories={@room_state.categories} />
         </div>
         <form phx-submit="convert_majs">
           <select name="ruleset" class="ruleset-dropdown" phx-change="switch_ruleset">
@@ -109,56 +109,6 @@ defmodule RiichiAdvancedWeb.MajsTestLive do
   
   def handle_event("switch_ruleset", assigns, socket) do
     socket = switch_mods_to_ruleset(socket, assigns["ruleset"])
-    {:noreply, socket}
-  end
-
-  # reuse RoomState's functions for mod selection stuff
-  # ideally these functions would be in mod_selection_component.ex,
-  # but that would require passing in a lot of callbacks in order to update shared room state
-  # not sure if there is a cleaner way
-
-  def handle_event("toggle_mod", %{"mod" => mod, "enabled" => enabled}, socket) do
-    enabled = enabled == "true"
-    socket = assign(socket, :room_state, RoomState.toggle_mod(socket.assigns.room_state, mod, not enabled))
-    {:noreply, socket}
-  end
-
-  def handle_event("change_mod_config", assigns, socket) do
-    %{"mod" => mod, "name" => name} = assigns
-    ix = String.to_integer(assigns[name])
-    socket = assign(socket, :room_state, RoomState.change_mod_config(socket.assigns.room_state, mod, name, ix))
-    {:noreply, socket}
-  end
-
-  def handle_event("toggle_category", %{"category" => category}, socket) do
-    socket = assign(socket, :room_state, RoomState.toggle_category(socket.assigns.room_state, category))
-    {:noreply, socket}
-  end
-
-  def handle_event("reset_mods_to_default", _assigns, socket) do
-    socket = assign(socket, :room_state, RoomState.reset_mods_to_default(socket.assigns.room_state))
-    {:noreply, socket}
-  end
-
-  def handle_event("randomize_mods", _assigns, socket) do
-    socket = assign(socket, :room_state, RoomState.randomize_mods(socket.assigns.room_state))
-    {:noreply, socket}
-  end
-
-  def handle_event("import_mods", %{"mods" => mods_json}, socket) do
-    # silent 200kB limit
-    if byte_size(mods_json) <= 200 * 1024 do
-      case Jason.decode(mods_json) do
-        {:ok, mods} -> GenServer.cast(socket.assigns.room_state, {:import_mods, mods})
-        _ -> nil
-      end
-    end
-    {:noreply, socket}
-  end
-
-  def handle_event("export_mods", _assigns, socket) do
-    mods = GenServer.call(socket.assigns.room_state, :export_mods)
-    socket = push_event(socket, "export-mods", %{mods: Jason.encode!(mods)})
     {:noreply, socket}
   end
 
