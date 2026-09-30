@@ -1855,6 +1855,7 @@ defmodule RiichiAdvanced.GameState do
     auto_buttons = Rules.get(state.rules_ref, "auto_buttons", %{})
     if Map.has_key?(auto_buttons, auto_button_name) do
       state = Actions.run_actions(state, auto_buttons[auto_button_name]["actions"], %{seat: seat, auto: true})
+      state = broadcast_state_change(state)
       {:noreply, state}
     else
       {:noreply, state}
