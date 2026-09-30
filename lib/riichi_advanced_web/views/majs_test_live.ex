@@ -3,7 +3,6 @@ defmodule RiichiAdvancedWeb.MajsTestLive do
   alias RiichiAdvanced.GameState.Rules, as: Rules
   alias RiichiAdvanced.ModLoader, as: ModLoader
   alias RiichiAdvanced.ModLoader.ModState, as: ModState
-  alias RiichiAdvanced.RoomState, as: RoomState
   use RiichiAdvancedWeb, :live_view
   import RiichiAdvancedWeb.GameComponents
   import RiichiAdvancedWeb.Translations

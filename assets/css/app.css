@@ -4124,34 +4124,6 @@ div.room > header > div.room-header-bottom {
     }
   }
 }
-div.room > input#room-settings-toggle {
-  & ~ label.room-settings-toggle-back {
-    position: absolute;
-    top: calc(-1.5 * var(--tile-size));
-    width: calc(1.1 * var(--tile-size));
-    height: calc(0.8 * var(--tile-size));
-    font-size: calc(0.5 * var(--tile-size));
-    line-height: 1.6;
-    z-index: 100;
-    display: none;
-    box-shadow: 0 calc(var(--tile-size) / -8) black; /* hide the button underneath when pressed */
-  }
-  &:checked ~ label.room-settings-toggle-back {
-    display: block;
-  }
-}
-/* landscape */
-@media (min-aspect-ratio: 6/5) {
-  div.room > input#room-settings-toggle ~ label.room-settings-toggle-back {
-    left: calc(-1.6 * var(--tile-size) + 100% + var(--messages-width));
-  }
-}
-/* portrait (mobile) */
-@media (max-aspect-ratio: 6/5) {
-  div.room > input#room-settings-toggle ~ label.room-settings-toggle-back {
-    right: calc(0.75 * var(--tile-size));
-  }
-}
 
 div.room div.tips-component {
   position: absolute;

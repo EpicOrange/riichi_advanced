@@ -462,7 +462,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
 
 
 
-  attr :back_button, :boolean, default: false
+  attr :back_button, :any, default: false
   attr :log_button, :boolean, default: false
   attr :client_settings, :map, default: %{}
   attr :lang, :string, required: true
@@ -513,7 +513,11 @@ defmodule RiichiAdvancedWeb.GameComponents do
         </div>
       </button>
       <%= if @back_button do %>
-        <button class="back" phx-cancellable-click="back"><%= t(@lang, "Back") %></button>
+        <%= if is_binary(@back_button) do %>
+          <label for={@back_button} class={["button", @back_button]}><%= t(@lang, "Back") %></label>
+        <% else %>
+          <button class="back" phx-cancellable-click="back"><%= t(@lang, "Back") %></button>
+        <% end %>
       <% end %>
       <%= if @log_button do %>
         <button class="log" phx-cancellable-click="log"><%= t(@lang, "Copy log") %></button>

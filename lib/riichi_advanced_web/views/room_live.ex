@@ -29,6 +29,7 @@ defmodule RiichiAdvancedWeb.RoomLive do
     |> assign(:state, %Room{})
     |> assign(:ruleset_json, "{}")
     |> assign(:root_pid, socket.root_pid)
+    |> assign(:room_settings_toggle, false)
     if connected?(socket) do
       # start a new room process, if it doesn't exist already
       room_spec = {RiichiAdvanced.RoomSupervisor, room_code: socket.assigns.room_code, ruleset: socket.assigns.ruleset, name: Utils.via_registry("room", socket.assigns.ruleset, socket.assigns.room_code)}
@@ -145,7 +146,7 @@ defmodule RiichiAdvancedWeb.RoomLive do
           </div>
         </div>
       </header>
-      <input id="room-settings-toggle" type="checkbox" phx-update="ignore">
+      <input id="room-settings-toggle" type="checkbox" phx-update="ignore" phx-click="room_settings_toggled">
       <div class="room-settings">
         <%= if @ruleset == "custom" do %>
           <div class="mods-title"><%= t(@lang, "Ruleset") %></div>
@@ -196,9 +197,6 @@ defmodule RiichiAdvancedWeb.RoomLive do
           </div>
         <% end %>
       </div>
-      <label for="room-settings-toggle" class="button back room-settings-toggle-back">
-        <%= t(@lang, "Back") %>
-      </label>
       <div class="seats">
         <%= for seat <- @state.available_seats do %>
           <div class={["player-slot", @state.seats[seat] != nil && "filled"]}>
@@ -240,7 +238,7 @@ defmodule RiichiAdvancedWeb.RoomLive do
       <.live_component module={RiichiAdvancedWeb.RulesPopoverComponent} id="rules-popover" rules_text={@state.rules_text} rules_text_order={@state.rules_text_order} lang={@lang} />
       <.live_component module={RiichiAdvancedWeb.ErrorWindowComponent} id="error-window" game_state={@room_state} error={@state.error} />
       <div class="top-right-container">
-        <.menu_buttons lang={@lang} back_button={true} client_settings={@client_settings}/>
+        <.menu_buttons lang={@lang} back_button={if @room_settings_toggle do "room-settings-toggle" else true end} client_settings={@client_settings}/>
       </div>
       <.live_component module={RiichiAdvancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
       <div class="ruleset">
@@ -301,6 +299,12 @@ defmodule RiichiAdvancedWeb.RoomLive do
   def handle_event("shuffle_seats_toggled", %{"enabled" => enabled}, socket) do
     enabled = enabled == "true"
     GenServer.cast(socket.assigns.room_state, {:toggle_shuffle_seats, not enabled})
+    {:noreply, socket}
+  end
+
+  def handle_event("room_settings_toggled", %{"value" => value}, socket) do
+    enabled = value == "on"
+    socket = assign(socket, :room_settings_toggle, enabled)
     {:noreply, socket}
   end
 
