@@ -1723,9 +1723,11 @@ defmodule RiichiAdvanced.GameState do
   end
 
   def handle_cast(:sort_hands, state) do
-    state = for seat <- state.available_seats, reduce: state do
-      state -> Actions.sort_hand(state, seat)
-    end
+    state = if not state.log_loading_mode do
+      for seat <- state.available_seats, reduce: state do
+        state -> Actions.sort_hand(state, seat)
+      end
+    else state end
     {:noreply, state}
   end
 
@@ -2282,7 +2284,7 @@ defmodule RiichiAdvanced.GameState do
       end
       {:noreply, state}
     else
-      async_calculate_playable_indices(state, seat, false)
+      # async_calculate_playable_indices(state, seat, false)
       {:noreply, state}
     end
   end

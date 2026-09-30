@@ -655,9 +655,9 @@ defmodule RiichiAdvanced.YakuTest.Bloody30FaanYaku do
     {
       "starting_hand": {
         "east": ["2p", "2p", "3p", "3p", "4p", "4p", "4p", "4p", "5p", "5p", "6p", "6p", "6p"],
-        "south": ["1m", "4m", "7m", "2p", "5p", "8p", "2s", "6s", "9s", "1z", "2z", "3z", "4z"],
-        "west": ["1m", "4m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
-        "north": ["1m", "4m", "7m", "3p", "6p", "9p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"]
+        "south": ["1m", "4m", "7m", "2p", "7p", "8p", "2s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "west": ["1m", "4m", "7m", "2p", "7p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "north": ["1m", "4m", "7m", "3p", "7p", "9p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"]
       },
       "starting_draws": ["2m", "5p", "8s"]
     }
