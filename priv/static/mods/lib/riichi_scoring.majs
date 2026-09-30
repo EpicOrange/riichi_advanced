@@ -105,10 +105,6 @@ def calculate_fu do
     add(10, not_won_by_draw and @closed_hand)
     add(10, @open_30_fu and not_won_by_draw and not @closed_hand and minipoints_at_least(1000))
 
-    # take max, then subtract 1000 from pinfu hands
-    take_maximum
-    add(-1000, minipoints_at_least(1000))
-
     # round up to nearest 10
     round_up(10, @round_fu)
 
@@ -122,7 +118,10 @@ def calculate_fu do
     # kokushi
     add(40, not_won_by_draw and @closed_hand and minipoints_equals(0) and match(["hand", "calls", "winning_tile"], ["kokushi_win"]))
     add(30, minipoints_equals(0) and match(["hand", "calls", "winning_tile"], ["kokushi_win"]))
+
+    # take max, then subtract 1000 from pinfu hands
     take_maximum
+    add(-1000, minipoints_at_least(1000))
   end
 end
 
