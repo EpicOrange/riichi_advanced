@@ -2669,16 +2669,15 @@ defmodule RiichiAdvanced.GameState.Actions do
     end
   end
 
-  # TODO this argument list is stupid, need to refactor it to a map
-  def submit_actions(state, seat, choice_name, actions, call_choice \\ nil, called_tile \\ nil, saki_card \\ nil, declared_yakus \\ nil) do
+  def submit_choice(state, seat, choice) do
     player = state.players[seat]
-    if state.game_active and (player.choice == nil or player.choice.name == choice_name) do
+    if state.game_active and (player.choice == nil or player.choice.name == choice.name) do
       if Debug.debug_actions() do
-        IO.puts("Submitting choice for #{seat}: #{choice_name}, #{inspect(actions)}")
+        IO.puts("Submitting choice for #{seat}: #{choice.name}, #{inspect(choice.chosen_actions)}")
       end
 
-      {called_tile, call_choice, call_choices} = if called_tile == nil and call_choice == nil and declared_yakus == nil and player.button_choices != nil do
-        button_choice = Map.get(player.button_choices, choice_name, nil)
+      {called_tile, call_choice, call_choices} = if choice.chosen_called_tile == nil and choice.chosen_call_choice == nil and choice.chosen_yaku == nil and player.button_choices != nil do
+        button_choice = Map.get(player.button_choices, choice.name, nil)
         case button_choice do
           {:call, call_choices} ->
             flattened_call_choices = call_choices |> Map.values() |> Enum.concat()
@@ -2686,48 +2685,48 @@ defmodule RiichiAdvanced.GameState.Actions do
               # if there's only one choice, automatically choose it
               {called_tile, [call_choice]} = Enum.max_by(call_choices, fn {_tile, choices} -> length(choices) end)
               if Debug.debug_actions() do
-                IO.puts("Submitting actions due to there being only one call choice for #{seat}: #{inspect(actions)}")
+                IO.puts("Submitting actions due to there being only one call choice for #{seat}: #{inspect(choice.chosen_actions)}")
               end
               {called_tile, call_choice, call_choices}
             else {nil, nil, call_choices} end
           :declare_yaku -> {nil, nil, :declare_yaku}
           _ -> {nil, nil, nil}
         end
-      else {called_tile, call_choice, nil} end
+      else {choice.chosen_called_tile, choice.chosen_call_choice, nil} end
 
-      if called_tile == nil and call_choice == nil and saki_card == nil and declared_yakus == nil and call_choices != nil do
+      if called_tile == nil and call_choice == nil and call_choices != nil and choice.chosen_saki_card == nil and choice.chosen_yaku == nil do
         case call_choices do
           :declare_yaku ->
             # show declare yaku 
-            state = update_player(state, seat, &%{ &1 | declared_yaku: [], choice: %Choice{ name: choice_name } })
+            state = update_player(state, seat, &%{ &1 | declared_yaku: [], choice: %Choice{ name: choice.name } })
             notify_ai_declare_yaku(state, seat)
             state
           _ ->
             # show call choice buttons
-            # clicking them will call submit_actions again, but with the optional parameters included
+            # clicking them will call submit_choice again, but with the optional parameters included
             if Debug.debug_actions() do
-              IO.puts("Showing call buttons for #{seat}: #{inspect(actions)}")
+              IO.puts("Showing call buttons for #{seat}: #{inspect(choice.chosen_actions)}")
             end
-            state = update_player(state, seat, &%{ &1 | call_buttons: call_choices, choice: %Choice{ name: choice_name } })
+            state = update_player(state, seat, &%{ &1 | call_buttons: call_choices, choice: %Choice{ name: choice.name } })
             notify_ai_call_buttons(state, seat)
             state
         end
       else
         # log the button press
-        state = case choice_name do
+        state = case choice.name do
           "skip" -> state
           "play_tile" -> state
           _ ->
             data = cond do
-              saki_card != nil -> %{choice: saki_card}
+              choice.chosen_saki_card != nil -> %{choice: choice.chosen_saki_card}
               call_choice != nil -> %{call_choice: call_choice, called_tile: called_tile}
               true -> %{}
             end
-            Log.add_button_press(state, seat, choice_name, data)
+            Log.add_button_press(state, seat, choice.name, data)
         end
         # set choice now that a choice has been made
-        state = update_player(state, seat, &%{ &1 | choice: %Choice{ name: choice_name, chosen_actions: actions, chosen_called_tile: called_tile, chosen_call_choice: call_choice, chosen_saki_card: saki_card } })
-        state = if choice_name != "skip" do update_player(state, seat, &%{ &1 | deferred_context_actions: [] }) else state end
+        state = update_player(state, seat, &%{ &1 | choice: %{choice | chosen_called_tile: called_tile, chosen_call_choice: call_choice}})
+        state = if choice.name != "skip" do update_player(state, seat, &%{ &1 | deferred_context_actions: [] }) else state end
         evaluate_choices(state)
       end
     else state end

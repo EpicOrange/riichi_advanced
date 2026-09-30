@@ -27,7 +27,8 @@ defmodule RiichiAdvanced.GameState do
       chosen_actions: [],
       chosen_called_tile: nil,
       chosen_call_choice: nil,
-      chosen_saki_card: nil
+      chosen_saki_card: nil,
+      chosen_yaku: nil,
     ]
   end
 
@@ -1381,7 +1382,7 @@ defmodule RiichiAdvanced.GameState do
           # assume we're skipping our button choices
           state = update_player(state, seat, &%{ &1 | buttons: [], button_choices: %{}, call_buttons: %{}, choice: nil })
           actions = [["play_tile", tile, index], ["advance_turn"]]
-          Actions.submit_actions(state, seat, "play_tile", actions)
+          Actions.submit_choice(state, seat, %Choice{name: "play_tile", chosen_actions: actions})
           |> finalize.()
         else {:error, state} end
       end)
@@ -2224,7 +2225,7 @@ defmodule RiichiAdvanced.GameState do
     buttons = Rules.get(state.rules_ref, "buttons", %{})
     if Map.has_key?(buttons, button_name) do
       actions = buttons[button_name]["actions"]
-      state = Actions.submit_actions(state, seat, button_name, actions, nil, nil, nil, yakus)
+      state = Actions.submit_choice(state, seat, %Choice{name: button_name, chosen_actions: actions, chosen_yaku: yakus})
       state = broadcast_state_change(state)
       {:noreply, state}
     else

@@ -219,7 +219,7 @@ defmodule RiichiAdvanced.GameState.Buttons do
       # hide all buttons, but keep button choices in case they undo
       state = update_player(state, seat, fn player -> %{ player | buttons: [] } end)
       actions = if button_name == "skip" do [] else Rules.get(state.rules_ref, "buttons", %{})[button_name]["actions"] end
-      state = Actions.submit_actions(state, seat, button_name, actions)
+      state = Actions.submit_choice(state, seat, %Choice{name: button_name, chosen_actions: actions})
       state = broadcast_state_change(state) # show possible call buttons
       state
     else
@@ -235,7 +235,7 @@ defmodule RiichiAdvanced.GameState.Buttons do
         # IO.puts("#{seat} pressed call button for button #{button_name}")
         state = update_player(state, seat, fn player -> %{ player | call_buttons: %{} } end)
         actions = Rules.get(state.rules_ref, "buttons", %{})[button_name]["actions"]
-        state = Actions.submit_actions(state, seat, button_name, actions, call_choice, called_tile, saki_card)
+        state = Actions.submit_choice(state, seat, %Choice{name: button_name, chosen_actions: actions, chosen_called_tile: called_tile, chosen_call_choice: call_choice, chosen_saki_card: saki_card})
         state = broadcast_state_change(state)
         state
       else
