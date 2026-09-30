@@ -394,12 +394,15 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
 
   def handle_event("import_mods", %{"mods" => mods_json}, socket) do
     # silent 200kB limit
-    if byte_size(mods_json) <= 200 * 1024 do
+    socket = if byte_size(mods_json) <= 200 * 1024 do
       case Jason.decode(mods_json) do
-        {:ok, mods} -> GenServer.cast(socket.assigns.room_state, {:import_mods, mods})
-        _ -> nil
+        {:ok, mods} ->
+          socket = assign(socket, :room_state, RoomState.import_mods(socket.assigns.room_state, mods))
+          socket = assign(socket, :room_state, RoomState.start_update_rules_task(socket.assigns.room_state))
+          socket
+        _ -> socket
       end
-    end
+    else socket end
     {:noreply, socket}
   end
 
