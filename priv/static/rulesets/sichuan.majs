@@ -78,7 +78,6 @@ require "yaku/haitei", %{
 define_yaku_precedence "Golden Single Wait", ["All Triplets"]
 
 define_scoring win do
-  # print("define_scoring win")
   total = points :: "Fan"
   cond do
     points >= 3 -> total = 8 :: "3+ Fan → 8 pts"

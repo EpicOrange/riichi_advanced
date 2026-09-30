@@ -53,7 +53,7 @@
     "saki/yoshitome_miharu",
     "saki/yumeno_maho",
     "lib/tobi", "lib/kuikae_nashi",
-    "lib/agarirenchan", "tenpairenchan",
+    "lib/agarirenchan", "lib/tenpairenchan",
     "show_waits"
   ],
   "available_mods": [
@@ -61,9 +61,9 @@
     "Rules",
     {"id": "lib/tobi", "name": "Tobi", "config": [{"type": "dropdown", "name": "below", "values": [0, 1, 1000, 1001]}], "desc": "Enable busting. Once anyone's points is reduced below zero, the game ends."},
     {"id": "lib/agarirenchan", "name": "Agarirenchan", "desc": "A round repeats if the dealer wins."},
-    {"id": "tenpairenchan", "name": "Tenpairenchan", "desc": "A round repeats if the dealer is tenpai at draw."},
+    {"id": "lib/tenpairenchan", "name": "Tenpairenchan", "desc": "A round repeats if the dealer is tenpai at draw."},
     // {"id": "agariyame", "deps": ["lib/agarirenchan"], "name": "Agariyame", "desc": "All Last doesn't repeat if the dealer is first place and wins."},
-    // {"id": "tenpaiyame", "deps": ["tenpairenchan"], "name": "Tenpaiyame", "desc": "All Last doesn't repeat if the dealer is in first place and is tenpai at draw."},
+    // {"id": "tenpaiyame", "deps": ["lib/tenpairenchan"], "name": "Tenpaiyame", "desc": "All Last doesn't repeat if the dealer is in first place and is tenpai at draw."},
     {"id": "tonpuu", "name": "Tonpuu", "desc": "Limit the game to the East round only."},
     {"id": "kuitan_nashi", "name": "Kuitan Nashi", "desc": "Disallow open tanyao."},
     {"id": "lib/kuikae_nashi", "name": "Kuikae Nashi", "desc": "Disallow swap-calling."},
