@@ -2039,11 +2039,6 @@ defmodule RiichiAdvanced.GameState.Actions do
             state = update_in(state.players[last_discard_action.seat].pond, &Enum.drop(&1, -1))
             state
           else state end
-        "check_discard_passed" ->
-          last_action = get_last_action(state)
-          if last_action != nil and last_action.action == :discard do
-            trigger_event(state, "after_discard_passed", %{seat: context.seat})
-          else state end
         "scry"            -> update_player(state, context.seat, &%{ &1 | num_scryed_tiles: Enum.at(opts, 0, 1) })
         "scry_all"        ->
           num = Enum.at(opts, 0, 1)

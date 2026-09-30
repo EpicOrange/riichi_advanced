@@ -1369,7 +1369,7 @@ defmodule RiichiAdvanced.GameState do
           state = Actions.temp_disable_play_tile(state, seat)
           # assume we're skipping our button choices
           state = update_player(state, seat, &%{ &1 | buttons: [], button_choices: %{}, call_buttons: %{}, choice: nil })
-          actions = [["play_tile", tile, index], ["check_discard_passed"], ["advance_turn"]]
+          actions = [["play_tile", tile, index], ["advance_turn"]]
           Actions.submit_actions(state, seat, "play_tile", actions)
           |> finalize.()
         else {:error, state} end
