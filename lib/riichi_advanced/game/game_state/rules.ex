@@ -225,9 +225,11 @@ defmodule RiichiAdvanced.GameState.Rules do
                     _ -> {[elem | highlight], [elem | rest]} # keyword
                   end
                 end
-                highlight = translate_match_definitions(rules_ref, [Enum.reverse(highlight)]) |> Enum.at(0)
-                rest = translate_match_definitions(rules_ref, [Enum.reverse(rest)]) |> Enum.at(0)
-                {highlight, rest}
+                if not Enum.empty?(highlight) do
+                  highlight = translate_match_definitions(rules_ref, [Enum.reverse(highlight)]) |> Enum.at(0)
+                  rest = translate_match_definitions(rules_ref, [Enum.reverse(rest)]) |> Enum.at(0)
+                  {highlight, rest}
+                else nil end
               end)
               %{ret | targets: targets, split_defns: split_defns}
             _ -> ret

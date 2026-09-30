@@ -615,38 +615,51 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
             end
         end
         hand_length = 1 + length(winner.arranged_hand) + Enum.sum(Enum.map(winner.arranged_calls, fn {_name, call} -> length(call) end))
-        Enum.reduce_while(yaku_hints.split_defns, {[], []}, fn {highlight, _rest}, _ -> # TODO check remainder against rest via match_hand
+        Enum.reduce_while(yaku_hints.split_defns, {[], []}, fn {highlight, rest}, _ ->
           case Match.remove_match_definition(hand, calls, highlight, tile_behavior) do
             [] -> {:cont, {[], []}}
-            [[remaining_hand | remaining_calls] | _] ->
-              # convert into indices into separated hand/calls
-              hand = Enum.reject(winner.separated_hand, & &1 == :"7x")
-              |> Enum.with_index()
-              |> Enum.reverse()
-              hand = hand ++ [{winner.winning_tile, hand_length - 1}]
-              calls = winner.separated_calls
-              |> Enum.map(fn {name, call} -> {name, Utils.to_salient_attrs(call)} end)
-              |> Enum.with_index()
-              |> Enum.reverse()
-              {_, hand_ixs} = for tile <- remaining_hand, reduce: {hand, []} do
-                {hand, ixs} ->
-                  case Enum.find_index(hand, fn {tile2, _i} -> tile == tile2 end) do
-                    nil -> {hand, ixs}
-                    pos ->
-                      {{_, ix}, hand} = List.pop_at(hand, pos)
-                      {hand, [ix | ixs]}
+            result ->
+              remaining = Enum.find(result, fn [remaining_hand | remaining_calls] ->
+                # restore call names in remaining_calls
+                remaining_calls = for call <- remaining_calls do
+                  Enum.find(winner.separated_calls, fn {_name, tiles} -> tiles == call end)
+                end
+                |> Enum.reject(&is_nil/1)
+                # try to match rest with the remainder
+                Match.match_hand(remaining_hand, remaining_calls, [rest], tile_behavior)
+              end)
+              case remaining do
+                nil -> {:cont, {[], []}}
+                [remaining_hand | remaining_calls] ->
+                  # convert into indices into separated hand/calls
+                  hand = Enum.reject(winner.separated_hand, & &1 == :"7x")
+                  |> Enum.with_index()
+                  |> Enum.reverse()
+                  hand = hand ++ [{winner.winning_tile, hand_length - 1}]
+                  calls = winner.separated_calls
+                  |> Enum.map(fn {name, call} -> {name, Utils.to_salient_attrs(call)} end)
+                  |> Enum.with_index()
+                  |> Enum.reverse()
+                  {_, hand_ixs} = for tile <- remaining_hand, reduce: {hand, []} do
+                    {hand, ixs} ->
+                      case Enum.find_index(hand, fn {tile2, _i} -> tile == tile2 end) do
+                        nil -> {hand, ixs}
+                        pos ->
+                          {{_, ix}, hand} = List.pop_at(hand, pos)
+                          {hand, [ix | ixs]}
+                      end
                   end
-              end
-              {_, call_ixs} = for call <- remaining_calls, reduce: {calls, []} do
-                {calls, ixs} ->
-                  case Enum.find_index(calls, fn {{_name, tiles}, _i} -> tiles == call end) do
-                    nil -> {calls, ixs}
-                    pos ->
-                      {{_, ix}, calls} = List.pop_at(calls, pos)
-                      {calls, [ix | ixs]}
+                  {_, call_ixs} = for call <- remaining_calls, reduce: {calls, []} do
+                    {calls, ixs} ->
+                      case Enum.find_index(calls, fn {{_name, tiles}, _i} -> tiles == call end) do
+                        nil -> {calls, ixs}
+                        pos ->
+                          {{_, ix}, calls} = List.pop_at(calls, pos)
+                          {calls, [ix | ixs]}
+                      end
                   end
+                  {:halt, {hand_ixs, call_ixs}}
               end
-              {:halt, {hand_ixs, call_ixs}}
           end
         end)
       else {[], []} end
