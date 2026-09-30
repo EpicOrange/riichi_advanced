@@ -282,7 +282,7 @@ defmodule RiichiAdvanced.GameState.Marking do
   end
 
   def clear_marked_objects(state, marking_player) do
-    if not Enum.empty?(state.marking[marking_player]) do
+    if not Enum.empty?(state.marking[marking_player]) and not has_confirmed?(state, marking_player, false) do
       update_in(state.marking[marking_player], &Enum.map(&1, fn {source, mark_info} -> {source, case source do
         :done                          -> false
         _ when source in @special_keys -> mark_info
