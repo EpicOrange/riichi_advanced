@@ -102,7 +102,9 @@ defmodule RiichiAdvanced.GameState.Kyoku do
     if not should_continue_round?(state) do
       {state, delta_scores, delta_scores_reason} = Scoring.adjudicate_draw_scoring(state)
       state = Map.put(state, :delta_scores, delta_scores)
-      state = Map.put(state, :delta_scores_reason, delta_scores_reason)
+      state = if state.delta_scores_reason == nil do
+        Map.put(state, :delta_scores_reason, delta_scores_reason)
+      else state end
       # run after_scoring actions
       state = Actions.trigger_event(state, "after_scoring", %{seat: state.turn})
       state

@@ -8,3 +8,4 @@ end
 on after_call do
   if seat_is("east") and not_seat_is("east", as: "callee") do increment_turn end
 end
+# TODO if east declines a call from north, it increments turn twice

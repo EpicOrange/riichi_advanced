@@ -279,14 +279,6 @@ defmodule RiichiAdvanced.AIPlayer do
     ai_speed = if ai_speed > 0 and ai_speed <= 32 do ai_speed else @ai_speed end
     state = Map.put(state, :ai_speed, ai_speed)
 
-    # chinitsu needs match definitions so we don't chombo
-    state = if state.ruleset == "chinitsu" do
-      win = Rules.get(state.rules_ref, :shanten_definitions, %{})
-      |> Map.get(:win, [])
-      state = Map.put(state, :win_defn, win)
-      state
-    else state end
-
     GenServer.cast(state.game_state, :notify_ai)
     {:noreply, state}
   end
@@ -502,14 +494,6 @@ defmodule RiichiAdvanced.AIPlayer do
                 end
               end
           end
-        state.ruleset == "chinitsu" ->
-          cond do
-            "ron" in player.buttons and Match.match_hand(player.hand ++ [last_discard], player.calls, state.win_defn, player.tile_behavior) -> "ron"
-            "tsumo" in player.buttons and Match.match_hand(player.hand ++ player.draw, player.calls, state.win_defn, player.tile_behavior) -> "tsumo"
-            "riichi" in player.buttons and Match.match_hand(player.hand ++ player.draw, player.calls, state.tenpai_defn, player.tile_behavior) and length(Enum.uniq(Utils.strip_attrs(player.hand ++ player.draw))) >= 7 -> "riichi"
-            "ankan" in player.buttons -> "ankan"
-            true -> "skip"
-          end
         state.ruleset in ["fuzhou", "vietnamese", "filipino", "shenyang"] ->
           cond do
             "ron" in player.buttons and Match.match_hand(player.hand ++ [last_discard], player.calls, state.shanten_definitions.win, player.tile_behavior) -> "ron"
@@ -571,7 +555,7 @@ defmodule RiichiAdvanced.AIPlayer do
         "lock_skip" in player.buttons -> "lock_skip"
         "last_tile_draw" in player.buttons -> "last_tile_draw"
         "skip" in player.buttons and state.seat != turn -> "skip"
-        true -> Enum.random(player.buttons -- ["kyuushu_kyuuhai"])
+        true -> Enum.random(player.buttons -- ["kyuushu_kyuuhai", "ron", "chankan", "tsumo", "hu", "zimo", "riichi"])
       end
       if Debug.debug_ai() do
         IO.puts(" >> #{state.seat}: It's my turn to press buttons! #{inspect(player.buttons)} / chose: #{button_name}")
@@ -717,7 +701,14 @@ defmodule RiichiAdvanced.AIPlayer do
             # IO.inspect({choices, i, Enum.filter(choices, fn {_, j} -> i == j end)})
             {state, Enum.filter(choices, fn {_, j} -> i == j end)}
           else {state, choices} end
-        _ -> {state, choices}
+        _ ->
+          # if we're doing cancellable riichi, choose only tiles that make us tenpai
+          # (this is just in case chombo mod is on)
+          if "just_reached" in state.player.status do
+            unneeded_tiles = Match.get_unneeded_tiles_v2(player.hand ++ player.draw, player.calls, state.shanten_definitions.tenpai, player.tile_behavior)
+            choices = Enum.filter(choices, fn {{_, _, tile}, _i} -> Utils.has_matching_tile?([tile], unneeded_tiles) end)
+            {state, choices}
+          else {state, choices} end
       end
 
       if state.ruleset != "minefield" or has_minefield_hand do

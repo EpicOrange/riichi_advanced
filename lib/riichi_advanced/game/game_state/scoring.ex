@@ -376,7 +376,6 @@ defmodule RiichiAdvanced.GameState.Scoring do
     state = Map.update!(state, :winners, &Map.new(&1, fn {seat, winner} -> {seat, Map.put(winner, :processed, true)} end))
 
     # check for sanchahou; clear winners in that case
-    # TODO replace with after_win stuff
     sanchahou = Map.get(score_rules, "triple_ron_draw", false) and map_size(winners) == 3
     winners = if sanchahou do %{} else winners end
 

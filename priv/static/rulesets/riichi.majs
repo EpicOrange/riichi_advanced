@@ -465,7 +465,8 @@ define_mod tsumo_multiplier, order: 1, name: "Tsumo Multiplier", desc: "Tsumo sc
 config_mod tsumo_multiplier, name: "Tsumo Multiplier", values: [2,3,4,5,6,8,10,16], default: 2
 define_mod wins_are_forced, conflicts: ["chombo", "calls_are_forced"], name: "Wins Are Forced", desc: "Forces you to win (no skipping)."
 define_mod calls_are_forced, conflicts: ["chombo", "wins_are_forced"], name: "Calls Are Forced", desc: "Forces you to make all available calls, including riichi (if enabled). You still get to choose if multiple calls are available."
-define_mod chombo, conflicts: ["calls_are_forced", "wins_are_forced"], name: "Chombo", desc: "The tsumo and ron buttons are enabled on every draw and discard. If you make an incorrect win call, your hand is dead and you cannot make a win call for the remainder of the round."
+define_mod chombo, order: 2, conflicts: ["calls_are_forced", "wins_are_forced"], name: "Chombo", desc: "The tsumo and ron buttons are enabled on every draw and discard. If you make an incorrect win call, your hand is dead and you cannot make a win call for the remainder of the round."
+config_mod chombo, name: "penalty", values: ["Dead hand", 1000, 2000, 4000, 8000, 16000, 32000, "Mangan", "Yakuman"], default: "Dead hand"
 define_mod riichi_en, name: "English Yaku Names", desc: "Display English yaku names. (e.g. Tanyao -> All Simples)"
 
 define_const standard_riichi_yaku, [
