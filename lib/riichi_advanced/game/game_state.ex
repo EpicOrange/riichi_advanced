@@ -1261,7 +1261,9 @@ defmodule RiichiAdvanced.GameState do
   def broadcast_state_change(state, postprocess \\ false) do
     if postprocess do send_async_tasks(state) end
     # IO.puts("broadcast_state_change called")
-    RiichiAdvancedWeb.Endpoint.broadcast(state.ruleset <> ":" <> state.room_code, "state_updated", %{"state" => state})
+    if not state.log_loading_mode do
+      RiichiAdvancedWeb.Endpoint.broadcast(state.ruleset <> ":" <> state.room_code, "state_updated", %{"state" => state})
+    end
     # reset anim
     state = update_all_players(state, fn _seat, player -> %{ player | last_discard: nil } end)
     state
