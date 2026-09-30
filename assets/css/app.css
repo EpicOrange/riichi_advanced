@@ -1988,7 +1988,7 @@ div.buttons > button.small-text {
   max-width: calc(6 * var(--tile-size));
 }
 div.buttons > button {
-  height: calc(1 * var(--tile-size));
+  height: unset;
   transform: skew(-15deg);
 }
 div.call-buttons > button {
