@@ -226,9 +226,10 @@ defmodule RiichiAdvanced.GameState.Rules do
                   end
                 end
                 if not Enum.empty?(highlight) and not Enum.empty?(rest) do
-                  highlight = translate_match_definitions(rules_ref, [Enum.reverse(highlight)]) |> Enum.at(0)
-                  highlight = ["exhaustive" | highlight]
-                  rest = translate_match_definitions(rules_ref, [Enum.reverse(rest)]) |> Enum.at(0)
+                  highlight = translate_match_definitions(rules_ref, [Enum.reverse(highlight)])
+                  highlight = Enum.map(highlight, &["exhaustive" | &1])
+                  rest = translate_match_definitions(rules_ref, [Enum.reverse(rest)])
+                  rest = Enum.map(rest, &["exhaustive" | &1])
                   {highlight, rest}
                 else nil end
               end)
