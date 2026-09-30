@@ -1,0 +1,3 @@
+define_yaku_precedence "Little Four Winds", ["Prevalent Wind", "Seat Wind", "Half Flush"]
+define_yaku_precedence "Little Three Dragons", ["White Dragon", "Green Dragon", "Red Dragon"]
+define_yaku_precedence "All Honours", ["Prevalent Wind", "Seat Wind", "White Dragon", "Green Dragon", "Red Dragon"]
