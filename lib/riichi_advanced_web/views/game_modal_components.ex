@@ -162,6 +162,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
       separated_calls = Enum.map(winner.separated_calls, fn {name, call} -> {name, Utils.to_salient_attrs(call)} end)
       winning_tile = winner.separated_winning_tile |> Utils.add_attr(["winning_tile"])
       hand = Enum.reject(separated_hand, & &1 == :"7x") ++ [winning_tile]
+      hand = Utils.to_salient_attrs(hand)
       calls = separated_calls
       # {hand, calls} |> IO.inspect(label: "Start", charlists: :as_lists, limit: :infinity)
       {hand_ixs, call_ixs} = cond do
@@ -193,8 +194,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
           {hand_ixs, []}
         not Enum.empty?(yaku_hints.targets) and not Enum.empty?(yaku_hints.split_defns) ->
           Enum.map(yaku_hints.split_defns, fn {highlight, rest} ->
-            # highlight |> IO.inspect(label: "Removing", charlists: :as_lists, limit: :infinity)
-            # tile_behavior.aliases |> IO.inspect(label: "Aliases", charlists: :as_lists, limit: :infinity)
+            # highlight |> IO.inspect(label: "Removing highlight", charlists: :as_lists, limit: :infinity)
             Enum.flat_map(highlight, &Match.remove_match_definition(hand, calls, &1, tile_behavior))
             |> case do
               [] -> nil
@@ -203,16 +203,16 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
                   Enum.at(result, 0)
                 else
                   Enum.find(result, fn [remaining_hand | remaining_calls] ->
-                    # [remaining_hand | remaining_calls] |> IO.inspect(label: "Remaining", charlists: :as_lists, limit: :infinity)
-                    # rest |> IO.inspect(label: "Removing", charlists: :as_lists, limit: :infinity)
                     # restore call names in remaining_calls
                     remaining_calls = for call <- remaining_calls do
-                      Enum.find(separated_calls, fn {_name, tiles} -> tiles == call end)
+                      Enum.find(separated_calls, fn {_name, tiles} -> Utils.sort_tiles(tiles) == call end)
                     end
-                    # |> IO.inspect(label: "Result", charlists: :as_lists, limit: :infinity)
                     |> Enum.reject(&is_nil/1)
+                    # [remaining_hand | remaining_calls] |> IO.inspect(label: "Remaining", charlists: :as_lists, limit: :infinity)
+                    # rest |> IO.inspect(label: "Matching rest", charlists: :as_lists, limit: :infinity)
                     # try to match rest with the remainder
                     Match.match_hand(remaining_hand, remaining_calls, rest, tile_behavior)
+                    # |> IO.inspect(label: "Result", charlists: :as_lists, limit: :infinity)
                   end)
                 end
                 |> case do
@@ -221,9 +221,11 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
                     # convert into indices into separated hand/calls
                     hand_length = 1 + length(winner.arranged_hand) + Enum.sum(Enum.map(winner.arranged_calls, fn {_name, call} -> length(call) end))
                     winning_tile = {Enum.at(hand, -1), hand_length - 1}
-                    hand = hand |> Enum.with_index() |> Enum.reverse()
+                    hand = hand |> Enum.with_index() |> Enum.reverse() |> Enum.drop(1)
                     calls = calls |> Enum.with_index() |> Enum.reverse()
-                    hand = [winning_tile | Enum.drop(hand, 1)]
+                    hand = [winning_tile | hand]
+                    # {remaining_hand, remaining_calls} |> IO.inspect(label: "Result after removal", charlists: :as_lists, limit: :infinity)
+                    # {hand, calls} |> IO.inspect(label: "Looking up here", charlists: :as_lists, limit: :infinity)
                     {_, hand_ixs} = for tile <- remaining_hand, reduce: {hand, []} do
                       {hand, ixs} ->
                         case Enum.find_index(hand, fn {tile2, _i} -> tile2 == tile end) do
@@ -235,7 +237,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
                     end
                     {_, call_ixs} = for call <- remaining_calls, reduce: {calls, []} do
                       {calls, ixs} ->
-                        case Enum.find_index(calls, fn {{_name, tiles}, _i} -> tiles == call end) do
+                        case Enum.find_index(calls, fn {{_name, tiles}, _i} -> Utils.sort_tiles(tiles) == call end) do
                           nil -> {calls, ixs}
                           pos ->
                             {{_, ix}, calls} = List.pop_at(calls, pos)

@@ -92,7 +92,7 @@ defmodule RiichiAdvanced.Utils do
   def strip_attrs(tiles, mode) when is_struct(tiles, MapSet), do: MapSet.new(tiles, &strip_attrs(&1, mode))
   def strip_attrs(tile, _mode), do: tile
 
-  def to_salient_attrs({tile, attrs}), do: {tile, Enum.map(attrs, &String.replace_leading(&1, "_", "")) |> Enum.sort()}
+  def to_salient_attrs({tile, attrs}), do: {tile, Enum.map(attrs, &String.replace_leading(&1, "_", "")) |> Enum.uniq() |> Enum.sort()}
   def to_salient_attrs(tiles) when is_list(tiles), do: Enum.map(tiles, &to_salient_attrs(&1))
   def to_salient_attrs(tiles) when is_struct(tiles, MapSet), do: MapSet.new(tiles, &to_salient_attrs(&1))
   def to_salient_attrs(tile), do: tile
