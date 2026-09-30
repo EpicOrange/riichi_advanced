@@ -391,12 +391,13 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     # find a tile that exists in the wall and is not a flower
     wall = Enum.drop(state.wall, state.wall_index)
     Enum.reduce_while(Enum.shuffle(eligible_tiles), {state, nil}, fn tile, {state, _} ->
-      case Enum.find_index(wall, &Utils.same_tile(tile, &1, state.players[seat].tile_behavior)) do
+      case Enum.find_index(wall, &Utils.same_tile(tile, &1)) do
         nil -> {:cont, {state, nil}}
         tile_ix ->
           # swap-replace
-          state = update_in(state.wall, &List.replace_at(&1, state.wall_index + tile_ix, Enum.at(state.wall, 0)))
+          state = update_in(state.wall, &List.replace_at(&1, state.wall_index + tile_ix, Enum.at(wall, 0)))
           state = update_in(state.wall, &List.replace_at(&1, state.wall_index, tile))
+          IO.inspect({state.wall_index, tile_ix, state.wall})
           state = GameState.update_player(state, seat, &%{ &1 | hand: Utils.remove_attr(&1.draw, "_draw") ++ &1.hand, draw: [] })
           state = Actions.draw_tile(state, seat, 1)
           num_calls = length(state.players[seat].calls)
