@@ -304,8 +304,8 @@ defmodule RiichiAdvancedWeb.RoomLive do
     {:noreply, socket}
   end
 
-  def handle_event("room_settings_toggled", %{"value" => value}, socket) do
-    enabled = value == "on"
+  def handle_event("room_settings_toggled", assigns, socket) do
+    enabled = Map.get(assigns, "value") == "on"
     socket = assign(socket, :room_settings_toggle, enabled)
     {:noreply, socket}
   end
