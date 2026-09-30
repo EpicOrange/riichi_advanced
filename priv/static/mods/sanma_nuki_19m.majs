@@ -43,4 +43,4 @@ define_auto_button _5_auto_pei,
 apply append, "constants.no_auto_discard_buttons", "nukidora"
 
 # allow chankan on nuki calls
-apply append, "interruptible_actions", ["nukidora"]
+apply set_append, "interruptible_actions", ["nukidora"]

@@ -31,4 +31,4 @@ define_button pon,
     change_turn("self")
   end
 
-apply append, "interruptible_actions", ["play_tile"]
+apply set_append, "interruptible_actions", ["play_tile"]

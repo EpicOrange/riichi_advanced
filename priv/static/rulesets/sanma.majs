@@ -106,4 +106,4 @@ def do_kan_draw do
 end
 
 # allow chankan on pei calls
-apply append, "interruptible_actions", ["flower"]
+apply set_append, "interruptible_actions", ["flower"]
