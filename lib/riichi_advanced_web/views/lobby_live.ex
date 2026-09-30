@@ -3,6 +3,7 @@ defmodule RiichiAdvancedWeb.LobbyLive do
   alias RiichiAdvanced.Utils, as: Utils
   use RiichiAdvancedWeb, :live_view
   import RiichiAdvancedWeb.GameComponents
+  import RiichiAdvancedWeb.GameModalComponents
   import RiichiAdvancedWeb.Translations
 
   def mount(params, session, socket) do
@@ -119,11 +120,11 @@ defmodule RiichiAdvancedWeb.LobbyLive do
           <% end %>
         </button>
       </div>
-      <.live_component module={RiichiAdvancedWeb.ErrorWindowComponent} id="error-window" game_state={@lobby_state} error={@state.error}/>
+      <.error_window lang={@lang} error={@state.error} client_settings={@client_settings} :if={@state.error != nil}/>
       <div class="top-right-container">
         <.menu_buttons lang={@lang} back_button={true} client_settings={@client_settings}/>
       </div>
-      <.live_component module={RiichiAdvancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
+      <.live_component module={RiichiAd1vancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
       <div class="ruleset">
         <div class="ruleset-text"><%= t(@lang, "Ruleset:") %></div>
         <textarea readonly><%= @state.ruleset_json %></textarea>

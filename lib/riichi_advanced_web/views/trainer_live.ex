@@ -441,7 +441,7 @@ defmodule RiichiAdvancedWeb.TrainerLive do
       state: state,
       hand: Utils.sort_tiles(state.players[seat].hand ++ state.players[seat].draw),
       calls: state.players[seat].calls,
-      display_calls: RiichiAdvancedWeb.WinWindowComponent.process_calls(state.players[seat].calls),
+      display_calls: RiichiAdvancedWeb.GameModalComponents.process_calls(state.players[seat].calls),
       win_source: win_source,
       seat: seat,
     }

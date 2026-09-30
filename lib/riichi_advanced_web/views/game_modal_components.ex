@@ -505,6 +505,33 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
 
 
 
+  attr :lang, :any, required: true
+  attr :client_settings, :any, required: true
+  attr :error, :any, required: true
+  def error_window(assigns) do
+    ~H"""
+    <div class={["game-modal-container", @error == nil && "inactive"]}>
+      <div class="game-modal error-window">
+        <%= if @error != nil do %>
+          <h1><%= t(@lang, "Error") %>!</h1>
+          <textarea class="error" readonly><%= dt(@lang, @error) %></textarea>
+          <button class="dismiss-error" phx-click="dismiss_error">Dismiss</button>
+        <% end %>
+      </div>
+    </div>
+    """
+  end
+
+
+
+
+
+
+
+
+
+
+
   def handle_modal_event("ready_for_next_round", _assigns, socket) do
     if is_pid(Map.get(socket.assigns, :game_state)) do
       if socket.assigns.seat != :spectator do
@@ -536,6 +563,13 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
 
   def handle_modal_event("arrow_hover_off", _assigns, socket) do
     socket = assign(socket, :arrow_hovered, nil);
+    {:halt, socket}
+  end
+
+  def handle_modal_event("dismiss_error", _assigns, socket) do
+    if socket.assigns.game_state != nil do
+      GenServer.cast(socket.assigns.game_state, :dismiss_error)
+    end
     {:halt, socket}
   end
 

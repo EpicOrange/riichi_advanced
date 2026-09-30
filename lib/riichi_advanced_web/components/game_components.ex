@@ -175,9 +175,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
           players={@state.players}
           visible_screen={@state.visible_screen} />
       <% end %>
-      <%= if @state.error != nil do %>
-        <.live_component module={RiichiAdvancedWeb.ErrorWindowComponent} id="error-window" game_state={@game_state} seat={@seat} lang={@lang} players={@state.players} error={@state.error}/>
-      <% end %>
+      <.error_window lang={@lang} error={@state.error} client_settings={@client_settings} :if={@state.error != nil}/>
       <%= if @viewer != :spectator do %>
         <div class="buttons" :if={not @interaction_state.hide_buttons and @state.players[@seat].declared_yaku != []}>
           <%= if @marking and not Enum.empty?(@state.marking[@seat]) do %>
