@@ -3453,10 +3453,12 @@ div.saki-card::before, div.saki-card::after, label.mod::before, label.mod::after
   z-index: 10;
   content: none;
 }
-label.mod:hover::before { left: 0; }
-label.mod:hover::after { left: calc(1 * var(--card-width)); }
-label.mod:hover::before, label.mod:hover::after { top: calc(-1 * var(--card-height)); }
-div.saki-card:hover::before, label.mod:hover::before { content: ""; }
+label.mod:hover::before, label.mod:active::before { left: 0; }
+label.mod:hover::after, label.mod:active::after { left: calc(1 * var(--card-width)); }
+label.mod:hover::before, label.mod:hover::after,
+label.mod:active::before, label.mod:active::after { top: calc(-1 * var(--card-height)); }
+div.saki-card:hover::before, label.mod:hover::before,
+div.saki-card:active::before, label.mod:active::before { content: ""; },
 div.saki-card.v12, label.mod.v12::before, label.mod.v12::after {
   --card-width: calc(0.89 * var(--tile-size));
   --card-height: calc(1.25 * var(--tile-size));
@@ -3616,10 +3618,10 @@ div.saki-card.tsuruta-himeko::after {
   left: calc(-350% + 0.5 * var(--card-width));
   z-index: 10;
 }
-div.saki-card.v12.shirouzu-mairu:hover::after, label.mod.v12.shirouzu-mairu::after { content: ""; background-position-x: calc(-5 * var(--card-width)); background-position-y: calc(-5 * var(--card-height)); }
-div.saki-card.v12.tsuruta-himeko:hover::after { content: ""; background-position-x: calc(-7 * var(--card-width)); background-position-y: calc(-4 * var(--card-height)); }
-div.saki-card.v13.shirouzu-mairu:hover::after, label.mod.v13.shirouzu-mairu::after { content: ""; background-position-x: calc(-2 * var(--card-width)); background-position-y: calc(-6 * var(--card-height)); }
-div.saki-card.v13.tsuruta-himeko:hover::after { content: ""; background-position-x: calc(-2 * var(--card-width)); background-position-y: calc(-5 * var(--card-height)); }
+div.saki-card.v12.shirouzu-mairu:hover::after, div.saki-card.v12.shirouzu-mairu:active::after, label.mod.v12.shirouzu-mairu::after { content: ""; background-position-x: calc(-5 * var(--card-width)); background-position-y: calc(-5 * var(--card-height)); }
+div.saki-card.v12.tsuruta-himeko:hover::after, div.saki-card.v12.tsuruta-himeko:active::after { content: ""; background-position-x: calc(-7 * var(--card-width)); background-position-y: calc(-4 * var(--card-height)); }
+div.saki-card.v13.shirouzu-mairu:hover::after, div.saki-card.v13.shirouzu-mairu:active::after, label.mod.v13.shirouzu-mairu::after { content: ""; background-position-x: calc(-2 * var(--card-width)); background-position-y: calc(-6 * var(--card-height)); }
+div.saki-card.v13.tsuruta-himeko:hover::after, div.saki-card.v13.tsuruta-himeko:active::after { content: ""; background-position-x: calc(-2 * var(--card-width)); background-position-y: calc(-5 * var(--card-height)); }
 div.saki-card.shirouzu-mairu::before,
 div.saki-card.tsuruta-himeko::before {
   transform: translateX(calc(-0.5 * var(--card-width)));
