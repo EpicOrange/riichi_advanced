@@ -231,7 +231,7 @@ defmodule RiichiAdvanced.YakuTest.Bloody30FaanYaku do
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
     ], %{
       east: %{
-        yaku: [{"All Green", [30, "Faan"]}, {"Mixed Flush", [5, "Faan"]}, {"Green Dragon", [1, "Faan"]}, {"Tile Hog", [5, "Faan"]}, @closed, @seven]
+        yaku: [{"All Green", [30, "Faan"]}, {"Mixed Flush", [5, "Faan"]}, {"Identical Sequences", [2, "Faan"]}, {"Green Dragon", [1, "Faan"]}, {"Tile Hog", [5, "Faan"]}, @closed, @seven]
       }
     })
   end
@@ -663,7 +663,7 @@ defmodule RiichiAdvanced.YakuTest.Bloody30FaanYaku do
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
     ], %{
       east: %{
-        yaku: [{"All Simples", [2, "Faan"]}, {"Full Flush", [10, "Faan"]}, {"No Honors or Flowers", [2, "Faan"]}, {"No Jokers", [2, "Faan"]}, {"Small Three Pure Shifted Triplets", [5, "Faan"]}, {"Tile Hog", [5, "Faan"]}, @closed, @seven],
+        yaku: [{"All Simples", [2, "Faan"]}, {"Full Flush", [10, "Faan"]}, {"No Honors or Flowers", [2, "Faan"]}, {"No Jokers", [2, "Faan"]}, {"Small Three Pure Shifted Triplets", [5, "Faan"]}, {"Tile Hog", [5, "Faan"]}, {"Identical Sequences", [2, "Faan"]}, @closed, @seven],
       }
     })
   end
@@ -755,6 +755,32 @@ defmodule RiichiAdvanced.YakuTest.Bloody30FaanYaku do
     ], %{
       east: %{
         yaku: [{"Two Kongs", [5, "Faan"]}, {"Fully Concealed Hand", [2, "Faan"]}, {"Mixed Flush", [5, "Faan"]}, {"Red Dragon", [1, "Faan"]}, {"Short Straight", [1, "Faan"]}, {"Two Concealed Triplets", [2, "Faan"]}, @seven],
+      }
+    })
+  end
+
+  test "b30fj - lots of jokers" do
+    TestUtils.test_yaku_advanced("bloody30faan", [], [], """
+    {
+      "starting_hand": {
+        "east": ["3m", "3m", "4m", "5m", "5m", "5s", "6s", "7s", "10j", "18j", "17j", "3j", "14j"],
+        "south": ["1m", "4m", "7m", "3p", "7p", "8p", "2s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "west": ["1m", "4m", "7m", "3p", "7p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "north": ["1m", "4m", "7m", "3p", "7p", "9p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"]
+      },
+      "starting_draws": ["0z", "0z", "0z", "0z", "2s", "6z"]
+    }
+    """, [
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ankan"}, nil, nil, nil]},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ankan"}, nil, nil, nil]},
+      %{"type" => "discard", "tile" => "0z", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "0z", "player" => 1, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "0z", "player" => 2, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "0z", "player" => 3, "tsumogiri" => true},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "tsumo"}, nil, nil, nil]},
+    ], %{
+      east: %{
+        yaku: [{"Identical Sequences", [2, "Faan"]}, {"Short Straight", [1, "Faan"]}, {"All Sequences", [2, "Faan"]}, {"Fully Concealed Hand", [2, "Faan"]}, @seven],
       }
     })
   end

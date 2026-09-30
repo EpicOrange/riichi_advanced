@@ -121,10 +121,8 @@ define_yaku yaku, "Double Short Straight", [10, "Faan"], match(["hand", "calls",
 define_set 一色連六雙順, ~s"0 1 2, 0 1 2, 3 4 5, 3 4 5"
 define_match 一色連六雙順, ~m"一色連六雙順:1, pair:1"
 define_yaku yaku, "Pure Double Short Straight", [20, "Faan"], not_has_existing_yaku("Seven Consecutive Pairs") and match(["hand", "calls", "winning_tile"], ["一色連六雙順"])
-# yaku/iipeikou.majs adds Identical Sequences (2 Faan)
-require "yaku/iipeikou", %{name: "Identical Sequences", value: 2}
-# yaku/ryanpeikou.majs adds Double Identical Sequences (10 Faan)
-require "yaku/ryanpeikou", %{name: "Double Identical Sequences", value: 10}
+# yaku/iipeikou.majs adds Identical Sequences (2 Faan) and Double Identical Sequences (10 Faan)
+require "yaku/iipeikou", %{ii_name: "Identical Sequences", ii_value: 2, ryan_name: "Double Identical Sequences", ryan_value: 10, closed_only: false}
 replace_yaku yaku, "Double Identical Sequences", [10, "Faan"], not_has_existing_yaku("Seven Consecutive Pairs") and match(["hand", "calls", "winning_tile"], ~m"exhaustive, iipeikou:2, pair:1")
 define_set 清般高, ~s"""
     0 0 1 1 2 2 0 0 1 1 2 2
@@ -628,7 +626,7 @@ define_yaku meta_yaku, "Three Dragons Seven Pairs", [5, "Faan"], has_existing_ya
 define_set 四喜七對, ~s"1z 1z 2z 2z 3z 3z 4z 4z"
 define_match 四喜七對, ~m"四喜七對:1, pair:3"
 define_yaku meta_yaku, "Four Winds Seven Pairs", [10, "Faan"], has_existing_yaku("Seven Pairs") and match(["hand", "winning_tile"], ["四喜七對"])
-define_yaku_precedence "Seven Pairs", ["Short Straight"]
+define_yaku_precedence "Seven Pairs", ["Short Straight", "Identical Sequences"]
 define_yaku_precedence "Two Duplicate Pairs", ["Duplicate Pair"]
 define_yaku_precedence "Three Duplicate Pairs", ["Two Duplicate Pairs"]
 define_yaku_precedence "Five Consecutive Pairs", ["Three Consecutive Pairs", "All Sequences"]
