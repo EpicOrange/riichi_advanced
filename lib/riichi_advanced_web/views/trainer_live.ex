@@ -189,33 +189,31 @@ defmodule RiichiAdvancedWeb.TrainerLive do
               <button name="check" type="submit" :if={@hand != []}><%= t(@lang, "Check") %></button>
           <% end %>
         </form>
-        <%= if @state.visible_screen != nil do %>
-          <.win_window
-            lang={@lang}
-            client_settings={@client_settings}
-            timer={@state.timer}
-            waiting_on_timer={@waiting_on_timer}
-            visible_screen={@state.visible_screen}
-            winner={Map.get(@state.winners, Enum.at(@state.winner_seats, @state.winner_index), nil)}
-            yaku_hover_info={@yaku_hover_info} />
-          <.score_window
-            lang={@lang}
-            client_settings={@client_settings}
-            seat={@seat}
-            players={@state.players}
-            winners={@state.winners}
-            delta_scores={@state.delta_scores}
-            delta_scores_reason={@state.delta_scores_reason}
-            timer={@state.timer}
-            arrow_hovered={@arrow_hovered}
-            waiting_on_timer={@waiting_on_timer}
-            visible_screen={@state.visible_screen}
-            available_seats={@state.available_seats}
-            txns={@state.txns}
-            kyoku={@state.kyoku}
-            next_dealer={@state.next_dealer}
-            rules_ref={@state.rules_ref} />
-        <% end %>
+        <.win_window
+          lang={@lang}
+          client_settings={@client_settings}
+          timer={@state.timer}
+          waiting_on_timer={@waiting_on_timer}
+          visible_screen={@state.visible_screen}
+          winner={Map.get(@state.winners, Enum.at(@state.winner_seats, @state.winner_index), nil)}
+          yaku_hover_info={@yaku_hover_info} />
+        <.score_window
+          lang={@lang}
+          client_settings={@client_settings}
+          seat={@seat}
+          players={@state.players}
+          winners={@state.winners}
+          delta_scores={@state.delta_scores}
+          delta_scores_reason={@state.delta_scores_reason}
+          timer={@state.timer}
+          arrow_hovered={@arrow_hovered}
+          waiting_on_timer={@waiting_on_timer}
+          visible_screen={@state.visible_screen}
+          available_seats={@state.available_seats}
+          txns={@state.txns}
+          kyoku={@state.kyoku}
+          next_dealer={@state.next_dealer}
+          rules_ref={@state.rules_ref} />
         <.live_component module={RiichiAdvancedWeb.RulesPopoverComponent} id="rules-popover" rules_text={@state.rules_text} rules_text_order={@state.rules_text_order} lang={@lang} />
       </div>
       <div class="top-right-container">

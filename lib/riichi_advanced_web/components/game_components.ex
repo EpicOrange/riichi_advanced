@@ -146,38 +146,36 @@ defmodule RiichiAdvancedWeb.GameComponents do
         score_e_notation={Rules.get(@state.rules_ref, "score_e_notation", false)}
         available_seats={@state.available_seats}
         is_bot={Map.new([:east, :south, :west, :north], fn seat -> {seat, is_pid(Map.get(@state, seat))} end)} />
-      <%= if @state.visible_screen != nil do %>
-        <.win_window
-          lang={@lang}
-          client_settings={@client_settings}
-          timer={@state.timer}
-          waiting_on_timer={@waiting_on_timer}
-          visible_screen={@state.visible_screen}
-          winner={Map.get(@state.winners, Enum.at(@state.winner_seats, @state.winner_index), nil)}
-          yaku_hover_info={@yaku_hover_info} />
-        <.score_window
-          lang={@lang}
-          client_settings={@client_settings}
-          seat={@seat}
-          players={@state.players}
-          winners={@state.winners}
-          delta_scores={@state.delta_scores}
-          delta_scores_reason={@state.delta_scores_reason}
-          timer={@state.timer}
-          arrow_hovered={@arrow_hovered}
-          waiting_on_timer={@waiting_on_timer}
-          visible_screen={@state.visible_screen}
-          available_seats={@state.available_seats}
-          txns={@state.txns}
-          kyoku={@state.kyoku}
-          next_dealer={@state.next_dealer}
-          rules_ref={@state.rules_ref} />
-        <.end_window
-          lang={@lang}
-          client_settings={@client_settings}
-          players={@state.players}
-          visible_screen={@state.visible_screen} />
-      <% end %>
+      <.win_window
+        lang={@lang}
+        client_settings={@client_settings}
+        timer={@state.timer}
+        waiting_on_timer={@waiting_on_timer}
+        visible_screen={@state.visible_screen}
+        winner={Map.get(@state.winners, Enum.at(@state.winner_seats, @state.winner_index), nil)}
+        yaku_hover_info={@yaku_hover_info} />
+      <.score_window
+        lang={@lang}
+        client_settings={@client_settings}
+        seat={@seat}
+        players={@state.players}
+        winners={@state.winners}
+        delta_scores={@state.delta_scores}
+        delta_scores_reason={@state.delta_scores_reason}
+        timer={@state.timer}
+        arrow_hovered={@arrow_hovered}
+        waiting_on_timer={@waiting_on_timer}
+        visible_screen={@state.visible_screen}
+        available_seats={@state.available_seats}
+        txns={@state.txns}
+        kyoku={@state.kyoku}
+        next_dealer={@state.next_dealer}
+        rules_ref={@state.rules_ref} />
+      <.end_window
+        lang={@lang}
+        client_settings={@client_settings}
+        players={@state.players}
+        visible_screen={@state.visible_screen} />
       <.error_window lang={@lang} error={@state.error} client_settings={@client_settings} :if={@state.error != nil}/>
       <%= if @viewer != :spectator do %>
         <div class="buttons" :if={not @interaction_state.hide_buttons and @state.players[@seat].declared_yaku != []}>
