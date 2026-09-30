@@ -4453,7 +4453,7 @@ div.top-right-container {
   flex-direction: row;
   justify-content: flex-end;
   column-gap: calc(0.25 * var(--tile-size));
-  z-index: 5;
+  z-index: 100;
 }
 div.menu-buttons {
   display: flex;
