@@ -1,10 +1,11 @@
+default blood, true
+
 on after_initialization do
   if !transparents == 1 do
     add_rule("Tiles", "Washizu", "For every type of tile in the wall, a single copy of each one is now transparent, and visible to all (e.g. %{transparent_8m}). Unflipped dora indicators are not visible.", %{transparent_8m: ~t"8s@transparent"})
   else
     add_rule("Tiles", "Washizu", "For every type of tile in the wall, %{num} copies of each one are now transparent, and visible to all (e.g. %{transparent_8m}). Unflipped dora indicators are not visible.", %{transparent_8m: ~t"8s@transparent", num: !transparents})
   end
-  add_rule("Rules", "Washizu", "Points are replaced with blood. So 1000 points are now 100 ccs of blood.")
 end
 
 if !transparents >= 1 do
@@ -31,22 +32,52 @@ end
 apply delete, "wall", nil
 apply delete, "wall", ["_revealed", "_transparent"]
 
-# divide all scores by 10 (1000 pts -> 100 ccs)
-apply merge, "score_calculation", %{
-  score_denomination: "🩸",
-  riichi_value: 100,
-  honba_value: 10
-}
-apply divide, "initial_score", 10
-define_scoring ron, append: true do total /= 10 :: "Washizu" end
-define_scoring tsumo, append: true do total /= 10 :: "Washizu" end
-on after_win do
-  display_total /= 10
-  modify_winner("score", "display_total")
+if !blood do
+  require "tenpai_check"
+  apply set_append, "persistent_counters", ["🩸"]
+  apply set_append, "shown_statuses_public", ["🩸"]
+  on after_initialization do
+    add_rule("Rules", "Washizu", "The players that are initially east and west start with 2500 ccs of blood. For every point exchange between these players (no riichi sticks, yes honba), the payer also loses (payment / 10) ccs of blood, and the winner gains back that amount of lost blood. Blood cannot go above the starting 2500 ccs. If either player loses all their blood, the game ends.")
+  end
+  on after_start do
+    if kyoku == 0 do
+      as ["east", "west"] do
+        set_counter("🩸", 2500)
+      end
+    end
+  end
+  def exchange_blood do
+    if counter_more_than("total", 0, as: "toimen") and counter_more_than("🩸", 0) and (
+        (is_winner and not_is_winner(as: "toimen"))
+        or (ended_by_exhaustive_draw and
+          (status("nagashi") and status_missing("nagashi", as: "toimen"))
+          or (status("tenpai") and status_missing("tenpai", as: "toimen") and noten_payment != 1500))) do
+      set_counter_for("prev_seat", "total", "total", as: "toimen")
+      blood_payment = total / 10
+      set_counter_for("toimen", "blood_payment", "blood_payment")
+      as toimen do
+        push_message("loses $amt ccs of blood", %{amt: "blood_payment"})
+        subtract_counter("🩸", "blood_payment")
+        if counter_at_most("🩸", 0) do end_game end
+      end
+      blood_missing = 2500
+      subtract_counter("blood_missing", "🩸")
+      blood_recovery = min("blood_payment", "blood_missing")
+      if blood_recovery > 0 do
+        push_message("regains $amt ccs of blood", %{amt: "blood_recovery"})
+        add_counter("🩸", "blood_recovery")
+      end
+    end
+  end
+  on after_win do exchange_blood end
+  def execute_nagashi, append: true do
+    as everyone do if status("nagashi") do exchange_blood end end
+  end
+  def execute_noten_payments, append: true do
+    as everyone do if status("tenpai") do exchange_blood end end
+  end
 end
-def setup_noten_payments, append: true do
-  noten_payment /= 10
-  noten_penalty /= 10
-  set_counter_all("noten_payment", "noten_payment")
-  set_counter_all("noten_penalty", "noten_penalty")
-end
+
+# kans are drawn from live wall with no dead wall (hole)
+# game ends at 70 discards no matter what, so no dead wall shifting
+def do_kan_draw do draw(1) end

@@ -170,6 +170,33 @@ define_preset "M.League", [
   "cancellable_riichi",
   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}}
 ]
+define_preset "Washizu", [
+  +@standard_riichi_yaku,
+  %{name: "lib/yaku/riichi_renhou", config: %{is: "Yakuman"}},
+  %{name: "honba", config: %{value: 100}},
+  %{name: "nagashi", config: %{is: "Mangan", counts_as: "draw"}},
+  %{name: "uma", config: %{_1st: 30, _2nd: 10, _3rd: -10, _4th: -30}},
+  %{name: "oka", config: %{ante: 20}},
+  "lib/agarirenchan",
+  "lib/tenpairenchan",
+  %{name: "agariyame", config: %{first_place_only: true, may_choose: false, round: "all_last"}},
+  %{name: "tenpaiyame", config: %{first_place_only: true, may_choose: false, round: "all_last"}},
+  "lib/kuikae_nashi",
+  "lib/head_bump",
+  "lib/pao_standard",
+  "lib/pao_suukantsu",
+  "no_kazoe_yakuman",
+  "no_double_yakuman",
+  "kokushi_ankan_chankan",
+  %{name: "dora", config: %{start_indicators: 1}},
+  "ura",
+  %{name: "kandora", config: %{immediate: true}},
+  "show_waits",
+  %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
+  "cancellable_riichi",
+  %{name: "washizu", config: %{transparents: 3, blood: true}},
+  %{name: "aka", config: %{man: 1, pin: 1, sou: 1}}
+]
 define_preset "Just Like Modded Minecraft", [
   "lib/yaku/menzentsumo",
   %{name: "lib/yaku/riichi", config: %{bet: 1000, double_value: 2, drawless: true}},
@@ -204,7 +231,7 @@ define_preset "Just Like Modded Minecraft", [
   %{name: "honba", config: %{value: 500}},
   %{name: "lib/tobi", config: %{below: 0}},
   "fifth_tile",
-  %{name: "washizu", config: %{transparents: 1}},
+  %{name: "washizu", config: %{transparents: 1, blood: false}},
   %{name: "nagashi", config: %{is: "Yakuman", counts_as: "draw"}},
   %{name: "uma", config: %{_1st: 10, _2nd: 5, _3rd: -5, _4th: -10}},
   %{name: "oka", config: %{ante: 5}},

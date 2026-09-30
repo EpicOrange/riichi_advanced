@@ -439,6 +439,7 @@ config_mod shouhai, order: 3, name: "joker", values: ["invisible", "visible"], d
 define_mod chinitsu, order: -2, conflicts: ["lib/galaxy", "fifth_tile", "shiro_pocchi", "golden_chun", "blue_dragon", "star_suit", "lib/yaku/uumensai"], name: "Chinitsu", desc: "Replace the wall with 16 copies of each bamboo tile. Includes 10s if Ten is enabled."
 define_mod washizu, order: 3.5, conflicts: ["called_game"], name: "Washizu", desc: "Each tile in the wall is transparent and visible to all, except for one copy. Unflipped dora indicators are not visible."
 config_mod washizu, name: "transparents", values: [1,2,3,4], default: 3
+config_mod washizu, name: "blood", values: [false, true], default: true
 define_mod "lib/fixed_fu", name: "Fixed Fu", desc: "Fix fu at a constant value for every hand."
 config_mod "lib/fixed_fu", name: "fu", values: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110], default: 30
 define_mod yami, name: "Yami", desc: "You may bet 1000 points to discard facedown. Others can bet 2000 points to force it faceup, but you can bet a further 4000 points to keep it facedown."
