@@ -4,26 +4,11 @@ replace all, "buttons.kakan.show_when", ["kakan"], ["kakan", "kakakan"]
 apply set_append, "constants.closed_kans", ["anfuun"]
 apply set_append, "set_definitions.closed_kan_call", ~s"anfuun"
 
-# we need these in case kan mod is not enabled
+# we need this in case kan mod is not enabled
 def do_kan_draw do
   shift_tile_to_dead_wall(1)
   draw(1, "opposite_end")
 end
-# chankan should work on kakakan
-# TODO make last_call_is a constant
-define_button chankan,
-  display_name: "Ron",
-  show_when: not_our_turn
-    and match(["hand", "calls"], ["tenpai"])
-    and status_missing("furiten", "just_reached")
-    and last_call_is("kakan", "kapon", "kakakan", "flower")
-    and match(["hand", "calls", "last_called_tile"], ["win"])
-  do
-    big_text("Ron")
-    pause(1000)
-    reveal_hand
-    win_by_call("ron")
-  end
 
 # the calls themselves
 define_button ton,
@@ -211,26 +196,10 @@ define_button kafuun,
   do
     big_text("Fuun")
     set_status("fuun")
+    set_status("kan", "can_chankan")
     upgrade_call
+    unset_status("can_chankan")
     draw
-  end
-
-define_button chanfuun,
-  display_name: "Ron",
-  show_when:
-        not_our_turn
-    and match(["hand", "calls"], ["tenpai", "kokushi_tenpai"])
-    and status_missing("furiten")
-    and status_missing("just_reached")
-    and last_call_is("kafuun")
-    and match(["hand", "calls", "last_called_tile"], ["win"]),
-  precedence_over: ["ton", "chii", "chon", "chon_honors", "daiminfuun", "pon", "daiminkan"]
-  do
-    big_text("Ron")
-    pause(1000)
-    reveal_hand
-    set_status("chanfuun")
-    win_by_call
   end
 
 # clear kan/fuun status on discard passing
