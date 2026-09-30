@@ -59,6 +59,25 @@ defmodule RiichiAdvanced.GameState.Actions do
     state
   end
 
+  def sort_hand(state, seat) do
+    {hand, orig_ixs} = Enum.with_index(state.players[seat].hand)
+    |> Enum.sort_by(fn {tile, _ix} -> Constants.sort_value(tile) end)
+    |> Enum.unzip()
+    ix_map = Enum.with_index(orig_ixs) |> Map.new()
+    # map marked tiles' indices
+    state = update_in(state.marking[seat], &Enum.map(&1, fn {key, val} ->
+      if key == :hand do
+        {key, update_in(val.marked, fn marked -> Enum.map(marked, fn {tile, seat, ix} -> {tile, seat, Map.get(ix_map, ix, ix)} end) end)}
+      else {key, val} end
+    end))
+    # map playable_indices
+    playable_indices = state.players[seat].cache.playable_indices
+    playable_indices = if is_list(playable_indices) do Enum.map(playable_indices, &Map.get(ix_map, &1, &1)) else playable_indices end
+    # set hand and playable_indices
+    state = update_player(state, seat, fn player -> %{ player | hand: hand, cache: %{ player.cache | playable_indices: playable_indices } } end)
+    state
+  end
+
   # we use this to ensure no double discarding
   def can_discard(state, seat, ignore_turn \\ false) do
     our_turn = seat == state.turn
@@ -1544,22 +1563,7 @@ defmodule RiichiAdvanced.GameState.Actions do
         "exponentiate_counter"  -> exponentiate_counter(state, context, Enum.at(opts, 0, "counter"), Enum.drop(opts, 1))
         "big_text"              -> temp_display_big_text(state, context.seat, interpolate_string(state, context, Enum.at(opts, 0, ""), Enum.at(opts, 1, %{})))
         "pause"                 -> state # noop
-        "sort_hand"             ->
-          {hand, orig_ixs} = Enum.with_index(state.players[context.seat].hand)
-          |> Enum.sort_by(fn {tile, _ix} -> Constants.sort_value(tile) end)
-          |> Enum.unzip()
-          ix_map = Enum.with_index(orig_ixs) |> Map.new()
-          # map marked tiles' indices
-          state = update_in(state.marking[context.seat], &Enum.map(&1, fn {key, val} ->
-            if key == :hand do
-              {key, update_in(val.marked, fn marked -> Enum.map(marked, fn {tile, seat, ix} -> {tile, seat, Map.get(ix_map, ix, ix)} end) end)}
-            else {key, val} end
-          end))
-          # map playable_indices
-          playable_indices = state.players[context.seat].cache.playable_indices
-          playable_indices = if is_list(playable_indices) do Enum.map(playable_indices, &Map.get(ix_map, &1, &1)) else playable_indices end
-          # set hand and playable_indices
-          update_player(state, context.seat, fn player -> %{ player | hand: hand, cache: %{ player.cache | playable_indices: playable_indices } } end)
+        "sort_hand"             -> sort_hand(state, context.seat)
         "reveal_tile"           ->
           tile_name = Enum.at(opts, 0, :"1m")
           if Utils.is_tile(tile_name) do

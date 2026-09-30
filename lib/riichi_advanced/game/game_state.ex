@@ -1243,7 +1243,9 @@ defmodule RiichiAdvanced.GameState do
     self = self()
     Task.start(fn ->
       player = state.players[seat]
-      GenServer.cast(self, {:set_playable_indices, seat, for {tile, ix} <- Enum.with_index(player.hand ++ player.draw), is_playable?(state, seat, tile, ignore_buttons?) do ix end})
+      hand = player.hand ++ player.draw
+      hand_hash = :erlang.phash2(hand)
+      GenServer.cast(self, {:set_playable_indices, seat, hand_hash, for {tile, ix} <- Enum.with_index(hand), is_playable?(state, seat, tile, ignore_buttons?) do ix end})
     end)
   end
 
@@ -1721,15 +1723,9 @@ defmodule RiichiAdvanced.GameState do
   end
 
   def handle_cast(:sort_hands, state) do
-    state = update_all_players(state, fn _seat, player -> %{ player | hand: Utils.sort_tiles(player.hand) } end)
-
-    # if not in log loading mode, recalculate playable indices
-    if not state.log_loading_mode do
-      for seat <- state.available_seats do
-        async_calculate_playable_indices(state, seat, false)
-      end
+    state = for seat <- state.available_seats, reduce: state do
+      state -> Actions.sort_hand(state, seat)
     end
-
     {:noreply, state}
   end
 
@@ -2272,15 +2268,23 @@ defmodule RiichiAdvanced.GameState do
     else {:noreply, state} end
   end
 
-  def handle_cast({:set_playable_indices, seat, playable_indices}, state) do
+  def handle_cast({:set_playable_indices, seat, hand_hash, playable_indices}, state) do
     state = state
-    |> update_player(seat, &%{ &1 | cache: %{ &1.cache | playable_indices: playable_indices } })
     |> Map.update!(:calculate_playable_indices_pids, &Map.put(&1, seat, nil))
-    state = broadcast_state_change(state, false)
-    if Marking.needs_marking?(state, seat) do
-      notify_ai_marking(state, seat)
+
+    player = state.players[seat]
+    hand = player.hand ++ player.draw
+    if hand_hash == :erlang.phash2(hand) do
+      state = update_player(state, seat, &%{ &1 | cache: %{ &1.cache | playable_indices: playable_indices } })
+      state = broadcast_state_change(state, false)
+      if Marking.needs_marking?(state, seat) do
+        notify_ai_marking(state, seat)
+      end
+      {:noreply, state}
+    else
+      async_calculate_playable_indices(state, seat, false)
+      {:noreply, state}
     end
-    {:noreply, state}
   end
 
   def handle_cast({:set_closest_american_hands, seat, closest_american_hands}, state) do
