@@ -136,8 +136,8 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
     # the UI will display this specially if there are too many flowers
     {flowers, calls} = Enum.split_with(calls, fn {call_name, _call} -> call_name in Riichi.flower_names() end)
     flowers_combined = {"_flowers", Enum.flat_map(flowers, &Utils.call_to_tiles/1)}
-    {_, ret} = for {{name, call}, i} <- [{flowers_combined, length(calls)} | Enum.with_index(calls)], reduce: {hand_length, []} do
-      {j, acc} -> {j + length(call), [{name, call, i, j} | acc]}
+    {_, _, ret} = for {name, call} <- [flowers_combined | calls], reduce: {length(calls), hand_length, []} do
+      {i, j, acc} -> {i - 1, j + length(call), [{name, call, i, j} | acc]}
     end
     ret
   end

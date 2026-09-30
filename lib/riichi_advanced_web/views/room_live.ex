@@ -346,7 +346,6 @@ defmodule RiichiAdvancedWeb.RoomLive do
 
   def handle_info(%{topic: topic, event: "state_updated", payload: %{"state" => state}}, socket) do
     if topic == (socket.assigns.ruleset <> "-room:" <> socket.assigns.room_code) do
-      IO.inspect(Map.get(state.rules_text, "Yakuman", %{}) |> Map.keys(), label: "aaaasdf")
       socket = assign(socket, :state, state)
       socket = if state.started do vacate_room(socket) else socket end
       {:noreply, socket}

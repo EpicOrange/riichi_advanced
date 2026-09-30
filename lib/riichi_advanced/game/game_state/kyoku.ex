@@ -507,6 +507,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
         {separated_hand, arranged_calls}
     end
     score_rules = Rules.get(state.rules_ref, "score_calculation", %{})
+    flowers = Enum.filter(state.players[seat].calls, fn {call_name, _call} -> call_name in Riichi.flower_names() end)
     winner = cxt
     |> Map.merge(%{
         # things that modify_winner modifies should be overwritten by current winner object
@@ -549,11 +550,11 @@ defmodule RiichiAdvanced.GameState.Kyoku do
         opponents: opponents,
         # hand to show in the yaku screen
         arranged_hand: arranged_hand,
-        arranged_calls: arranged_calls,
+        arranged_calls: arranged_calls ++ flowers,
         winning_tile: arranged_winning_tile |> Utils.remove_attr(["discard", "draw", "highlight"]) |> Utils.add_attr(["winning_tile"]),
         # hand to show on hover in the yaku screen
         separated_hand: separated_hand,
-        separated_calls: separated_calls,
+        separated_calls: separated_calls ++ flowers,
         # flag to check if after_win has been called for this winner
         needs_after_win: true,
       })
