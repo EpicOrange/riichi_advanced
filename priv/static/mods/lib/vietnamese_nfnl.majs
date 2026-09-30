@@ -97,7 +97,7 @@ on after_start do
 end
 on after_call do
   if match(["last_call"], ["any_joker"]) do
-    unset_status("nfnl_eligible")
+    unset_status("nfnl_eligible", as: "caller")
   end
 end
 define_play_effect not_flower_or_joker do
