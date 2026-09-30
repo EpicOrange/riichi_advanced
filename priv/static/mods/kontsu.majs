@@ -1,9 +1,11 @@
+require "value_honors"
+
 define_set mixed_pair, ~s"0 1"
 define_set mixed_pair, ~s"0 1"
 define_set mentsu, ~s"0 0 0 | 0 1 2 | 0 10 20"
 define_set taatsu, ~s"0 0 | 0 1 | 0 2 | 0 10"
 
-# welcome to the chanta zone TODO replace with `require "value_honors"`
+# welcome to the chanta zone
 define_set terminal_k, ~s"0@terminal 10 20"
 define_set yaochuu_k, ~s"0@terminal 10 20"
 define_match chanta, ~m"exhaustive, (yaochuu_l yaochuu_r yaochuu_t yaochuu_k):4, yaochuu_pair:1"
