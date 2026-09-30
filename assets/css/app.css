@@ -1998,8 +1998,8 @@ div.call-buttons > button {
   transform: none;
   &:active {
     background: var(--tile-back);
-    filter: drop-shadow(0 calc(var(--tile-size) / 8) 0 var(--tile-front-side));
-    transform: skew(-15deg);
+    filter: none;
+    transform: none;
   }
 }
 div.buttons > button.small-text {
@@ -2008,8 +2008,6 @@ div.buttons > button.small-text {
 }
 div.buttons > button, div.buttons > button:active {
   height: unset;
-  background: var(--tile-back);
-  filter: none;
   transform: skew(-15deg);
 }
 div.call-buttons > button {
