@@ -2969,6 +2969,8 @@ div.yaku > div.yaku-text::before {
   padding-right: calc(0.5 * var(--tile-size));
   border-radius: calc(0.125 * var(--tile-size));
   white-space: nowrap;
+}
+div.game-modal-container:not(.inactive) div.yaku > div.yaku-text::before {
   pointer-events: all;
 }
 div.yaku > div.yaku-text::before {
@@ -3351,7 +3353,7 @@ div.game-modal-container > div.renchan-choice-container {
   bottom: calc(0.75 * var(--tile-size));
   z-index: 1;
 }
-div.game-modal-container > div.renchan-choice-container > label {
+div.game-modal-container:not(.inactive) > div.renchan-choice-container > label {
   font-size: calc(0.5 * var(--tile-size));
   color: white;
   width: calc(2.5 * var(--tile-size));
