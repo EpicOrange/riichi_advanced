@@ -352,6 +352,19 @@ defmodule RiichiAdvanced.GameState.Rules do
       translate_match_definitions(rules_ref, smt_win_definition)
     else shanten_definitions.win end
     :ets.insert(rules_ref, {:smt_win, smt_win_definition})
+
+    dora_indicators = get(rules_ref, "dora_indicators")
+    dora_indicators = if dora_indicators != nil do
+      Map.new(dora_indicators, fn {k, v} -> {Utils.to_tile(k), MapSet.new(v, &Utils.to_tile/1)} end)
+    else %{} end
+    :ets.insert(rules_ref, {:dora_indicators, dora_indicators})
+
+    reverse_dora_indicators = get(rules_ref, "reverse_dora_indicators")
+    reverse_dora_indicators = if reverse_dora_indicators != nil do
+      Map.new(reverse_dora_indicators, fn {k, v} -> {Utils.to_tile(k), MapSet.new(v, &Utils.to_tile/1)} end)
+    else %{} end
+    :ets.insert(rules_ref, {:reverse_dora_indicators, reverse_dora_indicators})
+
   end
 
   def get(rules_ref, key, default \\ nil)

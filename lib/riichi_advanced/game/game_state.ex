@@ -1156,11 +1156,10 @@ defmodule RiichiAdvanced.GameState do
   end
 
   def get_doras(state) do
-    dora_indicators_map = Rules.get(state.rules_ref, "dora_indicators", %{})
+    dora_indicators_map = Rules.get(state.rules_ref, :dora_indicators, %{})
     Enum.flat_map(state.revealed_tiles, fn named_tile ->
       dora_indicator = from_named_tile(state, %{}, named_tile)
-      Map.get(dora_indicators_map, Utils.tile_to_string(dora_indicator), [])
-      |> Enum.map(&Utils.to_tile/1)
+      Map.get(dora_indicators_map, Utils.strip_attrs(dora_indicator), [])
     end)
   end
 

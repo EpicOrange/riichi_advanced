@@ -656,7 +656,7 @@ defmodule RiichiAdvanced.GameState.Actions do
           [{hand, calls} | _] ->
             hand = hand ++ Enum.flat_map(calls, &Utils.call_to_tiles/1)
             if dora_indicator != nil do
-              doras = Map.get(Rules.get(state.rules_ref, "dora_indicators", %{}), Utils.tile_to_string(dora_indicator), []) |> Enum.map(&Utils.to_tile/1)
+              doras = Map.get(Rules.get(state.rules_ref, :dora_indicators, %{}), Utils.strip_attrs(dora_indicator), [])
               Utils.count_tiles(hand, doras, state.players[context.seat].tile_behavior)
             else 0 end
         end
@@ -667,7 +667,7 @@ defmodule RiichiAdvanced.GameState.Actions do
           [{hand, calls} | _] ->
             hand = hand ++ Enum.flat_map(calls, &Utils.call_to_tiles/1)
             if dora_indicator != nil do
-              doras = Map.get(Rules.get(state.rules_ref, "reverse_dora_indicators", %{}), Utils.tile_to_string(dora_indicator), []) |> Enum.map(&Utils.to_tile/1)
+              doras = Map.get(Rules.get(state.rules_ref, :reverse_dora_indicators, %{}), Utils.strip_attrs(dora_indicator), [])
               Utils.count_tiles(hand, doras, state.players[context.seat].tile_behavior)
             else 0 end
         end
@@ -1963,10 +1963,8 @@ defmodule RiichiAdvanced.GameState.Actions do
           tag = Enum.at(opts, 0, "missing_tag")
           named_tile = Enum.at(opts, 1, -1)
           dora_indicator = from_named_tile(state, context, named_tile)
-          dora_indicators_map = Rules.get(state.rules_ref, "dora_indicators", %{})
-          doras = Map.get(dora_indicators_map, Utils.tile_to_string(dora_indicator), [])
-          |> Enum.map(&Utils.to_tile/1)
-          |> MapSet.new()
+          dora_indicators_map = Rules.get(state.rules_ref, :dora_indicators, %{})
+          doras = Map.get(dora_indicators_map, Utils.strip_attrs(dora_indicator), [])
           state = Map.update!(state, :tags, fn tags -> Map.update(tags, tag, doras, &MapSet.union(&1, doras)) end)
           state
         "untag_tiles"           ->

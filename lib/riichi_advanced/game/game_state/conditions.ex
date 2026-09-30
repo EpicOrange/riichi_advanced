@@ -391,21 +391,21 @@ defmodule RiichiAdvanced.GameState.Conditions do
         dora_indicator = from_named_tile(state, context, Enum.at(opts, 0, :"1m"))
         if dora_indicator != nil do
           num = Enum.at(opts, 1, 1)
-          doras = Map.get(Rules.get(state.rules_ref, "dora_indicators"), Utils.tile_to_string(dora_indicator), []) |> Enum.map(&Utils.to_tile/1)
+          doras = Map.get(Rules.get(state.rules_ref, :dora_indicators, %{}), Utils.strip_attrs(dora_indicator), [])
           Utils.count_tiles(cxt_player.hand, doras) == num
         else false end
       "winning_dora_count"       ->
         dora_indicator = from_named_tile(state, context, Enum.at(opts, 0, :"1m"))
         if dora_indicator != nil do
           num = Enum.at(opts, 1, 1)
-          doras = Map.get(Rules.get(state.rules_ref, "dora_indicators"), Utils.tile_to_string(dora_indicator), []) |> Enum.map(&Utils.to_tile/1)
+          doras = Map.get(Rules.get(state.rules_ref, :dora_indicators), Utils.strip_attrs(dora_indicator), [])
           Utils.count_tiles(cxt_player.cache.winning_hand, doras) == num
         else false end
       "winning_reverse_dora_count" ->
         dora_indicator = from_named_tile(state, context, Enum.at(opts, 0, :"1m"))
         if dora_indicator != nil do
           num = Enum.at(opts, 1, 1)
-          doras = Map.get(Rules.get(state.rules_ref, "reverse_dora_indicators"), Utils.tile_to_string(dora_indicator), []) |> Enum.map(&Utils.to_tile/1)
+          doras = Map.get(Rules.get(state.rules_ref, :reverse_dora_indicators), Utils.strip_attrs(dora_indicator), [])
           Utils.count_tiles(cxt_player.cache.winning_hand, doras) == num
         else false end
       "match"                    ->

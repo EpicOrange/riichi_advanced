@@ -171,11 +171,11 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
             "dora" -> Enum.filter(-6..-36//-2, & &1 in state.revealed_tiles) |> Enum.map(&GameState.from_named_tile(state, &1))
             "ura" -> Enum.filter(-5..-35//-2, & &1 in state.revealed_tiles) |> Enum.map(&GameState.from_named_tile(state, &1))
           end
+          |> Enum.reject(&is_nil/1)
+          |> Utils.strip_attrs()
           state.revealed_tiles
-          indicator_map = Rules.get(state.rules_ref, "dora_indicators", %{})
-          dora_tiles = Enum.flat_map(indicators, fn indicator ->
-            Map.get(indicator_map, Utils.tile_to_string(indicator), []) |> Enum.map(&Utils.to_tile/1)
-          end)
+          indicator_map = Rules.get(state.rules_ref, :dora_indicators, %{})
+          dora_tiles = Enum.flat_map(indicators, fn indicator -> Map.get(indicator_map, indicator, []) end)
           hand_ixs = Enum.with_index(Enum.drop(hand, -1) ++ Enum.flat_map(calls, &Utils.call_to_tiles/1) ++ [winning_tile])
           |> Enum.reject(fn {tile, _i} -> Enum.any?(dora_tiles, &Utils.same_tile(tile, &1, tile_behavior)) end)
           |> Enum.map(fn {_tile, i} -> i end)
