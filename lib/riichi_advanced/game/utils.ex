@@ -316,7 +316,6 @@ defmodule RiichiAdvanced.Utils do
     dora = has_attr?(tile, ["dora"])
     shadow = has_attr?(tile, ["shadow"])
     highlight = has_attr?(tile, ["highlight"])
-    last_sideways = has_attr?(tile, ["last_sideways"])
     reversed = transparent and id == :"1x"
     id = if reversed do strip_attrs(tile) else id end
     facedown = has_attr?(tile, ["facedown"]) and not (Map.get(assigns, :your_hand?, true) and Map.get(assigns, :hover_index, nil) == i)
@@ -359,7 +358,6 @@ defmodule RiichiAdvanced.Utils do
       dora && "dora",
       (shadow and not dora) && "dora shadow",
       highlight && "highlight",
-      last_sideways && "last-sideways",
       reversed && "reversed",
       anim && "anim",
       played && "played",

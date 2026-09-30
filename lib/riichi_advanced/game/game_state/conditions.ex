@@ -853,7 +853,7 @@ defmodule RiichiAdvanced.GameState.Conditions do
   def cached_check_cnf_condition(state, clause, context \\ %{}, clause_cache \\ %{}, debug_label \\ nil, toplevel \\ true)
   def cached_check_cnf_condition(state, clause, context, clause_cache, debug_label, toplevel) when is_list(clause) do
     context = if toplevel do
-      Map.put(context, :key, Map.take(context, [:seat, :calls_spec]))
+      Map.put(context, :key, Map.take(context, [:seat, :calls_spec, :upgrade_name]))
     else context end
     {cond_spec, allowed_falses} = case clause do
       [n | cond_spec] when is_integer(n) -> {cond_spec, length(cond_spec) - n}

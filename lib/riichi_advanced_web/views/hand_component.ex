@@ -272,24 +272,12 @@ defmodule RiichiAdvancedWeb.HandComponent do
     |> Enum.sort_by(&sort_value_by_visibility(&1, assigns))
   end
 
-  def mark_last_sideways(call) do
-    {call, _} = for tile <- Enum.reverse(call), reduce: {[], false} do
-      {acc, true}  -> {[tile | acc], true}
-      {acc, false} ->
-        if Utils.has_attr?(tile, ["_sideways"]) do
-          {[Utils.add_attr(tile, ["_last_sideways"]) | acc], true}
-        else {[tile | acc], false} end
-    end
-    call
-  end
-
   def prepare_calls(assigns) do
     # map calls to [{call, index}], omitting flowers
     # even if we didn't use assigns, we need to pass in assigns so that marking changes will update these tiles
     assigns.calls
     |> Enum.with_index()
     |> Enum.reject(fn {{name, _call}, _i} -> name in Riichi.flower_names() end)
-    |> Enum.map(fn {{name, call}, i} -> {{name, mark_last_sideways(call)}, i} end)
   end
 
   def prepare_flowers(assigns) do
