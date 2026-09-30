@@ -16,19 +16,9 @@ define_global hand_size, 8
 # affected yaku: tanyao, yakuhai, chanta, toitoi
 # removed yaku: chiitoitsu, ittsuu, both sanshoku, sankantsu, sanankou, chuurenpoutou, kokushi, shousuushii, suukantsu
 # unaffected yaku: menzentsumo, riichi, ippatsu, pinfu, chankan, rinshan, haitei, iipeikou, honitsu, honroutou, shousangen, tenhou, tsuuiisou, ryuuiisou
-remove_mod "lib/yaku/chiitoitsu"
-remove_mod "lib/yaku/ittsuu"
-remove_mod "lib/yaku/sanshoku_doujun"
-remove_mod "lib/yaku/sanshoku_doukou"
-remove_mod "lib/yaku/sankantsu"
-remove_mod "lib/yaku/sanankou"
-remove_mod "lib/yaku/chuurenpoutou"
-remove_mod "lib/yaku/kokushi"
-remove_mod "lib/yaku/shousuushii"
-remove_mod "lib/yaku/suukantsu"
 
 # no nagashi
-remove_mod "nagashi"
+apply subtract, "default_mods", ["nagashi"]
 
 set starting_tiles, 7
 set initial_dead_wall_length, 36

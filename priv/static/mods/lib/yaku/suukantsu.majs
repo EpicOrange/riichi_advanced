@@ -3,10 +3,17 @@ default name, "Suukantsu"
 default value, 0
 default closed_name, ""
 default closed_value, 0
+default hand_size, 14
 
 on after_initialization do
   add_rule("$value $han", !name, "%{value} %{han} if you called %{kan} four times.", %{value: !value, han: !han, kan: !kan_name})
-  update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"3z 5555p 8888p 2222z 9999m 3z"})
+  cond do
+    !hand_size == 5 -> delete_rule("$value $han", !name, %{value: !value, han: !han})
+    !hand_size == 8 -> delete_rule("$value $han", !name, %{value: !value, han: !han})
+    !hand_size == 11 -> delete_rule("$value $han", !name, %{value: !value, han: !han})
+    !hand_size == 14 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"3z 5555p 8888p 2222z 9999m 3z"})
+    !hand_size == 17 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"34p33z 5555p 8888p 2222z 9999m 2p"})
+  end
 end
 
 # these can be updated by mods

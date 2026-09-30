@@ -8,24 +8,26 @@ default junsei_list, "yaku"
 default junsei_name, "Junsei Chuurenpoutou"
 default junsei_value, 0
 default junsei_han, !han
+default hand_size, 14
 
-if !manzu_only do
-  define_set chuurenpoutou, ~s"1m 1m 1m 2m 3m 4m 5m 6m 7m 8m 9m 9m 9m"
-end
-
-if !value > 0 do
-  on after_initialization do
-    add_rule("$value $han", !name, "%{value} %{han} if your final hand (including winning tile) has no calls and looks like 1112345678999 of any suit, plus one additional tile of that suit.", %{value: !value, han: !han})
-    update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"1112345568999s 7s"})
+if !hand_size == 14 do
+  if !manzu_only do
+    define_set chuurenpoutou, ~s"1m 1m 1m 2m 3m 4m 5m 6m 7m 8m 9m 9m 9m"
   end
-  define_yaku !list, !name, [!value, !han], match(["hand", "winning_tile"], ~m"chuurenpoutou:1")
-end
 
-if !junsei_value > 0 do
-  on after_initialization do
-    add_rule("$value $han", !junsei_name, "%{value} %{han} if your final hand (excluding winning tile) has no calls and looks like 1112345678999 of any suit, a nine-sided wait.", %{value: !junsei_value, han: !junsei_han})
-    update_rule("$value $han", !junsei_name, "%{example_hand}", %{value: !junsei_value, han: !junsei_han, example_hand: ~t"1112345678999s 7s"})
+  if !value > 0 do
+    on after_initialization do
+      add_rule("$value $han", !name, "%{value} %{han} if your final hand (including winning tile) has no calls and looks like 1112345678999 of any suit, plus one additional tile of that suit.", %{value: !value, han: !han})
+      update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"1112345568999s 7s"})
+    end
+    define_yaku !list, !name, [!value, !han], match(["hand", "winning_tile"], ~m"chuurenpoutou:1")
   end
-  define_yaku !junsei_list, !junsei_name, [!junsei_value, !junsei_han], match(["hand"], ~m"chuurenpoutou:1"), [!name]
-end
 
+  if !junsei_value > 0 do
+    on after_initialization do
+      add_rule("$value $han", !junsei_name, "%{value} %{han} if your final hand (excluding winning tile) has no calls and looks like 1112345678999 of any suit, a nine-sided wait.", %{value: !junsei_value, han: !junsei_han})
+      update_rule("$value $han", !junsei_name, "%{example_hand}", %{value: !junsei_value, han: !junsei_han, example_hand: ~t"1112345678999s 7s"})
+    end
+    define_yaku !junsei_list, !junsei_name, [!junsei_value, !junsei_han], match(["hand"], ~m"chuurenpoutou:1"), [!name]
+  end
+end

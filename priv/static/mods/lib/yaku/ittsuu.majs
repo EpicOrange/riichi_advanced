@@ -13,14 +13,22 @@ on after_initialization do
   else
     add_rule("$value $han", !name, "%{value} %{han} if your hand contains the sequences 123 456 879 in one suit.", %{value: !value, han: !han})
   end
-  update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"234p4567779s 123s 8s"})
+  cond do
+    !hand_size == 5 -> delete_rule("$value $han", !name, %{value: !value, han: !han})
+    !hand_size == 8 -> delete_rule("$value $han", !name, %{value: !value, han: !han})
+    !hand_size == 11 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"4567779s 123s 8s"})
+    !hand_size == 14 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"234p4567779s 123s 8s"})
+    !hand_size == 17 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"678m234p4567779s 123s 8s"})
+  end
 end
 
 cond do
+  !hand_size == 11 ->
+    define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, ittsuu:1, pair:1")
+  !hand_size == 14 ->
+    define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, ittsuu:1, mentsu:1, pair:1")
   !hand_size == 17 ->
     define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, ittsuu:1, mentsu:2, pair:1")
-  true ->
-    define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, ittsuu:1, mentsu:1, pair:1")
 end
 
 if !closed_bonus > 0 do

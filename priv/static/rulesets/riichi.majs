@@ -11,6 +11,7 @@ define_global ron_name, "Ron"
 define_global chankan_name, "Ron"
 define_global tsumo_name, "Tsumo"
 define_global han, "Han"
+define_global hand_size, 14
 
 require "base"
 require "value_honors"

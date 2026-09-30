@@ -6,7 +6,13 @@ default closed_value, 0
 
 on after_initialization do
   add_rule("$value $han", !name, "%{value} %{han} if you called %{kan} three times.", %{value: !value, han: !han, kan: !kan_name})
-  update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"567p3z 8P888p 2z22Z2z 999m9M 3z"})
+  cond do
+    !hand_size == 5 -> delete_rule("$value $han", !name, %{value: !value, han: !han})
+    !hand_size == 8 -> delete_rule("$value $han", !name, %{value: !value, han: !han})
+    !hand_size == 11 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"3z 8P888p 2z22Z2z 999m9M 3z"})
+    !hand_size == 14 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"567p3z 8P888p 2z22Z2z 999m9M 3z"})
+    !hand_size == 17 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"222m567p3z 8P888p 2z22Z2z 999m9M 3z"})
+  end
 end
 
 define_set open_kan_call, ~s"daiminkan|kakan"

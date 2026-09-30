@@ -13,22 +13,53 @@ default suu_tanki_name, "Suuankou Tanki"
 default suu_tanki_value, 0
 default suu_tanki_han, !han
 default suu_tsumo_only, false
+default hand_size, 14
 
 on before_scoring do add_attr(["winning_tile"], ["_winning_tile"]) end
 
 if !san_value > 0 do
   on after_initialization do
-    add_rule("$value $han", !san_name, "%{value} %{han} if you have three concealed triplets. A triplet completed by a self-draw win counts as concealed. A triplet completed by a discard does not count as concealed.", %{value: !san_value, han: !san_han})
-    update_rule("$value $han", !san_name, "%{example_hand}", %{value: !san_value, han: !san_han, example_hand: ~t"222888m444p123s1z 1z"})
+    add_rule("$value $han", !san_name, "%{value} %{han} if you have three concealed triplets. A triplet completed by a self-draw win counts as concealed. A triplet completed by winning on the discard does not count as concealed.", %{value: !san_value, han: !san_han})
+    cond do
+      !hand_size == 5 -> delete_rule("$value $han", !san_name, %{value: !san_value, han: !san_han})
+      !hand_size == 8 -> delete_rule("$value $han", !san_name, %{value: !san_value, han: !san_han})
+      !hand_size == 11 -> update_rule("$value $han", !san_name, "%{example_hand}", %{value: !san_value, han: !san_han, example_hand: ~t"222888m444p1z 1z"})
+      !hand_size == 14 -> update_rule("$value $han", !san_name, "%{example_hand}", %{value: !san_value, han: !san_han, example_hand: ~t"222888m444p13s11z 2s"})
+      !hand_size == 17 -> update_rule("$value $han", !san_name, "%{example_hand}", %{value: !san_value, han: !san_han, example_hand: ~t"222888m44468p123s11z 7p"})
+    end
   end
-  define_match sanankou_tsumo, ~m"""
-    exhaustive, (pon daiminkan kakan):-1, koutsu:3, mentsu:1, pair:1 |
-                (pon daiminkan kakan):-2, koutsu:4, pair:1
-    """
-  define_match sanankou_ron, ~m"""
-    exhaustive, (pon daiminkan kakan):-1, koutsu:3, (any@winning_tile):0, mentsu:1, pair:1 |
-    exhaustive, (pon daiminkan kakan):-2, koutsu:4, (any@winning_tile):0, pair:1
-    """
+  cond do
+    !hand_size == 11 ->
+      define_match sanankou_tsumo, ~m"""
+        exhaustive, (pon daiminkan kakan):-1, koutsu:3, pair:1
+        """
+      define_match sanankou_ron, ~m"""
+        exhaustive, (pon daiminkan kakan):-1, koutsu:3, (any@winning_tile):0, pair:1
+        """
+    !hand_size == 14 ->
+      define_match sanankou_tsumo, ~m"""
+        exhaustive, (pon daiminkan kakan):-1, koutsu:3, mentsu:1, pair:1 |
+                    (pon daiminkan kakan):-2, koutsu:4, pair:1
+        """
+      define_match sanankou_ron, ~m"""
+        exhaustive, (pon daiminkan kakan):-1, koutsu:3, (any@winning_tile):0, mentsu:1, pair:1 |
+        exhaustive, (pon daiminkan kakan):-2, koutsu:4, (any@winning_tile):0, pair:1
+        """
+    !hand_size == 17 ->
+      define_match sanankou_tsumo, ~m"""
+        exhaustive, (pon daiminkan kakan):-1, koutsu:3, mentsu:2, pair:1 |
+                    (pon daiminkan kakan):-2, koutsu:4, mentsu:1, pair:1 |
+                    (pon daiminkan kakan):-3, koutsu:5, pair:1
+        """
+      define_match sanankou_ron, ~m"""
+        exhaustive, (pon daiminkan kakan):-1, koutsu:3, (any@winning_tile):0, mentsu:2, pair:1 |
+        exhaustive, (pon daiminkan kakan):-2, koutsu:4, (any@winning_tile):0, mentsu:1, pair:1 |
+        exhaustive, (pon daiminkan kakan):-3, koutsu:5, (any@winning_tile):0, pair:1
+        """
+    true ->
+      define_match sanankou_tsumo, ~m"fail"
+      define_match sanankou_ron, ~m"fail"
+  end
   define_yaku !san_list, !san_name, [!san_value, !san_han],
        (won_by_draw and match(["hand", "calls", "winning_tile"], ["sanankou_tsumo"]))
     or (not_won_by_draw and match(["hand", "calls", "winning_tile"], ["sanankou_ron"]))
@@ -37,14 +68,35 @@ end
 if !suu_value > 0 do
   on after_initialization do
     add_rule("$value $han", !suu_name, "%{value} %{han} if you have four concealed triplets. A triplet completed by a self-draw win counts as concealed. A triplet completed by a discard does not count as concealed.", %{value: !suu_value, han: !suu_han})
-    update_rule("$value $han", !suu_name, "%{example_hand}", %{value: !suu_value, han: !suu_han, example_hand: ~t"222888m444p333s1z 1z"})
+    cond do
+      !hand_size == 5 -> delete_rule("$value $han", !suu_name, %{value: !suu_value, han: !suu_han})
+      !hand_size == 8 -> delete_rule("$value $han", !suu_name, %{value: !suu_value, han: !suu_han})
+      !hand_size == 11 -> delete_rule("$value $han", !suu_name, %{value: !suu_value, han: !suu_han})
+      !hand_size == 14 -> update_rule("$value $han", !suu_name, "%{example_hand}", %{value: !suu_value, han: !suu_han, example_hand: ~t"222888m444p33s11z 3s"})
+      !hand_size == 17 -> update_rule("$value $han", !suu_name, "%{example_hand}", %{value: !suu_value, han: !suu_han, example_hand: ~t"222888m44445p333s11z 6p"})
+    end
     if !suu_tanki_value > 0 do
       add_rule("$value $han", !suu_tanki_name, "%{value} %{han} if you have four concealed triplets, and won by completing your pair.", %{value: !suu_tanki_value, han: !suu_tanki_han})
-      update_rule("$value $han", !suu_tanki_name, "%{example_hand}", %{value: !suu_tanki_value, han: !suu_tanki_han, example_hand: ~t"222888m444p333s1z 1z"})
+      cond do
+        !hand_size == 5 -> delete_rule("$value $han", !suu_name, %{value: !suu_value, han: !suu_han})
+        !hand_size == 8 -> delete_rule("$value $han", !suu_name, %{value: !suu_value, han: !suu_han})
+        !hand_size == 11 -> delete_rule("$value $han", !suu_name, %{value: !suu_value, han: !suu_han})
+        !hand_size == 14 -> update_rule("$value $han", !suu_tanki_name, "%{example_hand}", %{value: !suu_tanki_value, han: !suu_tanki_han, example_hand: ~t"222888m444p333s1z 1z"})
+        !hand_size == 17 -> update_rule("$value $han", !suu_tanki_name, "%{example_hand}", %{value: !suu_tanki_value, han: !suu_tanki_han, example_hand: ~t"222888m444456p333s1z 1z"})
+      end
     end
   end
-  define_match suuankou_tsumo, ~m"(pon daiminkan kakan):-1, koutsu:4, pair:1"
-  define_match suuankou_ron, ~m"exhaustive, (pon daiminkan kakan):-1, koutsu:4, (any@winning_tile):0, pair:1"
+  cond do
+    !hand_size == 14 ->
+      define_match suuankou_tsumo, ~m"(pon daiminkan kakan):-1, koutsu:4, pair:1"
+      define_match suuankou_ron, ~m"exhaustive, (pon daiminkan kakan):-1, koutsu:4, (any@winning_tile):0, pair:1"
+    !hand_size == 17 ->
+      define_match suuankou_tsumo, ~m"(pon daiminkan kakan):-1, koutsu:4, mentsu:1, pair:1"
+      define_match suuankou_ron, ~m"exhaustive, (pon daiminkan kakan):-1, koutsu:4, mentsu:1, (any@winning_tile):0, pair:1"
+    true ->
+      define_match suuankou_tsumo, ~m"fail"
+      define_match suuankou_ron, ~m"fail"
+  end
   if !suu_tanki_value > 0 do
     # suuankou tanki
     define_yaku !suu_tanki_list, !suu_tanki_name, [!suu_tanki_value, !suu_tanki_han],
