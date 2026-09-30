@@ -73,7 +73,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
               <%= if not Enum.any?(@winner.separated_hand, &Utils.has_attr?(&1, ["am_winning_tile"])) do %>
                 <% i = length(@winner.arranged_hand) + Enum.sum(Enum.map(@winner.arranged_calls, fn {_name, call} -> length(call) end)) %>
                 <div class="winning-tile-container call">
-                  <div class={Utils.get_tile_class(@winner.separated_winning_tile, i, assigns, ["winning-tile", @yaku_hover_info && i in @yaku_hover_info.hand_ixs && "inactive"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(@winner.separated_winning_tile) %></div>
+                  <div class={Utils.get_tile_class(@winner.winning_tile, i, assigns, ["winning-tile", @yaku_hover_info && i in @yaku_hover_info.hand_ixs && "inactive"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(@winner.winning_tile) %></div>
                   <div class="winning-tile-text"><%= dt(@lang, @winner.winning_tile_text) %></div>
                 </div>
               <% end %>
@@ -160,7 +160,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
       value = if value == 0 do Utils.get_from_points_list(yaku_hints.value, score_rules["shuugi_name"]) else value end
       separated_hand = Utils.to_salient_attrs(winner.separated_hand)
       separated_calls = Enum.map(winner.separated_calls, fn {name, call} -> {name, Utils.to_salient_attrs(call)} end)
-      winning_tile = winner.separated_winning_tile |> Utils.add_attr(["winning_tile"])
+      winning_tile = Utils.to_salient_attrs(winner.winning_tile)
       hand = Enum.reject(separated_hand, & &1 == :"7x") ++ [winning_tile]
       hand = Utils.to_salient_attrs(hand)
       calls = separated_calls
@@ -220,7 +220,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
                   [remaining_hand | remaining_calls] ->
                     # convert into indices into separated hand/calls
                     hand_length = 1 + length(winner.arranged_hand) + Enum.sum(Enum.map(winner.arranged_calls, fn {_name, call} -> length(call) end))
-                    winning_tile = {Enum.at(hand, -1), hand_length - 1}
+                    winning_tile = {Enum.at(hand, -1) |> Utils.remove_attr(["discard", "draw", "highlight"]), hand_length - 1}
                     hand = hand |> Enum.with_index() |> Enum.reverse() |> Enum.drop(1)
                     calls = calls |> Enum.with_index() |> Enum.reverse()
                     hand = [winning_tile | hand]
