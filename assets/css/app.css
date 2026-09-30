@@ -4501,7 +4501,7 @@ div.client-settings-container {
   }
 }
 input#show-client-settings-checkbox:checked ~ div.client-settings-container {
-  height: calc(2 * var(--tile-size));
+  height: auto;
   border: calc(0.25 * var(--tile-size)) solid var(--bg-color);
   opacity: 1;
   pointer-events: all;

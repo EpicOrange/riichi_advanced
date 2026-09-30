@@ -490,7 +490,17 @@ defmodule RiichiAdvancedWeb.GameComponents do
             <% end %>
           </select>
           <br>
-          <%= t(@lang, "(WIP)") %>
+          <%= t(@lang, "Table") %>:
+          <select name="tablecloth">
+            <%= for {name, color} <- Constants.tablecloth_colors() do %>
+              <%= if color == Map.get(@client_settings, "tablecloth_color") do %>
+                <option value={color} selected><%= dt(@lang, name) %></option>
+              <% else %>
+                <option value={color}><%= dt(@lang, name) %></option>
+              <% end %>
+            <% end %>
+          </select>
+          <br>
         </form>
       </div>
       <input type="checkbox" class="toggle-client-settings-button">
@@ -628,13 +638,14 @@ defmodule RiichiAdvancedWeb.GameComponents do
   defp handle_event("change_client_settings", assigns, socket) do
     socket = if not Map.has_key?(assigns, :client_settings) do
       assign(socket, :client_settings, %{
-        "tile_back_color" => "#f0974c"
+        "tile_back_color" => "#f0974c",
+        "tablecloth_color" => "#0f6f2f",
       })
     else socket end
-    socket = case assigns do
-      %{"tile_back" => tile_back} -> assign(socket, :client_settings, %{socket.assigns.client_settings | "tile_back_color" => tile_back})
-      _ -> socket
-    end
+    client_settings = socket.assigns.client_settings
+    |> Map.put("tile_back_color", Map.get(assigns, "tile_back", Map.get(socket.assigns.client_settings, "tile_back_color", "#f0974c")))
+    |> Map.put("tablecloth_color", Map.get(assigns, "tablecloth", Map.get(socket.assigns.client_settings, "tablecloth_color", "#0f6f2f")))
+    socket = assign(socket, :client_settings, client_settings)
     socket = push_event(socket, "save-client-settings", socket.assigns.client_settings)
     {:halt, socket}
   end

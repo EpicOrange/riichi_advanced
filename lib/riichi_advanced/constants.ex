@@ -650,7 +650,7 @@ defmodule RiichiAdvanced.Constants do
     {"Pink",        "pink", "pink"},
     {"Red",         "crimson", "crimson"},
     {"Tan",         "tan", "tan"},
-    {"Yellow",      "lightyellow", "lightyellow"},
+    # {"Yellow",      "lightyellow", "lightyellow"},
     {"Gold",        "goldenrod", "goldenrod"},
     {"Mint Green",  "lightgreen", "lightgreen"},
     {"Dark Green",  "darkgreen", "darkgreen"},
@@ -664,5 +664,25 @@ defmodule RiichiAdvanced.Constants do
     # {"White",       "white", "white"},
   ]
   def tile_colors, do: @tile_colors
+
+  @tablecloth_colors [
+    {"Green",       "#0f6f2f"},
+    {"Pink",        "pink"},
+    {"Red",         "crimson"},
+    {"Tan",         "tan"},
+    {"Yellow",      "lightyellow"},
+    {"Gold",        "goldenrod"},
+    {"Mint Green",  "lightgreen"},
+    {"Dark Green",  "darkgreen"},
+    {"Light Blue",  "lightblue"},
+    {"Powder Blue", "aliceblue"},
+    {"Dark Blue",   "navy"},
+    {"Purple",      "mediumpurple"},
+    {"Magenta",     "darkmagenta"},
+    {"Light Gray",  "lightgray"},
+    {"Dark Gray",   "darkgray"},
+    {"White",       "white"},
+  ]
+  def tablecloth_colors, do: @tablecloth_colors
 
 end
