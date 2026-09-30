@@ -2890,6 +2890,7 @@ div.hand.winning-hand > div.call.winning-flowers > div.tile:not(:last-child) {
 }
 div.hand.winning-hand > div.call.winning-flowers > div.flower-count {
   background: var(--tile-front);
+  color: black;
   padding: calc(0.05 * var(--tile-size));
   border-radius: calc(0.2 * var(--tile-size));
   filter: drop-shadow(calc(var(--tile-size) / -16) calc(var(--tile-size) / -16) 0 var(--tile-back-side));

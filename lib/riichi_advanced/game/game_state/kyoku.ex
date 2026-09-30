@@ -352,6 +352,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
     state
   end
 
+  defp separate_american_winner_hand(orig_hand, _orig_calls, _tile_behavior, _winning_tile, [], _all_am_yakus), do: orig_hand
   defp separate_american_winner_hand(orig_hand, orig_calls, tile_behavior, winning_tile, american_yaku, all_am_yakus) do
     {yaku_name, _value} = Enum.at(american_yaku, 0)
     # look for this yaku in the yaku list, and get arrangement from the match condition

@@ -16,6 +16,7 @@ defmodule RiichiAdvancedWeb.TrainerLive do
   alias RiichiAdvanced.Utils
   use RiichiAdvancedWeb, :live_view
   import RiichiAdvancedWeb.Translations
+  require Logger
 
   def mount(params, session, socket) do
     socket = socket
@@ -79,6 +80,7 @@ defmodule RiichiAdvancedWeb.TrainerLive do
     |> assign(:hand, [])
     |> assign(:hand_length, 13) # excludes winning tile
     |> assign(:calls, [])
+    |> assign(:display_calls, [])
     |> assign(:call_selection_ixs, [])
     |> assign(:call_buttons, %{})
     |> assign(:selected_call_button, nil)
@@ -141,7 +143,7 @@ defmodule RiichiAdvancedWeb.TrainerLive do
         </header>
         <div class="trainer-hand-outer-container">
           <div class="seat-display"><%= t(@lang, "Seat:") %> <%= dt(@lang, Atom.to_string(@seat)) %></div>
-          <div class="trainer-hand-container">
+          <div class="trainer-hand-container hand winning-hand">
             <%= for {tile, i} <- Enum.with_index(@hand) |> Enum.take(@hand_length) do %>
               <div class={tile |> Utils.to_tile() |> Utils.get_tile_class(-1, %{}, [])}></div>
             <% end %>
@@ -150,10 +152,11 @@ defmodule RiichiAdvancedWeb.TrainerLive do
                 <div class={"tile 1x"}></div>
               <% end %>
             <% end %>
-            <%= for {{_name, call_tiles}, i} <- @calls |> Enum.with_index() |> Enum.reverse() do %>
-              <%= for tile <- call_tiles do %>
-                <div class={tile |> Utils.to_tile() |> Utils.get_tile_class(-1, %{}, [])}></div>
-              <% end %>
+            <%= for {{name, call}, i} <- Enum.with_index(@display_calls) do %>
+              <div class={["call", (name == "_flowers" and length(call) > 3) && "winning-flowers"]}>
+                <div class="flower-count" :if={name == "_flowers" and length(call) > 3}>&#215;<%= length(call) %></div>
+                <div class={tile |> Utils.to_tile() |> Utils.get_tile_class(-1, %{}, [])} :for={tile <- call}></div>
+              </div>
             <% end %>
             <%= if length(@hand) > @hand_length do %>
               <div class={@hand |> Enum.at(-1) |> Utils.to_tile() |> Utils.get_tile_class(-1, %{}, [])}></div>
@@ -300,8 +303,8 @@ defmodule RiichiAdvancedWeb.TrainerLive do
     socket
   end
 
-  def score_hand(state, [], [], _is_ron?, _selected_yaku), do: state
-  def score_hand(state, hand, calls, is_ron?, selected_yaku) do
+  def score_hand(state, _seat, [], [], _is_ron?, _selected_yaku), do: state
+  def score_hand(state, seat, hand, calls, is_ron?, selected_yaku) do
     wall = Enum.map(Rules.get(state.rules_ref, "wall", []), &Utils.to_tile(&1))
     dead_wall_length = Rules.get(state.rules_ref, "initial_dead_wall_length", 0)
     {wall, dead_wall} = if dead_wall_length > 0 do
@@ -332,15 +335,16 @@ defmodule RiichiAdvancedWeb.TrainerLive do
       tile_behavior: %{ player.tile_behavior | tile_freqs: tile_freqs, attrs: all_attrs }
     } end)
     {winning_tile, hand} = List.pop_at(hand, -1)
+    payer = Utils.get_seat(seat, :toimen)
     state = if is_ron? do
       state
-      |> GameState.update_player(:east, &%{ &1 | hand: hand, calls: calls })
-      |> GameState.update_player(:west, &%{ &1 | discards: [winning_tile] })
-      |> Actions.register_discard(:west, winning_tile, true, true)
+      |> GameState.update_player(seat, &%{ &1 | hand: hand, calls: calls })
+      |> GameState.update_player(payer, &%{ &1 | discards: [winning_tile] })
+      |> Actions.register_discard(payer, winning_tile, true, true)
     else
       state
-      |> Actions.register_discard(:west, :"1m", true, true) # invalidate tenhou
-      |> GameState.update_player(:east, &%{ &1 | hand: hand, calls: calls, draw: [winning_tile] })
+      |> Actions.register_discard(payer, :"1m", true, true) # invalidate tenhou
+      |> GameState.update_player(seat, &%{ &1 | hand: hand, calls: calls, draw: [winning_tile] })
     end
     |> Map.put(:wall_index, div(length(state.wall) + length(state.available_seats) * 13, 2)) # avoid haitei/houtei/early win
     win_source = if is_ron? do :discard else :draw end
@@ -350,11 +354,11 @@ defmodule RiichiAdvancedWeb.TrainerLive do
       _ -> nil
     end
     # score
-    state = Kyoku.calculate_winner_details_v2(state, :east, win_source, scoring_key)
+    state = Kyoku.calculate_winner_details_v2(state, seat, win_source, scoring_key)
     # add manually selected yaku
-    state = update_in(state.winners.east.yaku, & &1 ++ selected_yaku)
+    state = update_in(state.winners[seat].yaku, & &1 ++ selected_yaku)
     # calculate delta_scores
-    winner = state.winners.east
+    winner = state.winners[seat]
     state = Actions.trigger_event(state, "after_win", winner)
     {state, delta_scores, delta_scores_reason} = Scoring.adjudicate_win_scoring(state)
     state
@@ -368,7 +372,16 @@ defmodule RiichiAdvancedWeb.TrainerLive do
       state -> for {seat, player} <- state.players, reduce: state do
         state -> cond do
           not Enum.empty?(player.buttons) ->
-            button = if "skip" in player.buttons do "skip" else Enum.random(player.buttons) end
+            button = cond do
+              "start_flower" in player.buttons -> "start_flower"
+              "start_no_flower" in player.buttons -> "start_no_flower"
+              "flower" in player.buttons -> "flower"
+              "start_joker" in player.buttons -> "start_joker"
+              "joker" in player.buttons -> "joker"
+              "nukidora" in player.buttons -> "nukidora"
+              "skip" in player.buttons -> "skip"
+              true -> Enum.random(player.buttons)
+            end
             Buttons.press_button(state, seat, button)
           not Enum.empty?(player.call_buttons) ->
             called_tile = player.call_buttons
@@ -383,11 +396,13 @@ defmodule RiichiAdvancedWeb.TrainerLive do
     end
   end
 
+  @removed_statuses MapSet.new(["initial_flowers", "match_start", "first_charleston", "charleston_right", "charleston_across", "charleston_left"])
   def generate_new_hand(starting_game_state, hand_length) do
     # the strategy is basically to draw and discard 100 times
     # using the default ai logic, until we win
     # if unsuccessful, try again up to 10 times
     state = starting_game_state
+    state = Map.put(state, :kyoku, 0)
     seat = Enum.random(state.available_seats)
     win_source = Enum.random([:discard, :draw])
     shanten_definitions = Rules.get(state.rules_ref, :shanten_definitions)
@@ -406,26 +421,37 @@ defmodule RiichiAdvancedWeb.TrainerLive do
       state = for seat2 <- state.available_seats, seat2 != seat, reduce: state do
         state -> GameState.update_player(state, seat2, &%{ &1 | hand: [], draw: [] })
       end
-      state = Buttons.recalculate_buttons(state)
-      # make sure it's not our turn yet
-      state = if seat == Utils.prev_turn(state.turn) do
-        state = put_in(state.players[state.turn].draw, [])
-        Actions.change_turn(state, Utils.prev_turn(seat))
-      else state end
-      # change to our turn
+      state = for seat2 <- state.available_seats, reduce: state do
+        state -> GameState.update_player(state, seat2, &%{ &1 | status: MapSet.difference(&1.status, @removed_statuses) })
+      end
+      # change to our turn, which should make us draw a tile
+      # if not, force drawing a tile
+      state = put_in(state.players[state.turn].draw, [])
       state = Actions.change_turn(state, seat)
+      state = if Enum.empty?(state.players[seat].draw) do
+        Actions.draw_tile(state, seat, 1)
+      else state end
+      state = Buttons.recalculate_buttons(state)
       ai_state = starting_ai_state
       {state, ai_state} = Enum.reduce_while(1..100, {state, ai_state}, fn _j, {state, ai_state} ->
+        # deal with buttons
         state = skip_buttons(state)
+
+        # recalculate playables
+        player = state.players[seat]
+        state = put_in(state.players[seat].cache.playable_indices, for {tile, ix} <- Enum.with_index(player.hand ++ player.draw), GameState.is_playable?(state, seat, tile, true) do ix end)
+
         player = state.players[seat]
         ai_state = Map.put(ai_state, :player, player)
         # check tenpai
-        tenpai = Match.match_hand(player.hand, [], shanten_definitions.tenpai, player.tile_behavior)
+        tenpai = ai_state.shanten == 0 or Match.match_hand(player.hand, [], shanten_definitions.tenpai, player.tile_behavior)
         wait = if tenpai do
           # grab the first wait we find that scores enough points
           waits = Match.get_waits(player.hand, [], shanten_definitions.win, player.tile_behavior)
           wait = Enum.find(Enum.drop(state.wall, state.wall_index), &Utils.has_matching_tile?(waits, [&1])
-            and Scoring.seat_scores_points(state, han, min_han, 0, seat, [&1], win_source))
+            and (state
+              |> GameState.update_winning_tile(seat, win_source, fn _ -> &1 end)
+              |> Scoring.seat_scores_points(han, min_han, 0, seat, [&1], win_source)))
           wait
         else nil end
         if wait != nil do
@@ -436,6 +462,8 @@ defmodule RiichiAdvancedWeb.TrainerLive do
           state = Kyoku.win(state, seat, win_source, scoring_key)
           state = GameState.update_player(state, seat, &%{ &1 | draw: [wait] })
           state = Map.put(state, :win_source, win_source)
+          state = Map.put(state, :timer, -1)
+          state = Map.put(state, :visible_screen, nil)
           {:halt, {state, ai_state}}
         else
           params = %{
@@ -446,7 +474,9 @@ defmodule RiichiAdvancedWeb.TrainerLive do
           }
           playables = AIPlayer.get_playables(ai_state, params, fn tile -> GameState.is_playable?(state, seat, tile, true) end)
           {{discard, index}, shanten} = cond do
-            Enum.empty?(playables) -> {{nil, 0}, :infinity}
+            Enum.empty?(playables) ->
+              Logger.error("No playables as #{seat}!")
+              {{nil, 0}, :infinity}
             state.ruleset == "american" ->
               closest_american_hands = American.calculate_closest_american_hands(state, seat, 5)
               case AIPlayer.choose_american_discard(ai_state, playables, closest_american_hands) do
@@ -462,11 +492,15 @@ defmodule RiichiAdvancedWeb.TrainerLive do
           state = Actions.play_tile(state, seat, discard, index, true)
           player = state.players[seat]
           if length(player.hand ++ player.draw) != hand_length do
-            IO.puts("Failed to discard as #{seat}! State was:")
+            Logger.error("Failed to discard as #{seat}! State was:")
             RiichiAdvanced.LogControlState.print_game_state(%{game_state: state})
+            state = Map.put(state, :win_source, nil)
             {:halt, {state, ai_state}}
           else
             state = Actions.advance_turn(state)
+            # empty the rest of our discards for performance
+            state = put_in(state.players[seat].pond, [discard])
+            state = put_in(state.players[seat].discards, [discard])
             # take the next player's draw and put it into our hand, then make it our turn again
             draw = state.players[state.turn].draw
             state = put_in(state.players[state.turn].draw, [])
@@ -483,11 +517,12 @@ defmodule RiichiAdvancedWeb.TrainerLive do
       else {:cont, {state, ai_state}} end
     end)
 
-    hand = if Map.get(state, :win_source) != nil do
-      Utils.sort_tiles(state.players[seat].hand ++ state.players[seat].draw)
-    else [] end
+    state = if Map.get(state, :win_source) != nil do state else starting_game_state end
     %{
-      hand: hand,
+      state: state,
+      hand: Utils.sort_tiles(state.players[seat].hand ++ state.players[seat].draw),
+      calls: state.players[seat].calls,
+      display_calls: RiichiAdvancedWeb.WinWindowComponent.process_calls(state.players[seat].calls),
       win_source: win_source,
       seat: seat,
     }
@@ -624,8 +659,9 @@ defmodule RiichiAdvancedWeb.TrainerLive do
           is_ron? = socket.assigns.win_source != :draw
           hand = Enum.map(socket.assigns.hand, &Utils.to_tile(&1))
           calls = socket.assigns.calls
+          seat = socket.assigns.seat
           socket = socket
-          |> start_async(:check_score, fn -> score_hand(state, hand, calls, is_ron?, []) end)
+          |> start_async(:check_score, fn -> score_hand(state, seat, hand, calls, is_ron?, []) end)
           |> assign(:loading, true)
           {:noreply, socket}
         else
@@ -665,12 +701,10 @@ defmodule RiichiAdvancedWeb.TrainerLive do
   end
 
   def handle_async(:load_generated_hand, {:ok, result}, socket) do
-    socket = assign(socket, :hand, result.hand)
-    socket = assign(socket, :win_source, result.win_source)
-    socket = assign(socket, :seat, result.seat)
+    socket = assign(socket, result)
     socket = assign(socket, :generating, false)
     hand = Utils.strip_attrs(result.hand, :invisible)
-    socket = assign(socket, :hand_str, Utils.serialize_hand(Enum.drop(hand, -1), [], Enum.take(hand, -1)))
+    socket = assign(socket, :hand_str, Utils.serialize_hand(Enum.drop(hand, -1), result.calls, Enum.take(hand, -1)))
     {:noreply, socket}
   end
 
@@ -712,6 +746,7 @@ defmodule RiichiAdvancedWeb.TrainerLive do
         |> assign(:hand_length, hand_length)
         |> assign(:hand, socket.assigns.hand |> Enum.take(hand_length + 1))
         |> assign(:calls, [])
+        |> assign(:display_calls, [])
         |> assign(:call_selection_ixs, [])
         |> assign(:call_buttons, %{})
         |> assign(:selected_call_button, nil)
@@ -745,6 +780,7 @@ defmodule RiichiAdvancedWeb.TrainerLive do
       socket = retrieve_yaku_lists(socket)
 
       state = socket.assigns.state
+      |> Map.put(:ruleset, ruleset)
       |> Map.put(:rules_ref, rules_ref)
       |> Map.put(:rules_text, %{})
       |> Map.put(:rules_text_order, [])

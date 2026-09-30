@@ -786,3 +786,5 @@ set starting_tiles, 13
 set initial_dead_wall_length, 0
 set dead_hand_buttons, true
 set max_rounds, 8
+
+define_const min_points, 1
