@@ -1,0 +1,146 @@
+on after_initialization do
+  delete_rule("2 Faan", "Two Pure Shifted Triplets")
+  delete_rule("5 Faan", "Small Three Pure Shifted Triplets")
+  delete_rule("8 Faan", "Three Pure Shifted Triplets")
+  delete_rule("15 Faan", "Small Four Pure Shifted Triplets")
+  delete_rule("20 Faan", "Four Pure Shifted Triplets")
+  delete_rule("25 Faan", "Small Five Pure Shifted Triplets")
+  delete_rule("5 Faan", "Small Three Mixed Shifted Triplets")
+  delete_rule("8 Faan", "Three Mixed Shifted Triplets")
+  delete_rule("10 Faan", "Small Four Mixed Shifted Triplets")
+  delete_rule("15 Faan", "Four Mixed Shifted Triplets")
+  delete_rule("20 Faan", "Small Five Mixed Shifted Triplets")
+  add_rule("2 Faan", "Two Pure Shifted Triplets", "2 Faan for having two consecutive triplets like 111 222 (or two-apart triplets, like 111 333) in the same suit.")
+  update_rule("2 Faan", "Two Pure Shifted Triplets", "%{example_hand}", %{example_hand: ~t"333444m5677p 7S89s 7p"})
+  add_rule("5 Faan", "Small Three Pure Shifted Triplets", "5 Faan for having three consecutive triplets like 111 222 333 (or two-apart triplets, like 111 333 555) in the same suit, except one of them is actually a pair.")
+  update_rule("5 Faan", "Small Three Pure Shifted Triplets", "%{example_hand}", %{example_hand: ~t"33344555m56p 7S89s 7p"})
+  add_rule("8 Faan", "Three Pure Shifted Triplets", "8 Faan for having three consecutive triplets like 111 222 333 (or two-apart triplets, like 111 333 555) in the same suit.")
+  update_rule("8 Faan", "Three Pure Shifted Triplets", "%{example_hand}", %{example_hand: ~t"33344555m55p 7S89s 4p"})
+  add_rule("15 Faan", "Small Four Pure Shifted Triplets", "15 Faan for having four consecutive triplets like 111 222 333 444 (or two-apart triplets, like 111 333 555 777) in the same suit, except one of them is actually a pair.")
+  update_rule("15 Faan", "Small Four Pure Shifted Triplets", "%{example_hand}", %{example_hand: ~t"333m44455p66s 7S89s 5p"})
+  add_rule("20 Faan", "Four Pure Shifted Triplets", "20 Faan for having four consecutive triplets like 111 222 333 444 (or two-apart triplets, like 111 333 555 777) in the same suit.")
+  update_rule("20 Faan", "Four Pure Shifted Triplets", "%{example_hand}", %{example_hand: ~t"333m44455p11z 666s 5p"})
+  add_rule("25 Faan", "Small Five Pure Shifted Triplets", "25 Faan for having five consecutive triplets like 111 222 333 444 555 (or two-apart triplets, like 111 333 555 777 999) in the same suit, except one of them is actually a pair.")
+  update_rule("25 Faan", "Small Five Pure Shifted Triplets", "%{example_hand}", %{example_hand: ~t"333m44455p66s 7S89s 5p"})
+  add_rule("5 Faan", "Small Three Mixed Shifted Triplets", "5 Faan for having three consecutive triplets like 111 222 333 (or two-apart triplets, like 111 333 555), except one of them is actually a pair. They must all be of different suits.")
+  update_rule("5 Faan", "Small Three Mixed Shifted Triplets", "%{example_hand}", %{example_hand: ~t"34445m55p123666s 1S23s 4m"})
+  add_rule("8 Faan", "Three Mixed Shifted Triplets", "8 Faan for having three consecutive triplets like 111 222 333 (or two-apart triplets, like 111 333 555). They must all be of different suits.")
+  update_rule("8 Faan", "Three Mixed Shifted Triplets", "%{example_hand}", %{example_hand: ~t"34445m55p666s 1S23s 5p"})
+  add_rule("10 Faan", "Small Four Mixed Shifted Triplets", "10 Faan for having four consecutive triplets like 111 222 333 444 (or two-apart triplets, like 111 333 555 777), except one of them is actually a pair. Their suits have to cycle: e.g. if it starts with characters, circles, bamboo, the last suit must be characters again.")
+  update_rule("10 Faan", "Small Four Mixed Shifted Triplets", "%{example_hand}", %{example_hand: ~t"34445m55p666s  3S33s4m"})
+  add_rule("15 Faan", "Four Mixed Shifted Triplets", "15 Faan for having four consecutive triplets like 111 222 333 444 (or two-apart triplets, like 111 333 555 777). Their suits have to cycle: e.g. if it starts with characters, circles, bamboo, the last suit must be characters again.")
+  update_rule("15 Faan", "Four Mixed Shifted Triplets", "%{example_hand}", %{example_hand: ~t"33444m55p666s  3S33s5p"})
+  add_rule("20 Faan", "Small Five Mixed Shifted Triplets", "20 Faan for having five consecutive triplets like 111 222 333 444 555 (or two-apart triplets, like 111 333 555 777 999), except one of them is actually a pair. Their suits have to cycle: e.g. if it starts with characters, circles, bamboo, the next suit must be characters again, and the following suit must be circles again.")
+  update_rule("20 Faan", "Small Five Mixed Shifted Triplets", "%{example_hand}", %{example_hand: ~t"44m22555p666s 3S33s 4m"})
+  rename_rule_tab("8 Faan", "8")
+  rename_rule_tab("10 Faan", "10")
+  rename_rule_tab("15 Faan", "15")
+  rename_rule_tab("20 Faan", "20")
+  rename_rule_tab("25 Faan", "25+")
+  rename_rule_tab("30 Faan", "25+")
+  rename_rule_tab("40 Faan", "25+")
+end
+define_set 小一色三連刻, ~s"""
+    0 0 0, 1 1 1, 2 2
+  | 0 0 0, 1 1, 2 2 2
+  | 0 0, 1 1 1, 2 2 2
+  | 0 0 0, 2 2 2, 4 4
+  | 0 0 0, 2 2, 4 4 4
+  | 0 0, 2 2 2, 4 4 4
+  """
+define_set 一色三連刻, ~s"""
+    0 0 0, 1 1 1, 2 2 2
+  | 0 0 0, 2 2 2, 4 4 4
+  """
+define_set 小一色四連刻, ~s"""
+    0 0 0, 1 1 1, 2 2 2, 3 3
+  | 0 0 0, 1 1 1, 2 2, 3 3 3
+  | 0 0 0, 1 1, 2 2 2, 3 3 3
+  | 0 0, 1 1 1, 2 2 2, 3 3 3
+  | 0 0 0, 2 2 2, 4 4 4, 6 6
+  | 0 0 0, 2 2 2, 4 4, 6 6 6
+  | 0 0 0, 2 2, 4 4 4, 6 6 6
+  | 0 0, 2 2 2, 4 4 4, 6 6 6
+  """
+define_set 一色四連刻, ~s"""
+    0 0 0, 1 1 1, 2 2 2, 3 3 3
+  | 0 0 0, 2 2 2, 4 4 4, 6 6 6
+  """
+define_set 小一色五連刻, ~s"""
+    0 0 0, 1 1 1, 2 2 2, 3 3 3, 4 4
+  | 0 0 0, 1 1 1, 2 2 2, 3 3, 4 4 4
+  | 0 0 0, 1 1 1, 2 2, 3 3 3, 4 4 4
+  | 0 0 0, 1 1, 2 2 2, 3 3 3, 4 4 4
+  | 0 0, 1 1 1, 2 2 2, 3 3 3, 4 4 4
+  | 0 0 0, 2 2 2, 4 4 4, 6 6 6, 8 8
+  | 0 0 0, 2 2 2, 4 4 4, 6 6, 8 8 8
+  | 0 0 0, 2 2 2, 4 4, 6 6 6, 8 8 8
+  | 0 0 0, 2 2, 4 4 4, 6 6 6, 8 8 8
+  | 0 0, 2 2 2, 4 4 4, 6 6 6, 8 8 8
+  """
+define_set 小三色連刻, ~s"""
+    0 0 0, 11 11 11, 22 22
+  | 0 0 0, 21 21 21, 12 12
+  | 0 0 0, 11 11, 22 22 22
+  | 0 0 0, 21 21, 12 12 12
+  | 0 0, 11 11 11, 22 22 22
+  | 0 0, 21 21 21, 12 12 12
+  | 0 0 0, 12 12 12, 24 24
+  | 0 0 0, 22 22 22, 14 14
+  | 0 0 0, 12 12, 24 24 24
+  | 0 0 0, 22 22, 14 14 14
+  | 0 0, 12 12 12, 24 24 24
+  | 0 0, 22 22 22, 14 14 14
+  """
+define_set 三色連刻, ~s"""
+    0 0 0, 11 11 11, 22 22 22
+  | 0 0 0, 21 21 21, 12 12 12
+  | 0 0 0, 12 12 12, 24 24 24
+  | 0 0 0, 22 22 22, 14 14 14
+  """
+define_set 小三色四連刻, ~s"""
+    0 0 0, 11 11 11, 22 22 22, 3 3
+  | 0 0 0, 21 21 21, 12 12 12, 3 3
+  | 0 0 0, 11 11 11, 22 22, 3 3 3
+  | 0 0 0, 21 21 21, 12 12, 3 3 3
+  | 0 0 0, 11 11, 22 22 22, 3 3 3
+  | 0 0 0, 21 21, 12 12 12, 3 3 3
+  | 0 0, 11 11 11, 22 22 22, 3 3 3
+  | 0 0, 21 21 21, 12 12 12, 3 3 3
+  | 0 0 0, 12 12 12, 24 24 24, 6 6
+  | 0 0 0, 22 22 22, 14 14 14, 6 6
+  | 0 0 0, 12 12 12, 24 24, 6 6 6
+  | 0 0 0, 22 22 22, 14 14, 6 6 6
+  | 0 0 0, 12 12, 24 24 24, 6 6 6
+  | 0 0 0, 22 22, 14 14 14, 6 6 6
+  | 0 0, 12 12 12, 24 24 24, 6 6 6
+  | 0 0, 22 22 22, 14 14 14, 6 6 6
+  """
+define_set 三色四連刻, ~s"""
+    0 0 0, 11 11 11, 22 22 22, 3 3 3
+  | 0 0 0, 21 21 21, 12 12 12, 3 3 3
+  | 0 0 0, 12 12 12, 24 24 24, 6 6 6
+  | 0 0 0, 22 22 22, 14 14 14, 6 6 6
+  """
+define_set 三色五連刻, ~s"""
+    0 0 0, 11 11 11, 22 22 22, 3 3 3, 14 14
+  | 0 0 0, 21 21 21, 12 12 12, 3 3 3, 24 24
+  | 0 0 0, 11 11 11, 22 22 22, 3 3, 14 14 14
+  | 0 0 0, 21 21 21, 12 12 12, 3 3, 24 24 24
+  | 0 0 0, 11 11 11, 22 22, 3 3 3, 14 14 14
+  | 0 0 0, 21 21 21, 12 12, 3 3 3, 24 24 24
+  | 0 0 0, 11 11, 22 22 22, 3 3 3, 14 14 14
+  | 0 0 0, 21 21, 12 12 12, 3 3 3, 24 24 24
+  | 0 0, 11 11 11, 22 22 22, 3 3 3, 14 14 14
+  | 0 0, 21 21 21, 12 12 12, 3 3 3, 24 24 24
+  | 0 0 0, 12 12 12, 24 24 24, 6 6 6, 18 18
+  | 0 0 0, 22 22 22, 14 14 14, 6 6 6, 28 28
+  | 0 0 0, 12 12 12, 24 24 24, 6 6, 18 18 18
+  | 0 0 0, 22 22 22, 14 14 14, 6 6, 28 28 28
+  | 0 0 0, 12 12 12, 24 24, 6 6 6, 18 18 18
+  | 0 0 0, 22 22 22, 14 14, 6 6 6, 28 28 28
+  | 0 0 0, 12 12, 24 24 24, 6 6 6, 18 18 18
+  | 0 0 0, 22 22, 14 14 14, 6 6 6, 28 28 28
+  | 0 0, 12 12 12, 24 24 24, 6 6 6, 18 18 18
+  | 0 0, 22 22 22, 14 14 14, 6 6 6, 28 28 28
+  """

@@ -260,5 +260,6 @@ define_button joker,
   end
 
 define_mod_category "Bloody 30 Faan Jokers"
-define_mod b30fj_chicken_hand_challenge, name: "Chicken Hand Challenge", desc: "Makes everything worth 0 Faan except for Chicken Hand. Also requires you to have at least 1 Faan to win (i.e. Chicken Hand)."
+define_mod b30fj_chicken_hand_challenge, order: 1, name: "Chicken Hand Challenge", desc: "Makes everything worth 0 Faan except for Chicken Hand. Also requires you to have at least 1 Faan to win (i.e. Chicken Hand)."
+define_mod b30fj_shift_by_2, name: "Shift Triplets By 2", desc: "Allow all shifted triplet yaku to also be shifted by 2 (not just by 1), e.g. 111 333 555."
 define_mod b30fj_zh, name: "Chinese Yaku Names", desc: "Display yaku names in Traditional Chinese."

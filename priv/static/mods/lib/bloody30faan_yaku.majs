@@ -71,6 +71,8 @@ on after_initialization do
   update_rule("30 Faan", "Four Pure Shifted Sequences", "%{example_hand}", %{example_hand: ~t"1223344568p 3P45p 8p"})
   add_rule("2 Faan", "Three Mixed Linked Sequences", "2 Faan for having something like 123 345 567, all of different suits.")
   update_rule("2 Faan", "Three Mixed Linked Sequences", "%{example_hand}", %{example_hand: ~t"234m678p456s2227z 7z"})
+  add_rule("10 Faan", "Four Mixed Linked Sequences", "10 Faan for having 123 345 567 789, and their suits cycle: e.g. if it starts with characters, circles, bamboo, the last sequence's suit must be characters again.")
+  update_rule("10 Faan", "Four Mixed Linked Sequences", "%{example_hand}", %{example_hand: ~t"123m567p345s7897z 7z"})
   add_rule("8 Faan", "Three Pure Linked Sequences", "8 Faan for having something like 123 345 567 in the same suit.")
   update_rule("8 Faan", "Three Pure Linked Sequences", "%{example_hand}", %{example_hand: ~t"123m234456678p3s 3s"})
   add_rule("20 Faan", "Golden Gate Bridge", "20 Faan for having 123 345 567 789 in the same suit.")
@@ -147,9 +149,12 @@ define_yaku yaku, "Three Pure Shifted Sequences", [10, "Faan"], match(["hand", "
 define_set 一色四步高, ~s"0 1 2, 1 2 3, 2 3 4, 3 4 5|0 1 2, 1 2 3, 2 3 4, 3 4 5"
 define_match 一色四步高, ~m"一色四步高:1, pair:1"
 define_yaku yaku, "Four Pure Shifted Sequences", [30, "Faan"], match(["hand", "calls", "winning_tile"], ["一色四步高"])
-define_set 三色跳步高, ~s"0 1 2, 12 13 14, 24 25 26"
+define_set 三色跳步高, ~s"0 1 2, 12 13 14, 24 25 26|0 1 2, 22 23 24, 14 15 16"
 define_match 三色跳步高, ~m"三色跳步高:1, mentsu:1, pair:1"
 define_yaku yaku, "Three Mixed Linked Sequences", [2, "Faan"], match(["hand", "calls", "winning_tile"], ["三色跳步高"])
+define_set 三色四跳步高, ~s"0 1 2, 12 13 14, 24 25 26, 6 7 8|0 1 2, 22 23 24, 14 15 16, 6 7 8"
+define_match 三色四跳步高, ~m"三色四跳步高:1, pair:1"
+define_yaku yaku, "Four Mixed Linked Sequences", [10, "Faan"], match(["hand", "calls", "winning_tile"], ["三色四跳步高"])
 define_set 一色跳步高, ~s"0 1 2, 2 3 4, 4 5 6"
 define_match 一色跳步高, ~m"一色跳步高:1, mentsu:1, pair:1"
 define_yaku yaku, "Three Pure Linked Sequences", [8, "Faan"], match(["hand", "calls", "winning_tile"], ["一色跳步高"])
@@ -184,7 +189,8 @@ define_yaku_precedence "Four Mixed Shifted Sequences", ["Three Mixed Shifted Seq
 define_yaku_precedence "Mixed Shifted Linked Sequences", ["Three Mixed Shifted Sequences", "Three Mixed Linked Sequences"]
 define_yaku_precedence "Pure Shifted Linked Sequences", ["Three Pure Shifted Sequences", "Three Mixed Linked Sequences"]
 define_yaku_precedence "Four Pure Shifted Sequences", ["Pure Shifted Linked Sequences"]
-define_yaku_precedence "Golden Gate Bridge", ["Three Mixed Linked Sequences"]
+define_yaku_precedence "Four Mixed Linked Sequences", ["Three Mixed Linked Sequences"]
+define_yaku_precedence "Golden Gate Bridge", ["Three Pure Linked Sequences"]
 
 # (3) 色子類
 
@@ -253,7 +259,7 @@ on after_initialization do
   update_rule("15 Faan", "Four Mixed Shifted Triplets", "%{example_hand}", %{example_hand: ~t"33444m55p666s  3S33s5p"})
   add_rule("20 Faan", "Small Five Mixed Shifted Triplets", "20 Faan for having five consecutive triplets like 111 222 333 444 555, except one of them is actually a pair. Their suits have to cycle: e.g. if it starts with characters, circles, bamboo, the next suit must be characters again, and the following suit must be circles again.")
   update_rule("20 Faan", "Small Five Mixed Shifted Triplets", "%{example_hand}", %{example_hand: ~t"44m22555p666s 3S33s 4m"})
-  add_rule("2 Faan", "Two Suji Triplets", "2 Faan if your hand contains two triplets that are exactly 3 or 6 apart in the same suit, like 222 555 or 222 888.")
+  add_rule("2 Faan", "Two Suji Triplets", "2 Faan if your hand contains two triplets that are exactly 3 apart in the same suit, like 222 555 or 444 777.")
   update_rule("2 Faan", "Two Suji Triplets", "%{example_hand}", %{example_hand: ~t"44477p123678s33z 7p"})
   add_rule("5 Faan", "Small Three Suji Triplets", "5 Faan if your hand contains three triplets that are all exactly 3 apart in the same suit, like 222 555 888, except one of them is actually a pair.")
   update_rule("5 Faan", "Small Three Suji Triplets", "%{example_hand}", %{example_hand: ~t"1144477p123678s 7p"})
@@ -289,8 +295,9 @@ define_set 小一色三連刻, ~s"""
   """
 define_match 小一色三連刻, ~m"小一色三連刻:1, mentsu:2"
 define_yaku yaku, "Small Three Pure Shifted Triplets", [5, "Faan"], match(["hand", "calls", "winning_tile"], ["小一色三連刻"])
-# yaku/sanrenkou.majs adds Three Pure Shifted Triplets (10 Faan) and Four Pure Shifted Triplets (20 Faan)
-require "yaku/sanrenkou", %{san_name: "Three Pure Shifted Triplets", san_value: 10, suu_name: "Four Pure Shifted Triplets", suu_value: 20}
+define_set 一色三連刻, ~s"0 0 0, 1 1 1, 2 2 2"
+define_match 一色三連刻, ~m"一色三連刻:1, mentsu:1, pair:1"
+define_yaku yaku, "Three Pure Shifted Triplets", [5, "Faan"], match(["hand", "calls", "winning_tile"], ["一色三連刻"])
 define_set 小一色四連刻, ~s"""
     0 0 0, 1 1 1, 2 2 2, 3 3
   | 0 0 0, 1 1 1, 2 2, 3 3 3
@@ -299,6 +306,9 @@ define_set 小一色四連刻, ~s"""
   """
 define_match 小一色四連刻, ~m"小一色四連刻:1, mentsu:1"
 define_yaku yaku, "Small Four Pure Shifted Triplets", [15, "Faan"], match(["hand", "calls", "winning_tile"], ["小一色四連刻"])
+define_set 一色四連刻, ~s"0 0 0, 1 1 1, 2 2 2, 3 3 3"
+define_match 一色四連刻, ~m"一色四連刻:1, pair:1"
+define_yaku yaku, "Four Pure Shifted Triplets", [20, "Faan"], match(["hand", "calls", "winning_tile"], ["一色四連刻"])
 define_set 小一色五連刻, ~s"""
     0 0 0, 1 1 1, 2 2 2, 3 3 3, 4 4
   | 0 0 0, 1 1 1, 2 2 2, 3 3, 4 4 4
@@ -356,7 +366,7 @@ define_yaku yaku, "Small Five Mixed Shifted Triplets", [20, "Faan"], match(["han
 define_set 兩同刻, ~s"0 0 0, 10 10 10|0 0 0, 20 20 20"
 define_match 兩同刻, ~m"兩同刻:1, mentsu:2, pair:1"
 define_yaku yaku, "Double Number Triplets", [2, "Faan"], match(["hand", "calls", "winning_tile"], ["兩同刻"])
-define_set 筋刻, ~s"0 0 0, 3 3 3|0 0 0, 6 6 6"
+define_set 筋刻, ~s"0 0 0, 3 3 3"
 define_match 筋刻, ~m"筋刻:1, mentsu:2, pair:1"
 define_yaku yaku, "Two Suji Triplets", [2, "Faan"], match(["hand", "calls", "winning_tile"], ["筋刻"])
 define_set 小三筋刻, ~s"0 0 0, 3 3 3, 6 6|0 0 0, 3 3, 6 6 6|0 0, 3 3 3, 6 6 6"
@@ -648,15 +658,15 @@ on after_initialization do
   update_rule("5 Faan", "Thirteen Unconnected", "  %{example_hand7}", %{example_hand7: ~t"147m258p1234567z 9s"})
 end
 define_match 十三不搭, ~m"""
-    pair:1, restart, unique, knit1:13
-  | pair:1, restart, unique, knit2:13
-  | pair:1, restart, unique, knit3:13
-  | pair:1, restart, unique, knit4:13
-  | pair:1, restart, unique, knit5:13
-  | pair:1, restart, unique, knit6:13
-  | pair:1, restart, unique, knit7:13
-  | pair:1, restart, unique, knit8:13
-  | pair:1, restart, unique, knit9:13
+    (unique nojoker knit1):-14, (unique knit1):13
+  | (unique nojoker knit2):-14, (unique knit2):13
+  | (unique nojoker knit3):-14, (unique knit3):13
+  | (unique nojoker knit4):-14, (unique knit4):13
+  | (unique nojoker knit5):-14, (unique knit5):13
+  | (unique nojoker knit6):-14, (unique knit6):13
+  | (unique nojoker knit7):-14, (unique knit7):13
+  | (unique nojoker knit8):-14, (unique knit8):13
+  | (unique nojoker knit9):-14, (unique knit9):13
   """
 define_yaku yaku, "Thirteen Unconnected", [5, "Faan"], has_existing_yaku("All Types") and match(["hand", "winning_tile"], ["十三不搭"]), ["All Types"]
 define_set 不搭連六, ~s"0 3, 11 14, 22 25|0 3, 21 24, 12 15"

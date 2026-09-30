@@ -253,7 +253,7 @@ defmodule RiichiAdvanced.YakuTest.Bloody30FaanYaku do
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
     ], %{
       east: %{
-        yaku: [{"All Green", [30, "Faan"]}, {"Full Flush", [10, "Faan"]}, {"All Simples", [2, "Faan"]}, {"Three Concealed Triplets", [8, "Faan"]}, {"Tile Hog", [2, "Faan"]}, {"Two Suji Triplets", [2, "Faan"]}, @closed, @seven, @no_honors]
+        yaku: [{"All Green", [30, "Faan"]}, {"Full Flush", [10, "Faan"]}, {"All Simples", [2, "Faan"]}, {"Three Concealed Triplets", [8, "Faan"]}, {"Tile Hog", [2, "Faan"]}, @closed, @seven, @no_honors]
       }
     })
   end

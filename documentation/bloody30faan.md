@@ -136,7 +136,7 @@ For the following, triplets can include kongs.
 - __Small Four Mixed Shifted Triplets__ (10 faan): Instead, you have consecutive triplets in the pattern 111222333444, except one of them is actually a pair. Their suits have to _cycle_: e.g. if it starts with characters, circles, bamboo, the last suit must be characters again.
 - __Four Mixed Shifted Triplets__ (15 faan): Instead, you have consecutive triplets in the pattern 111222333444, with cycling suits as before.
 - __Small Five Mixed Shifted Triplets__ (20 faan): Instead, you have consecutive triplets in the pattern 111222333444555, except one of them is actually a pair. Their suits have to _cycle_: e.g. if it starts with characters, circles, bamboo, the last suit must be characters again, and the following suit must be circles again.
-- __Two Suji Triplets__ (2 faan): You have two triplets that are exactly 3 or 6 apart in the same suit, like 222 555 or 222 888.
+- __Two Suji Triplets__ (2 faan): You have two triplets that are exactly 3 apart in the same suit, like 222 555 or 444 777.
 - __Small Three Suji Triplets__ (5 faan): You have three triplets that are all exactly 3 apart in the same suit, like 222 555 888, except one of them is actually a pair.
 - __Three Suji Triplets__ (10 faan): You have three triplets that are all exactly 3 apart in the same suit, like 222 555 888.
 - __Double Number Triplets__ (2 faan) (MCR fan #65): You have two triplets of the same number. They can be of different suits.
@@ -163,6 +163,7 @@ For the following, triplets can include kongs.
 - __Four Pure Shifted Sequences__ (30 faan) (MCR fan #16): You have something like 123 234 345 456 in the same suit.
 - __Three Mixed Linked Sequences__ (2 faan): You have something like 123 345 567, all of different suits.
 - __Three Pure Linked Sequences__ (8 faan) (MCR fan #30): You have something like 123 345 567 in the same suit.
+- __Four Mixed Linked Sequences__ (10 faan): You have 123 345 567 789, and their suits _cycle_: e.g. if it starts with characters, circles, bamboo, the last sequence's suit must be characters again.
 - __Golden Gate Bridge__ (20 faan): You have 123 345 567 789 in the same suit.
 - __Mixed Shifted Linked Sequences__ (8 faan): You have both Three Mixed Shifted Sequences and Three Mixed Linked Sequences simulaneously. For example, 123p234m345s567m, which counts as 123p 234m 345s and 123p 345s 567m.
 - __Pure Shifted Linked Sequences__ (20 faan): You have both Three Pure Shifted Sequences and Three Pure Linked Sequences simulaneously. For example, 123 234 345 567, which counts as 123 234 345 and 123 345 567.

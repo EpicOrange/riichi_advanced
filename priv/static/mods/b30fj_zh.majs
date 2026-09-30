@@ -74,6 +74,7 @@ apply merge, "translations", %{
   "Four Pure Shifted Sequences": "一色四步高",
   "Three Mixed Linked Sequences": "三色跳步高", # aka 三色連環套
   "Three Pure Linked Sequences": "一色跳步高", # aka 一色連環套
+  "Four Mixed Linked Sequences": "三色四跳步高",
   "Golden Gate Bridge": "金門大橋",
   "Mixed Straight": "雜龍",
   "Pure Straight": "清龍",
