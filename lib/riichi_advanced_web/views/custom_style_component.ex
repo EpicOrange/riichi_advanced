@@ -8,14 +8,9 @@ defmodule RiichiAdvancedWeb.CustomStyleComponent do
     {:ok, socket}
   end
 
-  # something like
-  # div.tile.\31 m {
-  #   background: url('https://previews.123rf.com/images/nissat/nissat2101/nissat210100023/163374771-spring-mahjong-tile-tile-flower-tile-illustration-icon.jpg');
-  #   background-size: 100% 100%;
-  # }
   def render(assigns) do
     ~H"""
-    <style><%= raw @css %></style>
+    <span></span>
     """
   end
 
@@ -102,7 +97,8 @@ defmodule RiichiAdvancedWeb.CustomStyleComponent do
       """
     else "" end
     css = Enum.join([tile_index_css, tile_index_css, tile_back_css, tile_back_side_css, tablecloth_css], "\n")
-    socket = assign(socket, :css, css)
+
+    socket = push_event(socket, "set-style", %{css: css})
 
     {:ok, socket}
   end

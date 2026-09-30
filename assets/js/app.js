@@ -351,6 +351,10 @@ Hooks.RAClientSettings = {
 window.addEventListener("phx:save-client-settings", e => {
   localStorage.setItem("ra_client_settings_v1", JSON.stringify(e.detail))
 });
+window.addEventListener("phx:set-style", e => {
+  let css = e.detail.css.trim();
+  if (css != "") document.getElementById("custom-style-head").innerHTML += css;
+});
 
 // Include phoenix_html to handle method=PUT/DELETE in forms and buttons.
 import "phoenix_html"
