@@ -253,6 +253,7 @@ defmodule RiichiAdvanced.GameState.Rules do
     end
     |> Enum.group_by(fn {name, _ret} -> name end, fn {_name, ret} -> ret end)
     |> Map.new(fn {name, rets} -> {name, %{Enum.at(rets, 0) |
+      value: Enum.flat_map(rets, & &1.value),
       targets: Enum.flat_map(rets, & &1.targets) |> Enum.uniq(),
       split_defns: Enum.flat_map(rets, & &1.split_defns) |> Enum.uniq(),
     }} end)

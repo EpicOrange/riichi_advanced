@@ -1181,8 +1181,8 @@ defmodule RiichiAdvanced.GameState do
       {yaku, minipoints} = Scoring.get_yaku(state, seat, :any, :discard)
       # IO.inspect({yaku, hand})
       {han, yakuman} = Enum.split_with(yaku, fn {_name, value} -> Enum.at(value, 1) == "Han" end)
-      han = Enum.map(han, fn {_name, value} -> value end) |> Enum.reduce([], &Scoring.add_yaku_values/2)
-      yakuman = Enum.map(yakuman, fn {_name, value} -> value end) |> Enum.reduce([], &Scoring.add_yaku_values/2)
+      han = Enum.map(han, fn {_name, value} -> value end) |> Enum.reduce([], &Utils.add_yaku_values/2)
+      yakuman = Enum.map(yakuman, fn {_name, value} -> value end) |> Enum.reduce([], &Utils.add_yaku_values/2)
       {yakuman, han, minipoints, hand}
     end)
     |> Enum.max(&>=/2, fn ->

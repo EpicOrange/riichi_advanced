@@ -2,7 +2,6 @@ defmodule RiichiAdvanced.GameState.Payment do
   alias RiichiAdvanced.GameState.Actions, as: Actions
   alias RiichiAdvanced.GameState.Payment, as: Payment
   alias RiichiAdvanced.GameState.Rules, as: Rules
-  alias RiichiAdvanced.GameState.Scoring, as: Scoring
   alias RiichiAdvanced.Utils, as: Utils
   alias RiichiAdvanced.Types, as: Types
   alias RiichiAdvanced.Types.Transaction, as: Transaction
@@ -131,7 +130,7 @@ defmodule RiichiAdvanced.GameState.Payment do
         state = if not Enum.empty?(new_yaku) or Enum.empty?(cxt.yaku) do
           new_points = new_yaku
           |> Enum.map(fn {_name, value} -> value end)
-          |> Enum.reduce([], &Scoring.add_yaku_values/2)
+          |> Enum.reduce([], &Utils.add_yaku_values/2)
 
           # create an empty txn
           txn_name = case Utils.get_relative_seat(winner_seat, payer) do

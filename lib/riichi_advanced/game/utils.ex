@@ -585,6 +585,19 @@ defmodule RiichiAdvanced.Utils do
     end
   end
 
+  def add_yaku_values(value1, value2) do
+    # fallback: get the first unit of the first side that has a unit attached
+    default_unit = cond do is_list(value1) -> Enum.at(value1, 1); is_list(value2) -> Enum.at(value2, 1); true -> "" end
+    # coerce both to list form
+    value1 = if is_list(value1) do value1 else [value1, default_unit] end
+    value2 = if is_list(value2) do value2 else [value2, default_unit] end
+    order = Enum.drop_every(value1 ++ value2, 2) |> Enum.uniq()
+    for [amt, unit] <- Enum.chunk_every(value1, 2) ++ Enum.chunk_every(value2, 2), reduce: %{} do
+      ret -> Map.update(ret, unit, amt, &amt + &1)
+    end
+    |> Enum.sort_by(fn {unit, _amt} -> Enum.find_index(order, & &1 == unit) end)
+    |> Enum.flat_map(fn {unit, amt} -> [try_integer(amt), unit] end)
+  end
   # get_from_points_list([2, "Han", 1, "Shuugi"], "Han") == 2
   def get_from_points_list(points_list, point_name) do
     ix = Enum.find_index(points_list, & &1 == point_name)

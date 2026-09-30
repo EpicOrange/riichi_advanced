@@ -1,7 +1,6 @@
 
 defmodule RiichiAdvanced.GameState.ScoringOld do
   alias RiichiAdvanced.GameState.Kyoku, as: Kyoku
-  alias RiichiAdvanced.GameState.Scoring, as: Scoring
   alias RiichiAdvanced.GameState.Rules, as: Rules
   alias RiichiAdvanced.Match, as: Match
   alias RiichiAdvanced.Riichi, as: Riichi
@@ -115,7 +114,7 @@ defmodule RiichiAdvanced.GameState.ScoringOld do
     
     {score, points, points2, name} = case scoring_method do
       "multiplier" ->
-        points_all = yaku |> Enum.map(fn {_name, value} -> value end) |> Enum.reduce([], &Scoring.add_yaku_values/2)
+        points_all = yaku |> Enum.map(fn {_name, value} -> value end) |> Enum.reduce([], &Utils.add_yaku_values/2)
         points = Utils.get_from_points_list(points_all, score_rules["point_name"])
         points2 = Utils.get_from_points_list(points_all, score_rules["point2_name"])
         score_multiplier = case Map.get(score_rules, "score_multiplier", 1) do
@@ -127,15 +126,15 @@ defmodule RiichiAdvanced.GameState.ScoringOld do
         score_name = Map.get(score_rules, "score_name", "")
         {score, points, points2, score_name}
       "score_table" ->
-        points = yaku |> Enum.map(fn {_name, value} -> value end) |> Enum.reduce([], &Scoring.add_yaku_values/2) |> Enum.at(0, 0)
+        points = yaku |> Enum.map(fn {_name, value} -> value end) |> Enum.reduce([], &Utils.add_yaku_values/2) |> Enum.at(0, 0)
         score = Map.get(score_rules["score_table"], Integer.to_string(points), score_rules["score_table"]["max"])
         score_name = Map.get(score_rules, "score_name", "")
         {score, points, 0, score_name}
       "vietnamese" ->
-        phan = yaku |> Enum.map(fn {_name, value} -> value end) |> Enum.reduce([], &Scoring.add_yaku_values/2) |> Enum.at(0, 0)
+        phan = yaku |> Enum.map(fn {_name, value} -> value end) |> Enum.reduce([], &Utils.add_yaku_values/2) |> Enum.at(0, 0)
         mun = yaku2
         |> Enum.map(fn {_name, value} -> if is_list(value) do value else [value, "Mủn"] end end)
-        |> Enum.reduce([], &Scoring.add_yaku_values/2)
+        |> Enum.reduce([], &Utils.add_yaku_values/2)
         |> Enum.at(0, 0)
         mun = mun + Integer.floor_div(phan, 6)
         phan = rem(phan, 6)
@@ -143,7 +142,7 @@ defmodule RiichiAdvanced.GameState.ScoringOld do
         score_name = Map.get(score_rules, "score_name", "")
         {score, phan, mun, score_name}
       "han_fu_formula" ->
-        points = yaku |> Enum.map(fn {_name, value} -> value end) |> Enum.reduce([], &Scoring.add_yaku_values/2) |> Enum.at(0, 0)
+        points = yaku |> Enum.map(fn {_name, value} -> value end) |> Enum.reduce([], &Utils.add_yaku_values/2) |> Enum.at(0, 0)
         minipoints = Map.get(score_rules, "fixed_fu", minipoints)
         han_fu_multiplier = Map.get(score_rules, "han_fu_multiplier", 4)
         han_fu_starting_han = Map.get(score_rules, "han_fu_starting_han", 2)

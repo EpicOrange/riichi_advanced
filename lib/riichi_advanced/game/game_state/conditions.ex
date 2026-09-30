@@ -457,7 +457,7 @@ defmodule RiichiAdvanced.GameState.Conditions do
       "has_points"              ->
         totals = context.yaku
         |> Enum.map(fn {_name, value} -> value end)
-        |> Enum.reduce([], &Scoring.add_yaku_values/2)
+        |> Enum.reduce([], &Utils.add_yaku_values/2)
         denomination = Enum.at(opts, 1, nil)
         if denomination == nil do
           # just take the first denomination

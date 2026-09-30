@@ -151,7 +151,8 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
     if yaku_hints != nil do
       winner = Map.get(state.winners, Enum.at(state.winner_seats, state.winner_index), nil)
       tile_behavior = winner.player.tile_behavior
-      value = yaku_hints.value |> Enum.at(0)
+      point_name = Rules.get(state.rules_ref, "score_calculation")["point_name"]
+      value = Utils.get_from_points_list(yaku_hints.value, point_name)
       separated_hand = Utils.to_salient_attrs(winner.separated_hand)
       separated_calls = Enum.map(winner.separated_calls, fn {name, call} -> {name, Utils.to_salient_attrs(call)} end)
       winning_tile = winner.separated_winning_tile

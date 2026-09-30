@@ -10,20 +10,6 @@ defmodule RiichiAdvanced.GameState.Scoring do
   import RiichiAdvanced.GameState
   use Nebulex.Caching
 
-  def add_yaku_values(value1, value2) do
-    # fallback: get the first unit of the first side that has a unit attached
-    default_unit = cond do is_list(value1) -> Enum.at(value1, 1); is_list(value2) -> Enum.at(value2, 1); true -> "" end
-    # coerce both to list form
-    value1 = if is_list(value1) do value1 else [value1, default_unit] end
-    value2 = if is_list(value2) do value2 else [value2, default_unit] end
-    order = Enum.drop_every(value1 ++ value2, 2) |> Enum.uniq()
-    for [amt, unit] <- Enum.chunk_every(value1, 2) ++ Enum.chunk_every(value2, 2), reduce: %{} do
-      ret -> Map.update(ret, unit, amt, &amt + &1)
-    end
-    |> Enum.sort_by(fn {unit, _amt} -> Enum.find_index(order, & &1 == unit) end)
-    |> Enum.flat_map(fn {unit, amt} -> [Utils.try_integer(amt), unit] end)
-  end
-
   def update_yaku_amount(yaku, unit, new_amount) do
     case Enum.find_index(yaku, & &1 == unit) do
       nil -> yaku ++ [new_amount, unit]
@@ -40,7 +26,7 @@ defmodule RiichiAdvanced.GameState.Scoring do
   def dedup_yaku(yaku) do
     {acc, order} = for {name, value} <- yaku, reduce: {%{}, []} do
       {acc, order} ->
-        {Map.update(acc, name, value, &add_yaku_values(&1, value)), [name | order]}
+        {Map.update(acc, name, value, &Utils.add_yaku_values(&1, value)), [name | order]}
     end
     order
     |> Enum.reverse()
@@ -172,7 +158,7 @@ defmodule RiichiAdvanced.GameState.Scoring do
           names = Enum.map(yaku, fn {name, _value} -> name end)
           Enum.all?(state.players[seat].declared_yaku, fn yaku -> yaku in names end)
         _ ->
-          points = Enum.map(yaku, fn {_name, value} -> value end) |> Enum.reduce([], &add_yaku_values/2)
+          points = Enum.map(yaku, fn {_name, value} -> value end) |> Enum.reduce([], &Utils.add_yaku_values/2)
           |> Utils.get_from_points_list(point_name)
           # |> IO.inspect(label: inspect(yaku))
           points >= min_points
@@ -315,7 +301,7 @@ defmodule RiichiAdvanced.GameState.Scoring do
     |> dedup_yaku()
     |> Enum.map(fn {name, value} -> {name, Utils.sort_points_list_by_denominations(value, denoms)} end)
     points = Enum.map(yaku, fn {_name, value} -> value end)
-    |> Enum.reduce([], &add_yaku_values/2)
+    |> Enum.reduce([], &Utils.add_yaku_values/2)
     |> Utils.sort_points_list_by_denominations(denoms)
     # put back hand/calls/winning tile
     state = state
