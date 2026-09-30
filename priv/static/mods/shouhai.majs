@@ -8,12 +8,19 @@ cond do
   defined("minefield") ->
     apply set, "buttons.build.display_name", "Select 12 tiles to form a tenpai hand"
     replace 1, "buttons.build.actions", ["hand", 13, ["self"]], ["hand", 12, ["self"]]
+  !hand_size == 5 ->
+    set starting_tiles, 3
+    define_match win, ~m"exhaustive, taatsu:1, pair:1 | exhaustive, mentsu:1"
+    define_match tenpai, ~m"exhaustive, taatsu:1"
   !hand_size == 8 ->
     set starting_tiles, 6
     define_match win, ~m"exhaustive, mentsu:1, taatsu:1, pair:1 | exhaustive, mentsu:2"
     define_match tenpai, ~m"exhaustive, taatsu:2, pair:1 | exhaustive, mentsu:1, taatsu:1"
-    define_match tenpai_14, "tenpai"
-  true ->
+  !hand_size == 11 ->
+    set starting_tiles, 9
+    define_match win, ~m"exhaustive, mentsu:1, taatsu:1, pair:1 | exhaustive, mentsu:2"
+    define_match tenpai, ~m"exhaustive, taatsu:2, pair:1 | exhaustive, mentsu:1, taatsu:1"
+  !hand_size == 14 ->
     set starting_tiles, 12
     define_match win, ~m"""
         exhaustive, mentsu:4
@@ -27,40 +34,29 @@ cond do
       | pair:5
       | unique, dismantle_calls, orphans_any:11, orphans_any:1
       """
-    define_match iishanten, ~m"""
-        exhaustive, mentsu:3
-      | exhaustive, mentsu:2, taatsu:2 
-      | exhaustive, mentsu:1, taatsu:3, pair:1
-      | pair:4
-      | unique, dismantle_calls, orphans_any:10, orphans_any:1
-      """
-    define_match ryanshanten, ~m"""
-        exhaustive, mentsu:2, pair:1
-      | exhaustive, mentsu:1, taatsu:3
-      | exhaustive, taatsu:4, pair:1
-      | pair:3
-      | unique, dismantle_calls, orphans_any:9, orphans_any:1
-      """
-    define_match sanshanten, ~m"""
-        exhaustive, mentsu:2
-      | exhaustive, mentsu:1, taatsu:2
-      | exhaustive, taatsu:4
-      | pair:2
-      | unique, dismantle_calls, orphans_any:8, orphans_any:1
-      """
-    define_match suushanten, ~m"""
-        pair:1
-      | unique, dismantle_calls, orphans_any:8
-      """
-    define_match uushanten, ~m"any:1"
-
-    define_match tenpai_14, "tenpai"
-
     # if it exists, "smt_win" is used by joker solver instead of "win" to solve for jokers
     define_match smt_win, ~m"""
         exhaustive, mentsu:4, pair:1
       | quad:-1, pair:7
       | unique, dismantle_calls, orphans_any:13, orphans_any:1
+      """
+  !hand_size == 17 ->
+    set starting_tiles, 15
+    define_match win, ~m"""
+        exhaustive, mentsu:5
+      | exhaustive, mentsu:4, taatsu:1, pair:1
+      | mentsu:1, koutsu:-2, pair:6
+      | quad:-1, taatsu:1, pair:7
+      """
+    define_match tenpai, ~m"""
+        exhaustive, mentsu:4, taatsu:1
+      | exhaustive, mentsu:3, taatsu:2, pair:1
+      | taatsu:1, pair:6
+      """
+    # if it exists, "smt_win" is used by joker solver instead of "win" to solve for jokers
+    define_match smt_win, ~m"""
+        exhaustive, mentsu:5, pair:1
+      | quad:-1, mentsu:1, pair:7
       """
 end
 

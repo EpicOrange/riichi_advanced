@@ -68,19 +68,7 @@ on after_initialization do
 end
 
 # notenrenchan
-apply set_append, "default_mods", [%{name: "lib/notenrenchan", config: %{round: "All"}}]
-
-# win on 2 sets and a pair
-on after_initialization do
-  delete_rule("Rules", "Win Condition")
-  add_rule("Rules", "Win Condition", "You may win with one of the following:", -100)
-  add_rule("Rules", "Win Condition", "- Two sets (sequences or triplets) and a pair.", -100)
-end
-define_match standard_tenpai, ~m"exhaustive, mentsu:1, taatsu:1, pair:1 | exhaustive, mentsu:2"
-define_match standard_win, ~m"exhaustive, mentsu:2, pair:1"
-apply set_append, "tenpai_14_definition", ["standard_tenpai"]
-apply set_append, "tenpai_definition", ["standard_tenpai"]
-apply set_append, "win_definition", ["standard_win"]
+apply set_append, "default_mods", ["lib/head_bump", %{name: "lib/notenrenchan", config: %{round: "All"}}]
 
 # sanankou becomes ryanankou
 define_mod "lib/yaku/ryanankou", name: "Ryanankou", category: "Standard Yaku", desc: "Enable ryanankou. \"Two Concealed Triplets\". 2 han if your hand contains two closed triplets. A closed triplet is a triplet hidden in hand, or a triplet formed by self-draw."
@@ -107,3 +95,11 @@ on before_turn_change do
     abortive_draw("Ryankaikan")
   end
 end
+
+
+# sanankou becomes ryanankou
+define_mod_category "Mini Mahjong"
+define_mod "micro_mahjong", order: -3, conflicts: ["Mini Mahjong"], name: "Micro Mahjong", desc: "Instead, you need one set and a pair to win."
+define_mod "midi_mahjong", order: -3, conflicts: ["Mini Mahjong"], name: "Midi Mahjong", desc: "Instead, you need three sets and a pair to win."
+define_mod "maxi_mahjong", order: -3, conflicts: ["Mini Mahjong"], name: "Maxi Mahjong", desc: "Instead, you need five sets and a pair to win."
+

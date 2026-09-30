@@ -1,0 +1,2 @@
+define_global hand_size, 5
+set starting_tiles, 4

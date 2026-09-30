@@ -12,7 +12,7 @@ define_button open_riichi,
     and has_score("riichi_value")
     and next_draw_possible # TODO drawless riichi?
     and @closed_hand
-    and match(["hand", "calls", "draw"], ["tenpai_14"])
+    and match(["hand", "calls", "draw"], ["tenpai"])
   do
     big_text("Open Riichi")
     set_status("riichi", "open_riichi", "just_reached")

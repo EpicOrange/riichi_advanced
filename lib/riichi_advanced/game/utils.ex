@@ -550,6 +550,8 @@ defmodule RiichiAdvanced.Utils do
     end
   end
 
+  def map_difference(l, r), do: Map.reject(l, fn {k, v} -> Map.get(r, k) == v end)
+
   def walk_json(json, fun) do
     # this just walks the json and calls fun on every node
     case fun.(json) do

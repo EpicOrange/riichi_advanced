@@ -30,29 +30,49 @@ on after_initialization do
       seat_is("north") -> add_rule("$value $han", !rules_name, "- A triplet of winds matching your seat %{seat_winds}", %{value: !value, han: !han, seat_winds: ~t"444z"})
     end
   end
-  add_rule("$value $han", !rules_name, "If a wind triplet matches both the round marker and your seat position, score both.", %{value: !value, han: !han, seat_winds: ~t"444z"})
+  unless equals(!round_wind_name, "") and equals(!seat_wind_name, "") do
+    add_rule("$value $han", !rules_name, "If a wind triplet matches both the round marker and your seat position, score both.", %{value: !value, han: !han, seat_winds: ~t"444z"})
+  end
 end
 
-
 cond do
-  hand_size == 8 ->
+  !hand_size == 5 ->
+    define_yaku !list, !white_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, haku:1, pair:1")
+    define_yaku !list, !green_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, hatsu:1, pair:1")
+    define_yaku !list, !red_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, chun:1, pair:1")
+  !hand_size == 8 ->
     define_yaku !list, !white_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, haku:1, mentsu:1, pair:1")
     define_yaku !list, !green_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, hatsu:1, mentsu:1, pair:1")
     define_yaku !list, !red_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, chun:1, mentsu:1, pair:1")
-    unless equals(!round_wind_name, "") do
-      define_yaku !list, !round_wind_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, prevalent_wind:1, mentsu:1, pair:1")
-    end
-    unless equals(!seat_wind_name, "") do
-      define_yaku !list, !seat_wind_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, seat_wind:1, mentsu:1, pair:1")
-    end
-  true ->
+  !hand_size == 11 ->
+    define_yaku !list, !white_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, haku:1, mentsu:2, pair:1")
+    define_yaku !list, !green_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, hatsu:1, mentsu:2, pair:1")
+    define_yaku !list, !red_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, chun:1, mentsu:2, pair:1")
+  !hand_size == 14 ->
     define_yaku !list, !white_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, haku:1, mentsu:3, pair:1")
     define_yaku !list, !green_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, hatsu:1, mentsu:3, pair:1")
     define_yaku !list, !red_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, chun:1, mentsu:3, pair:1")
-    unless equals(!round_wind_name, "") do
-      define_yaku !list, !round_wind_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, prevalent_wind:1, mentsu:3, pair:1")
-    end
-    unless equals(!seat_wind_name, "") do
-      define_yaku !list, !seat_wind_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, seat_wind:1, mentsu:3, pair:1")
-    end
+  !hand_size == 17 ->
+    define_yaku !list, !white_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, haku:1, mentsu:4, pair:1")
+    define_yaku !list, !green_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, hatsu:1, mentsu:4, pair:1")
+    define_yaku !list, !red_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, chun:1, mentsu:4, pair:1")
+end
+
+unless equals(!round_wind_name, "") do
+  cond do
+    !hand_size == 5 -> define_yaku !list, !round_wind_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, prevalent_wind:1, pair:1")
+    !hand_size == 8 -> define_yaku !list, !round_wind_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, prevalent_wind:1, mentsu:1, pair:1")
+    !hand_size == 11 -> define_yaku !list, !round_wind_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, prevalent_wind:1, mentsu:2, pair:1")
+    !hand_size == 14 -> define_yaku !list, !round_wind_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, prevalent_wind:1, mentsu:3, pair:1")
+    !hand_size == 17 -> define_yaku !list, !round_wind_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, prevalent_wind:1, mentsu:4, pair:1")
+  end
+end
+unless equals(!seat_wind_name, "") do
+  cond do
+    !hand_size == 5 -> define_yaku !list, !seat_wind_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, seat_wind:1, pair:1")
+    !hand_size == 8 -> define_yaku !list, !seat_wind_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, seat_wind:1, mentsu:1, pair:1")
+    !hand_size == 11 -> define_yaku !list, !seat_wind_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, seat_wind:1, mentsu:2, pair:1")
+    !hand_size == 14 -> define_yaku !list, !seat_wind_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, seat_wind:1, mentsu:3, pair:1")
+    !hand_size == 17 -> define_yaku !list, !seat_wind_name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, seat_wind:1, mentsu:4, pair:1")
+  end
 end

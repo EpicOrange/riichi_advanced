@@ -222,12 +222,6 @@ set tsumogiri_bots, true
 
 require "yaku/riichi", %{name: "Ting", bet: 0, drawless: true, double_name: "Ready Hand", double_value: 10}
 set display_riichi_sticks, false
-define_match tenpai_14, ~m"""
-    exhaustive, mentsu:4, taatsu:1, pair:1
-  | exhaustive, mentsu:5
-  | koutsu:1, pair:6
-  | pair:8
-  """
 
 on after_call do
   as caller do

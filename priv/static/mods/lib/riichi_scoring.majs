@@ -1,6 +1,8 @@
 require "tenpai_check"
 require "value_honors"
 
+default hand_size, 14
+
 define_const calls_fu, %{pon: 2}
 
 define_const winning_groups_fu, [
@@ -81,13 +83,15 @@ def calculate_fu do
     # now remove all closed groups
     remove_groups(@winning_groups_fu)
     remove_groups(@groups_fu)
-    prune(method: "tile_count", num_tiles: [1,4,7,10])
-    remove_groups(@groups_fu)
-    prune(method: "tile_count", num_tiles: [1,4,7,10])
-    remove_groups(@groups_fu)
-    prune(method: "tile_count", num_tiles: [1,4,7,10])
-    remove_groups(@groups_fu)
-    prune(method: "tile_count", num_tiles: [1,4,7,10])
+    prune(method: "tile_count", num_tiles: [1,4,7,10,13])
+    remove_groups(@groups_fu, !hand_size > 5)
+    prune(method: "tile_count", num_tiles: [1,4,7,10,13])
+    remove_groups(@groups_fu, !hand_size > 8)
+    prune(method: "tile_count", num_tiles: [1,4,7,10,13])
+    remove_groups(@groups_fu, !hand_size > 11)
+    prune(method: "tile_count", num_tiles: [1,4,7,10,13])
+    remove_groups(@groups_fu, !hand_size > 14)
+    prune(method: "tile_count", num_tiles: [1,4,7,10,13])
 
     # only retain configurations with 0 tiles remaining
     retain_empty_hands

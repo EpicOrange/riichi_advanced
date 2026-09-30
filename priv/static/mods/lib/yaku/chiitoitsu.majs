@@ -9,25 +9,28 @@ default hand_size, 14
 default seventeen_tiles_chow, false
 
 on after_initialization do
-  unless rule_exists("Rules", "Win Condition") do
-    add_rule("Rules", "Win Condition", "You may win with one of the following:", -100)
-  end
-  if !kansai do
-    add_rule("Rules", "Win Condition", "- Seven pairs (repeated pairs OK).", -100)
-    if !value > 0 do
-      add_rule("$value $han", !name, "%{value} %{han} if your hand consists of seven pairs (repeated pairs OK).", %{value: !value, han: !han})
-      update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"2266m999p4477s33z 9p"})
+  if @chiitoitsu_enabled do
+    unless rule_exists("Rules", "Win Condition") do
+      add_rule("Rules", "Win Condition", "You may win with one of the following:", -100)
     end
-  else
-    add_rule("Rules", "Win Condition", "- Seven pairs (no repeated pairs).", -100)
-    if !value > 0 do
-      add_rule("$value $han", !name, "%{value} %{han} if your hand consists of seven pairs (no repeated pairs).", %{value: !value, han: !han})
-      update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"2266m339p4477s33z 9p"})
+    if !kansai do
+      add_rule("Rules", "Win Condition", "- Seven pairs (repeated pairs OK).", -100)
+      if !value > 0 do
+        add_rule("$value $han", !name, "%{value} %{han} if your hand consists of seven pairs (repeated pairs OK).", %{value: !value, han: !han})
+        update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"2266m999p4477s33z 9p"})
+      end
+    else
+      add_rule("Rules", "Win Condition", "- Seven pairs (no repeated pairs).", -100)
+      if !value > 0 do
+        add_rule("$value $han", !name, "%{value} %{han} if your hand consists of seven pairs (no repeated pairs).", %{value: !value, han: !han})
+        update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"2266m339p4477s33z 9p"})
+      end
     end
   end
 end
 
 define_set pair, ~s"0 0"
+define_const "chiitoitsu_enabled", true
 cond do
   !seventeen_tiles_chow ->
     define_match chiitoitsu_tenpai, ~m"mentsu:1, pair:6 | pair:8"
@@ -38,9 +41,17 @@ cond do
   !kansai ->
     define_match chiitoitsu_tenpai, ~m"pair:6, any:1"
     define_match chiitoitsu_win, ~m"pair:7"
-  true ->
+  !hand_size == 14 ->
     define_match chiitoitsu_tenpai, ~m"(nojoker koutsu):-1, pair:6, any:1"
     define_match chiitoitsu_win, ~m"(nojoker quad):-1, pair:7"
+    # can only riichi with chiitoi if we have 7+ unique tiles in hand
+    define_const chiitoi_tenpai_condition, hand_unique_tile_count(7,8,9,10,11,12,13,14) or match(["hand", "calls", "draw"], ["standard_tenpai"]) or not_match(["hand", "calls", "draw"], ["chiitoitsu_tenpai"])
+    apply append, "buttons.riichi.show_when", +@chiitoi_tenpai_condition
+    apply append, "buttons.open_riichi.show_when", +@chiitoi_tenpai_condition
+  true ->
+    define_match chiitoitsu_tenpai, ~m"fail"
+    define_match chiitoitsu_win, ~m"fail"
+    define_const "chiitoitsu_enabled", false
 end
 
 apply set_append, "tenpai_definition", ["chiitoitsu_tenpai"]

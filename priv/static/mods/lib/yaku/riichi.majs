@@ -5,6 +5,7 @@ default double_name, "Double Riichi"
 default double_value, 0
 default closed_only, true
 default drawless, false
+default hand_size, 14
 
 define_const riichi_bet, !bet
 
@@ -36,9 +37,6 @@ define_yaku riichi_yaku, !name, [!value, !han], status("riichi")
 define_yaku riichi_yaku, !double_name, [!double_value, !han], status("double_riichi")
 define_yaku_precedence !double_name, [!name]
  
-define_match chiitoitsu_tenpai_14, ~m"(nojoker quad):-1, (nojoker koutsu):-2, pair:6"
-define_match tenpai_14, "standard_tenpai", "chiitoitsu_tenpai_14", "kokushi_tenpai"
-
 set display_riichi_sticks, true
 
 apply set, "score_calculation.riichi_value", @riichi_bet
@@ -52,7 +50,7 @@ define_button riichi,
     and has_score("riichi_value")
     and (!drawless or next_draw_possible)
     and (not !closed_only or @closed_hand)
-    and match(["hand", "calls", "draw"], ["tenpai_14"])
+    and match(["hand", "calls", "draw"], ["tenpai"])
   do
     big_text(!name)
     set_status("riichi", "just_reached")

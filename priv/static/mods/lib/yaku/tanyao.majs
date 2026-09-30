@@ -4,19 +4,42 @@ default list, "yaku"
 default name, "Tanyao"
 default value, 1
 default closed_only, false
+default hand_size, 14
+
+define_set tanyao_mentsu, ~s"0@tanyao 0@tanyao 0@tanyao|0@tanyao 1@tanyao 2@tanyao"
+define_set tanyao_pair, ~s"0@tanyao 0@tanyao"
 
 on after_initialization do
   add_rule("$value $han", !name, "%{value} %{han} if your hand consists only of 2-8 number tiles.", %{value: !value, han: !han})
   if !closed_only do
     update_rule("$value $han", !name, "(Kuitan Nashi) Your hand must be closed.", %{value: !value, han: !han})
+    cond do
+      !hand_size == 5 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"34m66s 2m"})
+      !hand_size == 8 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"234m6678s 6s"})
+      !hand_size == 11 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"234m3345678s 6s"})
+      !hand_size == 14 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"234m33777p45678s 6s"})
+      !hand_size == 17 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"234777m33777p45678s 6s"})
+    end
+  else
+    cond do
+      !hand_size == 5 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"34m66s 2m"})
+      !hand_size == 8 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"234m6s 678s 6s"})
+      !hand_size == 11 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"234m3345s 678s 6s"})
+      !hand_size == 14 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"234m33777p45s 678s 6s"})
+      !hand_size == 17 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"23433777p45s 777m 678s 6s"})
+    end
   end
-  update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"234m33777p45s 678s 6s"})
+end
+
+cond do
+  !hand_size == 5 -> define_match tanyao, ~m"exhaustive, tanyao_pair:1, tanyao_mentsu:1"
+  !hand_size == 8 -> define_match tanyao, ~m"exhaustive, tanyao_pair:1, tanyao_mentsu:2"
+  !hand_size == 11 -> define_match tanyao, ~m"exhaustive, tanyao_pair:1, tanyao_mentsu:3"
+  !hand_size == 14 -> define_match tanyao, ~m"exhaustive, tanyao_pair:1, tanyao_mentsu:4"
+  !hand_size == 17 -> define_match tanyao, ~m"exhaustive, tanyao_pair:1, tanyao_mentsu:5"
 end
 
 # we have to do it this way because of nobekan, which can ignore yaochuuhai on either side
-define_set tanyao_mentsu, ~s"0@tanyao 0@tanyao 0@tanyao|0@tanyao 1@tanyao 2@tanyao"
-define_set tanyao_pair, ~s"0@tanyao 0@tanyao"
-define_match tanyao, ~m"exhaustive, tanyao_mentsu:4, tanyao_pair:1"
 if !closed_only do
   apply initialize, "constants.closed_hand", has_no_call_named("chii", "pon", "daiminkan", "kakan")
   define_yaku !list, !name, [!value, !han], @closed_hand and match(["hand", "calls", "winning_tile"], ["tanyao"])

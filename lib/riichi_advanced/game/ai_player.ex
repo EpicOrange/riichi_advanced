@@ -282,10 +282,7 @@ defmodule RiichiAdvanced.AIPlayer do
     state = if state.ruleset == "chinitsu" do
       win = Rules.translate_match_definitions(state.rules_ref, "win", true)
       win = if win == nil or win == [] do [] else win end
-      tenpai_14 = Rules.translate_match_definitions(state.rules_ref, "tenpai_14", true)
-      tenpai_14 = if tenpai_14 == nil or tenpai_14 == [] do [] else tenpai_14 end
       state = Map.put(state, :win_defn, win)
-      state = Map.put(state, :tenpai_14, tenpai_14)
       state
     else state end
 
@@ -508,7 +505,7 @@ defmodule RiichiAdvanced.AIPlayer do
           cond do
             "ron" in player.buttons and Match.match_hand(player.hand ++ [last_discard], player.calls, state.win_defn, player.tile_behavior) -> "ron"
             "tsumo" in player.buttons and Match.match_hand(player.hand ++ player.draw, player.calls, state.win_defn, player.tile_behavior) -> "tsumo"
-            "riichi" in player.buttons and Match.match_hand(player.hand ++ player.draw, player.calls, state.tenpai_14, player.tile_behavior) -> "riichi"
+            "riichi" in player.buttons and Match.match_hand(player.hand ++ player.draw, player.calls, state.tenpai_defn, player.tile_behavior) and length(Enum.uniq(Utils.strip_attrs(player.hand ++ player.draw))) >= 7 -> "riichi"
             "ankan" in player.buttons -> "ankan"
             true -> "skip"
           end

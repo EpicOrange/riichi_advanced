@@ -18,20 +18,23 @@ if !chanta_value > 0 do
     else
       add_rule("$value $han", !chanta_name, "%{value} %{han} if every set/pair in your hand contains at least one terminal or honor tile.", %{value: !chanta_value, han: !chanta_han})
     end
+    cond do
+      !hand_size == 5 -> update_rule("$value $han", !chanta_name, "%{example_hand}", %{value: !chanta_value, han: !chanta_han, example_hand: ~t"79p77z 8p"})
+      !hand_size == 8 -> update_rule("$value $han", !chanta_name, "%{example_hand}", %{value: !chanta_value, han: !chanta_han, example_hand: ~t"79p77z 111p 8p"})
+      !hand_size == 11 -> update_rule("$value $han", !chanta_name, "%{example_hand}", %{value: !chanta_value, han: !chanta_han, example_hand: ~t"79p789s77z 111p 8p"})
+      !hand_size == 14 -> update_rule("$value $han", !chanta_name, "%{example_hand}", %{value: !chanta_value, han: !chanta_han, example_hand: ~t"123m79p789s77z 111p 8p"})
+      !hand_size == 17 -> update_rule("$value $han", !chanta_name, "%{example_hand}", %{value: !chanta_value, han: !chanta_han, example_hand: ~t"123555m79p789s77z 111p 8p"})
+    end
   end
   # we have to do it this way because of nobekan, which can ignore yaochuuhai on either side
   cond do
-    hand_size == 8 ->
-      on after_initialization do
-        update_rule("$value $han", !chanta_name, "%{example_hand}", %{value: !chanta_value, han: !chanta_han, example_hand: ~t"79p77z 111p 8p"})
-      end
-      define_yaku !chanta_list, !chanta_name, [!chanta_value, !chanta_han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, (yaochuu_l yaochuu_r yaochuu_t):2, yaochuu_pair:1")
-    true ->
-      on after_initialization do
-        update_rule("$value $han", !chanta_name, "%{example_hand}", %{value: !chanta_value, han: !chanta_han, example_hand: ~t"123m79p789s77z 111p 8p"})
-      end
-      define_yaku !chanta_list, !chanta_name, [!chanta_value, !chanta_han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, (yaochuu_l yaochuu_r yaochuu_t):4, yaochuu_pair:1")
+    !hand_size == 5 -> define_match chanta, ~m"exhaustive, (yaochuu_l yaochuu_r yaochuu_t):1, yaochuu_pair:1"
+    !hand_size == 8 -> define_match chanta, ~m"exhaustive, (yaochuu_l yaochuu_r yaochuu_t):2, yaochuu_pair:1"
+    !hand_size == 11 -> define_match chanta, ~m"exhaustive, (yaochuu_l yaochuu_r yaochuu_t):3, yaochuu_pair:1"
+    !hand_size == 14 -> define_match chanta, ~m"exhaustive, (yaochuu_l yaochuu_r yaochuu_t):4, yaochuu_pair:1"
+    !hand_size == 17 -> define_match chanta, ~m"exhaustive, (yaochuu_l yaochuu_r yaochuu_t):5, yaochuu_pair:1"
   end
+  define_yaku !chanta_list, !chanta_name, [!chanta_value, !chanta_han], match(["hand", "calls", "winning_tile"], ["chanta"])
 end
 
 if !junchan_value > 0 do
@@ -41,21 +44,23 @@ if !junchan_value > 0 do
     else
       add_rule("$value $han", !junchan_name, "%{value} %{han} if every set/pair in your hand contains at least one terminal tile.", %{value: !junchan_value, han: !junchan_han})
     end
+    cond do
+      !hand_size == 5 -> update_rule("$value $han", !junchan_name, "%{example_hand}", %{value: !junchan_value, han: !junchan_han, example_hand: ~t"7999p 8p"})
+      !hand_size == 8 -> update_rule("$value $han", !junchan_name, "%{example_hand}", %{value: !junchan_value, han: !junchan_han, example_hand: ~t"7999p 111m 8p"})
+      !hand_size == 11 -> update_rule("$value $han", !junchan_name, "%{example_hand}", %{value: !junchan_value, han: !junchan_han, example_hand: ~t"7999p789s 111m 8p"})
+      !hand_size == 14 -> update_rule("$value $han", !junchan_name, "%{example_hand}", %{value: !junchan_value, han: !junchan_han, example_hand: ~t"123m7999p789s 111p 8p"})
+      !hand_size == 17 -> update_rule("$value $han", !junchan_name, "%{example_hand}", %{value: !junchan_value, han: !junchan_han, example_hand: ~t"123m7999p789s 111p 789m 8p"})
+    end
   end
-
   # we have to do it this way because of nobekan, which can ignore yaochuuhai on either side
   cond do
-    hand_size == 8 ->
-      on after_initialization do
-        update_rule("$value $han", !junchan_name, "%{example_hand}", %{value: !junchan_value, han: !junchan_han, example_hand: ~t"7999p 111m 8p"})
-      end
-      define_yaku !junchan_list, !junchan_name, [!junchan_value, !junchan_han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, (terminal_l terminal_r terminal_t):2, terminal_pair:1"), [!chanta_name]
-    true ->
-      on after_initialization do
-        update_rule("$value $han", !junchan_name, "%{example_hand}", %{value: !junchan_value, han: !junchan_han, example_hand: ~t"123m7999p789s 111p 8p"})
-      end
-      define_yaku !junchan_list, !junchan_name, [!junchan_value, !junchan_han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, (terminal_l terminal_r terminal_t):4, terminal_pair:1"), [!chanta_name]
+    !hand_size == 5 -> define_match junchan,  ~m"exhaustive, (terminal_l terminal_r terminal_t):1, terminal_pair:1"
+    !hand_size == 8 -> define_match junchan, ~m"exhaustive, (terminal_l terminal_r terminal_t):2, terminal_pair:1"
+    !hand_size == 11 -> define_match junchan, ~m"exhaustive, (terminal_l terminal_r terminal_t):3, terminal_pair:1"
+    !hand_size == 14 -> define_match junchan, ~m"exhaustive, (terminal_l terminal_r terminal_t):4, terminal_pair:1"
+    !hand_size == 17 -> define_match junchan, ~m"exhaustive, (terminal_l terminal_r terminal_t):5, terminal_pair:1"
   end
+  define_yaku !junchan_list, !junchan_name, [!junchan_value, !junchan_han], match(["hand", "calls", "winning_tile"], ["junchan"]), [!chanta_name]
 end
 
 if !closed_bonus > 0 do

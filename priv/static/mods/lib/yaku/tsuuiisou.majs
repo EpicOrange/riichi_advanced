@@ -3,10 +3,17 @@ require "value_honors"
 default list, "yaku"
 default name, "Tsuuiisou"
 default value, 1
+default hand_size, 14
 
 on after_initialization do
   add_rule("$value $han", !name, "%{value} %{han} if your hand consists only of honor tiles.", %{value: !value, han: !han})
-  update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"1112224477z 666z 4z"})
+  cond do
+    !hand_size == 5 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"4477z 4z"})
+    !hand_size == 8 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"4477z 666z 4z"})
+    !hand_size == 11 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"1114477z 666z 4z"})
+    !hand_size == 14 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"1112224477z 666z 4z"})
+    !hand_size == 17 -> update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"1112223334477z 666z 7z"})
+  end
 end
 
 define_yaku !list, !name, [!value, !han], not_match(["hand", "calls", "winning_tile"], ~m"(tanyaohai terminal):1")

@@ -7,7 +7,13 @@ default hand_size, 14
 
 on after_initialization do
   add_rule("$value $han", "$name", "%{value} %{han} if you have two concealed triplets. A triplet completed by a self-draw win counts as concealed.", %{value: !value, han: !han, name: !name})
-  update_rule("$value $han", "$name", "%{example_hand}", %{value: !value, han: !han, name: !name, example_hand: ~t"222888m444p123s1z 1z"})
+  cond do
+    !hand_size == 5 -> delete_rule("$value $han", !name, %{value: !value, han: !han})
+    !hand_size == 8 -> update_rule("$value $han", "$name", "%{example_hand}", %{value: !value, han: !han, name: !name, example_hand: ~t"111555p3z 3z"})
+    !hand_size == 11 -> update_rule("$value $han", "$name", "%{example_hand}", %{value: !value, han: !han, name: !name, example_hand: ~t"111555p67s33z 8s"})
+    !hand_size == 14 -> update_rule("$value $han", "$name", "%{example_hand}", %{value: !value, han: !han, name: !name, example_hand: ~t"111345m555p67s33z 8s"})
+    !hand_size == 17 -> update_rule("$value $han", "$name", "%{example_hand}", %{value: !value, han: !han, name: !name, example_hand: ~t"111345m555678p67s33z 8s"})
+  end
 end
 
 on before_scoring do

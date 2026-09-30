@@ -6,16 +6,31 @@ on after_initialization do
   unless rule_exists("Rules", "Win Condition") do
     add_rule("Rules", "Win Condition", "You may win with one of the following:", -100)
   end
-  add_rule("Rules", "Win Condition", "- Four sets (sequences or triplets) and a pair.", -100)
+  cond do
+    !hand_size == 5 -> update_rule("Rules", "Win Condition", "- One set (a sequence or a triplet) and a pair.", -100)
+    !hand_size == 8 -> update_rule("Rules", "Win Condition", "- Two sets (sequences or triplets) and a pair.", -100)
+    !hand_size == 11 -> update_rule("Rules", "Win Condition", "- Three sets (sequences or triplets) and a pair.", -100)
+    !hand_size == 14 -> update_rule("Rules", "Win Condition", "- Four sets (sequences or triplets) and a pair.", -100)
+    !hand_size == 17 -> update_rule("Rules", "Win Condition", "- Five sets (sequences or triplets) and a pair.", -100)
+  end
 end
 
 cond do
+  !hand_size == 5 ->
+    define_match standard_tenpai, ~m"exhaustive, taatsu:1, pair:1 | exhaustive, mentsu:1"
+    define_match standard_win, ~m"exhaustive, mentsu:1, pair:1"
+  !hand_size == 8 ->
+    define_match standard_tenpai, ~m"exhaustive, mentsu:1, taatsu:1, pair:1 | exhaustive, mentsu:2"
+    define_match standard_win, ~m"exhaustive, mentsu:2, pair:1"
+  !hand_size == 11 ->
+    define_match standard_tenpai, ~m"exhaustive, mentsu:2, taatsu:1, pair:1 | exhaustive, mentsu:3"
+    define_match standard_win, ~m"exhaustive, mentsu:3, pair:1"
+  !hand_size == 14 ->
+    define_match standard_tenpai, ~m"exhaustive, mentsu:3, taatsu:1, pair:1 | exhaustive, mentsu:4"
+    define_match standard_win, ~m"exhaustive, mentsu:4, pair:1"
   !hand_size == 17 ->
     define_match standard_tenpai, ~m"exhaustive, mentsu:4, taatsu:1, pair:1 | exhaustive, mentsu:5"
     define_match standard_win, ~m"exhaustive, mentsu:5, pair:1"
-  true ->
-    define_match standard_tenpai, ~m"exhaustive, mentsu:3, taatsu:1, pair:1 | exhaustive, mentsu:4"
-    define_match standard_win, ~m"exhaustive, mentsu:4, pair:1"
 end
 
 apply set_append, "tenpai_definition", ["standard_tenpai"]

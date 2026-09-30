@@ -381,6 +381,7 @@ defmodule RiichiAdvanced.GameState.Conditions do
         end
       "seat_is"                  -> Enum.any?(opts, fn seats_spec -> context.seat in from_seats_spec(state, context, seats_spec) end)
       "hand_tile_count"          -> (length(cxt_player.hand) + length(cxt_player.draw)) in opts
+      "hand_unique_tile_count"   -> length(Enum.uniq(Utils.strip_attrs(cxt_player.hand ++ cxt_player.draw))) in opts
       "aside_tile_count"         -> length(cxt_player.aside) in opts
       "hand_dora_count"       ->
         dora_indicator = from_named_tile(state, context, Enum.at(opts, 0, :"1m"))

@@ -6,15 +6,33 @@ default value, 1
 default hand_size, 14
 
 on after_initialization do
-  add_rule("$value $han", !name, "%{value} %{han} if all four of your sets are triplets.", %{value: !value, han: !han})
-  update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"888m222p33s22z 1Z11z 3s"})
+  add_rule("$value $han", !name, "%{value} %{han} if all of your sets are triplets.", %{value: !value, han: !han})
 end
 
 cond do
-  !hand_size == 17 ->
-    define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"koutsu:5, pair:1")
+  !hand_size == 5 ->
+    on after_initialization do
+      update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"3s 111z 3s"})
+    end
+    define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"koutsu:1, pair:1")
   !hand_size == 8 ->
+    on after_initialization do
+      update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"33s22z 111z 3s"})
+    end
     define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"koutsu:2, pair:1")
-  true ->
+  !hand_size == 11 ->
+    on after_initialization do
+      update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"222p33s22z 111z 3s"})
+    end
+    define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"koutsu:3, pair:1")
+  !hand_size == 14 ->
+    on after_initialization do
+      update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"888m222p33s22z 111z 3s"})
+    end
     define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"koutsu:4, pair:1")
+  !hand_size == 17 ->
+    on after_initialization do
+      update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"888m222555p33s22z 111z 3s"})
+    end
+    define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"koutsu:5, pair:1")
 end

@@ -8,11 +8,18 @@ default chin_value, 0
 default chin_han, !han
 default closed_list, "meta_yaku"
 default closed_bonus, 0
+default hand_size, 14
 
 if !hon_value > 0 do
   on after_initialization do
     add_rule("$value $han", !hon_name, "%{value} %{han} if your hand consists of only one suit plus honor tiles.", %{value: !hon_value, han: !hon_han})
-    update_rule("$value $han", !hon_name, "%{example_hand}", %{value: !hon_value, han: !hon_han, example_hand: ~t"123345888p11z22z 2z"})
+    cond do
+      !hand_size == 5 -> update_rule("$value $han", !hon_name, "%{example_hand}", %{value: !hon_value, han: !hon_han, example_hand: ~t"123p2z 2z"})
+      !hand_size == 8 -> update_rule("$value $han", !hon_name, "%{example_hand}", %{value: !hon_value, han: !hon_han, example_hand: ~t"12333p22z 2z"})
+      !hand_size == 11 -> update_rule("$value $han", !hon_name, "%{example_hand}", %{value: !hon_value, han: !hon_han, example_hand: ~t"123345p11z22z 2z"})
+      !hand_size == 14 -> update_rule("$value $han", !hon_name, "%{example_hand}", %{value: !hon_value, han: !hon_han, example_hand: ~t"123345888p11z22z 2z"})
+      !hand_size == 17 -> update_rule("$value $han", !hon_name, "%{example_hand}", %{value: !hon_value, han: !hon_han, example_hand: ~t"123345666888p11z22z 2z"})
+    end
   end
   if !closed_bonus > 0 do
     on after_initialization do
@@ -31,7 +38,13 @@ end
 if !chin_value > 0 do
   on after_initialization do
     add_rule("$value $han", !chin_name, "%{value} %{han} if your hand consists of only one suit, no honor tiles.", %{value: !chin_value, han: !chin_han})
-    update_rule("$value $han", !chin_name, "%{example_hand}", %{value: !chin_value, han: !chin_han, example_hand: ~t"1233445568889s 7s"})
+    cond do
+      !hand_size == 5 -> update_rule("$value $han", !chin_name, "%{example_hand}", %{value: !chin_value, han: !chin_han, example_hand: ~t"8889s 7s"})
+      !hand_size == 8 -> update_rule("$value $han", !chin_name, "%{example_hand}", %{value: !chin_value, han: !chin_han, example_hand: ~t"3458889s 7s"})
+      !hand_size == 11 -> update_rule("$value $han", !chin_name, "%{example_hand}", %{value: !chin_value, han: !chin_han, example_hand: ~t"1233458889s 7s"})
+      !hand_size == 14 -> update_rule("$value $han", !chin_name, "%{example_hand}", %{value: !chin_value, han: !chin_han, example_hand: ~t"1233445568889s 7s"})
+      !hand_size == 17 -> update_rule("$value $han", !chin_name, "%{example_hand}", %{value: !chin_value, han: !chin_han, example_hand: ~t"1233445566668889s 7s"})
+    end
   end
   if !closed_bonus > 0 and !hon_han == !chin_han do
     on after_initialization do

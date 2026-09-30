@@ -8,6 +8,7 @@ default ryan_list, "yaku"
 default ryan_name, "Ryanpeikou"
 default ryan_value, 0
 default ryan_han, !han
+default hand_size, 14
 default closed_only, true
 
 if !ii_value > 0 do
@@ -16,7 +17,13 @@ if !ii_value > 0 do
     if !closed_only do
       update_rule("$value $han", !ii_name, "Your hand must be closed.", %{value: !ii_value, han: !ii_han})
     end
-    update_rule("$value $han", !ii_name, "%{example_hand}", %{value: !ii_value, han: !ii_han, example_hand: ~t"33445m33777p678s 5m"})
+    cond do
+      !hand_size == 5 -> delete_rule("$value $han", !ii_name, %{value: !ii_value, han: !ii_han})
+      !hand_size == 8 -> update_rule("$value $han", !ii_name, "%{example_hand}", %{value: !ii_value, han: !ii_han, example_hand: ~t"33445m33 5m"})
+      !hand_size == 11 -> update_rule("$value $han", !ii_name, "%{example_hand}", %{value: !ii_value, han: !ii_han, example_hand: ~t"33445m33678s 5m"})
+      !hand_size == 14 -> update_rule("$value $han", !ii_name, "%{example_hand}", %{value: !ii_value, han: !ii_han, example_hand: ~t"33445m33777p678s 5m"})
+      !hand_size == 17 -> update_rule("$value $han", !ii_name, "%{example_hand}", %{value: !ii_value, han: !ii_han, example_hand: ~t"33445m33777p222678s 5m"})
+    end
   end
   if !closed_only do
     define_yaku !ii_list, !ii_name, [!ii_value, !ii_han], @closed_hand and match(["hand", "calls", "winning_tile"], ~m"exhaustive, iipeikou:1, mentsu:2, pair:1")
@@ -31,7 +38,13 @@ if !ryan_value > 0 do
     if !closed_only do
       update_rule("$value $han", !ryan_name, "Your hand must be closed.", %{value: !ryan_value, han: !ryan_han})
     end
-    update_rule("$value $han", !ryan_name, "%{example_hand}", %{value: !ryan_value, han: !ryan_han, example_hand: ~t"33445m33777p678s 5m"})
+    cond do
+      !hand_size == 5 -> delete_rule("$value $han", !ryan_name, %{value: !ryan_value, han: !ryan_han})
+      !hand_size == 8 -> delete_rule("$value $han", !ryan_name, %{value: !ryan_value, han: !ryan_han})
+      !hand_size == 11 -> delete_rule("$value $han", !ryan_name, %{value: !ryan_value, han: !ryan_han})
+      !hand_size == 14 -> update_rule("$value $han", !ryan_name, "%{example_hand}", %{value: !ryan_value, han: !ryan_han, example_hand: ~t"33445m33667788s 5m"})
+      !hand_size == 17 -> update_rule("$value $han", !ryan_name, "%{example_hand}", %{value: !ryan_value, han: !ryan_han, example_hand: ~t"33445m33222667788s 5m"})
+    end
   end
   if !closed_only do
     define_yaku !ryan_list, !ryan_name, [!ryan_value, !ryan_han], @closed_hand and match(["hand", "calls", "winning_tile"], ~m"exhaustive, iipeikou:2, pair:1")

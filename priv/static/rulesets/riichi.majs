@@ -19,13 +19,13 @@ require "global_mods"
 require "standard_wall"
 require "default_auto_buttons"
 require "renchan"
-require "standard_win"
 require "riichi_scoring"
 require "chii", %{style: "riichi"}
 require "pon", %{style: "riichi"}
 require "riichi_kan" # adds kan fu for riichi_scoring
 require "ron", %{scoring_key: "ron"}
 require "tsumo", %{scoring_key: "tsumo"}
+require_after "standard_win" # so mini mahjong etc can change its definition
 require_after "riichi_fix_rules_tabs"
 
 set score_calculation, %{
