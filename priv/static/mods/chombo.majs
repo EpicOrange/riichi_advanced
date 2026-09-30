@@ -59,7 +59,7 @@ replace 1, "buttons.ron.show_when", %{"name": "match", "opts": [["hand", "calls"
 replace 1, "buttons.chankan.show_when", %{"name": "match", "opts": [["hand", "calls"], ["tenpai"]]}, true
 replace 1, "buttons.chankan.show_when", %{"name": "match", "opts": [["hand", "calls", "last_called_tile"], ["win"]]}, true
 replace 1, "buttons.tsumo.show_when", %{"name": "match", "opts": [["hand", "calls"], ["tenpai"]]}, true
-replace 1, "buttons.tsumo.show_when", %{"name": "match", "opts": [["hand", "calls", "draw"], ["win"]]}, true
+replace 1, "buttons.tsumo.show_when", %{"name": "match", "opts": [["hand", "calls", "draw"], ["win"]]}, "has_draw"
 
 # you can riichi discard any tile
 apply append, "buttons.riichi.actions" do unset_status("just_reached") end
