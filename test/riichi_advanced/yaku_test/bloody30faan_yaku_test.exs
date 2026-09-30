@@ -48,7 +48,7 @@ defmodule RiichiAdvanced.YakuTest.Bloody30FaanYaku do
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
     ], %{
       east: %{
-        yaku: [{"No Honors or Flowers", [2, "Faan"]}, @closed, @seven]
+        yaku: [@no_honors, @closed, @seven]
       }
     })
   end
@@ -193,6 +193,72 @@ defmodule RiichiAdvanced.YakuTest.Bloody30FaanYaku do
     })
   end
 
+  test "b30fj - jokerless nine gates" do
+    TestUtils.test_yaku_advanced("bloody30faan", [], [], """
+    {
+      "starting_hand": {
+        "east": ["1m", "1m", "1m", "2m", "3m", "4m", "5m", "6m", "7m", "8m", "9m", "9m", "9m"],
+        "south": ["1p", "2p", "4p", "7p", "5p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "west": ["1p", "2p", "4p", "7p", "5p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "north": ["1p", "2p", "3p", "7p", "5p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"]
+      },
+      "starting_draws": ["1z", "1m", "2m"]
+    }
+    """, [
+      %{"type" => "discard", "tile" => "1z", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "1m", "player" => 1, "tsumogiri" => true},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
+    ], %{
+      east: %{
+        yaku: [{"Jokerless Nine Gates", [40, "Faan"]}, {"Pure Straight", [8, "Faan"]}, @closed, @seven, @no_honors]
+      }
+    })
+  end
+
+  test "b30fj - all green with green dragon" do
+    TestUtils.test_yaku_advanced("bloody30faan", [], [], """
+    {
+      "starting_hand": {
+        "east": ["2s", "2s", "2s", "2s", "3s", "3s", "4s", "4s", "6s", "6s", "6z", "6z", "14j"],
+        "south": ["1p", "2p", "4p", "7p", "5p", "8p", "5s", "7s", "9s", "1z", "2z", "3z", "4z"],
+        "west": ["1p", "2p", "4p", "7p", "5p", "8p", "5s", "7s", "9s", "1z", "2z", "3z", "4z"],
+        "north": ["1p", "2p", "3p", "7p", "5p", "8p", "5s", "7s", "9s", "1z", "2z", "3z", "4z"]
+      },
+      "starting_draws": ["1z", "6s", "2m"]
+    }
+    """, [
+      %{"type" => "discard", "tile" => "1z", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "6s", "player" => 1, "tsumogiri" => true},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
+    ], %{
+      east: %{
+        yaku: [{"All Green", [30, "Faan"]}, {"Mixed Flush", [5, "Faan"]}, {"Green Dragon", [1, "Faan"]}, {"Tile Hog", [5, "Faan"]}, @closed, @seven]
+      }
+    })
+  end
+
+  test "b30fj - all green without green dragon" do
+    TestUtils.test_yaku_advanced("bloody30faan", [], [], """
+    {
+      "starting_hand": {
+        "east": ["2s", "2s", "2s", "2s", "3s", "4s", "6s", "6s", "6s", "8s", "8s", "8s", "17j"],
+        "south": ["1p", "2p", "4p", "7p", "5p", "8p", "5s", "7s", "9s", "1z", "2z", "3z", "4z"],
+        "west": ["1p", "2p", "4p", "7p", "5p", "8p", "5s", "7s", "9s", "1z", "2z", "3z", "4z"],
+        "north": ["1p", "2p", "3p", "7p", "5p", "8p", "5s", "7s", "9s", "1z", "2z", "3z", "4z"]
+      },
+      "starting_draws": ["1z", "6s", "2m"]
+    }
+    """, [
+      %{"type" => "discard", "tile" => "1z", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "6s", "player" => 1, "tsumogiri" => true},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
+    ], %{
+      east: %{
+        yaku: [{"All Green", [30, "Faan"]}, {"Full Flush", [10, "Faan"]}, {"All Simples", [2, "Faan"]}, {"Three Concealed Triplets", [8, "Faan"]}, {"Tile Hog", [2, "Faan"]}, {"Two Suji Triplets", [2, "Faan"]}, @closed, @seven, @no_honors]
+      }
+    })
+  end
+
   test "b30fj - daiminkan is open kong" do
     TestUtils.test_yaku_advanced("bloody30faan", [], [], """
     {
@@ -319,5 +385,94 @@ defmodule RiichiAdvanced.YakuTest.Bloody30FaanYaku do
       }
     })
   end
+
+  test "b30fj - small five pure shifted triplets" do
+    TestUtils.test_yaku_advanced("bloody30faan", [], [], """
+    {
+      "starting_hand": {
+        "east": ["1p", "1p", "1p", "2p", "3p", "3p", "3p", "4p", "4p", "4p", "5p", "5p", "5p"],
+        "south": ["1m", "4m", "7m", "2p", "5p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "west": ["1m", "4m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "north": ["1m", "3m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"]
+      },
+      "starting_draws": ["2m", "7z", "8s"]
+    }
+    """, [
+      %{"type" => "discard", "tile" => "2m", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "2p", "player" => 1, "tsumogiri" => false},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
+    ], %{
+      east: %{
+        yaku: [{"Small Five Pure Shifted Triplets", [25, "Faan"]}, {"All Triplets", [5, "Faan"]}, {"Four Concealed Triplets", [15, "Faan"]}, {"No Jokers", [2, "Faan"]}, {"Two Suji Triplets", [2, "Faan"]}, @closed, @seven, @no_honors],
+      }
+    })
+  end
+
+  test "b30fj - small five mixed shifted triplets" do
+    TestUtils.test_yaku_advanced("bloody30faan", [], [], """
+    {
+      "starting_hand": {
+        "east": ["1p", "1p", "1p", "2s", "3m", "3m", "3m", "4p", "4p", "4p", "5s", "5s", "5s"],
+        "south": ["1m", "4m", "7m", "2p", "5p", "8p", "2s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "west": ["1m", "4m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "north": ["1m", "3m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"]
+      },
+      "starting_draws": ["2m", "7z", "8s"]
+    }
+    """, [
+      %{"type" => "discard", "tile" => "2m", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "2s", "player" => 1, "tsumogiri" => false},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
+    ], %{
+      east: %{
+        yaku: [{"Small Five Mixed Shifted Triplets", [20, "Faan"]}, {"All Triplets", [5, "Faan"]}, {"Four Concealed Triplets", [15, "Faan"]}, {"No Jokers", [2, "Faan"]}, {"Two Suji Triplets", [2, "Faan"]}, @closed, @seven, @no_honors],
+      }
+    })
+  end
+
+  test "b30fj - three suji triplets" do
+    TestUtils.test_yaku_advanced("bloody30faan", [], [], """
+    {
+      "starting_hand": {
+        "east": ["1p", "1p", "1p", "4p", "4p", "4p", "7p", "7p", "2s", "2s", "2s", "6z", "6z"],
+        "south": ["1m", "4m", "7m", "2p", "5p", "8p", "2s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "west": ["1m", "4m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "north": ["1m", "3m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"]
+      },
+      "starting_draws": ["2m", "7p", "8s"]
+    }
+    """, [
+      %{"type" => "discard", "tile" => "2m", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "7p", "player" => 1, "tsumogiri" => true},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
+    ], %{
+      east: %{
+        yaku: [{"Three Suji Triplets", [10, "Faan"]}, {"Three Concealed Triplets", [8, "Faan"]}, {"All Triplets", [5, "Faan"]}, {"No Jokers", [2, "Faan"]}, @closed, @seven],
+      }
+    })
+  end
+
+  test "b30fj - three duplicate pairs" do
+    TestUtils.test_yaku_advanced("bloody30faan", [], [], """
+    {
+      "starting_hand": {
+        "east": ["1p", "1p", "3p", "3p", "3p", "3p", "7s", "7s", "7s", "7s", "6z", "6z", "6z"],
+        "south": ["1m", "4m", "7m", "2p", "5p", "8p", "2s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "west": ["1m", "4m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "north": ["1m", "3m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"]
+      },
+      "starting_draws": ["2m", "6z", "8s"]
+    }
+    """, [
+      %{"type" => "discard", "tile" => "2m", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "6z", "player" => 1, "tsumogiri" => true},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
+    ], %{
+      east: %{
+        yaku: [{"Three Duplicate Pairs", [30, "Faan"]}, {"Seven Pairs", [5, "Faan"]}, {"No Jokers", [2, "Faan"]}, @closed, @seven],
+      }
+    })
+  end
+
 
 end

@@ -25,7 +25,7 @@ apply merge, "translations", %{
   "One Voided Suit": "缺一門",
   "All Types": "五門齊",
   "Mixed Flush": "混一色",
-  "Full Flush": "自風",
+  "Full Flush": "清一色",
   "Open Nine Gates": "副露九子連環",
   "Nine Gates": "九子連環",
   "Jokerless Nine Gates": "無百搭九子連環",

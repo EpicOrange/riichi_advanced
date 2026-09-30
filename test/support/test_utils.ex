@@ -138,6 +138,12 @@ defmodule RiichiAdvanced.TestUtils do
             end
             for tuples <- errs, {k, actual, expected} <- tuples do
               IO.puts("#{k}:\n\n    #{inspect(actual)}\n\nexpected #{k}:\n\n    #{inspect(expected)}")
+              if is_struct(actual, MapSet) and is_struct(expected, MapSet) do
+                diff_l = MapSet.difference(actual, expected)
+                diff_r = MapSet.difference(expected, actual)
+                if not Enum.empty?(diff_l) do IO.puts("\nextra #{k}:\n\n    #{inspect(diff_l)}") end
+                if not Enum.empty?(diff_r) do IO.puts("\nmissing #{k}:\n\n    #{inspect(diff_r)}") end
+              end
             end
             assert false
           end

@@ -190,7 +190,7 @@ define_yaku_precedence "Golden Gate Bridge", ["Three Mixed Linked Sequences"]
 # (3) 色子類
 
 on after_initialization do
-  add_rule("2 Faan", "One Voided Suit", "1 Faan for having 123 789 in the same suit.")
+  add_rule("2 Faan", "One Voided Suit", "2 Faan for a hand containing exactly two suits, with no honors.")
   update_rule("2 Faan", "One Voided Suit", "%{example_hand}", %{example_hand: ~t"111456m2234579p 8p"})
   add_rule("20 Faan", "Open Nine Gates", "20 Faan for having an open hand that contains 1112345678999 plus another number tile all in the same suit.")
   update_rule("20 Faan", "Open Nine Gates", "%{example_hand}", %{example_hand: ~t"1234568999p 1P11p 7p"})
@@ -198,9 +198,9 @@ on after_initialization do
   update_rule("40 Faan", "Jokerless Nine Gates", "%{example_hand}", %{example_hand: ~t"1111234568999p 7p"})
 end
 define_yaku yaku, "One Voided Suit", [2, "Faan"],
-     winning_hand_consists_of("1m","2m","3m","4m","5m","6m","7m","8m","9m","1p","2p","3p","4p","5p","6p","7p","8p","9p","1z","2z","3z","4z","5z","6z","7z")
-  or winning_hand_consists_of("1m","2m","3m","4m","5m","6m","7m","8m","9m","1s","2s","3s","4s","5s","6s","7s","8s","9s","1z","2z","3z","4z","5z","6z","7z")
-  or winning_hand_consists_of("1p","2p","3p","4p","5p","6p","7p","8p","9p","1s","2s","3s","4s","5s","6s","7s","8s","9s","1z","2z","3z","4z","5z","6z","7z")
+     winning_hand_consists_of("1m","2m","3m","4m","5m","6m","7m","8m","9m","1p","2p","3p","4p","5p","6p","7p","8p","9p")
+  or winning_hand_consists_of("1m","2m","3m","4m","5m","6m","7m","8m","9m","1s","2s","3s","4s","5s","6s","7s","8s","9s")
+  or winning_hand_consists_of("1p","2p","3p","4p","5p","6p","7p","8p","9p","1s","2s","3s","4s","5s","6s","7s","8s","9s")
 # yaku/uumensai.majs adds All Types (5 Faan)
 require "yaku/uumensai", %{name: "All Types", value: 5}
 # yaku/honitsu.majs adds Mixed Flush (5 Faan) and Full Flush (10 Faan)
@@ -227,7 +227,7 @@ define_yaku_precedence "Open Nine Gates", ["Full Flush"]
 define_yaku_precedence "Nine Gates", ["Open Nine Gates"]
 define_yaku_precedence "Jokerless Nine Gates", ["Nine Gates", "No Jokers"]
 # yaku/ryuuiisou.majs adds All Green (30 Faan)
-require "yaku/ryuuiisou", %{name: "All Green", value: 30}
+require "yaku/ryuuiisou", %{name: "All Green", value: 30} # stacks with half/full flush
 
 # (4) 刻槓類
 
@@ -280,40 +280,16 @@ require "yaku/sanankou", %{san_name: "Three Concealed Triplets", san_value: 8, s
 define_set 老少刻, ~s"0 0 0, 8 8 8"
 define_match 老少刻, ~m"exhaustive, 老少刻:1, mentsu:2, pair:1"
 define_yaku yaku, "Two Pure Terminal Triplets", [2, "Faan"], match(["hand", "calls", "winning_tile"], ["老少刻"])
-define_set 兩連刻, ~s"0 0 0, 1 1 1|0 0 0, 11 11 11|0 0 0, 21 21 21"
+define_set 兩連刻, ~s"0 0 0, 1 1 1"
 define_match 兩連刻, ~m"exhaustive, 兩連刻:1, mentsu:2, pair:1"
 define_yaku yaku, "Two Pure Shifted Triplets", [2, "Faan"], match(["hand", "calls", "winning_tile"], ["兩連刻"])
 define_set 小一色三連刻, ~s"""
     0 0 0, 1 1 1, 2 2
-  | 0 0 0, 1 1 1, 12 12
-  | 0 0 0, 1 1 1, 22 22
-  | 0 0 0, 11 11 11, 2 2
-  | 0 0 0, 11 11 11, 12 12
-  | 0 0 0, 11 11 11, 22 22
-  | 0 0 0, 21 21 21, 2 2
-  | 0 0 0, 21 21 21, 12 12
-  | 0 0 0, 21 21 21, 22 22
   | 0 0 0, 1 1, 2 2 2
-  | 0 0 0, 1 1, 12 12 12
-  | 0 0 0, 1 1, 22 22 22
-  | 0 0 0, 11 11, 2 2 2
-  | 0 0 0, 11 11, 12 12 12
-  | 0 0 0, 11 11, 22 22 22
-  | 0 0 0, 21 21, 2 2 2
-  | 0 0 0, 21 21, 12 12 12
-  | 0 0 0, 21 21, 22 22 22
   | 0 0, 1 1 1, 2 2 2
-  | 0 0, 1 1 1, 12 12 12
-  | 0 0, 1 1 1, 22 22 22
-  | 0 0, 11 11 11, 2 2 2
-  | 0 0, 11 11 11, 12 12 12
-  | 0 0, 11 11 11, 22 22 22
-  | 0 0, 21 21 21, 2 2 2
-  | 0 0, 21 21 21, 12 12 12
-  | 0 0, 21 21 21, 22 22 22
   """
 define_match 小一色三連刻, ~m"小一色三連刻:1, mentsu:2"
-define_yaku yaku, "Small Three Shifted Triplets", [5, "Faan"], match(["hand", "calls", "winning_tile"], ["小一色三連刻"])
+define_yaku yaku, "Small Three Pure Shifted Triplets", [5, "Faan"], match(["hand", "calls", "winning_tile"], ["小一色三連刻"])
 # yaku/sanrenkou.majs adds Three Pure Shifted Triplets (10 Faan) and Four Pure Shifted Triplets (20 Faan)
 require "yaku/sanrenkou", %{san_name: "Three Pure Shifted Triplets", san_value: 10, suu_name: "Four Pure Shifted Triplets", suu_value: 20}
 define_set 小一色四連刻, ~s"""
@@ -331,7 +307,7 @@ define_set 小一色五連刻, ~s"""
   | 0 0 0, 1 1, 2 2 2, 3 3 3, 4 4 4
   | 0 0, 1 1 1, 2 2 2, 3 3 3, 4 4 4
   """
-define_match 小一色五連刻, ~m"小一色五連刻:1, mentsu:2"
+define_match 小一色五連刻, ~m"小一色五連刻:1"
 define_yaku yaku, "Small Five Pure Shifted Triplets", [25, "Faan"], match(["hand", "calls", "winning_tile"], ["小一色五連刻"])
 define_set 小三色連刻, ~s"""
     0 0 0, 11 11 11, 22 22
@@ -409,11 +385,15 @@ define_yaku_precedence "Three Kongs", ["Two Kongs"]
 define_yaku_precedence "Four Kongs", ["Three Kongs"]
 define_yaku_precedence "Three Concealed Triplets", ["Two Concealed Triplets"]
 define_yaku_precedence "Four Concealed Triplets", ["Three Concealed Triplets"]
-define_yaku_precedence "Small Three Shifted Triplets", ["Two Pure Shifted Triplets"]
-define_yaku_precedence "Three Pure Shifted Triplets", ["Small Three Shifted Triplets"]
+define_yaku_precedence "Small Three Pure Shifted Triplets", ["Two Pure Shifted Triplets"]
+define_yaku_precedence "Three Pure Shifted Triplets", ["Small Three Pure Shifted Triplets", "Pure Triple Sequence"]
 define_yaku_precedence "Small Four Pure Shifted Triplets", ["Three Pure Shifted Triplets"]
-define_yaku_precedence "Four Pure Shifted Triplets", ["Small Four Pure Shifted Triplets"]
-define_yaku_precedence "Small Five Pure Shifted Triplets", ["Four Pure Shifted Triplets"]
+define_yaku_precedence "Four Pure Shifted Triplets", ["Small Four Pure Shifted Triplets", "Pure Quadruple Sequence"]
+define_yaku_precedence "Small Five Pure Shifted Triplets", ["Four Pure Shifted Triplets", "Full Flush"]
+define_yaku_precedence "Three Mixed Shifted Triplets", ["Small Three Mixed Shifted Triplets"]
+define_yaku_precedence "Small Four Mixed Shifted Triplets", ["Three Mixed Shifted Triplets"]
+define_yaku_precedence "Four Mixed Shifted Triplets", ["Small Four Mixed Shifted Triplets"]
+define_yaku_precedence "Small Five Mixed Shifted Triplets", ["Four Mixed Shifted Triplets"]
 define_yaku_precedence "Small Triple Number Triplets", ["Double Triplets", "Two Suji Triplets"]
 define_yaku_precedence "Small Three Suji Triplets", ["Two Suji Triplets"]
 define_yaku_precedence "Three Suji Triplets", ["Small Three Suji Triplets"]
@@ -539,7 +519,7 @@ define_yaku_precedence "Two Number Hand", ["Three Number Hand"]
 # (7) 時態類
 
 on after_initialization do
-  add_rule("1 Faan", "After a Flower", "1 Faan if you win off the replacement tile after calling a joker as a flower.")
+  add_rule("2 Faan", "After a Flower", "2 Faan if you win off the replacement tile after calling a joker as a flower.")
   add_rule("2 Faan", "Under the Sea", "2 Faan if you win off the last draw or last discard.")
   add_rule("5 Faan", "Within Ten Tiles", "5 Faan if you win before the eleventh tile is drawn.")
   add_rule("8 Faan", "Within Seven Tiles", "8 Faan if you win before the eighth tile is drawn.")

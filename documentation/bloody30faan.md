@@ -99,7 +99,7 @@ Terminal tiles are the numbers 1 and 9.
 
 ### Suits
 
-- __One Voided Suit__ (2 faan) (MCR fan #75): Your hand is missing one of the three suits.
+- __One Voided Suit__ (2 faan) (MCR fan #75): Your hand consists of exactly two suits, with no honors.
 - __All Types__ (5 faan) (MCR fan #52): Your hand has each of the five kinds of tiles: characters, circles, bamboo, winds, and dragons.
 - __Mixed Flush__ (5 faan) (MCR fan #50): Your hand consists of one suit plus honors.
 - __Full Flush__ (10 faan) (MCR fan #22): Your hand actually consists of one suit only.
