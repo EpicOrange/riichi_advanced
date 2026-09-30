@@ -173,7 +173,7 @@ define_yaku_precedence "Pure Double Terminal Sequences", ["Double Terminal Seque
 define_yaku_precedence "Pure Outside Hand", ["Mixed Outside Hand"]
 define_yaku_precedence "Mixed Terminals", ["Pure Outside Hand"]
 define_yaku_precedence "Pure Terminals", ["Mixed Terminals"]
-define_yaku_precedence "Thirteen Orphans", ["Pure Terminals"]
+define_yaku_precedence "Thirteen Orphans", ["Pure Terminals", "All Types"]
 define_yaku_precedence "Double Short Straight", ["Short Straight", "Pure Straight", "Triple Sequences"]
 define_yaku_precedence "Pure Double Short Straight", ["Double Short Straight", "Pure Double Identical Sequences"]
 define_yaku_precedence "Triple Sequences", ["Double Sequences"]
@@ -252,11 +252,11 @@ on after_initialization do
   update_rule("15 Faan", "Four Mixed Shifted Triplets", "%{example_hand}", %{example_hand: ~t"33444m55p666s  3S33s5p"})
   add_rule("20 Faan", "Small Five Mixed Shifted Triplets", "20 Faan for having five consecutive triplets like 111 222 333 444 555, except one of them is actually a pair. Their suits have to cycle: e.g. if it starts with characters, circles, bamboo, the next suit must be characters again, and the following suit must be circles again.")
   update_rule("20 Faan", "Small Five Mixed Shifted Triplets", "%{example_hand}", %{example_hand: ~t"44m22555p666s 3S33s 4m"})
-  add_rule("2 Faan", "Two Suji Triplets", "2 Faan if your hand contains two triplets that are 3 or 6 apart in the same suit, like 222 555 or 222 888.")
+  add_rule("2 Faan", "Two Suji Triplets", "2 Faan if your hand contains two triplets that are exactly 3 or 6 apart in the same suit, like 222 555 or 222 888.")
   update_rule("2 Faan", "Two Suji Triplets", "%{example_hand}", %{example_hand: ~t"44477p123678s33z 7p"})
-  add_rule("5 Faan", "Small Three Suji Triplets", "5 Faan if your hand contains three triplets that are all 3 apart in the same suit, like 222 555 888, except one of them is actually a pair.")
+  add_rule("5 Faan", "Small Three Suji Triplets", "5 Faan if your hand contains three triplets that are all exactly 3 apart in the same suit, like 222 555 888, except one of them is actually a pair.")
   update_rule("5 Faan", "Small Three Suji Triplets", "%{example_hand}", %{example_hand: ~t"1144477p123678s 7p"})
-  add_rule("10 Faan", "Three Suji Triplets", "10 Faan if your hand contains three triplets that are all 3 apart in the same suit, like 222 555 888.")
+  add_rule("10 Faan", "Three Suji Triplets", "10 Faan if your hand contains three triplets that are all exactly 3 apart in the same suit, like 222 555 888.")
   update_rule("10 Faan", "Three Suji Triplets", "%{example_hand}", %{example_hand: ~t"11144477p123s33z 7p"})
   add_rule("2 Faan", "Double Number Triplets", "2 Faan if your hand contains the same number triplet in two suits.")
   update_rule("2 Faan", "Double Number Triplets", "%{example_hand}", %{example_hand: ~t"333m333456p678s3z 3z"})

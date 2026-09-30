@@ -78,11 +78,11 @@ The faan table for B30FJ is extensive and as such will be broken down into thirt
 - __Dragons__/__Round Wind__/__Seat Wind__ (1 faan) (MCR fan #59,60,61): A triplet of dragons/round winds/seat winds is worth 1 faan each.
 - __Little Three Winds__ (5 faan): You have two wind triplets and a wind pair.
 - __Big Three Winds__ (10 faan) (MCR fan #38): Instead, you have three wind triplets and no wind pair.
-- __Little Four Winds__ (20 faan) (MCR fan #9): Instead, you have three wind triplets and a wind pair.
-- __Big Four Winds__ (30 faan) (MCR fan #1): Instead, you have four wind triplets.
+- __Little Four Winds__ (15 faan) (MCR fan #9): Instead, you have three wind triplets and a wind pair.
+- __Big Four Winds__ (20 faan) (MCR fan #1): Instead, you have four wind triplets.
 - __Little Three Dragons__ (8 faan) (MCR fan #10): You have two dragon triplets and a dragon pair.
 - __Big Three Dragons__ (15 faan): Instead, you have three dragon triplets.
-- __All Honors__ (30 faan) (MCR fan #11): Your hand is all honor tiles.
+- __All Honors__ (25 faan) (MCR fan #11): Your hand is all honor tiles.
 
 ### Terminals and Nonterminals
 
@@ -95,7 +95,7 @@ Terminal tiles are the numbers 1 and 9.
 - __Mixed Outside Hand__ (5 faan) (MCR fan #55): Each of your sets and pair contains a terminal or honor tile.
 - __Pure Outside Hand__ (8 faan): Instead, each of your sets and pair contains a terminal tile, no honors.
 - __Mixed Terminals__ (10 faan) (MCR fan #18): Your hand consists of terminals and honor tiles only.
-- __Pure Terminals__ (30 faan) (MCR fan #8): Your hand actually consists of terminals only.
+- __Pure Terminals__ (15 faan) (MCR fan #8): Your hand actually consists of terminals only.
 
 ### Suits
 
@@ -105,6 +105,8 @@ Terminal tiles are the numbers 1 and 9.
 - __Full Flush__ (10 faan) (MCR fan #22): Your hand actually consists of one suit only.
 - __Open Nine Gates__ (20 faan): Your hand (including calls) is all one suit in the nine gates shape (1112345678999 + one extra tile).
 - __Nine Gates__ (30 faan) (MCR fan #4): Same, but you have no calls.
+- __Jokerless Nine Gates__ (40 faan): Same, but you have no jokers.
+- __All Green__ (30 faan): Your hand only consists of the following six all-green tiles: 23468 of bamboo, and green dragon.
 
 ### Kongs
 
@@ -112,36 +114,41 @@ Terminal tiles are the numbers 1 and 9.
 - __Concealed Kong__ (2 faan) (MCR fan #67): Having a concealed kong grants 2 faan.
 - __Two Kongs__ (5 faan) (MCR fan #57,48): Instead, you have two kongs. (Overrides the above. Kong type is now irrelevant.)
 - __Three Kongs__ (15 faan) (MCR fan #17): Instead, you have three kongs.
-- __Four Kongs__ (30 faan) (MCR fan #5): Instead, you have four kongs.
+- __Four Kongs__ (40 faan) (MCR fan #5): Instead, you have four kongs.
 
 ### Triplets
 
 For the following, triplets can include kongs.
 
 - __All Triplets__ (5 faan) (MCR fan #49): All of your sets are triplets (or kongs).
+- __Two Pure Terminal Triplets__ (2 faan): You have 111 999 in the same suit.
 - __Two Concealed Triplets__ (2 faan) (MCR fan #66): You have two concealed triplets. Triplets obtained via win by self-draw count as concealed, but triplets obtained via win by discard/robbing a kong are not concealed.
 - __Three Concealed Triplets__ (8 faan) (MCR fan #33): Instead, you have three concealed triplets.
 - __Four Concealed Triplets__ (15 faan) (MCR fan #12): Instead, you have four concealed triplets.
-- __Two Shifted Triplets__ (2 faan): You have consecutive triplets in the pattern 111222. They do not have to be the same suit.
-- __Three Small Shifted Triplets__ (5 faan): You have consecutive triplets in the pattern 111222333, except one of them is actually a pair. The three can be of any suit.
+- __Two Pure Shifted Triplets__ (2 faan): You have consecutive triplets in the pattern 111222. They do not have to be the same suit.
+- __Small Three Pure Shifted Triplets__ (5 faan): You have consecutive triplets in the pattern 111222333, except one of them is actually a pair. The three can be of any suit.
 - __Three Pure Shifted Triplets__ (10 faan) (MCR fan #24): Instead, you have consecutive triplets in the pattern 111222333, of the same suit.
-- __Four Pure Small Shifted Triplets__ (15 faan): Instead, you have consecutive triplets in the pattern 111222333444, except one of them is actually a pair. They are all the same suit.
+- __Small Four Pure Shifted Triplets__ (15 faan): Instead, you have consecutive triplets in the pattern 111222333444, except one of them is actually a pair. They are all the same suit.
 - __Four Pure Shifted Triplets__ (20 faan) (MCR fan #14): Instead, you have consecutive triplets in the pattern 111222333444, of the same suit.
-- __Three Mixed Small Shifted Triplets__ (5 faan): You have consecutive triplets in the pattern 111222333, except one of them is actually a pair. They must all be of different suits.
+- __Small Five Pure Shifted Triplets__ (25 faan): Instead, you have consecutive triplets in the pattern 111222333444555, of the same suit, except one of them is actually a pair.
+- __Small Three Mixed Shifted Triplets__ (5 faan): You have consecutive triplets in the pattern 111222333, except one of them is actually a pair. They must all be of different suits.
 - __Three Mixed Shifted Triplets__ (8 faan) (MCR fan #42): Instead, you have consecutive triplets in the pattern 111222333. They must all be of different suits.
-- __Four Mixed Small Shifted Triplets__ (10 faan): Instead, you have consecutive triplets in the pattern 111222333444, except one of them is actually a pair. Their suits have to _cycle_: e.g. if it starts with characters, circles, bamboo, the last suit must be characters again.
+- __Small Four Mixed Shifted Triplets__ (10 faan): Instead, you have consecutive triplets in the pattern 111222333444, except one of them is actually a pair. Their suits have to _cycle_: e.g. if it starts with characters, circles, bamboo, the last suit must be characters again.
 - __Four Mixed Shifted Triplets__ (15 faan): Instead, you have consecutive triplets in the pattern 111222333444, with cycling suits as before.
-- __Five Mixed Small Shifted Triplets__ (20 faan): Instead, you have consecutive triplets in the pattern 111222333444555, except one of them is actually a pair. Their suits have to _cycle_: e.g. if it starts with characters, circles, bamboo, the last suit must be characters again, and the following suit must be circles again.
-- __Double Triplets__ (2 faan) (MCR fan #65): You have two triplets of the same number. They can be of different suits.
-- __Small Triple Triplets__ (5 faan): You have three triplets of the same number, except one of them is actually a pair. They are obviously all of different suits.
-- __Triple Triplets__ (10 faan) (MCR fan #32): You have three triplets of the same number.
-- __Quadruple Triplets__ (30 faan): You have four triplets of the same number. This requires some joker tomfoolery, as it requires 6 of the same tile.
+- __Small Five Mixed Shifted Triplets__ (20 faan): Instead, you have consecutive triplets in the pattern 111222333444555, except one of them is actually a pair. Their suits have to _cycle_: e.g. if it starts with characters, circles, bamboo, the last suit must be characters again, and the following suit must be circles again.
+- __Two Suji Triplets__ (2 faan): You have two triplets that are exactly 3 or 6 apart in the same suit, like 222 555 or 222 888.
+- __Small Three Suji Triplets__ (5 faan): You have three triplets that are all exactly 3 apart in the same suit, like 222 555 888, except one of them is actually a pair.
+- __Three Suji Triplets__ (10 faan): You have three triplets that are all exactly 3 apart in the same suit, like 222 555 888.
+- __Double Number Triplets__ (2 faan) (MCR fan #65): You have two triplets of the same number. They can be of different suits.
+- __Small Triple Number Triplets__ (5 faan): You have three triplets of the same number, except one of them is actually a pair. They are obviously all of different suits.
+- __Triple Number Triplets__ (10 faan) (MCR fan #32): You have three triplets of the same number.
+- __Quadruple Number Triplets__ (30 faan): You have four triplets of the same number. This requires some joker tomfoolery, as it requires 6 of the same tile.
 
 ### Sequences
 
 - __All Sequences__ (2 faan) (MCR fan #63): All of your sets are sequences.
-- __Double Sequences__ (1 faan) (MCR fan #70): You have two of the same sequence in different suits. It is possible to get this one twice by also having two of a different-numbered sequence, which gives you a total of 2 faan.
-- __Triple Sequences__ (5 faan) (MCR fan #41): You have three of the same sequence in different suits.
+- __Double Number Sequences__ (1 faan) (MCR fan #70): You have two of the same sequence in different suits. It is possible to get this one twice by also having two of a different-numbered sequence, which gives you a total of 2 faan.
+- __Triple Number Sequences__ (5 faan) (MCR fan #41): You have three of the same sequence in different suits.
 - __Pure Triple Sequence__ (10 faan) (MCR fan #23): You have three of the same sequence in the same suit.
 - __Pure Quadruple Sequence__ (30 faan) (MCR fan #14): You have four of the same sequence in the same suit.
 - __Short Straight__ (1 faan) (MCR fan #71): You have 123 456 or 456 789 of one suit. It is possible to get this one twice by having two short straights, which gives you a total of 2 faan.
@@ -183,15 +190,15 @@ Note that you are only awarded the highest scoring of the three Tile Hogs.
 
 ### Special Win Methods
 
-- __After a Flower__ (1 faan) (MCR fan #46): Win off the replacement tile after calling a joker as a flower.
+- __After a Flower__ (2 faan) (MCR fan #46): Win off the replacement tile after calling a joker as a flower.
 - __After a Kong__ (2 faan) (MCR fan #46): Win off the replacement tile after calling kong.
 - __Robbing a Kong__ (5 faan) (MCR fan #47): Win off the tile someone tried to add to a pung.
 - __Under the Sea__ (2 faan) (MCR fan #44,45): Win off the last draw or last discard.
 - __Within Seven Tiles__ (5 faan): Win before the eighth tile is drawn.
 - __Within Ten Tiles__ (8 faan): Win before the eleventh tile is drawn.
 - __Hand of Man__ (15 faan): Win before your first discard and before any calls.
-- __Hand of Heaven__ (30 faan): Win with your first draw (as dealer).
-- __Hand of Earth__ (30 faan): Win with your first draw (as non-dealer).
+- __Hand of Heaven__ (40 faan): Win with your first draw (as dealer).
+- __Hand of Earth__ (40 faan): Win with your first draw (as non-dealer).
 
 ### Concealed
 
@@ -206,10 +213,13 @@ Note that you are only awarded the highest scoring of the three Tile Hogs.
 The following are related to seven-pair hands.
 
 - __Seven Pairs__ (5 faan) (MCR fan #19): You won with a seven-pair hand.
+- __Duplicate Pair__ (2 faan): You have a set of identical pairs in a seven-pair hand.
+- __Two Duplicate Pairs__ (8 faan): You have two sets of identical pairs in a seven-pair hand.
+- __Three Duplicate Pairs__ (30 faan): You have three sets of identical pairs in a seven-pair hand.
 - __Three Consecutive Pairs__ (2 faan): You have something like 11 22 33.
 - __Five Consecutive Pairs__ (10 faan): You have something like 11 22 33 44 55.
-- __Seven Consecutive Pairs__ (30 faan) (MCR fan #6): You have something like 11 22 33 44 55 66 77.
-- __Three Identical Pairs__ (5 faan): You have the same number pair in three suits.
+- __Seven Consecutive Pairs__ (25 faan) (MCR fan #6): You have something like 11 22 33 44 55 66 77.
+- __Triple Number Pairs__ (5 faan): You have the same number pair in three suits.
 - __Three Dragons Seven Pairs__ (5 faan): Three of your pairs are dragon pairs.
 - __Four Winds Seven Pairs__ (10 faan): Four of your pairs are wind pairs.
 
@@ -229,7 +239,6 @@ The rest of the hands in this section must all satisfy Thirteen Unconnected, and
 
 - __Eyes of the General__ (1 faan): Your pair is 22, 55, or 88.
 - __Chicken Hand__ (15 faan): You score none of the other hands. e.g. 123m345p3344z + J77s, winning on 3z after 10 tiles have been discarded
-- __University Train__ (20 faan): You have a pair of red dragons, plus a pure straight (123456789) of any suit, plus either a triplet of threes or a kong of fours.
 - __Thirteen Orphans__ (20 faan): You have one of each terminal and honor tile, plus one extra terminal/honor. Does not stack with All Types.
 - __Thirteen Orphans__ (25 faan): Same, but you use at most three jokers.
 - __Thirteen Orphans__ (30 faan) (MCR fan #7): Same, but you use at most one joker.
@@ -250,7 +259,7 @@ Faan is additive and maps to the following payouts:
 - __20-24 faan__: 64
 - __25-29 faan__: 96
 - __30-39 faan__: 128
-- __40+ faan__: 256
+- __40+ faan__: 256 (limit)
 
 In event of a discard, the discarder pays the payout. In event of a self-drawn win, every player who hasn't yet won pays the payout.
 
