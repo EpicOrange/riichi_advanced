@@ -1198,16 +1198,16 @@ msgstr ""
 msgid "- Knitted Honors: 5 Faan for having at least one of each honor tile."
 msgstr ""
 
-msgid "- Knitted Short Straight: 5 Faan for having something like 14 25 36."
+msgid "- Knitted Short Straight: 5 Faan for having something like 14 25 36 in three suits, with no other numbers."
 msgstr ""
 
-msgid "- Knitted Straight: 5 Faan for having 147 258 369."
+msgid "- Knitted Straight: 5 Faan for having 147 258 369 in three suits."
 msgstr ""
 
-msgid "- Knitted Terminal Sequences: 5 Faan for having 17 28 39."
+msgid "- Knitted Terminal Sequences: 5 Faan for having 17 28 39 in three suits, with no other numbers."
 msgstr ""
 
-msgid "- Knitted Triplets: 5 Faan for having something like 147 147 147."
+msgid "- Knitted Triplets: 5 Faan for having something like 147 147 147 in three suits."
 msgstr ""
 
 msgid "- Kokushi musou (13 orphans) is 30 fu. (Fu does not matter for kokushi hands, but here we say it's 30 fu.)"
@@ -1354,6 +1354,9 @@ msgstr ""
 msgid "0.5 han is awarded for each mixed triplet of winds that contain both the round wind and the seat wind."
 msgstr ""
 
+msgid "1"
+msgstr ""
+
 msgid "1 $"
 msgstr ""
 
@@ -1375,13 +1378,7 @@ msgstr ""
 msgid "1 Faan for having an open kong. This could be a kong formed by calling a discard %{daiminkan}, or a kong formed by adding onto an existing pung %{kakan}."
 msgstr ""
 
-msgid "1 Faan for having consecutive triplets in the pattern 111222. They do not have to be the same suit. If they are the same suit, it's still 1 Faan."
-msgstr ""
-
 msgid "1 Faan for having two of the same sequence in different suits. It is possible to get this one twice by also having two of a different-numbered sequence, which gives you a total of 2 faan."
-msgstr ""
-
-msgid "1 Faan if you win off the replacement tile after calling a joker as a flower."
 msgstr ""
 
 msgid "1 Faan if your pair is 22, 55, or 88."
@@ -1576,16 +1573,16 @@ msgstr ""
 msgid "10 Faan"
 msgstr ""
 
-msgid "10 Faan for having 123 456 or 456 789 of one suit and the same 123 456 or 456 789 of another suit."
-msgstr ""
-
 msgid "10 Faan for having 123 789 in the same suit, for two different suits."
 msgstr ""
 
 msgid "10 Faan for having a hand consisting of only two different numbers (of any suit)."
 msgstr ""
 
-msgid "10 Faan for having consecutive triplets in the pattern 111222333444, except one of them is actually a pair. Their suits have to cycle: e.g. if it starts with characters, circles, bamboo, the last suit must be characters again."
+msgid "10 Faan for having four consecutive triplets like 111 222 333 444, except one of them is actually a pair. Their suits have to cycle: e.g. if it starts with characters, circles, bamboo, the last suit must be characters again."
+msgstr ""
+
+msgid "10 Faan for having like 123 456 or 456 789 of one suit and the same 123 456 or 456 789 of another suit."
 msgstr ""
 
 msgid "10 Faan for having something like 11 22 33 44 55 in one suit in a seven-pair hand."
@@ -1594,7 +1591,10 @@ msgstr ""
 msgid "10 Faan for having something like 123 234 345 in the same suit. This forms a 'pyramid' shape, like 233444556."
 msgstr ""
 
-msgid "10 Faan if four of your pairs in a seven-pair hand are are wind pairs."
+msgid "10 Faan if four of your pairs in a seven-pair hand are wind pairs."
+msgstr ""
+
+msgid "10 Faan if your hand contains three triplets that are all exactly 3 apart in the same suit, like 222 555 888."
 msgstr ""
 
 msgid "10 Fan"
@@ -1750,10 +1750,10 @@ msgstr ""
 msgid "15 Faan"
 msgstr ""
 
-msgid "15 Faan for having consecutive triplets in the pattern 111222333444 all in the same suit, except one of them is actually a pair."
+msgid "15 Faan for having four consecutive triplets like 111 222 333 444 in the same suit, except one of them is actually a pair."
 msgstr ""
 
-msgid "15 Faan for having consecutive triplets in the pattern 111222333444. Their suits have to cycle: e.g. if it starts with characters, circles, bamboo, the last suit must be characters again."
+msgid "15 Faan for having four consecutive triplets like 111 222 333 444. Their suits have to cycle: e.g. if it starts with characters, circles, bamboo, the last suit must be characters again."
 msgstr ""
 
 msgid "15 Faan for having none of the other scoring patterns."
@@ -1762,7 +1762,7 @@ msgstr ""
 msgid "15 Faan for having two of the exact same sequence in one suit, and two of another exact same sequence in the same suit."
 msgstr ""
 
-msgid "15 Faan if four of your sets in hand (not calls) all overlap, using up all four of a given tile. Does not stack with Tile Hog (5 Faan) or Tile Hog (2 Faan)."
+msgid "15 Faan if you have four sequences in hand (not calls) that all overlap, using up all four of a given tile. Does not stack with Tile Hog (5 Faan) or Tile Hog (2 Faan)."
 msgstr ""
 
 msgid "15 嘴 for winning using one of the last 4 tiles drawn from the wall."
@@ -1801,7 +1801,13 @@ msgstr ""
 msgid "2 Faan"
 msgstr ""
 
-msgid "2 Faan for having a concealed kong %{ankan}, a kong declared with four identical tiles in your hand."
+msgid "2 Faan for a hand containing exactly two suits, with no honors."
+msgstr ""
+
+msgid "2 Faan for having 111 999 in the same suit."
+msgstr ""
+
+msgid "2 Faan for having a concealed kong %{ankan}, which is a kong declared using all four of a tile in your hand (no jokers)."
 msgstr ""
 
 msgid "2 Faan for having something like 11 22 33 in one suit in a seven-pair hand."
@@ -1813,13 +1819,19 @@ msgstr ""
 msgid "2 Faan for having something like 123 345 567, all of different suits."
 msgstr ""
 
+msgid "2 Faan for having two consecutive triplets like 111 222 in the same suit."
+msgstr ""
+
 msgid "2 Faan for not having any honors or declared jokers."
 msgstr ""
 
 msgid "2 Faan for not having jokers in hand. Jokers declared as flowers do not count as jokers."
 msgstr ""
 
-msgid "2 Faan if two of your sets in hand (not calls) overlap and use up all four of a given tile."
+msgid "2 Faan if you have a set of identical pairs in a seven-pair hand."
+msgstr ""
+
+msgid "2 Faan if you have a triplet and sequence in hand (not calls) that overlap and use up all four of a given tile."
 msgstr ""
 
 msgid "2 Faan if you have four calls and won by self-draw."
@@ -1828,10 +1840,16 @@ msgstr ""
 msgid "2 Faan if you win off the last draw or last discard."
 msgstr ""
 
+msgid "2 Faan if you win off the replacement tile after calling a joker as a flower."
+msgstr ""
+
 msgid "2 Faan if you win with a hell wait. A hell wait is defined as a final wait in which all tiles except one are already visible to you, so there is only one remaining left in the wall (or in others' hands)."
 msgstr ""
 
 msgid "2 Faan if your hand contains the same number triplet in two suits."
+msgstr ""
+
+msgid "2 Faan if your hand contains two triplets that are exactly 3 or 6 apart in the same suit, like 222 555 or 222 888."
 msgstr ""
 
 msgid "2 Fan"
@@ -1924,9 +1942,6 @@ msgstr ""
 msgid "20 Faan"
 msgstr ""
 
-msgid "20 Faan for having 123 123 456 456 or 456 456 789 789 of one suit."
-msgstr ""
-
 msgid "20 Faan for having 123 123 789 789 in the same suit."
 msgstr ""
 
@@ -1942,7 +1957,10 @@ msgstr ""
 msgid "20 Faan for having both Three Pure Shifted Sequences and Three Pure Linked Sequences simulaneously."
 msgstr ""
 
-msgid "20 Faan for having consecutive triplets in the pattern 111222333444555, except one of them is actually a pair. Their suits have to cycle: e.g. if it starts with characters, circles, bamboo, the next suit must be characters again, and the following suit must be circles again."
+msgid "20 Faan for having five consecutive triplets like 111 222 333 444 555, except one of them is actually a pair. Their suits have to cycle: e.g. if it starts with characters, circles, bamboo, the next suit must be characters again, and the following suit must be circles again."
+msgstr ""
+
+msgid "20 Faan for having like 123 123 456 456 or 456 456 789 789 of one suit."
 msgstr ""
 
 msgid "20 Tai"
@@ -2185,6 +2203,21 @@ msgstr ""
 msgid "2468 #8"
 msgstr ""
 
+msgid "25"
+msgstr ""
+
+msgid "25 Faan"
+msgstr ""
+
+msgid "25 Faan for having five consecutive triplets like 111 222 333 444 555 in the same suit, except one of them is actually a pair."
+msgstr ""
+
+msgid "25 Faan for having something like 11 22 33 44 55 66 77 in one suit in a seven-pair hand."
+msgstr ""
+
+msgid "25+"
+msgstr ""
+
 msgid "25-29 Faan"
 msgstr ""
 
@@ -2263,13 +2296,10 @@ msgstr ""
 msgid "30 Faan"
 msgstr ""
 
-msgid "30 Faan for having four triplets of the same number. This requires some joker tomfoolery, since it must include 6 of the same tile in one of the three suits."
-msgstr ""
-
-msgid "30 Faan for having something like 11 22 33 44 55 66 77 in one suit in a seven-pair hand."
-msgstr ""
-
 msgid "30 Faan for having something like 123 234 345 456 in the same suit."
+msgstr ""
+
+msgid "30 Faan if you have three sets of identical pairs in a seven-pair hand."
 msgstr ""
 
 msgid "30 Faan if your hand (not calls) use up all twelve of three different tiles. Without jokers, you can only get this via the shapes 111 123 33 345 555, 11 123 123 234 234, or 11 234 234 234 234 (closed pure quadruple sequence)."
@@ -2374,6 +2404,15 @@ msgstr ""
 msgid "40"
 msgstr ""
 
+msgid "40 Faan"
+msgstr ""
+
+msgid "40 Faan for having a closed hand that contains 1112345678999 plus another number tile all in the same suit, with no jokers."
+msgstr ""
+
+msgid "40 Faan for having four triplets of the same number. This requires some joker tomfoolery, since it must include 6 of the same tile in one of the three suits."
+msgstr ""
+
 msgid "40 Tai"
 msgstr ""
 
@@ -2401,6 +2440,9 @@ msgstr ""
 msgid "46"
 msgstr ""
 
+msgid "5"
+msgstr ""
+
 msgid "5 $han"
 msgstr ""
 
@@ -2422,28 +2464,31 @@ msgstr ""
 msgid "5 Faan for having a hand consisting of only three different numbers (of any suit)."
 msgstr ""
 
-msgid "5 Faan for having consecutive triplets in the pattern 111222333, except one of them is actually a pair. The three can be of any suit. They do not have to be the same suit. If they are all the same suit, it's still 5 Faan."
-msgstr ""
-
-msgid "5 Faan for having consecutive triplets in the pattern 111222333, except one of them is actually a pair. They must all be of different suits."
-msgstr ""
-
 msgid "5 Faan for having the same number pair in three suits in a seven-pair hand."
 msgstr ""
 
-msgid "5 Faan if all of your tiles are not connected, i.e. they are 3 away from each other or more. You also have a pair of one of the tiles. In addition, the suited tiles among them must form a partial Knitted Triplets (147 147 147) or a partial Knitted Straight (147 258 369); and you must have at least one tile of each suit, at least one wind, and at least one dragon. Does not stack with All Types."
+msgid "5 Faan for having three consecutive triplets like 111 222 333 in the same suit, except one of them is actually a pair."
 msgstr ""
 
-msgid "5 Faan if three of your pairs in a seven-pair hand are are dragon pairs."
+msgid "5 Faan for having three consecutive triplets like 111 222 333, except one of them is actually a pair. They must all be of different suits."
 msgstr ""
 
-msgid "5 Faan if two of your sets in hand (not calls) overlap your pair, using up all four of a given tile. Does not stack with Tile Hog (2 Faan)."
+msgid "5 Faan if all of your tiles are not connected in the following manner: the suited tiles among them must form a partial Knitted Triplets (147 147 147) or a partial Knitted Straight (147 258 369); and you must have at least one tile of each suit, at least one wind, and at least one dragon. You also have a pair of one of the tiles. Does not stack with All Types."
+msgstr ""
+
+msgid "5 Faan if three of your pairs in a seven-pair hand are dragon pairs."
 msgstr ""
 
 msgid "5 Faan if you have four calls and won on someone's discard (or by robbing a kong)."
 msgstr ""
 
+msgid "5 Faan if you have two sequences in hand (not calls) that overlap your pair, using up all four of a given tile. Does not stack with Tile Hog (2 Faan)."
+msgstr ""
+
 msgid "5 Faan if you win before the eleventh tile is drawn."
+msgstr ""
+
+msgid "5 Faan if your hand contains three triplets that are all exactly 3 apart in the same suit, like 222 555 888, except one of them is actually a pair."
 msgstr ""
 
 msgid "5 Fan"
@@ -2563,6 +2608,9 @@ msgstr ""
 msgid "789"
 msgstr ""
 
+msgid "8"
+msgstr ""
+
 msgid "8 $han"
 msgstr ""
 
@@ -2572,16 +2620,19 @@ msgstr ""
 msgid "8 Faan for having both Three Mixed Shifted Sequences and Three Mixed Linked Sequences simulaneously."
 msgstr ""
 
-msgid "8 Faan for having consecutive triplets in the pattern 111222333. They must all be of different suits."
-msgstr ""
-
 msgid "8 Faan for having something like 123 234 345 456, and their suits cycle: e.g. if it starts with characters, circles, bamboo, the last sequence's suit must be characters again."
 msgstr ""
 
 msgid "8 Faan for having something like 123 345 567 in the same suit."
 msgstr ""
 
+msgid "8 Faan for having three consecutive triplets like 111 222 333. They must all be of different suits."
+msgstr ""
+
 msgid "8 Faan if all of your sets and your pair contain the same number."
+msgstr ""
+
+msgid "8 Faan if you have two sets of identical pairs in a seven-pair hand."
 msgstr ""
 
 msgid "8 Faan if you win before the eighth tile is drawn."
@@ -4300,6 +4351,12 @@ msgstr ""
 msgid "Double Luxury Seven Pairs"
 msgstr ""
 
+msgid "Double Number Sequences"
+msgstr ""
+
+msgid "Double Number Triplets"
+msgstr ""
+
 msgid "Double Pung"
 msgstr ""
 
@@ -4325,9 +4382,6 @@ msgid "Double Tile Hog"
 msgstr ""
 
 msgid "Double Triplet Wait"
-msgstr ""
-
-msgid "Double Triplets"
 msgstr ""
 
 msgid "Double Wild Card Wait"
@@ -4427,6 +4481,9 @@ msgid "Duel toimen"
 msgstr ""
 
 msgid "Duiduihu"
+msgstr ""
+
+msgid "Duplicate Pair"
 msgstr ""
 
 msgid "During a round, if a player draws a flower they may replace it with a tile from the wall in the same manner. This is done automatically, but you can turn off this behavior by pressing the F button at the bottom."
@@ -4957,9 +5014,6 @@ msgstr ""
 msgid "Five Fan Minimum"
 msgstr ""
 
-msgid "Five Mixed Small Shifted Triplets"
-msgstr ""
-
 msgid "Five Point Minimum"
 msgstr ""
 
@@ -5086,9 +5140,6 @@ msgstr ""
 msgid "Four Mixed Shifted Triplets"
 msgstr ""
 
-msgid "Four Mixed Small Shifted Triplets"
-msgstr ""
-
 msgid "Four Pure Shifted Chows"
 msgstr ""
 
@@ -5105,9 +5156,6 @@ msgid "Four Pure Shifted Sequences"
 msgstr ""
 
 msgid "Four Pure Shifted Triplets"
-msgstr ""
-
-msgid "Four Pure Small Shifted Triplets"
 msgstr ""
 
 msgid "Four Quads"
@@ -6016,6 +6064,9 @@ msgstr ""
 msgid "Jokerless"
 msgstr ""
 
+msgid "Jokerless Nine Gates"
+msgstr ""
+
 msgid "Jokerless hand"
 msgstr ""
 
@@ -6919,7 +6970,7 @@ msgstr ""
 msgid "Nagashi dealer payment"
 msgstr ""
 
-msgid "Nagashi is treated as a tsumo win, i.e. it takes honba and riichi bets"
+msgid "Nagashi is treated as a tsumo win, i.e. it takes honba and riichi bets."
 msgstr ""
 
 msgid "Nagashi is treated as an exhaustive draw, and does not take honba or riichi bets."
@@ -7876,7 +7927,7 @@ msgstr ""
 msgid "Quadruple Chow (48 Fan)"
 msgstr ""
 
-msgid "Quadruple Triplets"
+msgid "Quadruple Number Triplets"
 msgstr ""
 
 msgid "Quadruple Yakuman"
@@ -8734,6 +8785,18 @@ msgstr ""
 msgid "Skip last draw"
 msgstr ""
 
+msgid "Small Five Mixed Shifted Triplets"
+msgstr ""
+
+msgid "Small Five Pure Shifted Triplets"
+msgstr ""
+
+msgid "Small Four Mixed Shifted Triplets"
+msgstr ""
+
+msgid "Small Four Pure Shifted Triplets"
+msgstr ""
+
 msgid "Small Four Winds"
 msgstr ""
 
@@ -8743,13 +8806,22 @@ msgstr ""
 msgid "Small Three Dragons"
 msgstr ""
 
+msgid "Small Three Mixed Shifted Triplets"
+msgstr ""
+
+msgid "Small Three Pure Shifted Triplets"
+msgstr ""
+
 msgid "Small Three Similar Triplets"
+msgstr ""
+
+msgid "Small Three Suji Triplets"
 msgstr ""
 
 msgid "Small Three Winds"
 msgstr ""
 
-msgid "Small Triple Triplets"
+msgid "Small Triple Number Triplets"
 msgstr ""
 
 msgid "So all you need is to draw another 4 bamboo to complete your pair!"
@@ -9295,6 +9367,9 @@ msgstr ""
 msgid "Three - Six - Nine #5"
 msgstr ""
 
+msgid "Three Color Pairs"
+msgstr ""
+
 msgid "Three Concealed Pungs"
 msgstr ""
 
@@ -9313,6 +9388,9 @@ msgstr ""
 msgid "Three Dragons Seven Pairs"
 msgstr ""
 
+msgid "Three Duplicate Pairs"
+msgstr ""
+
 msgid "Three Fan Minimum"
 msgstr ""
 
@@ -9320,9 +9398,6 @@ msgid "Three Gold Knockdown"
 msgstr ""
 
 msgid "Three Great Scholars"
-msgstr ""
-
-msgid "Three Identical Pairs"
 msgstr ""
 
 msgid "Three Identical Sequences"
@@ -9355,9 +9430,6 @@ msgstr ""
 msgid "Three Mixed Shifted Triplets"
 msgstr ""
 
-msgid "Three Mixed Small Shifted Triplets"
-msgstr ""
-
 msgid "Three Number Hand"
 msgstr ""
 
@@ -9376,7 +9448,7 @@ msgstr ""
 msgid "Three Similar Triplets"
 msgstr ""
 
-msgid "Three Small Shifted Triplets"
+msgid "Three Suji Triplets"
 msgstr ""
 
 msgid "Three-Sided Wait"
@@ -9496,19 +9568,22 @@ msgstr ""
 msgid "Trans Rights"
 msgstr ""
 
+msgid "Triple Number Pairs"
+msgstr ""
+
+msgid "Triple Number Sequences"
+msgstr ""
+
+msgid "Triple Number Triplets"
+msgstr ""
+
 msgid "Triple Pung"
 msgstr ""
 
 msgid "Triple Ron"
 msgstr ""
 
-msgid "Triple Sequences"
-msgstr ""
-
 msgid "Triple Tile Hog"
-msgstr ""
-
-msgid "Triple Triplets"
 msgstr ""
 
 msgid "Triple Yakuman"
@@ -9595,6 +9670,9 @@ msgstr ""
 msgid "Two Dragon Pungs"
 msgstr ""
 
+msgid "Two Duplicate Pairs"
+msgstr ""
+
 msgid "Two Identical Sequences"
 msgstr ""
 
@@ -9616,13 +9694,19 @@ msgstr ""
 msgid "Two Number Jokers"
 msgstr ""
 
+msgid "Two Pure Shifted Triplets"
+msgstr ""
+
+msgid "Two Pure Terminal Triplets"
+msgstr ""
+
 msgid "Two Saki Cards"
 msgstr ""
 
-msgid "Two Shifted Triplets"
+msgid "Two Suits Only"
 msgstr ""
 
-msgid "Two Suits Only"
+msgid "Two Suji Triplets"
 msgstr ""
 
 msgid "Two Terminal Chows"

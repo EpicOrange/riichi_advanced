@@ -2536,22 +2536,8 @@ No Honors or Flowers
 Terminal Sequences
 Double Terminal Sequences
 Pure Double Terminal Sequences
-One Voided Suit
-Open Nine Gates
-Open Kong
-Concealed Kong
-Two Shifted Triplets
-Three Small Shifted Triplets
-Four Pure Small Shifted Triplets
-Three Mixed Small Shifted Triplets
-Three Mixed Shifted Triplets
-Four Mixed Small Shifted Triplets
-Four Mixed Shifted Triplets
-Five Mixed Small Shifted Triplets
-Double Triplets
-Quadruple Triplets
-Double Sequences
-Double Sequences
+Double Number Sequences
+Double Number Sequences
 Short Straight
 Short Straight
 Double Short Straight
@@ -2565,11 +2551,33 @@ Three Mixed Linked Sequences
 Three Pure Linked Sequences
 Golden Gate Bridge
 Mixed Straight
+Mixed Shifted Linked Sequences
+Pure Shifted Linked Sequences
+One Voided Suit
+Open Nine Gates
+Jokerless Nine Gates
+Open Kong
+Concealed Kong
+Two Pure Terminal Triplets
+Two Pure Shifted Triplets
+Small Three Pure Shifted Triplets
+Small Four Pure Shifted Triplets
+Small Five Pure Shifted Triplets
+Small Three Mixed Shifted Triplets
+Three Mixed Shifted Triplets
+Small Four Mixed Shifted Triplets
+Four Mixed Shifted Triplets
+Small Five Mixed Shifted Triplets
+Double Number Triplets
+Two Suji Triplets
+Small Three Suji Triplets
+Three Suji Triplets
+Quadruple Number Triplets
 Tile Hog (2)
 Tile Hog (3)
 Tile Hog (4)
 Double Tile Hog
-Double Tile Hog
+Triple Tile Hog
 All Like Numbers
 All Odds
 All Evens
@@ -2584,10 +2592,16 @@ Self Drawn Melded Hand
 Melded Hand
 Hell Wait
 No Jokers
+Thirteen Orphans
+Thirteen Orphans
+Duplicate Pair
+Two Duplicate Pairs
+Three Duplicate Pairs
 Three Consecutive Pairs
 Five Consecutive Pairs
 Seven Consecutive Pairs
-Three Identical Pairs
+Triple Number Pairs
+Triple Number Pairs
 Three Dragons Seven Pairs
 Four Winds Seven Pairs
 Thirteen Unconnected
@@ -2598,10 +2612,6 @@ Knitted Triplets
 Knitted Honors
 Eyes of the General
 University Train
-Thirteen Orphans
-Thirteen Orphans
-Mixed Shifted Linked Sequences
-Pure Shifted Linked Sequences
 Chicken Hand
 Ryanpeikou
 Chiitoitsu
@@ -4587,6 +4597,7 @@ NEWS
 Sextet
 All Honours
 Round Wind
+Seat Wind
 Big Three Dragons
 Little Three Dragons
 Big Three Winds
@@ -4598,10 +4609,18 @@ Mixed Outside Hand
 Pure Outside Hand
 Pure Terminals
 Mixed Terminals
+Triple Number Sequences
+Pure Triple Sequence
+Pure Quadruple Sequence
+Identical Sequences
+Double Identical Sequences
+Pure Straight
+All Sequences
 All Types
 Full Flush
 Mixed Flush
 Nine Gates
+All Green
 Two Kongs
 Three Kongs
 Four Kongs
@@ -4610,16 +4629,9 @@ Three Concealed Triplets
 Four Concealed Triplets
 Three Pure Shifted Triplets
 Four Pure Shifted Triplets
-Small Triple Triplets
-Triple Triplets
+Small Triple Number Triplets
+Triple Number Triplets
 All Triplets
-Triple Sequences
-Pure Triple Sequence
-Pure Quadruple Sequence
-Identical Sequences
-Double Identical Sequences
-Pure Straight
-All Sequences
 After a Kong
 Robbing a Kong
 Hand of Earth
@@ -4627,8 +4639,8 @@ Hand of Man
 Hand of Heaven
 Concealed Hand
 Fully Concealed Hand
-Seven Pairs
 Thirteen Orphans
+Seven Pairs
 Select three tiles to pass left
 Select three tiles to pass across
 Select three tiles to pass right
@@ -5402,11 +5414,8 @@ Rules
 1 Faan
 2 Faan
 5 Faan
-8 Faan
-10
-15
-20
-30
+8
+10+
 Tiles
 1 Han
 1 Han
@@ -5477,34 +5486,6 @@ Rules
 10 Faan
 20 Faan
 20 Faan
-2 Faan
-2 Faan
-20 Faan
-20 Faan
-1 Faan
-2 Faan
-1 Faan
-1 Faan
-1 Faan
-5 Faan
-5 Faan
-5 Faan
-15 Faan
-15 Faan
-5 Faan
-5 Faan
-8 Faan
-8 Faan
-10 Faan
-10 Faan
-15 Faan
-15 Faan
-20 Faan
-20 Faan
-2 Faan
-2 Faan
-30 Faan
-30 Faan
 1 Faan
 1 Faan
 1 Faan
@@ -5531,6 +5512,52 @@ Rules
 20 Faan
 5 Faan
 5 Faan
+8 Faan
+8 Faan
+8 Faan
+8 Faan
+20 Faan
+20 Faan
+20 Faan
+20 Faan
+2 Faan
+2 Faan
+20 Faan
+20 Faan
+40 Faan
+40 Faan
+1 Faan
+2 Faan
+2 Faan
+2 Faan
+2 Faan
+2 Faan
+5 Faan
+5 Faan
+15 Faan
+15 Faan
+25 Faan
+25 Faan
+5 Faan
+5 Faan
+8 Faan
+8 Faan
+10 Faan
+10 Faan
+15 Faan
+15 Faan
+20 Faan
+20 Faan
+2 Faan
+2 Faan
+5 Faan
+5 Faan
+10 Faan
+10 Faan
+2 Faan
+2 Faan
+40 Faan
+40 Faan
 2 Faan
 2 Faan
 5 Faan
@@ -5553,7 +5580,7 @@ Rules
 5 Faan
 10 Faan
 10 Faan
-1 Faan
+2 Faan
 2 Faan
 5 Faan
 8 Faan
@@ -5564,12 +5591,20 @@ Rules
 2 Faan
 2 Faan
 2 Faan
+20 Faan
+20 Faan
 2 Faan
 2 Faan
-10 Faan
-10 Faan
+8 Faan
+8 Faan
 30 Faan
 30 Faan
+2 Faan
+2 Faan
+10 Faan
+10 Faan
+25 Faan
+25 Faan
 5 Faan
 5 Faan
 5 Faan
@@ -5592,16 +5627,6 @@ Rules
 5 Faan
 1 Faan
 1 Faan
-20 Faan
-20 Faan
-20 Faan
-20 Faan
-20 Faan
-20 Faan
-8 Faan
-8 Faan
-8 Faan
-8 Faan
 20 Faan
 20 Faan
 20 Faan
@@ -6983,9 +7008,6 @@ Chicken Hand Challenge
 Chicken Hand Challenge
 Chicken Hand Challenge
 Chicken Hand Challenge
-Chicken Hand Challenge
-Chicken Hand Challenge
-Chicken Hand Challenge
 Blue Dragon
 Blue Dragon
 Blue Dragon
@@ -7054,60 +7076,78 @@ Double Terminal Sequences
 Double Terminal Sequences
 Pure Double Terminal Sequences
 Pure Double Terminal Sequences
+Double Number Sequences
+Double Number Sequences
+Short Straight
+Short Straight
+Double Short Straight
+Double Short Straight
+Pure Double Short Straight
+Pure Double Short Straight
+Pure Double Identical Sequences
+Pure Double Identical Sequences
+Three Mixed Shifted Sequences
+Three Mixed Shifted Sequences
+Four Mixed Shifted Sequences
+Four Mixed Shifted Sequences
+Three Pure Shifted Sequences
+Three Pure Shifted Sequences
+Four Pure Shifted Sequences
+Four Pure Shifted Sequences
+Three Mixed Linked Sequences
+Three Mixed Linked Sequences
+Three Pure Linked Sequences
+Three Pure Linked Sequences
+Golden Gate Bridge
+Golden Gate Bridge
+Mixed Straight
+Mixed Straight
+Mixed Shifted Linked Sequences
+Mixed Shifted Linked Sequences
+Mixed Shifted Linked Sequences
+Mixed Shifted Linked Sequences
+Pure Shifted Linked Sequences
+Pure Shifted Linked Sequences
+Pure Shifted Linked Sequences
+Pure Shifted Linked Sequences
 One Voided Suit
 One Voided Suit
 Open Nine Gates
 Open Nine Gates
+Jokerless Nine Gates
+Jokerless Nine Gates
 Open Kong
 Concealed Kong
-Two Shifted Triplets
-Two Shifted Triplets
-Two Shifted Triplets
-Three Small Shifted Triplets
-Three Small Shifted Triplets
-Three Small Shifted Triplets
-Four Pure Small Shifted Triplets
-Four Pure Small Shifted Triplets
-Three Mixed Small Shifted Triplets
-Three Mixed Small Shifted Triplets
+Two Pure Terminal Triplets
+Two Pure Terminal Triplets
+Two Pure Shifted Triplets
+Two Pure Shifted Triplets
+Small Three Pure Shifted Triplets
+Small Three Pure Shifted Triplets
+Small Four Pure Shifted Triplets
+Small Four Pure Shifted Triplets
+Small Five Pure Shifted Triplets
+Small Five Pure Shifted Triplets
+Small Three Mixed Shifted Triplets
+Small Three Mixed Shifted Triplets
 Three Mixed Shifted Triplets
 Three Mixed Shifted Triplets
-Four Mixed Small Shifted Triplets
-Four Mixed Small Shifted Triplets
+Small Four Mixed Shifted Triplets
+Small Four Mixed Shifted Triplets
 Four Mixed Shifted Triplets
 Four Mixed Shifted Triplets
-Five Mixed Small Shifted Triplets
-Five Mixed Small Shifted Triplets
-Double Triplets
-Double Triplets
-Quadruple Triplets
-Quadruple Triplets
-Double Sequences
-Double Sequences
-Short Straight
-Short Straight
-Double Short Straight
-Double Short Straight
-Pure Double Short Straight
-Pure Double Short Straight
-Pure Double Identical Sequences
-Pure Double Identical Sequences
-Three Mixed Shifted Sequences
-Three Mixed Shifted Sequences
-Four Mixed Shifted Sequences
-Four Mixed Shifted Sequences
-Three Pure Shifted Sequences
-Three Pure Shifted Sequences
-Four Pure Shifted Sequences
-Four Pure Shifted Sequences
-Three Mixed Linked Sequences
-Three Mixed Linked Sequences
-Three Pure Linked Sequences
-Three Pure Linked Sequences
-Golden Gate Bridge
-Golden Gate Bridge
-Mixed Straight
-Mixed Straight
+Small Five Mixed Shifted Triplets
+Small Five Mixed Shifted Triplets
+Two Suji Triplets
+Two Suji Triplets
+Small Three Suji Triplets
+Small Three Suji Triplets
+Three Suji Triplets
+Three Suji Triplets
+Double Number Triplets
+Double Number Triplets
+Quadruple Number Triplets
+Quadruple Number Triplets
 Tile Hog
 Tile Hog
 Tile Hog
@@ -7141,14 +7181,22 @@ Melded Hand
 Hell Wait
 No Jokers
 No Jokers
+Thirteen Orphans
+Thirteen Orphans
+Duplicate Pair
+Duplicate Pair
+Two Duplicate Pairs
+Two Duplicate Pairs
+Three Duplicate Pairs
+Three Duplicate Pairs
 Three Consecutive Pairs
 Three Consecutive Pairs
 Five Consecutive Pairs
 Five Consecutive Pairs
 Seven Consecutive Pairs
 Seven Consecutive Pairs
-Three Identical Pairs
-Three Identical Pairs
+Three Color Pairs
+Three Color Pairs
 Three Dragons Seven Pairs
 Three Dragons Seven Pairs
 Four Winds Seven Pairs
@@ -7173,16 +7221,6 @@ University Train
 University Train
 University Train
 University Train
-Thirteen Orphans
-Thirteen Orphans
-Mixed Shifted Linked Sequences
-Mixed Shifted Linked Sequences
-Mixed Shifted Linked Sequences
-Mixed Shifted Linked Sequences
-Pure Shifted Linked Sequences
-Pure Shifted Linked Sequences
-Pure Shifted Linked Sequences
-Pure Shifted Linked Sequences
 Chicken Hand
 Chicken Hand
 Chicken Hand
@@ -8285,9 +8323,6 @@ Everything here is actually worth 0 Faan (excluding flowers.)
 Everything here is actually worth 0 Faan (excluding flowers.)
 Everything here is actually worth 0 Faan (excluding flowers.)
 Everything here is actually worth 0 Faan (excluding flowers.)
-Everything here is actually worth 0 Faan (excluding flowers.)
-Everything here is actually worth 0 Faan (excluding flowers.)
-Everything here is actually worth 0 Faan (excluding flowers.)
 Four blue dragons %{blue_dragon} are added to the wall.
 A triplet of blue dragons is yakuhai.
 %{example_hand}
@@ -8359,41 +8394,13 @@ You may win with one of the following:
 %{example_hand}
 20 Faan for having 123 123 789 789 in the same suit.
 %{example_hand}
-1 Faan for having 123 789 in the same suit.
-%{example_hand}
-20 Faan for having an open hand that contains 1112345678999 plus another number tile all in the same suit.
-%{example_hand}
-1 Faan for having an open kong. This could be a kong formed by calling a discard %{daiminkan}, or a kong formed by adding onto an existing pung %{kakan}.
-2 Faan for having a concealed kong %{ankan}, a kong declared with four identical tiles in your hand.
-1 Faan for having consecutive triplets in the pattern 111222. They do not have to be the same suit. If they are the same suit, it's still 1 Faan.
-%{example_hand}
-%{example_hand2}
-5 Faan for having consecutive triplets in the pattern 111222333, except one of them is actually a pair. The three can be of any suit. They do not have to be the same suit. If they are all the same suit, it's still 5 Faan.
-%{example_hand}
-%{example_hand2}
-15 Faan for having consecutive triplets in the pattern 111222333444 all in the same suit, except one of them is actually a pair.
-%{example_hand}
-5 Faan for having consecutive triplets in the pattern 111222333, except one of them is actually a pair. They must all be of different suits.
-%{example_hand}
-8 Faan for having consecutive triplets in the pattern 111222333. They must all be of different suits.
-%{example_hand}
-10 Faan for having consecutive triplets in the pattern 111222333444, except one of them is actually a pair. Their suits have to cycle: e.g. if it starts with characters, circles, bamboo, the last suit must be characters again.
-%{example_hand}
-15 Faan for having consecutive triplets in the pattern 111222333444. Their suits have to cycle: e.g. if it starts with characters, circles, bamboo, the last suit must be characters again.
-%{example_hand}
-20 Faan for having consecutive triplets in the pattern 111222333444555, except one of them is actually a pair. Their suits have to cycle: e.g. if it starts with characters, circles, bamboo, the next suit must be characters again, and the following suit must be circles again.
-%{example_hand}
-2 Faan if your hand contains the same number triplet in two suits.
-%{example_hand}
-30 Faan for having four triplets of the same number. This requires some joker tomfoolery, since it must include 6 of the same tile in one of the three suits.
-%{example_hand}
 1 Faan for having two of the same sequence in different suits. It is possible to get this one twice by also having two of a different-numbered sequence, which gives you a total of 2 faan.
 %{example_hand}
 1 Faan for having 123 456 or 456 789 of one suit. It is possible to get this one twice by having two short straights, which gives you a total of 2 faan.
 %{example_hand}
-10 Faan for having 123 456 or 456 789 of one suit and the same 123 456 or 456 789 of another suit.
+10 Faan for having like 123 456 or 456 789 of one suit and the same 123 456 or 456 789 of another suit.
 %{example_hand}
-20 Faan for having 123 123 456 456 or 456 456 789 789 of one suit.
+20 Faan for having like 123 123 456 456 or 456 456 789 789 of one suit.
 %{example_hand}
 15 Faan for having two of the exact same sequence in one suit, and two of another exact same sequence in the same suit.
 %{example_hand}
@@ -8413,11 +8420,57 @@ You may win with one of the following:
 %{example_hand}
 5 Faan for having 123 456 789, all of different suits.
 %{example_hand}
-2 Faan if two of your sets in hand (not calls) overlap and use up all four of a given tile.
+8 Faan for having both Three Mixed Shifted Sequences and Three Mixed Linked Sequences simulaneously.
 %{example_hand}
-5 Faan if two of your sets in hand (not calls) overlap your pair, using up all four of a given tile. Does not stack with Tile Hog (2 Faan).
+In the example above, %{shifted} forms Three Mixed Shifted Sequences and %{linked} forms Three Mixed Linked Sequences.
+Another way to think about it is to have 234567 in one suit, 123 in a second suit, and 345 in the third suit OR 234567 in one suit, 456 in a second suit, and 678 in the third suit.
+20 Faan for having both Three Pure Shifted Sequences and Three Pure Linked Sequences simulaneously.
 %{example_hand}
-15 Faan if four of your sets in hand (not calls) all overlap, using up all four of a given tile. Does not stack with Tile Hog (5 Faan) or Tile Hog (2 Faan).
+In the example above, %{shifted} forms Three Pure Shifted Sequences and %{linked} forms Three Pure Linked Sequences.
+Another way to think about it is to have either 123 234 345 567 or 123 345 456 567.
+2 Faan for a hand containing exactly two suits, with no honors.
+%{example_hand}
+20 Faan for having an open hand that contains 1112345678999 plus another number tile all in the same suit.
+%{example_hand}
+40 Faan for having a closed hand that contains 1112345678999 plus another number tile all in the same suit, with no jokers.
+%{example_hand}
+1 Faan for having an open kong. This could be a kong formed by calling a discard %{daiminkan}, or a kong formed by adding onto an existing pung %{kakan}.
+2 Faan for having a concealed kong %{ankan}, which is a kong declared using all four of a tile in your hand (no jokers).
+2 Faan for having 111 999 in the same suit.
+%{example_hand}
+2 Faan for having two consecutive triplets like 111 222 in the same suit.
+%{example_hand}
+5 Faan for having three consecutive triplets like 111 222 333 in the same suit, except one of them is actually a pair.
+%{example_hand}
+15 Faan for having four consecutive triplets like 111 222 333 444 in the same suit, except one of them is actually a pair.
+%{example_hand}
+25 Faan for having five consecutive triplets like 111 222 333 444 555 in the same suit, except one of them is actually a pair.
+%{example_hand}
+5 Faan for having three consecutive triplets like 111 222 333, except one of them is actually a pair. They must all be of different suits.
+%{example_hand}
+8 Faan for having three consecutive triplets like 111 222 333. They must all be of different suits.
+%{example_hand}
+10 Faan for having four consecutive triplets like 111 222 333 444, except one of them is actually a pair. Their suits have to cycle: e.g. if it starts with characters, circles, bamboo, the last suit must be characters again.
+%{example_hand}
+15 Faan for having four consecutive triplets like 111 222 333 444. Their suits have to cycle: e.g. if it starts with characters, circles, bamboo, the last suit must be characters again.
+%{example_hand}
+20 Faan for having five consecutive triplets like 111 222 333 444 555, except one of them is actually a pair. Their suits have to cycle: e.g. if it starts with characters, circles, bamboo, the next suit must be characters again, and the following suit must be circles again.
+%{example_hand}
+2 Faan if your hand contains two triplets that are exactly 3 or 6 apart in the same suit, like 222 555 or 222 888.
+%{example_hand}
+5 Faan if your hand contains three triplets that are all exactly 3 apart in the same suit, like 222 555 888, except one of them is actually a pair.
+%{example_hand}
+10 Faan if your hand contains three triplets that are all exactly 3 apart in the same suit, like 222 555 888.
+%{example_hand}
+2 Faan if your hand contains the same number triplet in two suits.
+%{example_hand}
+40 Faan for having four triplets of the same number. This requires some joker tomfoolery, since it must include 6 of the same tile in one of the three suits.
+%{example_hand}
+2 Faan if you have a triplet and sequence in hand (not calls) that overlap and use up all four of a given tile.
+%{example_hand}
+5 Faan if you have two sequences in hand (not calls) that overlap your pair, using up all four of a given tile. Does not stack with Tile Hog (2 Faan).
+%{example_hand}
+15 Faan if you have four sequences in hand (not calls) that all overlap, using up all four of a given tile. Does not stack with Tile Hog (5 Faan) or Tile Hog (2 Faan).
 %{example_hand}
 8 Faan if your hand (not calls) use up all eight of two different tiles.
 %{example_hand}
@@ -8435,7 +8488,7 @@ You may win with one of the following:
 %{example_hand}
 10 Faan for having a hand consisting of only two different numbers (of any suit).
 %{example_hand}
-1 Faan if you win off the replacement tile after calling a joker as a flower.
+2 Faan if you win off the replacement tile after calling a joker as a flower.
 2 Faan if you win off the last draw or last discard.
 5 Faan if you win before the eleventh tile is drawn.
 8 Faan if you win before the eighth tile is drawn.
@@ -8446,29 +8499,37 @@ You may win with one of the following:
 2 Faan if you win with a hell wait. A hell wait is defined as a final wait in which all tiles except one are already visible to you, so there is only one remaining left in the wall (or in others' hands).
 2 Faan for not having jokers in hand. Jokers declared as flowers do not count as jokers.
 %{example_hand}
+If you use no more than 3 jokers it becomes 25 Faan, and if you use no more than one joker it's 30 Faan.
+Stacks with All Types (5 Faan).
+2 Faan if you have a set of identical pairs in a seven-pair hand.
+%{example_hand}
+8 Faan if you have two sets of identical pairs in a seven-pair hand.
+%{example_hand}
+30 Faan if you have three sets of identical pairs in a seven-pair hand.
+%{example_hand}
 2 Faan for having something like 11 22 33 in one suit in a seven-pair hand.
 %{example_hand}
 10 Faan for having something like 11 22 33 44 55 in one suit in a seven-pair hand.
 %{example_hand}
-30 Faan for having something like 11 22 33 44 55 66 77 in one suit in a seven-pair hand.
+25 Faan for having something like 11 22 33 44 55 66 77 in one suit in a seven-pair hand.
 %{example_hand}
 5 Faan for having the same number pair in three suits in a seven-pair hand.
 %{example_hand}
-5 Faan if three of your pairs in a seven-pair hand are are dragon pairs.
+5 Faan if three of your pairs in a seven-pair hand are dragon pairs.
 %{example_hand}
-10 Faan if four of your pairs in a seven-pair hand are are wind pairs.
+10 Faan if four of your pairs in a seven-pair hand are wind pairs.
 %{example_hand}
-5 Faan if all of your tiles are not connected, i.e. they are 3 away from each other or more. You also have a pair of one of the tiles. In addition, the suited tiles among them must form a partial Knitted Triplets (147 147 147) or a partial Knitted Straight (147 258 369); and you must have at least one tile of each suit, at least one wind, and at least one dragon. Does not stack with All Types.
+5 Faan if all of your tiles are not connected in the following manner: the suited tiles among them must form a partial Knitted Triplets (147 147 147) or a partial Knitted Straight (147 258 369); and you must have at least one tile of each suit, at least one wind, and at least one dragon. You also have a pair of one of the tiles. Does not stack with All Types.
 %{example_hand} (partial knitted straight)
 %{example_hand2} (partial knitted triplets)
 In addition, the following patterns add an additional 5 Faan to the hand:
-- Knitted Short Straight: 5 Faan for having something like 14 25 36.
+- Knitted Short Straight: 5 Faan for having something like 14 25 36 in three suits, with no other numbers.
 %{example_hand3}
-- Knitted Terminal Sequences: 5 Faan for having 17 28 39.
+- Knitted Terminal Sequences: 5 Faan for having 17 28 39 in three suits, with no other numbers.
 %{example_hand4}
-- Knitted Straight: 5 Faan for having 147 258 369.
+- Knitted Straight: 5 Faan for having 147 258 369 in three suits.
 %{example_hand5}
-- Knitted Triplets: 5 Faan for having something like 147 147 147.
+- Knitted Triplets: 5 Faan for having something like 147 147 147 in three suits.
 %{example_hand6}
 - Knitted Honors: 5 Faan for having at least one of each honor tile.
 %{example_hand7}
@@ -8478,16 +8539,6 @@ In addition, the following patterns add an additional 5 Faan to the hand:
 %{example_hand}
 %{example_hand2}
 Stacks with One Voided Suit (2 Faan).
-If you use no more than 3 jokers it becomes 25 Faan, and if you use no more than one joker it's 30 Faan.
-Stacks with All Types (5 Faan).
-8 Faan for having both Three Mixed Shifted Sequences and Three Mixed Linked Sequences simulaneously.
-%{example_hand}
-In the example above, %{shifted} forms Three Mixed Shifted Sequences and %{linked} forms Three Mixed Linked Sequences.
-Another way to think about it is to have 234567 in one suit, 123 in a second suit, and 345 in the third suit OR 234567 in one suit, 456 in a second suit, and 678 in the third suit.
-20 Faan for having both Three Pure Shifted Sequences and Three Pure Linked Sequences simulaneously.
-%{example_hand}
-In the example above, %{shifted} forms Three Pure Shifted Sequences and %{linked} forms Three Pure Linked Sequences.
-Another way to think about it is to have either 123 234 345 567 or 123 345 456 567.
 15 Faan for having none of the other scoring patterns.
 %{example_hand}
 After a player wins, the remaining players at the table continue to play. The game ends either when three players have won, or there are no more tiles in the wall.
@@ -9035,7 +9086,7 @@ Everything here is actually worth 0 Fan (excluding flowers.)
 Everything here is actually worth 0 Fan (excluding flowers.)
 Everything here is actually worth 0 Fan (excluding flowers.)
 If you end with an exhaustive draw, and no one has called any of your discards, and your discards are all terminal or honor tiles, a nagashi payment occurs, which is equivalent to a %{is} tsumo.
-Nagashi is treated as a tsumo win, i.e. it takes honba and riichi bets
+Nagashi is treated as a tsumo win, i.e. it takes honba and riichi bets.
 Nagashi is treated as an exhaustive draw, and does not take honba or riichi bets.
 (No Ankan) Ankan (concealed kan) is disabled.
 13+ han is worth sanbaiman, not yakuman.
@@ -9872,11 +9923,15 @@ Baiman
 Sanbaiman
 Yakuman
 Shuugi
+1
 2
+5
+8
 10
 12
 15
 20
+25
 30
 40
 50
@@ -9888,10 +9943,13 @@ Shuugi
 15 Faan
 20 Faan
 30 Faan
+8
 10
 15
 20
-30
+25+
+25+
+25+
 $0.25
 $0.50
 $1.00
@@ -9933,6 +9991,7 @@ Patterns
 Limit
 Limit
 Limit
+10+
 10+
 10+
 10+
