@@ -253,7 +253,6 @@ textarea::-webkit-scrollbar {
 /* buttons */
 button, .button {
   font-family: "Open Sans", Avenir, Montserrat, Corbel, "URW Gothic", source-sans-pro, sans-serif;
-  line-height: 1.6;
   background: var(--tile-front);
   color: black;
   border-width: 0;
@@ -4100,6 +4099,7 @@ div.room > input#room-settings-toggle {
     width: calc(1.1 * var(--tile-size));
     height: calc(0.8 * var(--tile-size));
     font-size: calc(0.5 * var(--tile-size));
+    line-height: 1.6;
     z-index: 100;
     display: none;
     box-shadow: 0 calc(var(--tile-size) / -8) black; /* hide the button underneath when pressed */
@@ -4482,6 +4482,7 @@ div.menu-buttons > button.language-dropdown-container form.language-dropdown + d
 div.menu-buttons > button {
   height: calc(0.8 * var(--tile-size));
   font-size: calc(0.5 * var(--tile-size));
+  line-height: 1.6;
 }
 /* centerpiece status component */
 /* landscape */
