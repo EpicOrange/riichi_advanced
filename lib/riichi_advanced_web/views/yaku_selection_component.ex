@@ -37,10 +37,8 @@ defmodule RiichiAdvancedWeb.YakuSelectionComponent do
         <input type="text" name="pot" value={@pot}>
         <%= t(@lang, "Honba") %>:
         <input type="text" name="honba" value={@honba}>
-        <br>
       </form>
       <%= if @minipoint_name != nil do %>
-        <br>
         <span class="yaku-bottom-minipoint-name"><%= dt(@lang, @minipoint_name) %></span>
         <input phx-blur="change_minipoints_value" name="minipoints-value" type="number" value={@minipoints} onclick="this.select();">
       <% else %>

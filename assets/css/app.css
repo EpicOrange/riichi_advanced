@@ -4832,10 +4832,9 @@ form.scoring-test-bottom-buttons {
 }
 div.yaku-outer-container {
   & span.yaku-bottom-minipoint-name {
-    text-align: right;
     font-size: 150%;
   }
-  & input {
+  & input[name="minipoints-value"] {
     --width: 8;
     font-size: 150%;
     text-align: right;
@@ -4843,6 +4842,7 @@ div.yaku-outer-container {
     width: calc(var(--width) * 0.8em);
     background: lightgray;
     border: none;
+    margin-top: calc(0.5 * var(--tile-size));
   }
 }
 
@@ -4949,20 +4949,6 @@ div.trainer-container > form.scoring-test-bottom-buttons {
   & button.shrink { flex-grow: 0; }
   & input[type="text"] { flex-grow: 1; font-size: 150%; width: 100%; }
 }
-div.trainer-container div.yaku-outer-container {
-  & span.yaku-bottom-minipoint-name {
-    text-align: right;
-    font-size: 150%;
-  }
-  & input {
-    --width: 8;
-    text-align: right;
-    font-family: monospace;
-    width: calc(var(--width) * 0.6em);
-    background: lightgray;
-    border: none;
-  }
-}
 div.trainer-container div.trainer-hand-outer-container,
 div.trainer-container div.trainer-hand-container {
   display: flex;
@@ -4999,7 +4985,7 @@ div.yaku-header-container {
 div.yaku-header-container {
   font-size: 100%;
   text-align: center;
-  margin: calc(0.75 * var(--tile-size));
+  margin: calc(0.5 * var(--tile-size)) 0;
 }
 div.hand-selection-inner-container {
   display: flex;
