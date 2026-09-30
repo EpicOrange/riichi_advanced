@@ -241,7 +241,10 @@ defmodule RiichiAdvancedWeb.LogControlComponent do
       if socket.assigns.timer != nil do Process.cancel_timer(socket.assigns.timer) end
       timer = send_update_after(self(), __MODULE__, [id: "log-control", auto_play: true], socket.assigns.autoplay_delay)
       socket = assign(socket, :timer, timer)
-      socket = advance_state(socket)
+      socket = if advance(socket).assigns.event_index <= 0 do
+        # went to a new kyoku, restore old socket and stop
+        assign(socket, :autoplay_active, false)
+      else advance_state(socket) end
       socket
     else socket end
 
