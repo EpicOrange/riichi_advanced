@@ -427,7 +427,7 @@ define_yaku yaku, "Tile Hog (4)", [15, "Faan"], match(["hand", "calls", "winning
 define_set 八歸三, ~s"0 0 0, 0 1 2, 1 1 1|0 0 0, 0 1 2, 2 2 2|0 1 2, 1 1 1, 2 2 2"
 define_match 八歸三, ~m"八歸三:1, mentsu:1, pair:1"
 define_yaku yaku, "Double Tile Hog", [8, "Faan"], match(["hand", "winning_tile"], ["八歸三"])
-define_set 十二歸四, ~s"0 1 2, 0 1 2, 0 1 2, 0 1 2"
+define_set 十二歸四, ~s"0 1 2, 0 1 2, 0 1 2, 0 1 2|0 1 2, 0 0 0, 1 1 1, 2 2 2"
 define_match 十二歸四, ~m"十二歸四:1, pair:1"
 define_yaku yaku, "Triple Tile Hog", [30, "Faan"], match(["hand", "winning_tile"], ["十二歸四"])
 apply merge, "translations", %{
