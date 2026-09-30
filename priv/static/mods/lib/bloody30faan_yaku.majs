@@ -116,7 +116,7 @@ define_match 雙連六, ~m"連六:2, pair:1"
 define_yaku yaku, "Short Straight", [1, "Faan"], match(["hand", "calls", "winning_tile"], ["連六"])
 define_yaku yaku, "Short Straight", [1, "Faan"], match(["hand", "calls", "winning_tile"], ["雙連六"])
 define_set 兩色連六雙順, ~s"0 1 2, 3 4 5, 10 11 12, 13 14 15|0 1 2, 3 4 5, 20 21 22, 23 24 25"
-define_match 兩色連六雙順, ~m"連六雙順:2, pair:1"
+define_match 兩色連六雙順, ~m"兩色連六雙順:1, pair:1"
 define_yaku yaku, "Double Short Straight", [10, "Faan"], match(["hand", "calls", "winning_tile"], ["兩色連六雙順"])
 define_set 一色連六雙順, ~s"0 1 2, 0 1 2, 3 4 5, 3 4 5"
 define_match 一色連六雙順, ~m"一色連六雙順:1, pair:1"

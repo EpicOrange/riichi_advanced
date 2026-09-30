@@ -35,11 +35,13 @@ defmodule RiichiAdvanced.GameState.Conditions do
           "winning_hand" ->
             winning_tile = case get_winning_tile(state, context.seat, context.win_source) do
               nil  -> []
+              tile when state.ruleset == "american" -> [Utils.add_attr(tile, ["winning_tile", "am_winning_tile"])]
               tile -> [Utils.add_attr(tile, ["winning_tile"])]
             end
             [{hand ++ state.players[context.seat].hand ++ winning_tile, calls ++ Enum.reject(state.players[context.seat].calls, fn {call_name, _call} -> call_name in Riichi.flower_names() end)}]
           "winning_tile" -> case get_winning_tile(state, context.seat, context.win_source) do
             nil  -> [{hand, calls}]
+            tile when state.ruleset == "american" -> [{hand ++ [Utils.add_attr(tile, ["winning_tile", "am_winning_tile"])], calls}]
             tile -> [{hand ++ [Utils.add_attr(tile, ["winning_tile"])], calls}]
           end
           "orig_hand" -> [{hand ++ state.players[context.seat].cache.orig_hand, calls}]

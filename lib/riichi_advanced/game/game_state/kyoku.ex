@@ -480,12 +480,13 @@ defmodule RiichiAdvanced.GameState.Kyoku do
         else arranged_hand end
       true ->
         Match.separate_standard_winner_hand(
-          cxt.smt_hand, cxt.smt_calls, state.players[seat].calls, tile_behavior, cxt.joker_assignment, Rules.get(state.rules_ref, :shanten_definitions).win)
-        # we actually want attributes here, so can't use cxt.smt_hand, cxt.smt_calls
-        hand = arranged_hand ++ [cxt.assigned_winning_tile]
-        calls = cxt.assigned_calls
-        |> Enum.reject(fn {call_name, _call} -> call_name in Riichi.flower_names() end)
-        Match.separate_standard_winner_hand(hand, Enum.map(calls, &Utils.call_to_tiles/1), calls, tile_behavior, cxt.joker_assignment, Rules.get(state.rules_ref, :shanten_definitions).win)
+          cxt.smt_hand,
+          cxt.smt_calls,
+          state.players[seat].calls,
+          tile_behavior,
+          cxt.joker_assignment,
+          Rules.get(state.rules_ref, :shanten_definitions).win
+        )
     end
 
     score_rules = Rules.get(state.rules_ref, "score_calculation", %{})

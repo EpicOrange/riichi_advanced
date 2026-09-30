@@ -225,22 +225,25 @@ defmodule RiichiAdvanced.GameState.Rules do
                     _ -> {[elem | highlight], [elem | rest]} # keyword
                   end
                 end
-                if not Enum.empty?(highlight) do
+                if not Enum.empty?(highlight) and not Enum.empty?(rest) do
                   highlight = translate_match_definitions(rules_ref, [Enum.reverse(highlight)]) |> Enum.at(0)
+                  highlight = ["exhaustive" | highlight]
                   rest = translate_match_definitions(rules_ref, [Enum.reverse(rest)]) |> Enum.at(0)
                   {highlight, rest}
                 else nil end
               end)
+              |> Enum.reject(&is_nil/1)
               %{ret | targets: targets, split_defns: split_defns}
             _ -> ret
           end
       end
       {display_name, ret}
     end
-    |> Enum.with_index()
-    # so yaku with targets win during the following merge, and later-evaluated yaku get to go first
-    |> Enum.sort_by(fn {{_name, ret}, i} -> {not Enum.empty?(ret.targets), -i} end)
-    |> Map.new(fn {entry, _i} -> entry end)
+    |> Enum.group_by(fn {name, _ret} -> name end, fn {_name, ret} -> ret end)
+    |> Map.new(fn {name, rets} -> {name, %{Enum.at(rets, 0) |
+      targets: Enum.flat_map(rets, & &1.targets) |> Enum.uniq(),
+      split_defns: Enum.flat_map(rets, & &1.split_defns) |> Enum.uniq(),
+    }} end)
     :ets.insert(rules_ref, {:yaku_hints, yaku_hints})
 
     # get all attributes used in the entire ruleset

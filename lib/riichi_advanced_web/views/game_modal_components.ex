@@ -52,7 +52,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
             </div>
             <div class="hand winning-hand separated-hand">
               <%= for {tile, i} <- index_separated_hand(@winner.separated_hand) do %>
-                <%= if Utils.has_attr?(tile, ["winning_tile"]) do %>
+                <%= if Utils.has_attr?(tile, ["am_winning_tile"]) do %>
                   <div class="winning-tile-container">
                     <div class={Utils.get_tile_class(tile, i, assigns, [@yaku_hover_info && i in @yaku_hover_info.hand_ixs && "inactive"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
                     <div class="winning-tile-text"><%= dt(@lang, @winner.winning_tile_text) %></div>
@@ -67,7 +67,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
                   <div class={Utils.get_tile_class(tile, i, assigns, [@yaku_hover_info && i in @yaku_hover_info.call_ixs && "inactive"])} :for={tile <- call}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
                 </div>
               <% end %>
-              <%= if not Enum.any?(@winner.separated_hand, &Utils.has_attr?(&1, ["winning_tile"])) do %>
+              <%= if not Enum.any?(@winner.separated_hand, &Utils.has_attr?(&1, ["am_winning_tile"])) do %>
                 <% i = length(@winner.arranged_hand) + Enum.sum(Enum.map(@winner.arranged_calls, fn {_name, call} -> length(call) end)) %>
                 <div class="winning-tile-container call">
                   <div class={Utils.get_tile_class(@winner.winning_tile, i, assigns, ["winning-tile", @yaku_hover_info && i in @yaku_hover_info.hand_ixs && "inactive"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(@winner.winning_tile) %></div>
@@ -601,7 +601,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
   def handle_modal_event("yaku_hover", %{"name" => name}, socket) do
     yaku_hints = Rules.get(socket.assigns.state.rules_ref, :yaku_hints, %YakuHoverInfo{}) |> Map.get(name, nil)
     socket = if yaku_hints != nil do
-      {hand_ixs, call_ixs} = if not Enum.empty?(yaku_hints.targets) do
+      {hand_ixs, call_ixs} = if not Enum.empty?(yaku_hints.targets) and not Enum.empty?(yaku_hints.split_defns) do
         state = socket.assigns.state
         winner = Map.get(state.winners, Enum.at(state.winner_seats, state.winner_index), nil)
         tile_behavior = winner.player.tile_behavior
@@ -615,21 +615,22 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
             end
         end
         hand_length = 1 + length(winner.arranged_hand) + Enum.sum(Enum.map(winner.arranged_calls, fn {_name, call} -> length(call) end))
-        Enum.reduce_while(yaku_hints.split_defns, {[], []}, fn {highlight, rest}, _ ->
+        Enum.map(yaku_hints.split_defns, fn {highlight, rest} ->
           case Match.remove_match_definition(hand, calls, highlight, tile_behavior) do
-            [] -> {:cont, {[], []}}
+            [] -> nil
             result ->
-              remaining = Enum.find(result, fn [remaining_hand | remaining_calls] ->
+              Enum.find(result, fn [remaining_hand | remaining_calls] ->
                 # restore call names in remaining_calls
                 remaining_calls = for call <- remaining_calls do
                   Enum.find(winner.separated_calls, fn {_name, tiles} -> tiles == call end)
                 end
                 |> Enum.reject(&is_nil/1)
                 # try to match rest with the remainder
+                {remaining_hand, remaining_calls, [rest]}|> IO.inspect(label: "asdf", charlists: :as_lists, limit: :infinity)
                 Match.match_hand(remaining_hand, remaining_calls, [rest], tile_behavior)
               end)
-              case remaining do
-                nil -> {:cont, {[], []}}
+              |> case do
+                nil -> nil
                 [remaining_hand | remaining_calls] ->
                   # convert into indices into separated hand/calls
                   hand = Enum.reject(winner.separated_hand, & &1 == :"7x")
@@ -642,7 +643,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
                   |> Enum.reverse()
                   {_, hand_ixs} = for tile <- remaining_hand, reduce: {hand, []} do
                     {hand, ixs} ->
-                      case Enum.find_index(hand, fn {tile2, _i} -> tile == tile2 end) do
+                      case Enum.find_index(hand, fn {tile2, _i} -> Utils.same_tile(tile2, tile) end) do
                         nil -> {hand, ixs}
                         pos ->
                           {{_, ix}, hand} = List.pop_at(hand, pos)
@@ -658,10 +659,12 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
                           {calls, [ix | ixs]}
                       end
                   end
-                  {:halt, {hand_ixs, call_ixs}}
+                  {hand_ixs, call_ixs}
               end
           end
         end)
+        |> Enum.reject(&is_nil/1)
+        |> Enum.min_by(fn {hand_ixs, call_ixs} -> {-length(call_ixs), length(hand_ixs)} end, &<=/2, fn -> {[], []} end)
       else {[], []} end
       rules_text = socket.assigns.state.rules_text
       |> Map.values()

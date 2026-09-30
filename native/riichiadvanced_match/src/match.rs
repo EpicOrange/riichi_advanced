@@ -76,9 +76,12 @@ pub fn _remove_match_definition(
   ordering: ElixirTileOrdering,
 ) -> Vec<Vec<ElixirHand>> {
   let match_info = prepare_tiles(&hand_calls, all_attrs, &elixir_aliases, &ordering);
-  __remove_match_definition(&match_info, &match_definition)
+  let mut ret = __remove_match_definition(&match_info, &match_definition)
     .map(|sv| sv.iter().map(|ts| decode(ts, &match_info.all_attrs)).collect())
-    .collect()
+    .collect::<Vec<_>>();
+  ret.sort_unstable();
+  ret.dedup();
+  ret
 }
 
 pub fn __remove_match_definition<'a>(
