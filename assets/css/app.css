@@ -2562,9 +2562,12 @@ div.rules-popover-container.small {
   top: calc(6 * var(--tile-size));
   pointer-events: none;
 }
-div.rules-popover-container.small::before {
+div.rules-popover-container.small::before,
+div.rules-popover-container.small div.rules-popover {
   height: calc(6.75 * var(--tile-size));
   transition: none;
+  overflow: hidden;
+  background: linear-gradient(0deg, transparent 0%, #3f3f3f 10%);
 }
 input.rules-popover-radio:checked + label + div.rules-popover-container {
   width: 100%;
