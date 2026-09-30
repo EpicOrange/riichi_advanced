@@ -458,6 +458,7 @@ defmodule RiichiAdvanced.RoomState do
         # the return value will be handled in handle_info for :load_rules below
         # scoringtest will ignore this, instead doing everything after inheriting the ets table instead
         {:load_rules, %{
+          available_seats: game_state.available_seats,
           rules_text: game_state.rules_text,
           rules_text_order: game_state.rules_text_order,
         }}

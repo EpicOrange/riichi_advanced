@@ -4304,23 +4304,23 @@ div.mods > div.mods-inner-container span.mod-config-name {
   margin: 0 calc(0.0625 * var(--tile-size));
 }
 /* dropdown */
+select {
+  appearance: none;
+  font-size: 67%;
+  background-color: var(--tile-front);
+  background-clip: padding-box;
+  border-color: transparent;
+  border-width: calc(0.125 * var(--tile-size));
+  border-radius: calc(0.1875 * var(--tile-size));
+  margin: calc(-0.125 * var(--tile-size));
+  padding: calc(0.0625 * var(--tile-size));
+  min-width: calc(1 * var(--tile-size));
+  text-align: center;
+}
 div.mods > div.mods-inner-container form.mod-config-dropdown,
 div.presets form.preset-dropdown {
   margin-left: calc(0.125 * var(--tile-size));
   display: flex;
-  & > select {
-    appearance: none;
-    font-size: 67%;
-    background-color: var(--tile-front);
-    background-clip: padding-box;
-    border-color: transparent;
-    border-width: calc(0.125 * var(--tile-size));
-    border-radius: calc(0.1875 * var(--tile-size));
-    margin: calc(-0.125 * var(--tile-size));
-    padding: calc(0.0625 * var(--tile-size));
-    min-width: calc(1 * var(--tile-size));
-    text-align: center;
-  }
 }
 /* slider -- do not use, since safari does not display datalist values */
 div.mods > div.mods-inner-container form.mod-config-slider {
@@ -4828,7 +4828,7 @@ form.scoring-test-bottom-buttons {
   flex-grow: 1;
   & button { font-size: 150%; flex-grow: 1; }
   & button.shrink { flex-grow: 0; }
-  & input[type="text"] { flex-grow: 1 0 100%; font-size: 150%; width: 100%; }
+  & input[type="text"] { flex-grow: 1; font-size: 150%; width: 100%; }
 }
 div.yaku-outer-container {
   & span.yaku-bottom-minipoint-name {
@@ -4947,7 +4947,7 @@ div.trainer-container > form.scoring-test-bottom-buttons {
   flex-grow: 1;
   & button { font-size: 150%; flex-grow: 1; }
   & button.shrink { flex-grow: 0; }
-  & input[type="text"] { flex-grow: 1 0 100%; font-size: 150%; width: 100%; }
+  & input[type="text"] { flex-grow: 1; font-size: 150%; width: 100%; }
 }
 div.trainer-container div.yaku-outer-container {
   & span.yaku-bottom-minipoint-name {
@@ -4983,6 +4983,24 @@ div.trainer-hand-container > :last-of-type {
 
 
 /* hand-selection-container */
+form.yaku-options-container,
+div.yaku-header-container {
+  display: flex;
+  flex-direction: row-nowrap;
+  justify-content: center;
+  column-gap: calc(0.125 * var(--tile-size));
+  font-size: 125%;
+  white-space: nowrap;
+  & select, & input[type="text"] {
+    font-size: 100%;
+    width: 100%;
+  }
+}
+div.yaku-header-container {
+  font-size: 100%;
+  text-align: center;
+  margin: calc(0.75 * var(--tile-size));
+}
 div.hand-selection-inner-container {
   display: flex;
   flex-direction: column;

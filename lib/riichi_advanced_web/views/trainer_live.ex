@@ -34,8 +34,8 @@ defmodule RiichiAdvancedWeb.TrainerLive do
     |> assign(:state, %Game{
       ruleset: "riichi",
       room_code: "",
-      winners: %{east: %{}},
-      winner_seats: [:east],
+      winners: %{},
+      winner_seats: [],
       winner_index: 0,
       timer: -1,
       visible_screen: nil,
@@ -301,70 +301,6 @@ defmodule RiichiAdvancedWeb.TrainerLive do
     ) 
     |> assign(:minipoint_name, Map.get(score_rules, "minipoint_name", "Fu"))
     socket
-  end
-
-  def score_hand(state, _seat, [], [], _is_ron?, _selected_yaku), do: state
-  def score_hand(state, seat, hand, calls, is_ron?, selected_yaku) do
-    wall = Enum.map(Rules.get(state.rules_ref, "wall", []), &Utils.to_tile(&1))
-    dead_wall_length = Rules.get(state.rules_ref, "initial_dead_wall_length", 0)
-    {wall, dead_wall} = if dead_wall_length > 0 do
-      Enum.split(wall, -dead_wall_length)
-    else {wall, []} end
-    state = %{ state |
-      wall: wall,
-      dead_wall: dead_wall,
-      log_state: %{log: []},
-      timer: -1,
-      round_result: nil,
-      winners: %{},
-      winner_seats: [],
-      winner_index: 0,
-      delta_scores: %{},
-      delta_scores_reason: nil,
-      next_dealer: nil,
-      tags: %{},
-      txns: [],
-    }
-    initial_score = Rules.get(state.rules_ref, "initial_score", 0)
-    tile_freqs = Enum.frequencies(state.wall ++ state.dead_wall)
-    all_attrs = Rules.get(state.rules_ref, :all_attrs, [])
-    state = GameState.update_all_players(state, fn seat, player -> %Player{
-      nickname: Atom.to_string(seat) |> String.capitalize(),
-      score: initial_score,
-      start_score: initial_score,
-      tile_behavior: %{ player.tile_behavior | tile_freqs: tile_freqs, attrs: all_attrs }
-    } end)
-    {winning_tile, hand} = List.pop_at(hand, -1)
-    payer = Utils.get_seat(seat, :toimen)
-    state = if is_ron? do
-      state
-      |> GameState.update_player(seat, &%{ &1 | hand: hand, calls: calls })
-      |> GameState.update_player(payer, &%{ &1 | discards: [winning_tile] })
-      |> Actions.register_discard(payer, winning_tile, true, true)
-    else
-      state
-      |> Actions.register_discard(payer, :"1m", true, true) # invalidate tenhou
-      |> GameState.update_player(seat, &%{ &1 | hand: hand, calls: calls, draw: [winning_tile] })
-    end
-    |> Map.put(:wall_index, div(length(state.wall) + length(state.available_seats) * 13, 2)) # avoid haitei/houtei/early win
-    win_source = if is_ron? do :discard else :draw end
-    scoring_key = case Rules.get(state.rules_ref, "scoring_logic", %{}) do
-      %{"ron" => _} -> if is_ron? do "ron" else "tsumo" end
-      %{"win" => _} -> "win"
-      _ -> nil
-    end
-    # score
-    state = Kyoku.calculate_winner_details_v2(state, seat, win_source, scoring_key)
-    # add manually selected yaku
-    state = update_in(state.winners[seat].yaku, & &1 ++ selected_yaku)
-    # calculate delta_scores
-    winner = state.winners[seat]
-    state = Actions.trigger_event(state, "after_win", winner)
-    {state, delta_scores, delta_scores_reason} = Scoring.adjudicate_win_scoring(state)
-    state
-    |> Map.put(:delta_scores, delta_scores)
-    |> Map.put(:delta_scores_reason, delta_scores_reason)
-    |> Map.put(:visible_screen, :winner)
   end
 
   defp skip_buttons(state) do
@@ -644,8 +580,8 @@ defmodule RiichiAdvancedWeb.TrainerLive do
         state = socket.assigns.state
         hand_length = socket.assigns.hand_length
         socket = socket
-        |> start_async(:load_generated_hand, fn -> generate_new_hand(state, hand_length) end)
         |> assign(:generating, true)
+        |> start_async(:load_generated_hand, fn -> generate_new_hand(state, hand_length) end)
         {:noreply, socket}
       Map.has_key?(assigns, "check") ->
         # silent 4MB limit
@@ -661,7 +597,7 @@ defmodule RiichiAdvancedWeb.TrainerLive do
           calls = socket.assigns.calls
           seat = socket.assigns.seat
           socket = socket
-          |> start_async(:check_score, fn -> score_hand(state, seat, hand, calls, is_ron?, []) end)
+          |> start_async(:check_score, fn -> RiichiAdvancedWeb.ScoringTestLive.score_hand(state, seat, hand, calls, is_ron?) end)
           |> assign(:loading, true)
           {:noreply, socket}
         else
@@ -703,6 +639,7 @@ defmodule RiichiAdvancedWeb.TrainerLive do
   def handle_async(:load_generated_hand, {:ok, result}, socket) do
     socket = assign(socket, result)
     socket = assign(socket, :generating, false)
+    socket = assign(socket, :visible_screen, nil)
     hand = Utils.strip_attrs(result.hand, :invisible)
     socket = assign(socket, :hand_str, Utils.serialize_hand(Enum.drop(hand, -1), result.calls, Enum.take(hand, -1)))
     {:noreply, socket}

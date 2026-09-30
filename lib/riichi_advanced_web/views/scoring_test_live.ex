@@ -23,10 +23,13 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     |> assign(:config, ModLoader.default_config())
     |> assign(:result, "")
     |> assign(:loading, false)
+    |> assign(:generating, false)
     |> assign(:seat, :east)
     |> assign(:state, %Game{
-      winners: %{east: %{}},
-      winner_seats: [:east],
+      ruleset: "riichi",
+      room_code: "",
+      winners: %{},
+      winner_seats: [],
       winner_index: 0,
       timer: -1,
       visible_screen: nil,
@@ -48,6 +51,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
       marking: Map.new([:east, :south, :west, :north], fn seat -> {seat, []} end),
       mutex: nil,
       smt_solver: nil,
+      log_loading_mode: true,
     })
     |> assign(:room_state, %{
       scoring_test: true,
@@ -126,7 +130,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
               <% end %>
             </select>
           </form>
-          <label for="show-yaku"><%= t(@lang, "Yaku") %></label>
+          <label for="show-yaku"><%= t(@lang, "Vars") %></label>
           <label for="show-mods"><%= t(@lang, "Mods") %></label>
           <label for="show-config"><%= t(@lang, "Config") %></label>
           <label for="show-none"><%= t(@lang, "None") %></label>
@@ -153,7 +157,12 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
             yaku={@yaku}
             yaku_list_names={@yaku_list_names}
             minipoints={@minipoints}
-            minipoint_name={@minipoint_name} />
+            minipoint_name={@minipoint_name}
+            seat={@seat}
+            kyoku={@state.kyoku}
+            available_seats={@state.available_seats}
+            pot={@state.pot}
+            honba={@state.honba} />
         </div>
         <div class="mods-container">
           <.live_component module={RiichiAdvancedWeb.ModSelectionComponent}
@@ -168,8 +177,13 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
         </div>
         <form phx-submit="submit_hand" class="scoring-test-bottom-buttons">
           <input type="text" name="hand_str" value={@hand_str}>
-          <button name="load" type="submit" class="shrink"><%= t(@lang, "Load") %></button>
-          <button name="clear" phx-cancellable-click="clear_hand" class="shrink"><%= t(@lang, "Clear") %></button>
+          <%= if @generating do %>
+            <button><%= t(@lang, "Generating...") %></button>
+          <% else %>
+            <button name="generate" phx-cancellable-click="generate_hand" class="shrink"><%= t(@lang, "Generate") %></button>
+            <button name="load" type="submit" class="shrink"><%= t(@lang, "Load") %></button>
+            <button name="clear" phx-cancellable-click="clear_hand" class="shrink"><%= t(@lang, "Clear") %></button>
+          <% end %>
           <%= if @loading do %>
             <button><%= t(@lang, "Scoring...") %></button>
           <% else %>
@@ -269,12 +283,13 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
       |> Enum.with_index()
       |> Enum.map(fn {yaku, i} -> %{yaku | index: i} end)
     ) 
-    |> assign(:minipoint_name, Map.get(score_rules, "minipoint_name", "Fu"))
+    |> assign(:minipoint_name, Map.get(score_rules, "minipoint_name", nil))
     socket
   end
 
-  def score_hand(state, [], [], _is_ron?, _selected_yaku, _minipoints), do: state
-  def score_hand(state, hand, calls, is_ron?, selected_yaku, minipoints) do
+  def score_hand(state, seat, hand, calls, is_ron?, selected_yaku \\ [], minipoints \\ 0)
+  def score_hand(state, _seat, [], [], _is_ron?, _selected_yaku, _minipoints), do: state
+  def score_hand(state, seat, hand, calls, is_ron?, selected_yaku, minipoints) do
     wall = Enum.map(Rules.get(state.rules_ref, "wall", []), &Utils.to_tile(&1))
     dead_wall_length = Rules.get(state.rules_ref, "initial_dead_wall_length", 0)
     {wall, dead_wall} = if dead_wall_length > 0 do
@@ -305,15 +320,17 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
       tile_behavior: %{ player.tile_behavior | tile_freqs: tile_freqs, attrs: all_attrs }
     } end)
     {winning_tile, hand} = List.pop_at(hand, -1)
+    payer = Utils.get_seat(seat, :toimen)
+    payer = if payer in state.available_seats do payer else Utils.get_next_player_turn(seat, state.available_seats) end
     state = if is_ron? do
       state
-      |> GameState.update_player(:east, &%{ &1 | hand: hand, calls: calls })
-      |> GameState.update_player(:west, &%{ &1 | discards: [winning_tile] })
-      |> Actions.register_discard(:west, winning_tile, true, true)
+      |> GameState.update_player(seat, &%{ &1 | hand: hand, calls: calls })
+      |> GameState.update_player(payer, &%{ &1 | discards: [winning_tile] })
+      |> Actions.register_discard(payer, winning_tile, true, true)
     else
       state
-      |> Actions.register_discard(:west, :"1m", true, true) # invalidate tenhou
-      |> GameState.update_player(:east, &%{ &1 | hand: hand, calls: calls, draw: [winning_tile] })
+      |> Actions.register_discard(payer, :"1m", true, true) # invalidate tenhou
+      |> GameState.update_player(seat, &%{ &1 | hand: hand, calls: calls, draw: [winning_tile] })
     end
     |> Map.put(:wall_index, div(length(state.wall) + length(state.available_seats) * 13, 2)) # avoid haitei/houtei/early win
     win_source = if is_ron? do :discard else :draw end
@@ -323,13 +340,13 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
       _ -> nil
     end
     # add manually selected fu
-    state = if minipoints > 0 do update_in(state.players.east.counters, &Map.put(&1, "fu", minipoints)) else state end
+    state = if minipoints > 0 do update_in(state.players[seat].counters, &Map.put(&1, "fu", minipoints)) else state end
     # score using this fu
-    state = Kyoku.calculate_winner_details_v2(state, :east, win_source, scoring_key)
+    state = Kyoku.calculate_winner_details_v2(state, seat, win_source, scoring_key)
     # add manually selected yaku
-    state = update_in(state.winners.east.yaku, & &1 ++ selected_yaku)
+    state = update_in(state.winners[seat].yaku, & &1 ++ selected_yaku)
     # calculate delta_scores
-    winner = state.winners.east
+    winner = state.winners[seat]
     state = Actions.trigger_event(state, "after_win", winner)
     {state, delta_scores, delta_scores_reason} = Scoring.adjudicate_win_scoring(state)
     state
@@ -508,6 +525,30 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
   end
 
   # for yaku_selection_component
+  @dirs ["east", "south", "west", "north"]
+  def handle_event("options_changed", %{"round" => round, "seat" => seat, "pot" => pot, "honba" => honba}, socket) do
+    available_seats = socket.assigns.state.available_seats
+    round_num = Enum.find_index(@dirs, & &1 == round)
+    seat_num = Enum.find_index(@dirs, & &1 == seat)
+    kyoku = if is_integer(round_num) do
+      round_num * length(available_seats)
+    else socket.assigns.state.kyoku end
+    seat = if is_integer(seat_num) do
+      String.to_existing_atom(seat)
+    else socket.assigns.seat end
+    pot = case Integer.parse(pot) do
+      {pot, _rest} -> pot
+      :error -> socket.assigns.state.pot
+    end
+    honba = case Integer.parse(honba) do
+      {honba, _rest} -> honba
+      :error -> socket.assigns.state.honba
+    end
+    result = %{kyoku: kyoku, pot: pot, honba: honba}
+    socket = assign(socket, :state, Map.merge(socket.assigns.state, result))
+    socket = assign(socket, :seat, seat)
+    {:noreply, socket}
+  end
   def handle_event("toggle_yaku", %{"index" => index, "selected" => selected}, socket) do
     selected = selected == "true"
     case Integer.parse(index) do
@@ -548,6 +589,14 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     {:noreply, socket}
   end
 
+  def handle_event("generate_hand", _assigns, socket) do
+    state = socket.assigns.state
+    hand_length = socket.assigns.hand_length
+    socket = socket
+    |> assign(:generating, true)
+    |> start_async(:load_generated_hand, fn -> RiichiAdvancedWeb.TrainerLive.generate_new_hand(state, hand_length) end)
+    {:noreply, socket}
+  end
   def handle_event("clear_hand", _assigns, socket) do
     socket = assign(socket, :hand, [])
     {:noreply, socket}
@@ -572,19 +621,26 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
       Map.has_key?(assigns, "ron") or Map.has_key?(assigns, "tsumo") ->
         # silent 4MB limit
         if byte_size(socket.assigns.config) <= 4 * 1024 * 1024 do
-          state = socket.assigns.state
+          state = Map.put(socket.assigns.state, :available_seats, case Rules.get(socket.assigns.state.rules_ref, "num_players", 4) do
+            1 -> [:east]
+            2 -> [:east, :west]
+            3 -> [:east, :south, :west]
+            4 -> [:east, :south, :west, :north]
+          end)
+          seat = if socket.assigns.seat not in state.available_seats do :east else socket.assigns.seat end
+          state = state
           |> Map.put(:ruleset, socket.assigns.ruleset)
           |> Map.put(:config, socket.assigns.config)
           |> Map.put(:room_code, "scoringtest_" <> String.slice(socket.assigns.session_id, 0..7))
           |> Map.put(:rules_ref, socket.assigns.rules_ref)
-          |> Map.put(:messages_states, %{east: [{socket.assigns.session_id, socket.assigns.messages_state}]})
+          |> Map.put(:messages_states, Map.new([{seat, [{socket.assigns.session_id, socket.assigns.messages_state}]}]))
           is_ron? = Map.has_key?(assigns, "ron")    
           hand = Enum.map(socket.assigns.hand, &Utils.to_tile(&1))
           calls = socket.assigns.calls
           selected_yaku = get_selected_yaku(socket.assigns.yaku)
           minipoints = socket.assigns.minipoints
           socket = socket
-          |> start_async(:put_state, fn -> score_hand(state, hand, calls, is_ron?, selected_yaku, minipoints) end)
+          |> start_async(:put_state, fn -> score_hand(state, seat, hand, calls, is_ron?, selected_yaku, minipoints) end)
           |> assign(:loading, true)
           {:noreply, socket}
         else
@@ -596,6 +652,15 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
   end
 
   def handle_event(_event, _assigns, socket) do
+    {:noreply, socket}
+  end
+
+  def handle_async(:load_generated_hand, {:ok, result}, socket) do
+    socket = assign(socket, result)
+    socket = assign(socket, :generating, false)
+    socket = assign(socket, :visible_screen, nil)
+    hand = Utils.strip_attrs(result.hand, :invisible)
+    socket = assign(socket, :hand_str, Utils.serialize_hand(Enum.drop(hand, -1), result.calls, Enum.take(hand, -1)))
     {:noreply, socket}
   end
 
