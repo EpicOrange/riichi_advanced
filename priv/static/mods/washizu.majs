@@ -42,7 +42,9 @@ if !blood do
   on after_start do
     if kyoku == 0 do
       as ["east", "west"] do
-        set_counter("🩸", 2500)
+        if counter_equals("🩸", 0) do
+          set_counter("🩸", 2500)
+        end
       end
     end
   end
