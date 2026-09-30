@@ -164,6 +164,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
             "dora" -> Enum.filter(-6..-36//-2, & &1 in state.revealed_tiles) |> Enum.map(&GameState.from_named_tile(state, &1))
             "ura" -> Enum.filter(-5..-35//-2, & &1 in state.revealed_tiles) |> Enum.map(&GameState.from_named_tile(state, &1))
           end
+          state.revealed_tiles
           indicator_map = Rules.get(state.rules_ref, "dora_indicators", %{})
           dora_tiles = Enum.flat_map(indicators, fn indicator ->
             Map.get(indicator_map, Utils.tile_to_string(indicator), []) |> Enum.map(&Utils.to_tile/1)
@@ -238,11 +239,17 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
           |> Enum.min_by(fn {hand_ixs, call_ixs} -> {-length(call_ixs), length(hand_ixs)} end, &<=/2, fn -> {[], []} end)
         true -> {[], []}
       end
+      # special case yakuhai and ura
+      title = cond do
+        name in ["White Dragon", "Green Dragon", "Red Dragon", "Haku", "Hatsu", "Chun", "Prevalent Wind", "Round Wind", "Seat Wind"] -> "Yakuhai"
+        name == "Ura" -> "Dora"
+        true -> name
+      end
       rules_text = state.rules_text
       |> Map.values()
       |> Enum.reject(&Enum.empty?/1)
       |> Enum.concat()
-      |> Enum.find(fn {title, _} -> title == name end)
+      |> Enum.find(fn {t, _} -> t == title end)
       {desc, desc_vars} = case rules_text do
         {_title, {text, vars, _priority}} -> {text, vars}
         _ -> {"", %{}}

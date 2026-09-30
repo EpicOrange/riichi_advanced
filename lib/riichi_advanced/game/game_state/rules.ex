@@ -256,13 +256,6 @@ defmodule RiichiAdvanced.GameState.Rules do
       targets: Enum.flat_map(rets, & &1.targets) |> Enum.uniq(),
       split_defns: Enum.flat_map(rets, & &1.split_defns) |> Enum.uniq(),
     }} end)
-    # special case yakuhai for now
-    yaku_hints = case Map.get(yaku_hints, "Yakuhai") do
-      nil -> yaku_hints
-      yakuhai -> for name <- ["White Dragon", "Green Dragon", "Red Dragon", "Haku", "Hatsu", "Chun", "Prevalent Wind", "Round Wind", "Seat Wind"], reduce: yaku_hints do
-        yaku_hints -> Map.put(yaku_hints, name, yakuhai)
-      end
-    end
     :ets.insert(rules_ref, {:yaku_hints, yaku_hints})
 
     # get all attributes used in the entire ruleset

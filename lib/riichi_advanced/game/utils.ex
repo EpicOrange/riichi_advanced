@@ -7,6 +7,7 @@ defmodule RiichiAdvanced.Utils do
 
   def to_tile(tile_spec) do
     case tile_spec do
+      [tile_spec] -> Constants.to_tile()[tile_spec]
       [tile_spec | attrs] -> {Constants.to_tile()[tile_spec], attrs}
       %{"tile" => tile_spec, "attrs" => attrs} -> {Constants.to_tile()[tile_spec], attrs}
       {tile_spec, attrs} -> {Constants.to_tile()[tile_spec], attrs}
