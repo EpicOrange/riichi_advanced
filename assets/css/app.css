@@ -2509,11 +2509,11 @@ div.rules-wrapper > label {
   align-items: center;
   flex: 0 0 auto;
   min-height: calc(1 * var(--tile-size));
-}
-div.rules-wrapper > label.lang-en {
-  /* make text face right */
-  transform: rotate(180deg);
-  writing-mode: sideways-rl;
+  &.lang-en, &.lang-vi {
+    /* make text face right */
+    transform: rotate(180deg);
+    writing-mode: sideways-rl;
+  }
 }
 
 /*
