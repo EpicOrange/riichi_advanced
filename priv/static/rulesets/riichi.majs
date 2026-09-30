@@ -427,7 +427,7 @@ define_mod ten, order: 3, name: "Ten", desc: "Adds 10m, 10p, and 10s. Changes do
 define_mod star_suit, order: 2, conflicts: ["chinitsu", "lib/yaku/uumensai"], name: "Star Suit", desc: "Adds a fourth suit (stars)."
 define_mod "lib/space", order: 2, name: "Space Mahjong", desc: "Sequences can wrap (891, 912). Winds and dragons can make sequences. You can chii from any direction. Chiitoitsu is disabled. Open kokushi is allowed and worth 3 han."
 define_mod "lib/galaxy", order: 2, conflicts: ["chinitsu"], name: "Galaxy Mahjong", desc: "Replaces one of each tile with a blue 'galaxy' tile that acts as a wildcard of its number. For example, galaxy 3s can be used as 3m, 3p, or 3s. Galaxy winds are wind wildcards, and galaxy dragons are dragon wildcards."
-define_mod fifth_tile, order: -1, conflicts: ["chinitsu"], name: "Fifth Tile", desc: "Adds a fifth copy of every standard tile."
+define_mod fifth_tile, order: 5, conflicts: ["chinitsu"], name: "Fifth Tile", desc: "Adds a fifth copy of every standard tile."
 define_mod "lib/no_honors", order: -1, conflicts: ["shiro_pocchi", "golden_chun", "blue_dragon"], name: "No Honors", desc: "Removes the honor tiles (winds and dragons) from the game."
 define_mod shiro_pocchi, order: 2, deps: ["lib/yaku/riichi"], conflicts: ["lib/no_honors", "chinitsu"], name: "Shiro Pocchi", desc: "One of the white dragons is shiro pocchi. Shiro pocchi acts a joker tile when drawn while in riichi."
 config_mod shiro_pocchi, name: "ippatsu_only", values: [false, true], default: false

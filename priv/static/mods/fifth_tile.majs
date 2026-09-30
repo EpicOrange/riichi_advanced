@@ -1,0 +1,23 @@
+on after_initialization do
+  add_rule("Tiles", "Fifth Tile", "There is a fifth copy of every standard tile.", -99)
+end
+
+apply append, "wall", [
+  "1m", "2m", "3m", "4m", "5m", "6m", "7m", "8m", "9m",
+  "1p", "2p", "3p", "4p", "5p", "6p", "7p", "8p", "9p",
+  "1s", "2s", "3s", "4s", "5s", "6s", "7s", "8s", "9s",
+  "1z", "2z", "3z", "4z", "5z", "6z", "7z",
+]
+
+if defined("star_suit") do
+  apply append, "wall", ["1t", "2t", "3t", "4t", "5t", "6t", "7t", "8t", "9t"]
+end
+if defined("ten") do
+  apply append, "wall", ["10m", "10p", "10s"]
+  if defined("star_suit") do
+    apply append, "wall", ["10t"]
+  end
+end
+if defined("blue_dragon") do
+  apply append, "wall", ["0z"]
+end
