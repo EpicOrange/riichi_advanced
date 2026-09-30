@@ -173,11 +173,11 @@ For the following, triplets can include kongs.
 
 Note that you are only awarded the highest-scoring of the five Tile Hogs.
 
-- __Tile Hog__ (2 faan) (MCR fan #64): Two of your sets in hand (not calls) use up all four of a given tile. e.g. 111 123
-- __Tile Hog__ (5 faan) (MCR fan #64): Two of your sets in hand (not calls) and one pair use up all four of a given tile. e.g.  123 234 22
-- __Tile Hog__ (15 faan) (MCR fan #64): Four of your sets in hand (not calls) use up all four of a given tile. e.g. 123 234 345 345
-- __Double Tile Hog__ (8 faan): Three of your groups use up all eight of two different tiles. This is only achievable with 123 111 222, 123 111 333, or 123 222 333.
-- __Triple Tile Hog__ (30 faan): Your hand (not calls) altogether uses up all twelve of three different tiles. This is only achievable with 123 111 222 333 or 123 123 123 123.
+- __Tile Hog__ (2 faan) (MCR fan #64): You have a triplet and sequence that overlap and use up all four of a given tile.
+- __Tile Hog__ (5 faan) (MCR fan #64): You have two sequences that overlap your pair, using up all four of a given tile.
+- __Tile Hog__ (15 faan) (MCR fan #64): You have four sequences that all overlap, using up all four of a given tile.
+- __Double Tile Hog__ (8 faan): Three of your sets uses up all eight of two different tiles. This is only achievable with 123 111 222, 123 111 333, or 123 222 333.
+- __Triple Tile Hog__ (30 faan): Your four sets use up all twelve of three different tiles. This is only achievable with 123 111 222 333 or 123 123 123 123.
 
 ### Numbers
 

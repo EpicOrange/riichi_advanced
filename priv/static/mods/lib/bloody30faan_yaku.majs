@@ -404,13 +404,13 @@ define_yaku_precedence "Quadruple Number Triplets", ["Triple Number Triplets"]
 # (5) 四歸類
 
 on after_initialization do
-  add_rule("2 Faan", "Tile Hog", "2 Faan if you have a triplet and sequence in hand (not calls) that overlap and use up all four of a given tile.")
+  add_rule("2 Faan", "Tile Hog", "2 Faan if you have a triplet and sequence that overlap and use up all four of a given tile.")
   update_rule("2 Faan", "Tile Hog", "%{example_hand}", %{example_hand: ~t"1111234s 4P56p 88m8M 4s"})
-  add_rule("5 Faan", "Tile Hog", "5 Faan if you have two sequences in hand (not calls) that overlap your pair, using up all four of a given tile. Does not stack with Tile Hog (2 Faan).")
+  add_rule("5 Faan", "Tile Hog", "5 Faan if you have two sequences that overlap your pair, using up all four of a given tile. Does not stack with Tile Hog (2 Faan).")
   update_rule("5 Faan", "Tile Hog", "%{example_hand}", %{example_hand: ~t"2344456s 4P56p 88m8M 4s"})
-  add_rule("15 Faan", "Tile Hog", "15 Faan if you have four sequences in hand (not calls) that all overlap, using up all four of a given tile. Does not stack with Tile Hog (5 Faan) or Tile Hog (2 Faan).")
+  add_rule("15 Faan", "Tile Hog", "15 Faan if you have four sequences that all overlap, using up all four of a given tile. Does not stack with Tile Hog (5 Faan) or Tile Hog (2 Faan).")
   update_rule("15 Faan", "Tile Hog", "%{example_hand}", %{example_hand: ~t"12233344455s 4P56p 88m8M 3s"})
-  add_rule("8 Faan", "Double Tile Hog", "8 Faan if your hand (not calls) use up all eight of two different tiles. This is only achievable with 123 111 222, 123 111 333, or 123 222 333.")
+  add_rule("8 Faan", "Double Tile Hog", "8 Faan if three of your sets uses up all eight of two different tiles. This is only achievable with 123 111 222, 123 111 333, or 123 222 333.")
   update_rule("8 Faan", "Double Tile Hog", "%{example_hand}", %{example_hand: ~t"22224444s77z 88m8M 3s"})
   add_rule("30 Faan", "Triple Tile Hog", "30 Faan if your four sets use up all twelve of three different tiles. This is only achievable with 123 111 222 333 or 123 123 123 123.")
   update_rule("30 Faan", "Triple Tile Hog", "%{example_hand}", %{example_hand: ~t"2222444456666m 3s"})
@@ -426,10 +426,10 @@ define_match 四歸四, ~m"四歸四:1, pair:1"
 define_yaku yaku, "Tile Hog (4)", [15, "Faan"], match(["hand", "calls", "winning_tile"], ["四歸四"])
 define_set 八歸三, ~s"0 0 0, 0 1 2, 1 1 1|0 0 0, 0 1 2, 2 2 2|0 1 2, 1 1 1, 2 2 2"
 define_match 八歸三, ~m"八歸三:1, mentsu:1, pair:1"
-define_yaku yaku, "Double Tile Hog", [8, "Faan"], match(["hand", "winning_tile"], ["八歸三"])
+define_yaku yaku, "Double Tile Hog", [8, "Faan"], match(["hand", "calls", "winning_tile"], ["八歸三"])
 define_set 十二歸四, ~s"0 1 2, 0 1 2, 0 1 2, 0 1 2|0 1 2, 0 0 0, 1 1 1, 2 2 2"
 define_match 十二歸四, ~m"十二歸四:1, pair:1"
-define_yaku yaku, "Triple Tile Hog", [30, "Faan"], match(["hand", "winning_tile"], ["十二歸四"])
+define_yaku yaku, "Triple Tile Hog", [30, "Faan"], match(["hand", "calls", "winning_tile"], ["十二歸四"])
 apply merge, "translations", %{
   "Tile Hog (2)": "Tile Hog",
   "Tile Hog (3)": "Tile Hog",
