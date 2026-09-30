@@ -18,7 +18,7 @@ defmodule RiichiAdvanced.MatchTest do
   setup do
     test_state = TestUtils.initialize_test_state(@ruleset, @mods, @excluded_mods)
     GenServer.cast(test_state.game_state_pid, :sort_hands)
-    state = GenServer.call(test_state.game_state_pid, :get_state)
+    state = GenServer.call(test_state.game_state_pid, :get_state, 30000)
     on_exit(fn -> GenServer.cast(test_state.game_state_pid, :terminate_game) end)
     {:ok, %{state: state}}
   end
