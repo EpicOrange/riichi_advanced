@@ -3,6 +3,7 @@ default name, "Pinfu"
 default value, 0
 default pinfu_ron, 30
 default pinfu_tsumo, 20
+default hand_size, 14
 
 apply initialize, "constants.closed_hand", has_no_call_named("chii", "pon", "daiminkan", "kakan")
 apply initialize, "constants.closed_tsumo_20_fu", true
@@ -15,7 +16,12 @@ on after_initialization do
   else
     add_rule("$value $han", !name, "%{value} %{han} if your hand is closed and only scores base fu (%{pinfu_ron} for ron and %{pinfu_tsumo} for tsumo). To achieve this, you must win off a double-sided sequence wait, with a closed all-sequence hand, with a non-yakuhai pair.", %{value: !value, han: !han, pinfu_ron: !pinfu_ron, pinfu_tsumo: !pinfu_tsumo})
   end
-  update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"345789m45p23499s 6p"})
+  cond do
+    hand_size == 8 ->
+      update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"345m45p99s 6p"})
+    true ->
+      update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"345789m45p23499s 6p"})
+  end
 end
 
 # this is so fixed fu mod can overwrite fu without affecting pinfu

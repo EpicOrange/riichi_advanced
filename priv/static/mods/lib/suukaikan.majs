@@ -1,5 +1,5 @@
 on after_initialization do
-  add_rule("Rules", "Suukaikan", "If fourth kans have been declared (not all by the same player), the game ends in an abortive draw.")
+  add_rule("Rules", "Suukaikan", "If four kans have been declared (not all by the same player), the game ends in an abortive draw.")
 end
 
 def check_suukantsu do

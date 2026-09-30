@@ -1245,7 +1245,11 @@ defmodule RiichiAdvanced.Compiler do
       {"default", _pos, [{name, _, nil}, default]} ->
         with {:ok, %Variable{name: name}} <- Validator.validate_variable(name),
              {:ok, default} <- Validator.validate_variable_value(name, default) do
-          {:ok, {".", update_in(defs.vars, &[{name, default} | &1])}}
+          if Map.has_key?(defs.globals, name) do
+            {:ok, {".", defs}}
+          else
+            {:ok, {".", update_in(defs.vars, &[{name, default} | &1])}}
+          end
         end
       {"default", [line: line, column: column], args} -> {:error, "Compiler.compile: at line #{line}:#{column}, default command expects a variable name followed by a default value (boolean, number, string, or variable), got: #{inspect(args)}`"}
       {"define_global", _pos, [{name, _, nil}, value]} ->

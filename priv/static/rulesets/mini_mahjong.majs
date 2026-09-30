@@ -1,0 +1,109 @@
+define_base_ruleset riichi
+set display_name, "Mini Mahjong"
+set tutorial_link, "https://www.gamedesign.jp/games/minimahjong/"
+
+define_global chii_name, "Chii"
+define_global pon_name, "Pon"
+define_global kan_name, "Kan"
+define_global ankan_name, "Ankan"
+define_global ron_name, "Ron"
+define_global chankan_name, "Ron"
+define_global tsumo_name, "Tsumo"
+define_global han, "Han"
+define_global hand_size, 8
+
+# hand_size 8 makes yaku conditions only require two sets instead of four
+# affected yaku: tanyao, yakuhai, chanta, toitoi
+# removed yaku: chiitoitsu, ittsuu, both sanshoku, sankantsu, sanankou, chuurenpoutou, kokushi, shousuushii, suukantsu
+# unaffected yaku: menzentsumo, riichi, ippatsu, pinfu, chankan, rinshan, haitei, iipeikou, honitsu, honroutou, shousangen, tenhou, tsuuiisou, ryuuiisou
+remove_mod "lib/yaku/chiitoitsu"
+remove_mod "lib/yaku/ittsuu"
+remove_mod "lib/yaku/sanshoku_doujun"
+remove_mod "lib/yaku/sanshoku_doukou"
+remove_mod "lib/yaku/sankantsu"
+remove_mod "lib/yaku/sanankou"
+remove_mod "lib/yaku/chuurenpoutou"
+remove_mod "lib/yaku/kokushi"
+remove_mod "lib/yaku/shousuushii"
+remove_mod "lib/yaku/suukantsu"
+
+# no nagashi
+remove_mod "nagashi"
+
+set starting_tiles, 7
+set initial_dead_wall_length, 36
+set wall, ["1p", "1p", "1p", "1p",
+           "2p", "2p", "2p", "2p",
+           "3p", "3p", "3p", "3p",
+           "4p", "4p", "4p", "4p",
+           "5p", "5p", "5p", "5p",
+           "6p", "6p", "6p", "6p",
+           "7p", "7p", "7p", "7p",
+           "8p", "8p", "8p", "8p",
+           "9p", "9p", "9p", "9p",
+           "1s", "1s", "1s", "1s",
+           "2s", "2s", "2s", "2s",
+           "3s", "3s", "3s", "3s",
+           "4s", "4s", "4s", "4s",
+           "5s", "5s", "5s", "5s",
+           "6s", "6s", "6s", "6s",
+           "7s", "7s", "7s", "7s",
+           "8s", "8s", "8s", "8s",
+           "9s", "9s", "9s", "9s",
+           "1z", "1z", "1z", "1z",
+           "2z", "2z", "2z", "2z",
+           "3z", "3z", "3z", "3z",
+           "4z", "4z", "4z", "4z",
+           "5z", "5z", "5z", "5z",
+           "6z", "6z", "6z", "6z",
+           "7z", "7z", "7z", "7z"]
+
+on after_initialization do
+  delete_rule("Tiles", "Base Tiles")
+  add_rule("Tiles", "Base Tiles", "By default, Mini Mahjong uses the following 100 tiles:", -100)
+  add_rule("Tiles", "Base Tiles", "- Four each of the 1 to 9 of circles %{pinzu}", %{pinzu: ["1p", "2p", "3p", "4p", "5p", "6p", "7p", "8p", "9p"]})
+  add_rule("Tiles", "Base Tiles", "- Four each of the 1 to 9 of bamboo %{souzu}", %{souzu: ["1s", "2s", "3s", "4s", "5s", "6s", "7s", "8s", "9s"]})
+  add_rule("Tiles", "Base Tiles", "- Four each of the four winds (East, South, West, North) %{winds}", %{winds: ["1z", "2z", "3z", "4z"]})
+  add_rule("Tiles", "Base Tiles", "- Four each of the three dragons (White, Green, Red) %{dragons}", %{dragons: ["5z", "6z", "7z"]})
+end
+
+# notenrenchan
+apply set_append, "default_mods", [%{name: "lib/notenrenchan", config: %{round: "All"}}]
+
+# win on 2 sets and a pair
+on after_initialization do
+  delete_rule("Rules", "Win Condition")
+  add_rule("Rules", "Win Condition", "You may win with one of the following:", -100)
+  add_rule("Rules", "Win Condition", "- Two sets (sequences or triplets) and a pair.", -100)
+end
+define_match standard_tenpai, ~m"exhaustive, mentsu:1, taatsu:1, pair:1 | exhaustive, mentsu:2"
+define_match standard_win, ~m"exhaustive, mentsu:2, pair:1"
+apply set_append, "tenpai_14_definition", ["standard_tenpai"]
+apply set_append, "tenpai_definition", ["standard_tenpai"]
+apply set_append, "win_definition", ["standard_win"]
+
+# sanankou becomes ryanankou
+define_mod "lib/yaku/ryanankou", name: "Ryanankou", category: "Standard Yaku", desc: "Enable ryanankou. \"Two Concealed Triplets\". 2 han if your hand contains two closed triplets. A closed triplet is a triplet hidden in hand, or a triplet formed by self-draw."
+apply append, "default_mods", ["lib/yaku/ryanankou"]
+define_yaku_precedence "Ryanankou", ["Toitoi"]
+
+# suukaikan becomes ryankaikan
+apply subtract, "default_mods", ["lib/suukaikan"]
+on after_initialization do
+  add_rule("Rules", "Ryankaikan", "If two kans have been declared (not both by the same player), the game ends in an abortive draw.")
+end
+def check_ryankantsu do
+  if match(["calls"], ~m"(daiminkan ankan kakan):2") do
+    set_status("ryankantsu")
+  end
+end
+apply append, "buttons.daiminkan.actions" do check_ryankantsu end
+apply append, "buttons.ankan.actions" do check_ryankantsu end
+apply append, "buttons.kakan.actions" do check_ryankantsu end
+# unless anyone is ryankantsu, trigger draw on second global kan
+on before_turn_change do
+  if not_anyone_status("ryankantsu") and match(["all_calls"], ~m"(daiminkan ankan kakan):2") do
+    pause(1000)
+    abortive_draw("Ryankaikan")
+  end
+end

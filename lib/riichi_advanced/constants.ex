@@ -486,6 +486,7 @@ defmodule RiichiAdvanced.Constants do
     {"arushiiaru",   "Arushiiaru", "Predecessor of Riichi mahjong, which is basically the same thing except scores are 4 times smaller and max out at 2000 (Mangan)."},
     {"hochi_rules",  "Hochi Rules", "The oldest written ruleset for Riichi, featuring 300 point riichi bets and no fu rounding."},
     {"tokyo_rules",  "Tokyo Rules (beta)", "Tokyo rules introduces the 1 han minimum, with 100 point riichi bets, dora, and dice providing bonus han."},
+    {"mini_mahjong", "Mini Mahjong", "Standard riichi mahjong except you have 7 tiles and win on 8."},
   ]
   @available_other_rulesets [
     {"hk",           "Hong Kong", "Hong Kong Old Style mahjong. Three point minimum, everyone pays for a win, and win instantly if you have seven flowers."},

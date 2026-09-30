@@ -1,7 +1,8 @@
+require "standard_sets"
 require "value_honors"
 
 default list, "yaku"
-default seventeen_tiles, false
+default hand_size, 14
 
 on after_initialization do
   add_rule("$value $han", "$name", "%{value} %{han} if all four of your sets are sequences.", %{value: !value, han: !han, name: !name})
@@ -11,19 +12,18 @@ on after_initialization do
   end
 end
 
-define_set pair, ~s"0 0"
-define_set shuntsu, ~s"0 1 2"
-
 if !no_value_pair do
-  if !seventeen_tiles do
-    define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, shuntsu:5, value_pair:-1, pair:1")
-  else
-    define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, shuntsu:4, value_pair:-1, pair:1")
+  cond do
+    !hand_size == 17 ->
+      define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, shuntsu:5, value_pair:-1, pair:1")
+    true ->
+      define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, shuntsu:4, value_pair:-1, pair:1")
   end
 else
-  if !seventeen_tiles do
-    define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, shuntsu:5, pair:1")
-  else
-    define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, shuntsu:4, pair:1")
+  cond do
+    !hand_size == 17 ->
+      define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, shuntsu:5, pair:1")
+    true ->
+      define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, shuntsu:4, pair:1")
   end
 end

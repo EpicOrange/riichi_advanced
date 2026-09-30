@@ -9,6 +9,7 @@ define_global kan_name, "Kang"
 define_global flower_name, "Flower"
 define_global ron_name, "Tódas"
 define_global tsumo_name, "Búnot"
+define_global hand_size, 17
 
 require "value_honors"
 require "standard_sets"
@@ -18,7 +19,7 @@ require "standard_wall"
 require "framed_5z"
 require "global_mods"
 require "default_auto_buttons"
-require "standard_win", %{seventeen_tiles: true}
+require "standard_win"
 require "chii"
 require "pon"
 require "kan", %{ankan_name: "Secret", kakan_name: "Sagása", hide_ankans: true, replace_from_dead_wall: true, shift_dead_wall: false}
@@ -67,15 +68,15 @@ define_const all_flowers, ~t"1111222233334444000066667777z1234f1234g"
 apply subtract, "wall", ["1z", "1z", "1z", "1z", "2z", "2z", "2z", "2z", "3z", "3z", "3z", "3z", "4z", "4z", "4z", "4z", "0z", "0z", "0z", "0z", "6z", "6z", "6z", "6z", "7z", "7z", "7z", "7z"]
 
 define_yaku yaku, "Win", [1, "$"], true
-require "yaku/pinghu", %{name: "All Chows", value: 0.25, no_value_pair: false, seventeen_tiles: true}
-require "yaku/toitoi", %{name: "All Pungs", value: 0.25, seventeen_tiles: true}
-require "yaku/menzenchin", %{name: "All Up", value: 0.25, seventeen_tiles: true}
-require "yaku/shiiaru_raotai", %{name: "All Down", value: 0.25, seventeen_tiles: true}
+require "yaku/pinghu", %{name: "All Chows", value: 0.25, no_value_pair: false}
+require "yaku/toitoi", %{name: "All Pungs", value: 0.25}
+require "yaku/menzenchin", %{name: "All Up", value: 0.25}
+require "yaku/shiiaru_raotai", %{name: "All Down", value: 0.25}
 define_yaku yaku, "Before 5th Discard", [0.25, "$"], num_discards < 5
-require "yaku/ittsuu", %{name: "Pure Straight", value: 0.5, seventeen_tiles: true}
+require "yaku/ittsuu", %{name: "Pure Straight", value: 0.5}
 require "yaku/honitsu", %{chin_name: "Full Flush", chin_value: 0.5}
-require "yaku/chiitoitsu", %{name: "Seven Pairs", value: 0.5, seventeen_tiles: true, seventeen_tiles_chow: true}
-require "yaku/shanpon", %{name: "Back to Back", value: 0.5, seventeen_tiles: true}
+require "yaku/chiitoitsu", %{name: "Seven Pairs", value: 0.5, seventeen_tiles_chow: true}
+require "yaku/shanpon", %{name: "Back to Back", value: 0.5}
 define_match single_wait, ~m"exhaustive, mentsu:5"
 define_yaku yaku, "Single Wait", [0.25, "$"], match(["hand", "calls"], ["single_wait"])
 define_match closed_wait, ~m"exhaustive, pair:1, mentsu:4, kanchan:1"

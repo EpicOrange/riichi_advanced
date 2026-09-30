@@ -5,7 +5,7 @@ default name, "Ittsuu"
 default value, 1
 default closed_list, "meta_yaku"
 default closed_bonus, 0
-default seventeen_tiles, false
+default hand_size, 14
 
 on after_initialization do
   if !closed_bonus > 0 do
@@ -16,10 +16,11 @@ on after_initialization do
   update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"234p4567779s 123s 8s"})
 end
 
-if !seventeen_tiles do
-  define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, ittsuu:1, mentsu:2, pair:1")
-else
-  define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, ittsuu:1, mentsu:1, pair:1")
+cond do
+  !hand_size == 17 ->
+    define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, ittsuu:1, mentsu:2, pair:1")
+  true ->
+    define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ~m"exhaustive, ittsuu:1, mentsu:1, pair:1")
 end
 
 if !closed_bonus > 0 do
