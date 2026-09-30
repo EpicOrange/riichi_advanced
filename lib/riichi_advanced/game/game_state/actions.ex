@@ -1025,6 +1025,7 @@ defmodule RiichiAdvanced.GameState.Actions do
         hand: player.hand ++ player.draw,
         draw: [],
         status: MapSet.delete(player.status, "_awaiting_charleston"),
+        cache: %{player.cache | playable_indices: []},
       } end)
       all_src_targets = state.available_seats
       |> Enum.reject(fn seat -> Enum.empty?(state.marking[seat]) end)
