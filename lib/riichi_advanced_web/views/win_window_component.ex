@@ -100,6 +100,6 @@ defmodule RiichiAdvancedWeb.WinWindowComponent do
     # combine all flower calls into one call
     # the UI will display this specially if there are too many flowers
     {flowers, calls} = Enum.split_with(calls, fn {call_name, _call} -> call_name in Riichi.flower_names() end)
-    calls ++ [{"_flowers", Enum.flat_map(flowers, &Utils.call_to_tiles/1)}]
+    Enum.reverse(calls) ++ [{"_flowers", Enum.flat_map(flowers, &Utils.call_to_tiles/1)}]
   end
 end
