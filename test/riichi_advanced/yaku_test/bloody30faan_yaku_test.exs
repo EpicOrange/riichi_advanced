@@ -474,5 +474,202 @@ defmodule RiichiAdvanced.YakuTest.Bloody30FaanYaku do
     })
   end
 
+  test "b30fj - 13-wait thirteen orphans with no jokers" do
+    TestUtils.test_yaku_advanced("bloody30faan", [], [], """
+    {
+      "starting_hand": {
+        "east": ["1m", "9m", "1p", "9p", "1s", "9s", "1z", "2z", "3z", "4z", "0z", "6z", "7z"],
+        "south": ["1m", "4m", "7m", "2p", "5p", "8p", "2s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "west": ["1m", "4m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "north": ["1m", "3m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"]
+      },
+      "starting_draws": ["2m", "6z", "8s"]
+    }
+    """, [
+      %{"type" => "discard", "tile" => "2m", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "6z", "player" => 1, "tsumogiri" => true},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
+    ], %{
+      east: %{
+        yaku: [{"Thirteen Orphans", [30, "Faan"]}, {"No Jokers", [2, "Faan"]}, @closed, @seven],
+      }
+    })
+  end
+
+  test "b30fj - 13-wait thirteen orphans with 1 joker" do
+    TestUtils.test_yaku_advanced("bloody30faan", [], [], """
+    {
+      "starting_hand": {
+        "east": ["1m", "9m", "1p", "16j", "1s", "9s", "1z", "2z", "3z", "4z", "0z", "6z", "7z"],
+        "south": ["1m", "4m", "7m", "2p", "5p", "8p", "2s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "west": ["1m", "4m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "north": ["1m", "3m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"]
+      },
+      "starting_draws": ["2m", "6z", "8s"]
+    }
+    """, [
+      %{"type" => "discard", "tile" => "2m", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "6z", "player" => 1, "tsumogiri" => true},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
+    ], %{
+      east: %{
+        yaku: [{"Thirteen Orphans", [30, "Faan"]}, @closed, @seven],
+      }
+    })
+  end
+
+  test "b30fj - 13-wait thirteen orphans with 2 jokers" do
+    TestUtils.test_yaku_advanced("bloody30faan", [], [], """
+    {
+      "starting_hand": {
+        "east": ["1m", "9m", "1p", "16j", "17j", "9s", "1z", "2z", "3z", "4z", "0z", "6z", "7z"],
+        "south": ["1m", "4m", "7m", "2p", "5p", "8p", "2s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "west": ["1m", "4m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "north": ["1m", "3m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"]
+      },
+      "starting_draws": ["2m", "6z", "8s"]
+    }
+    """, [
+      %{"type" => "discard", "tile" => "2m", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "6z", "player" => 1, "tsumogiri" => true},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
+    ], %{
+      east: %{
+        yaku: [{"Thirteen Orphans", [25, "Faan"]}, @closed, @seven],
+      }
+    })
+  end
+
+  test "b30fj - 13-wait thirteen orphans with 3 jokers" do
+    TestUtils.test_yaku_advanced("bloody30faan", [], [], """
+    {
+      "starting_hand": {
+        "east": ["1m", "18j", "1p", "16j", "17j", "9s", "1z", "2z", "3z", "4z", "0z", "6z", "7z"],
+        "south": ["1m", "4m", "7m", "2p", "5p", "8p", "2s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "west": ["1m", "4m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "north": ["1m", "3m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"]
+      },
+      "starting_draws": ["2m", "6z", "8s"]
+    }
+    """, [
+      %{"type" => "discard", "tile" => "2m", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "6z", "player" => 1, "tsumogiri" => true},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
+    ], %{
+      east: %{
+        yaku: [{"Thirteen Orphans", [25, "Faan"]}, @closed, @seven],
+      }
+    })
+  end
+
+  test "b30fj - 13-wait thirteen orphans with 4 jokers" do
+    TestUtils.test_yaku_advanced("bloody30faan", [], [], """
+    {
+      "starting_hand": {
+        "east": ["1m", "18j", "1p", "16j", "17j", "9s", "1z", "15j", "3z", "4z", "0z", "6z", "7z"],
+        "south": ["1m", "4m", "7m", "2p", "5p", "8p", "2s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "west": ["1m", "4m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "north": ["1m", "3m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"]
+      },
+      "starting_draws": ["2m", "6z", "8s"]
+    }
+    """, [
+      %{"type" => "discard", "tile" => "2m", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "6z", "player" => 1, "tsumogiri" => true},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
+    ], %{
+      east: %{
+        yaku: [{"Thirteen Orphans", [20, "Faan"]}, @closed, @seven],
+      }
+    })
+  end
+
+  test "b30fj - ryanpeikou with joker" do
+    TestUtils.test_yaku_advanced("bloody30faan", [], [], """
+    {
+      "starting_hand": {
+        "east": ["2p", "2p", "3p", "3p", "4p", "4p", "7s", "7s", "8s", "8s", "9s", "9s", "14j"],
+        "south": ["1m", "4m", "7m", "2p", "5p", "8p", "2s", "6s", "8s", "2m", "3m", "5m", "6m"],
+        "west": ["1m", "4m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "2m", "3m", "5m", "6m"],
+        "north": ["1m", "4m", "7m", "3p", "6p", "8p", "3s", "6s", "9s", "2m", "3m", "5m", "6m"]
+      },
+      "starting_draws": ["2m", "6z", "8s"]
+    }
+    """, [
+      %{"type" => "discard", "tile" => "2m", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "6z", "player" => 1, "tsumogiri" => true},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
+    ], %{
+      east: %{
+        yaku: [{"Double Identical Sequences", [10, "Faan"]}, {"All Sequences", [2, "Faan"]}, @closed, @seven],
+      }
+    })
+  end
+
+  test "b30fj - big wheels with joker" do
+    TestUtils.test_yaku_advanced("bloody30faan", [], [], """
+    {
+      "starting_hand": {
+        "east": ["2p", "2p", "3p", "3p", "4p", "4p", "5p", "5p", "6p", "6p", "7p", "16j", "8p"],
+        "south": ["1m", "4m", "7m", "2p", "5p", "8p", "2s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "west": ["1m", "4m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "north": ["1m", "4m", "7m", "3p", "6p", "9p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"]
+      },
+      "starting_draws": ["2m", "8p", "8s"]
+    }
+    """, [
+      %{"type" => "discard", "tile" => "2m", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "8p", "player" => 1, "tsumogiri" => true},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
+    ], %{
+      east: %{
+        yaku: [{"Seven Consecutive Pairs", [25, "Faan"]}, {"Seven Pairs", [5, "Faan"]}, {"All Simples", [2, "Faan"]}, {"Full Flush", [10, "Faan"]}, {"No Honors or Flowers", [2, "Faan"]}, @closed, @seven],
+      }
+    })
+  end
+
+  test "b30fj - hard to score hand (1)" do
+    TestUtils.test_yaku_advanced("bloody30faan", [], [], """
+    {
+      "starting_hand": {
+        "east": ["2p", "2p", "3p", "3p", "4p", "4p", "4p", "4p", "5p", "5p", "6p", "6p", "6p"],
+        "south": ["1m", "4m", "7m", "2p", "5p", "8p", "2s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "west": ["1m", "4m", "7m", "2p", "7p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "north": ["1m", "4m", "7m", "3p", "7p", "9p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"]
+      },
+      "starting_draws": ["2m", "6p", "8s"]
+    }
+    """, [
+      %{"type" => "discard", "tile" => "2m", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "6p", "player" => 1, "tsumogiri" => true},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
+    ], %{
+      east: %{
+        yaku: [{"All Sequences", [2, "Faan"]}, {"All Simples", [2, "Faan"]}, {"Pure Double Identical Sequences", [15, "Faan"]}, {"Tile Hog", [15, "Faan"]}, {"Full Flush", [10, "Faan"]}, {"No Jokers", [2, "Faan"]}, @closed, @seven, @no_honors],
+      }
+    })
+  end
+
+  test "b30fj - hard to score hand (2)" do
+    TestUtils.test_yaku_advanced("bloody30faan", [], [], """
+    {
+      "starting_hand": {
+        "east": ["2p", "2p", "3p", "3p", "4p", "4p", "4p", "4p", "5p", "5p", "6p", "6p", "6p"],
+        "south": ["1m", "4m", "7m", "2p", "5p", "8p", "2s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "west": ["1m", "4m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "north": ["1m", "4m", "7m", "3p", "6p", "9p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"]
+      },
+      "starting_draws": ["2m", "5p", "8s"]
+    }
+    """, [
+      %{"type" => "discard", "tile" => "2m", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "5p", "player" => 1, "tsumogiri" => true},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
+    ], %{
+      east: %{
+        yaku: [{"All Simples", [2, "Faan"]}, {"Full Flush", [10, "Faan"]}, {"No Honors or Flowers", [2, "Faan"]}, {"No Jokers", [2, "Faan"]}, {"Small Three Pure Shifted Triplets", [5, "Faan"]}, {"Tile Hog", [5, "Faan"]}, @closed, @seven],
+      }
+    })
+  end
 
 end
