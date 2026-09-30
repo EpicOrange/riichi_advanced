@@ -132,11 +132,11 @@ defmodule RiichiAdvanced.GameState.Kyoku do
     # run before_start actions
     # we need to run it here instead of in initialize_new_round
     # so that it can impact e.g. tobi calculations and log
-    should_end_game? = should_end_game?(state)
     do_next_round? = not should_continue_round?(state)
-    state = if do_next_round? and not should_end_game? do
+    state = if do_next_round? do
       Actions.trigger_event(state, "before_start", %{seat: state.turn})
     else state end
+
 
     # log game, unless we are viewing a log or if this is a tutorial
     state = if not state.log_seeking_mode and state.forced_events == nil and not Rules.get(state.rules_ref, "no_log", false) do
@@ -148,7 +148,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
 
     # finish or initialize new round if needed
     state = if do_next_round? do
-      if should_end_game? do
+      if should_end_game?(state) do
         finalize_game(state)
       else
         if not state.log_seeking_mode do
