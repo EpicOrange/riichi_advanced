@@ -468,6 +468,7 @@ defmodule RiichiAdvanced.Compiler do
       operation = case op do
         "set"                                  -> {:ok, "#{path} = #{value}"}
         "initialize"                           -> {:ok, "#{path} |= if . == null then #{value} else . end"}
+        "replace"                              -> {:ok, "#{path} |= if . == null then . else #{value} end"}
         "add"                                  -> {:ok, "#{path} += #{value}"}
         "prepend"                              -> {:ok, "#{path} |= _safe_append(#{value}; .)"}
         "append"                               -> {:ok, "#{path} |= _safe_append(.; #{value})"}
