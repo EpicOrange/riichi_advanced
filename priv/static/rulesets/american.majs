@@ -137,6 +137,7 @@ define_const uniq, not_has_existing_yaku("yaku")
 define_const concealed, has_no_call_named("am_pung", "am_kong", "am_quint", "am_sextet")
 
 define_yaku extra_yaku, "Heavenly", [2, "×"], status("heavenly_available")
+define_yaku extra_yaku, "Earthly", [2, "×"], status("earthly_available")
 define_yaku extra_yaku, "Jokerless", [2, "×"], jokers == 0 and not_match(["hand", "call_tiles", "winning_tile"], ~m"nojoker, 1j:1")
 
 define_scoring win do
@@ -156,6 +157,7 @@ define_scoring win do
   end
   modify_winner("points", "total")
   if has_existing_yaku("Heavenly") do total *= 2 :: "Heavenly hand" end
+  if has_existing_yaku("Earthly") do total *= 2 :: "Earthly hand" end
   if has_existing_yaku("Jokerless") do total *= 2 :: "Jokerless hand" end
   set_counter_all("hand_score", "total")
   if won_by_draw do
@@ -223,7 +225,7 @@ end
 
 on before_turn_change do
   if status_missing("match_start") do
-    unset_status("first_turn")
+    unset_status("first_turn", "earthly_available")
   end
 end
 
@@ -519,6 +521,7 @@ define_button abort_during_charleston,
 
 def start_match do
   unset_status_all("match_start")
+  set_status("earthly_available", as: "east")
   recalculate_buttons
 end
 
@@ -588,9 +591,13 @@ define_button am_joker_swap,
 
 define_button mahjong_draw,
   display_name: "Mah Jongg",
-  show_when: status_missing("dead_hand") and our_turn and has_draw and has_yaku_with_hand,
+  show_when: status_missing("dead_hand") and our_turn and has_draw
+    and (status_missing("match_start") or (
+      seat_is("east") and (status("heavenly_available") or status("earthly_available"))
+    ))
+    and has_yaku_with_hand,
   precedence_over: ["1_am_pung", "2_am_kong", "3_am_quint", "4_am_sextet", "abort_during_charleston"],
-  unskippable: status("heavenly_available")
+  unskippable: status("heavenly_available") or status("earthly_available")
   do
     big_text("Mah Jongg")
     pause(1000)
