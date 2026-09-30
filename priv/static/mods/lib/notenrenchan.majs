@@ -1,0 +1,22 @@
+require "renchan"
+
+default round, "All"
+
+cond do
+  !round == "All" -> on after_initialization do add_rule("Rules", "Notenrenchan", "If no one is tenpai at draw, the round repeats.") end
+  !round == "East only" -> on after_initialization do add_rule("Rules", "Notenrenchan", "In the east round only, if no one is tenpai at draw, the round repeats.") end
+  !round == "South only" -> on after_initialization do add_rule("Rules", "Notenrenchan", "In the south round only, if no one is tenpai at draw, the round repeats.") end
+end
+
+cond do
+  !round == "All" -> define_const "notenrenchan_condition", true
+  !round == "East only" -> define_const "notenrenchan_condition", kyoku < 4
+  !round == "South only" -> define_const "notenrenchan_condition", kyoku >= 4
+  true -> define_const "notenrenchan_condition", false
+end
+
+on before_start, prepend: true do
+  if @notenrenchan_condition and not_anyone_status("tenpai") do
+    set_status("renchan", as: "east")
+  end
+end

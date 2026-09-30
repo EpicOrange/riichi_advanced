@@ -2,10 +2,19 @@ on after_initialization do
   add_rule("$is", "Renhou", "%{is} if you win off the first tile someone dropped before your first draw. Calls invalidate.", %{is: !is})
 end
 
-if !is == "Mangan" do
-  define_yaku yaku_renhou, "Renhou", [5, "Han"], not_has_points(6) and status("discards_empty") and status_missing("call_made") and won_by_discard
-  define_yaku_precedence("Renhou", [[1, !han], [2, !han], [3, !han], [4, !han]])
-  apply set_append, "score_calculation.yaku_lists", "yaku_renhou"
-else
-  define_yaku yakuman, "Renhou", [1, "★"], status("discards_empty") and status_missing("call_made") and won_by_discard
+cond do
+  !is == "Mangan" ->
+    define_yaku yaku, "Renhou", [5, "Han"], not_has_points(6) and status("discards_empty") and status_missing("call_made") and won_by_discard
+    define_yaku_precedence("Renhou", [[1, !han], [2, !han], [3, !han], [4, !han]])
+  !is == "Haneman" ->
+    define_yaku yaku, "Renhou", [6, "Han"], not_has_points(8) and status("discards_empty") and status_missing("call_made") and won_by_discard
+    define_yaku_precedence("Renhou", [[1, !han], [2, !han], [3, !han], [4, !han], [5, !han]])
+  !is == "Baiman" ->
+    define_yaku yaku, "Renhou", [8, "Han"], not_has_points(11) and status("discards_empty") and status_missing("call_made") and won_by_discard
+    define_yaku_precedence("Renhou", [[1, !han], [2, !han], [3, !han], [4, !han], [5, !han], [6, !han], [7, !han]])
+  !is == "Sanbaiman" ->
+    define_yaku yaku, "Renhou", [11, "Han"], not_has_points(13) and status("discards_empty") and status_missing("call_made") and won_by_discard
+    define_yaku_precedence("Renhou", [[1, !han], [2, !han], [3, !han], [4, !han], [5, !han], [6, !han], [7, !han], [8, !han], [9, !han], [10, !han]])
+  !is == "Yakuman" ->
+    define_yaku yakuman, "Renhou", [1, "★"], status("discards_empty") and status_missing("call_made") and won_by_discard
 end

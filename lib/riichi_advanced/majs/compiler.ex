@@ -1001,13 +1001,14 @@ defmodule RiichiAdvanced.Compiler do
          {:ok, mods} <- Jason.encode(mods) do
       if subvariant != "null" do
         {:ok, ~s"""
-        .available_presets |= ((. // [{
-          "display_name": #{name},
-          "subvariants": []
-        }]) | select(map(.display_name == #{name}))[0].subvariants += [{
-          "display_name": #{subvariant},
-          "enabled_mods": #{mods}
-        }])
+        .available_presets |= ((. // [])
+          | if any(.display_name == #{name}) | not then . + [{
+              "display_name": #{name},
+              "enabled_mods": #{mods}
+            }] else . end
+          | map(if .display_name == #{name} then
+              .subvariants += [{"display_name": #{subvariant}, "enabled_mods": #{mods}}]
+            else . end))
         """}
       else
         {:ok, ~s"""

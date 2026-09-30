@@ -1,0 +1,34 @@
+
+define_const touhou_mods, [
+  %{name: "lib/yaku/riichi_renhou", config: %{is: "Baiman"}},
+  %{name: "nagashi", config: %{is: "Mangan", counts_as: "draw"}},
+  %{name: "lib/tobi", config: %{below: 0}},
+  %{name: "uma", config: %{_1st: 15, _2nd: 5, _3rd: -5, _4th: -15}},
+  "lib/agarirenchan",
+  %{name: "agariyame", config: %{first_place_only: true, may_choose: false, round: "all_last"}},
+  %{name: "tenpaiyame", config: %{first_place_only: true, may_choose: false, round: "all_last"}},
+  %{name: "sudden_death", config: %{goal: 30000}},
+  "lib/kuikae_nashi",
+  "double_wind_4_fu",
+  "lib/riichi_furiten",
+  "kokushi_ankan_chankan",
+  %{name: "suufon_renda", config: %{name: "Suufon Renda"}},
+  "suucha_riichi",
+  "lib/suukaikan",
+  %{name: "kyuushu_kyuuhai", config: %{name: "Kyuushu Kyuuhai"}},
+  %{name: "dora", config: %{start_indicators: 1}},
+  "ura",
+  "kandora",
+  "show_waits",
+  %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
+  "cancellable_riichi",
+  %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
+  "shiny_dora",
+  "first_gets_riichi_sticks",
+  %{name: "lib/tenpairenchan", config: %{round: "South only"}},
+]
+
+define_preset "Touhou Gensou Mahjong", "Default", [
+  +@standard_riichi_yaku,
+  +@touhou_mods,
+]

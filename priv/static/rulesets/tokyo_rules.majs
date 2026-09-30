@@ -100,7 +100,7 @@ apply subtract, "default_mods", [
   "suucha_riichi",
   "lib/pao_standard", # already preapplied
   "lib/suukaikan",
-  "tenpairenchan",
+  "lib/tenpairenchan",
   %{name: "kyuushu_kyuuhai", config: %{name: "Kyuushu Kyuuhai"}},
   "kokushi_ankan_chankan",
 ]

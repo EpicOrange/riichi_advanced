@@ -1,0 +1,22 @@
+require "renchan"
+
+default round, "All"
+
+cond do
+  !round == "All" -> on after_initialization do add_rule("Rules", "Tenpairenchan", "If the dealer (East wind) is tenpai at exhaustive draw, the round repeats. If honba is enabled, this adds one honba.") end
+  !round == "East only" -> on after_initialization do add_rule("Rules", "Tenpairenchan", "In the east round only, if the dealer (East wind) is tenpai at exhaustive draw, the round repeats. If honba is enabled, this adds one honba.") end
+  !round == "South only" -> on after_initialization do add_rule("Rules", "Tenpairenchan", "In the south round only, if the dealer (East wind) is tenpai at exhaustive draw, the round repeats. If honba is enabled, this adds one honba.") end
+end
+
+cond do
+  !round == "All" -> define_const "tenpairenchan_condition", true
+  !round == "East only" ->  define_const "tenpairenchan_condition", kyoku < 4
+  !round == "South only" ->  define_const "tenpairenchan_condition", kyoku >= 4
+  true -> define_const "tenpairenchan_condition", false
+end
+
+on before_start, prepend: true do
+  if @tenpairenchan_condition and status("tenpai", as: "east") do
+    set_status("renchan", as: "east")
+  end
+end

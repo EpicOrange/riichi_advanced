@@ -1,4 +1,6 @@
 define_base_ruleset sanma
+require "notenrenchan", %{round: "All"}
+
 set display_name, "Kansai Sanma"
 set tutorial_link, "https://github.com/EpicOrange/riichi_advanced/blob/main/documentation/kansai.md"
 require "renchan"
@@ -44,13 +46,6 @@ end
 
 # start with 50k
 set initial_score, 50000
-
-# notenrenchan for south round only
-on before_start, prepend: true do
-  if kyoku >= 4 and not_anyone_status("tenpai") do
-    set_status("renchan", as: "east")
-  end
-end
 
 # some new yaku
 define_yaku yaku, "Shousharin", [6, "Han"], match(["hand", "calls", "winning_tile"], ~m"pair:7") and

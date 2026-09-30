@@ -1,0 +1,103 @@
+
+define_const majsoul_mods, [
+  %{name: "lib/yaku/riichi_renhou", config: %{is: "Yakuman"}},
+  %{name: "nagashi", config: %{is: "Mangan", counts_as: "draw"}},
+  %{name: "lib/tobi", config: %{below: 0}},
+  %{name: "uma", config: %{_1st: 15, _2nd: 5, _3rd: -5, _4th: -15}},
+  "lib/agarirenchan",
+  "lib/tenpairenchan",
+  %{name: "agariyame", config: %{first_place_only: true, may_choose: false, round: "all_last"}},
+  %{name: "tenpaiyame", config: %{first_place_only: true, may_choose: false, round: "all_last"}},
+  %{name: "sudden_death", config: %{goal: 30000}},
+  "lib/kuikae_nashi",
+  "double_wind_4_fu",
+  "lib/riichi_furiten",
+  "kokushi_ankan_chankan",
+  %{name: "suufon_renda", config: %{name: "Suufon Renda"}},
+  "suucha_riichi",
+  "lib/suukaikan",
+  %{name: "kyuushu_kyuuhai", config: %{name: "Kyuushu Kyuuhai"}},
+  %{name: "dora", config: %{start_indicators: 1}},
+  "ura",
+  "kandora",
+  "show_waits",
+  %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
+  "cancellable_riichi",
+  %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
+  "shiny_dora",
+  "first_gets_riichi_sticks"
+]
+
+define_preset "Mahjong Soul", "4-Player South", [
+  +@standard_riichi_yaku,
+  +@majsoul_mods,
+  %{name: "honba", config: %{value: 100}},
+  "lib/pao_standard",
+]
+define_preset "Mahjong Soul", "Battle of Asura", [
+  # TODO:
+  # - chankan doesn't cancel the kan (since it's bloody rules)
+  # - chankan doesn't cancel suukaikan (win, then immediately abortive draw)
+  # - dealing in with riichi tile prevents riichi if below 1000 points
+  +@standard_riichi_yaku,
+  +@majsoul_mods,
+  %{name: "starting_score", config: %{points: 25000}},
+  "lib/tonpuu",
+  %{name: "lib/charleston", config: %{same_suit: false, dice: false}},
+  %{name: "lib/bloody_end", config: %{hide_winning_hands: true, winner_is_next_dealer: false, noten_payment: 1000}},
+]
+define_preset "Mahjong Soul", "Bloodshed Skirmish", [
+  # TODO:
+  # - chankan cancels the kan (and the point payment), the tile is lost
+  # - void penalty is 4000 to all EXCEPT if someone is tenpai for 5+ Han,
+  #     in which case they pay whatever that player's hand is worth
+  # - tsumo adds 1000 on top
+  # - another set of yaku
+  # - on tsumo, winning tile is shown, but not winning hand
+  # - no renchan, next dealer = the winner
+  %{name: "lib/tobi", config: %{below: 0}},
+  %{name: "starting_score", config: %{points: 50000}},
+  "lib/tonpuu",
+  "lib/no_honors",
+  %{name: "lib/charleston", config: %{same_suit: true, dice: false}},
+  %{name: "lib/bloody_end", config: %{hide_winning_hands: true, winner_is_next_dealer: false, noten_payment: 1000}},
+  %{name: "lib/instant_kan_payments", config: %{daiminkan: 2000, kakan: 1000, ankan: 2000}},
+  %{name: "lib/voided_suit", config: %{void_penalty: 4000}},
+  "lib/score_takame_at_draw",
+  "show_waits",
+  %{name: "lib/fixed_fu", config: %{"fu" => 0}},
+  "sichuan_scoring",
+  "four_rows_discards",
+]
+define_preset "Mahjong Soul", "Battle of Darkness", [
+  # TODO:
+  # - concealed tile should not trigger furiten
+  # - cannot riichi concealed under 2000 points (you need 1000+1000 points)
+  # - if multiple ppl reveal simultaneously, only the player next in atamahane order pays
+  # - concealed non-terminal/honor tiles don't invalidate nagashi
+  # - winner becomes next dealer, does not rotate on draw
+  +@standard_riichi_yaku,
+  +@majsoul_mods,
+  %{name: "honba", config: %{value: 100}},
+  "lib/pao_standard",
+  "yami",
+]
+define_preset "Mahjong Soul", "Limitless Asura", [
+  +@standard_riichi_yaku,
+  +@majsoul_mods,
+  %{name: "starting_score", config: %{points: 25000}},
+  "lib/tonpuu",
+  %{name: "lib/charleston", config: %{same_suit: false, dice: false}},
+  %{name: "lib/bloody_end", config: %{hide_winning_hands: true, winner_is_next_dealer: false, noten_payment: 1000}},
+  %{name: "lib/yaku/riichi_renhou", config: %{is: "Yakuman"}},
+  %{name: "shouhai", config: %{joker: "visible"}},
+]
+define_preset "Mahjong Soul", "Dora Eclipse", [
+  +@standard_riichi_yaku,
+  +@majsoul_mods,
+  %{name: "honba", config: %{value: 100}},
+  %{name: "starting_score", config: %{points: 50000}},
+  "lib/tonpuu",
+  "lib/pao_standard",
+  "shadow_dora",
+]
