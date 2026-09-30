@@ -7,6 +7,10 @@ defmodule RiichiAdvancedWeb.LogControlComponent do
     socket = assign(socket, :log, nil)
     socket = assign(socket, :kyoku_index, 0)
     socket = assign(socket, :event_index, -1)
+    socket = assign(socket, :autoplay_active, false)
+    socket = assign(socket, :timer, nil)
+    socket = assign(socket, :auto_play, true)
+    socket = assign(socket, :autoplay_delay, 800)
     {:ok, socket}
   end
 
@@ -18,21 +22,39 @@ defmodule RiichiAdvancedWeb.LogControlComponent do
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m17 16-4-4 4-4m-6 8-4-4 4-4"/>
         </svg>
       </button>
-      <button class="log-control-button" phx-cancellable-click="back" phx-target={@myself}>
-        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" stroke="#f4f0eb" fill="#f4f0eb" viewBox="0 0 24 24">
-          <path fill-rule="evenodd" d="M7 6a1 1 0 0 1 2 0v4l6.4-4.8A1 1 0 0 1 17 6v12a1 1 0 0 1-1.6.8L9 14v4a1 1 0 1 1-2 0V6Z" clip-rule="evenodd"/>
-        </svg>
-      </button>
-      <button class="log-control-button" phx-cancellable-click="play" phx-target={@myself}>
-        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" stroke="#f4f0eb" fill="#f4f0eb" viewBox="0 0 24 24">
-          <path fill-rule="evenodd" d="M8.6 5.2A1 1 0 0 0 7 6v12a1 1 0 0 0 1.6.8l8-6a1 1 0 0 0 0-1.6l-8-6Z" clip-rule="evenodd"/>
-        </svg>
-      </button>
-      <button class="log-control-button" phx-cancellable-click="next" phx-target={@myself}>
-        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" stroke="#f4f0eb" fill="#f4f0eb" viewBox="0 0 24 24">
-          <path fill-rule="evenodd" d="M17 6a1 1 0 1 0-2 0v4L8.6 5.2A1 1 0 0 0 7 6v12a1 1 0 0 0 1.6.8L15 14v4a1 1 0 1 0 2 0V6Z" clip-rule="evenodd"/>
-        </svg>
-      </button>
+      <%= if @autoplay_active do %>
+        <button class="log-control-button" phx-cancellable-click="back" phx-target={@myself}>
+          <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" stroke="#f4f0eb" fill="#f4f0eb" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14"/>
+          </svg>
+        </button>
+        <button class="log-control-button" phx-cancellable-click="play" phx-target={@myself}>
+          <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" stroke="#f4f0eb" fill="#f4f0eb" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" d="M8 5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H8Zm7 0a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1Z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+        <button class="log-control-button" phx-cancellable-click="next" phx-target={@myself}>
+          <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" stroke="#f4f0eb" fill="#f4f0eb" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7 7V5"/>
+          </svg>
+        </button>
+      <% else %>
+        <button class="log-control-button" phx-cancellable-click="back" phx-target={@myself}>
+          <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" stroke="#f4f0eb" fill="#f4f0eb" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" d="M7 6a1 1 0 0 1 2 0v4l6.4-4.8A1 1 0 0 1 17 6v12a1 1 0 0 1-1.6.8L9 14v4a1 1 0 1 1-2 0V6Z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+        <button class="log-control-button" phx-cancellable-click="play" phx-target={@myself}>
+          <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" stroke="#f4f0eb" fill="#f4f0eb" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" d="M8.6 5.2A1 1 0 0 0 7 6v12a1 1 0 0 0 1.6.8l8-6a1 1 0 0 0 0-1.6l-8-6Z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+        <button class="log-control-button" phx-cancellable-click="next" phx-target={@myself}>
+          <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" stroke="#f4f0eb" fill="#f4f0eb" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" d="M17 6a1 1 0 1 0-2 0v4L8.6 5.2A1 1 0 0 0 7 6v12a1 1 0 0 0 1.6.8L15 14v4a1 1 0 1 0 2 0V6Z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+      <% end %>
       <button class="log-control-button" phx-cancellable-click="next_kyoku" phx-target={@myself}>
         <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" stroke="#f4f0eb" fill="#f4f0eb" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m7 16 4-4-4-4m6 8 4-4-4-4"/>
@@ -155,9 +177,11 @@ defmodule RiichiAdvancedWeb.LogControlComponent do
 
   def handle_event("back", _assigns, socket) do
     if socket.assigns.state.game_active do
-      socket = socket
-      |> rewind()
-      |> seek_to_match()
+      socket = if socket.assigns.autoplay_active do
+        new_delay = socket.assigns.autoplay_delay * 2
+        new_delay = if new_delay >= 6400 do 6400 else new_delay end
+        assign(socket, :autoplay_delay, new_delay)
+      else socket |> rewind() |> seek_to_match() end
       {:noreply, socket}
     else
       {:noreply, socket}
@@ -166,7 +190,12 @@ defmodule RiichiAdvancedWeb.LogControlComponent do
 
   def handle_event("next", _assigns, socket) do
     if socket.assigns.state.game_active do
-      {:noreply, advance_state(socket)}
+      socket = if socket.assigns.autoplay_active do
+        new_delay = div(socket.assigns.autoplay_delay, 2)
+        new_delay = if new_delay <= 50 do 50 else new_delay end
+        assign(socket, :autoplay_delay, new_delay)
+      else socket |> advance_state() end
+      {:noreply, socket}
     else
       {:noreply, socket}
     end
@@ -192,21 +221,30 @@ defmodule RiichiAdvancedWeb.LogControlComponent do
   end
 
   def handle_event("play", _assigns, socket) do
-    # TODO
-    {:noreply, socket}
+    if socket.assigns.autoplay_active do
+      socket = assign(socket, :autoplay_active, false)
+      {:noreply, socket}
+    else
+      socket = assign(socket, :autoplay_active, true)
+      if socket.assigns.timer != nil do Process.cancel_timer(socket.assigns.timer) end
+      timer = send_update_after(self(), __MODULE__, [id: "log-control", auto_play: true], socket.assigns.autoplay_delay)
+      socket = assign(socket, :timer, timer)
+      {:noreply, socket}
+    end
   end
 
-  # def update(assigns, socket) do
-  #   prev_log = socket.assigns.log
+  def update(assigns, socket) do
+    socket = assigns
+    |> Map.drop([:flash])
+    |> Enum.reduce(socket, fn {key, value}, acc_socket -> assign(acc_socket, key, value) end)
+    socket = if Map.get(socket.assigns, :autoplay_active, false) and Map.get(assigns, :auto_play, false) do
+      if socket.assigns.timer != nil do Process.cancel_timer(socket.assigns.timer) end
+      timer = send_update_after(self(), __MODULE__, [id: "log-control", auto_play: true], socket.assigns.autoplay_delay)
+      socket = assign(socket, :timer, timer)
+      socket = advance_state(socket)
+      socket
+    else socket end
 
-  #   socket = assigns
-  #   |> Map.drop([:flash])
-  #   |> Enum.reduce(socket, fn {key, value}, acc_socket -> assign(acc_socket, key, value) end)
-
-  #   socket = if prev_log == nil and assigns.log != nil do
-  #     advance(socket, true)
-  #   else socket end
-
-  #   {:ok, socket}
-  # end
+    {:ok, socket}
+  end
 end
