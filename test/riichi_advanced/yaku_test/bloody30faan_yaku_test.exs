@@ -114,7 +114,7 @@ defmodule RiichiAdvanced.YakuTest.Bloody30FaanYaku do
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
     ], %{
       east: %{
-        yaku: [{"All Sequences", [2, "Faan"]}, {"Double Sequences", [2, "Faan"]}, {"Double Terminal Sequences", [10, "Faan"]}, @closed, @seven, @no_honors]
+        yaku: [{"All Sequences", [2, "Faan"]}, {"Double Number Sequences", [2, "Faan"]}, {"Double Terminal Sequences", [10, "Faan"]}, @closed, @seven, @no_honors]
       }
     })
   end
@@ -188,7 +188,7 @@ defmodule RiichiAdvanced.YakuTest.Bloody30FaanYaku do
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
     ], %{
       east: %{
-        yaku: [{"Open Nine Gates", [20, "Faan"]}, {"Full Flush", [10, "Faan"]}, {"Short Straight", [1, "Faan"]}, @seven, @no_honors]
+        yaku: [{"Open Nine Gates", [20, "Faan"]}, {"Short Straight", [1, "Faan"]}, {"Two Pure Terminal Triplets", [2, "Faan"]}, @seven, @no_honors]
       }
     })
   end
@@ -291,7 +291,7 @@ defmodule RiichiAdvanced.YakuTest.Bloody30FaanYaku do
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
     ], %{
       east: %{
-        yaku: [{"Two Shifted Triplets", [2, "Faan"]}, @closed, @seven, @no_honors]
+        yaku: [{"Two Pure Shifted Triplets", [2, "Faan"]}, @closed, @seven, @no_honors]
       }
     })
   end

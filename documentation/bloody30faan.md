@@ -229,11 +229,11 @@ The following are related to seven-pair hands.
 
 The rest of the hands in this section must all satisfy Thirteen Unconnected, and all stack with Thirteen Unconnected.
 
-- __Knitted Short Straight__ (5 faan): You have e.g. 1m 2p 3s 4m 5p 6s.
-- __Knitted Terminal Sequences__ (5 faan): You have e.g. 1m 2p 3s 7m 8p 9s.
+- __Knitted Honors__ (5 faan) (MCR fan #20): You have exactly one of each wind and dragon.
+- __Knitted Short Straight__ (5 faan): You have e.g. 1m 2p 3s 4m 5p 6s, with no other numbers. This necessarily requires scoring Knitted Honors to fill the remaining 7 tiles.
+- __Knitted Terminal Sequences__ (5 faan): You have e.g. 1m 2p 3s 7m 8p 9s, with no other numbers. This necessarily requires scoring Knitted Honors to fill the remaining 7 tiles.
 - __Knitted Straight__ (5 faan) (MCR fan #35): You have e.g. 1m 2p 3s 4m 5p 6s 7m 8p 9s. The three suits must cycle, but not necessarily in the order presented here.
 - __Knitted Triplets__ (5 faan): You have e.g. 1m 1p 1s 4m 4p 4s 7m 7p 7s. The three triplets have to be exactly 3 away, so they must be 1-4-7 or 2-5-8 or 3-6-9.
-- __Knitted Honors__ (5 faan) (MCR fan #20): You have exactly one of each wind and dragon.
 
 ### Miscellaneous
 
