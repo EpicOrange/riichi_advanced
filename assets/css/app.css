@@ -4970,6 +4970,8 @@ div.trainer-container div.trainer-hand-container {
   justify-content: center;
   height: calc(2 * var(--tile-size));
   white-space: nowrap;
+  position: static;
+  z-index: 0;
 }
 div.trainer-container div.trainer-hand-outer-container {
   column-gap: calc(0.25 * var(--tile-size));
