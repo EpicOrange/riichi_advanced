@@ -1995,13 +1995,20 @@ div.call-buttons > button {
   background: var(--tile-back);
   filter: none;
   transform: none;
+  &:active {
+    background: var(--tile-back);
+    filter: drop-shadow(0 calc(var(--tile-size) / 8) 0 var(--tile-front-side));
+    transform: skew(-15deg);
+  }
 }
 div.buttons > button.small-text {
   font-size: calc(0.33 * var(--tile-size));
   max-width: calc(6 * var(--tile-size));
 }
-div.buttons > button {
+div.buttons > button, div.buttons > button:active {
   height: unset;
+  background: var(--tile-back);
+  filter: none;
   transform: skew(-15deg);
 }
 div.call-buttons > button {
