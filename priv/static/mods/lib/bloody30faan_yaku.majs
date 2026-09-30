@@ -71,8 +71,8 @@ on after_initialization do
   update_rule("30 Faan", "Four Pure Shifted Sequences", "%{example_hand}", %{example_hand: ~t"1223344568p 3P45p 8p"})
   add_rule("2 Faan", "Three Mixed Linked Sequences", "2 Faan for having something like 123 345 567, all of different suits.")
   update_rule("2 Faan", "Three Mixed Linked Sequences", "%{example_hand}", %{example_hand: ~t"234m678p456s2227z 7z"})
-  add_rule("10 Faan", "Four Mixed Linked Sequences", "10 Faan for having 123 345 567 789, and their suits cycle: e.g. if it starts with characters, circles, bamboo, the last sequence's suit must be characters again.")
-  update_rule("10 Faan", "Four Mixed Linked Sequences", "%{example_hand}", %{example_hand: ~t"123m567p345s7897z 7z"})
+  add_rule("8 Faan", "Four Mixed Linked Sequences", "8 Faan for having 123 345 567 789, and their suits cycle: e.g. if it starts with characters, circles, bamboo, the last sequence's suit must be characters again.")
+  update_rule("8 Faan", "Four Mixed Linked Sequences", "%{example_hand}", %{example_hand: ~t"123m567p345s7897z 7z"})
   add_rule("8 Faan", "Three Pure Linked Sequences", "8 Faan for having something like 123 345 567 in the same suit.")
   update_rule("8 Faan", "Three Pure Linked Sequences", "%{example_hand}", %{example_hand: ~t"123m234456678p3s 3s"})
   add_rule("20 Faan", "Golden Gate Bridge", "20 Faan for having 123 345 567 789 in the same suit.")
@@ -154,7 +154,7 @@ define_match 三色跳步高, ~m"三色跳步高:1, mentsu:1, pair:1"
 define_yaku yaku, "Three Mixed Linked Sequences", [2, "Faan"], match(["hand", "calls", "winning_tile"], ["三色跳步高"])
 define_set 三色四跳步高, ~s"0 1 2, 12 13 14, 24 25 26, 6 7 8|0 1 2, 22 23 24, 14 15 16, 6 7 8"
 define_match 三色四跳步高, ~m"三色四跳步高:1, pair:1"
-define_yaku yaku, "Four Mixed Linked Sequences", [10, "Faan"], match(["hand", "calls", "winning_tile"], ["三色四跳步高"])
+define_yaku yaku, "Four Mixed Linked Sequences", [8, "Faan"], match(["hand", "calls", "winning_tile"], ["三色四跳步高"])
 define_set 一色跳步高, ~s"0 1 2, 2 3 4, 4 5 6"
 define_match 一色跳步高, ~m"一色跳步高:1, mentsu:1, pair:1"
 define_yaku yaku, "Three Pure Linked Sequences", [8, "Faan"], match(["hand", "calls", "winning_tile"], ["一色跳步高"])
