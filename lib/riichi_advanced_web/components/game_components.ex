@@ -440,7 +440,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
         <% end %>
         <div class="mods-bottom-buttons">
           <button class="mod-menu-button" phx-cancellable-click="save_mods"><%= t(@lang, "Save mods in browser") %></button>
-          <button class="mod-menu-button" id="load-mods-button" phx-hook="LoadModsButton"><%= t(@lang, "Load mods from browser") %></button>
+          <button class="mod-menu-button" id="load-mods-button" phx-hook="LoadModsButton" data-ruleset={@ruleset}><%= t(@lang, "Load mods from browser") %></button>
           <br/>
           <button class="mod-menu-button" phx-cancellable-click="export_mods"><%= t(@lang, "Export mods to clipboard") %></button>
           <button class="mod-menu-button" id="import-mods-button" phx-hook="ImportModsButton"><%= t(@lang, "Import mods from clipboard") %></button>
@@ -600,7 +600,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
     else
       RoomState.get_enabled_mods(socket.assigns.room_state)
     end
-    socket = push_event(socket, "save-mods", %{mods: mods})
+    socket = push_event(socket, "save-mods", %{ruleset: socket.assigns.ruleset, mods: mods})
     {:halt, socket}
   end
 

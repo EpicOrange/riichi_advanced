@@ -332,14 +332,25 @@ window.addEventListener("phx:copy-log", e => {
   navigator.clipboard.writeText(e.detail.log);
 });
 
+function retrieveMods() {
+  let mods;
+  try {
+    mods = JSON.parse(localStorage.getItem("ra_mods"));
+    if (typeof mods !== "object") mods = {};
+  } catch (e) { mods = {}; }
+  return mods;
+}
 window.addEventListener("phx:save-mods", e => {
-  localStorage.setItem("ra_mods", JSON.stringify(e.detail.mods))
+  const mods = retrieveMods();
+  mods[e.detail.ruleset] = e.detail.mods;
+  localStorage.setItem("ra_mods", JSON.stringify(mods));
 });
 Hooks.LoadModsButton = {
   mounted() {
     this.el.addEventListener("click", e => {
-      const mods = localStorage.getItem("ra_mods");
-      this.pushEvent("import_mods", {mods: mods});
+      const mods = retrieveMods();
+      const saved_mods = mods[this.el.dataset.ruleset];
+      this.pushEvent("import_mods", {mods: JSON.stringify(saved_mods)});
     });
   }
 }
