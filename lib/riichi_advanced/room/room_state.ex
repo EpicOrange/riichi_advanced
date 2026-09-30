@@ -188,7 +188,7 @@ defmodule RiichiAdvanced.RoomState do
     end
 
     # initialize rules tabs
-    start_update_rules_task(state)
+    state = start_update_rules_task(state)
 
     {:ok, state}
   end
@@ -323,7 +323,7 @@ defmodule RiichiAdvanced.RoomState do
             state
         end
     end
-    |> broadcast_state_change()
+    |> start_update_rules_task()
   end
 
   def reset_mods_to_default(state) do
@@ -481,7 +481,7 @@ defmodule RiichiAdvanced.RoomState do
     if state.rules_pid != nil do Task.shutdown(state.rules_pid, 5000) end
     state = Map.merge(state, rules)
     |> Map.put(:rules_pid, nil)
-    state = broadcast_state_change(state)
+    |> broadcast_state_change()
     {:noreply, state}
   end
 

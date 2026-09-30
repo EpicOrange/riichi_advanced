@@ -106,7 +106,7 @@ defmodule RiichiAdvancedWeb.TrainerLive do
       <div class="trainer-container">
         <input id="show-mods" name="scoringtest-header" type="radio" phx-update="ignore">
         <input id="show-config" name="scoringtest-header" type="radio" phx-update="ignore">
-        <input id="show-none" name="scoringtest-header" type="radio" phx-update="ignore" phx-click="save_mods">
+        <input id="show-none" name="scoringtest-header" type="radio" phx-update="ignore">
         <header>
           <div><%= t(@lang, "Ruleset") %></div>
           <form>
@@ -440,7 +440,7 @@ defmodule RiichiAdvancedWeb.TrainerLive do
       state: state,
       hand: Utils.sort_tiles(state.players[seat].hand ++ state.players[seat].draw),
       calls: state.players[seat].calls,
-      display_calls: RiichiAdvancedWeb.GameModalComponents.process_calls(state.players[seat].calls),
+      display_calls: RiichiAdvancedWeb.GameModalComponents.process_calls(state.players[seat].calls, hand_length) |> Enum.map(fn {name, call, i, _j} -> {{name, call}, i} end),
       win_source: win_source,
       seat: seat,
     }

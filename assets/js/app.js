@@ -384,6 +384,7 @@ Hooks.LoadModsButton = {
       }
     }).bind(this);
     this.el.addEventListener("click", () => { loadMods("manual"); });
+    window.addEventListener("phx:load-mods", () => { loadMods("auto"); });
     loadMods("auto"); // load last mods on mount
   }
 }

@@ -70,6 +70,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     |> assign(:hand_str, "")
     |> assign(:generated_hands, [])
     |> assign(:generated_hands_rules_ref, nil)
+    |> assign(:switching_ruleset, false)
     # |> assign(:hand, [:"4m", :"2m", :"3m", :"4p", :"4p", :"4p", :"5p", :"6p", :"7p", :"3s", :"4s", :"2s", :"2s", :"2s"])
 
     if connected?(socket) do
@@ -109,7 +110,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
         <input id="show-yaku" name="scoringtest-header" type="radio" phx-update="ignore">
         <input id="show-mods" name="scoringtest-header" type="radio" phx-update="ignore">
         <input id="show-config" name="scoringtest-header" type="radio" phx-update="ignore">
-        <input id="show-none" name="scoringtest-header" type="radio" phx-update="ignore" phx-click="save_mods">
+        <input id="show-none" name="scoringtest-header" type="radio" phx-update="ignore" phx-click="autosave_mods">
         <header>
           <div><%= t(@lang, "Ruleset") %></div>
           <form>
@@ -607,7 +608,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
   defp load_generated_hand(socket, result) do
     rules_ref = Map.get(result, :rules_ref)
     socket = assign(socket, :generating_processes, & &1 - 1)
-    socket = if rules_ref != socket.assigns.generated_hands_rules_ref do
+    socket = if rules_ref != socket.assigns.generated_hands_rules_ref do # TODO also clear when changing mods
       socket = assign(socket, :generated_hands, [])
       socket = assign(socket, :generated_hands_rules_ref, rules_ref)
       socket
@@ -617,14 +618,14 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     socket
   end
   defp save_hand(socket, hand_str) do
-    IO.inspect(hand_str, label: "Saving")
+    # IO.inspect(hand_str, label: "Saving")
     socket
     |> assign(:hand_str, hand_str)
     |> push_event("save-hand", %{hand_str: hand_str})
   end
   defp load_hand(socket, hand_str) do
     if hand_str != socket.assigns.hand_str do
-      IO.inspect(hand_str, label: "Loading")
+      # IO.inspect(hand_str, label: "Loading")
       {hand, calls, winning_tile} = Utils.deserialize_hand(hand_str, socket.assigns.rules_ref)
       hand_length = min(17, Rules.get(socket.assigns.rules_ref, "starting_tiles", 13))
       hand_length = hand_length - Enum.sum(Enum.map(calls, &call_repr_size(length(elem(&1, 1)))))
@@ -644,10 +645,22 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
   defp call_repr_size(2), do: 2
   defp call_repr_size(_), do: 3
 
+  defp autosave_mods(socket) do
+    mods = RoomState.get_enabled_mods(socket.assigns.room_state)
+    push_event(socket, "save-mods", %{key: "auto", ruleset: socket.assigns.ruleset, mods: mods})
+  end
+  defp autoload_mods(socket) do
+    mods = RoomState.get_enabled_mods(socket.assigns.room_state)
+    push_event(socket, "load-mods", %{key: "auto", ruleset: socket.assigns.ruleset})
+  end
+
   def handle_event("back", _assigns, socket) do
+    socket = autosave_mods(socket)
     socket = push_navigate(socket, to: ~p"/?nickname=#{socket.assigns.nickname}&lang=#{socket.assigns.lang}&ruleset=#{socket.assigns.ruleset}")
     {:noreply, socket}
   end
+
+  def handle_event("autosave_mods", _assigns, socket), do: {:noreply, autosave_mods(socket)}
 
   def handle_event("double_clicked", _assigns, socket), do: {:noreply, socket}
   def handle_event("right_clicked", _assigns, socket), do: {:noreply, socket}
@@ -812,6 +825,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     # load the hand from hand_str if it differs
     hand_str = Map.get(assigns, "hand_str")
     socket = load_hand(socket, hand_str)
+    socket = autosave_mods(socket)
     cond do
       Map.has_key?(assigns, "clear") ->
         socket = assign(socket, :hand_str, "")
@@ -927,6 +941,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
         |> assign(:call_buttons, %{})
         |> assign(:selected_call_button, nil)
         |> assign(:switching_ruleset, false)
+        |> autoload_mods()
       else socket end
       ruleset_json = Rules.get(rules_ref, :ruleset_json, nil)
       |> JQ.query_string_with_string!(ModLoader.convert_to_jq(socket.assigns.config))
@@ -981,10 +996,12 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
       socket = assign(socket, :state, state)
       socket = assign(socket, :rules_text, state.rules_text)
       socket = assign(socket, :rules_text_order, state.rules_text_order)
+      socket = assign(socket, :ruleset, state.ruleset)
       socket = assign(socket, :ruleset_json, Rules.get(rules_ref, :ruleset_json, "{}"))
       hand_str = socket.assigns.hand_str
       socket = assign(socket, :hand_str, "")
       socket = load_hand(socket, hand_str)
+      socket = autosave_mods(socket)
       socket
     end
     {:noreply, socket}
