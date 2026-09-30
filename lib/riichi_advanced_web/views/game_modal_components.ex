@@ -11,6 +11,8 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
   defmodule YakuHoverInfo do
     defstruct [
       display_name: "",
+      desc: "",
+      desc_vars: %{},
       hand_ixs: [],
       call_ixs: [],
       targets: [],
@@ -77,12 +79,22 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
           <div class="yakus">
             <%= for {name, points} <- @winner.yaku do %>
               <div class="yaku" phx-hover="yaku_hover" phx-hover-off="yaku_hover_off" phx-value-name={name}>
-                <% name = dt(@lang, name) %>
-                <div class={["yaku-text", String.length(name) >= 12 && "small", String.length(name) >= 20 && "tiny"]}><%= name %></div>
+                <% translated_name = dt(@lang, name) %>
+                <div class={["yaku-text", String.length(name) >= 12 && "small", String.length(name) >= 20 && "tiny"]}><%= dt(@lang, name) %></div>
                 <div class="han-counter"><%= display_points(@lang, points) %></div>
               </div>
             <% end %>
           </div>
+          <%= if @yaku_hover_info != nil and @yaku_hover_info.desc != "" do %>
+            <div class="rules-popover-container small">
+              <div class="rules-popover">
+                <div class={["rules-popover-rule", "full-width"]}>
+                  <div class="rules-popover-title"><%= dt(@lang, @yaku_hover_info.display_name, @yaku_hover_info.desc_vars) %></div>
+                  <div class="rules-popover-text"><%= Phoenix.HTML.raw Enum.map_join(@yaku_hover_info.desc, "\n", &dt(@lang, &1, @yaku_hover_info.desc_vars)) %></div>
+                </div>
+              </div>
+            </div>
+          <% end %>
           <div class="score-display">
             <%= if Map.has_key?(@winner, :total_points) do %>
               <%= for [amt, type] <- Enum.chunk_every(Enum.take(@winner.total_points, 4), 2) do %>
@@ -629,10 +641,23 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
             {:halt, {hand_ixs, call_ixs}}
         end
       end)
+      rules_text = socket.assigns.state.rules_text
+      |> Map.values()
+      |> Enum.reject(&Enum.empty?/1)
+      |> Enum.concat()
+      |> Enum.find(fn {title, _} -> title == name end)
+      |> IO.inspect(label: "asdf", charlists: :as_lists, limit: :infinity)
+      {desc, desc_vars} = case rules_text do
+        {_title, {text, vars, _priority}} -> {text, vars}
+        _ -> {"", %{}}
+      end
+      |> IO.inspect(label: "asdf", charlists: :as_lists, limit: :infinity)
 
       assign(socket, :yaku_hover_info, %{yaku_hints |
         hand_ixs: hand_ixs,
         call_ixs: call_ixs,
+        desc: desc,
+        desc_vars: desc_vars,
       })
     else socket end
     {:halt, socket}

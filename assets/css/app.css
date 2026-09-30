@@ -2557,6 +2557,17 @@ div.rules-popover-container::before {
   z-index: -1;
   transition: border-width 0.1s cubic-bezier(0, 1, 0, 1);
 }
+/* this is displayed on yaku screen */
+div.rules-popover-container.small {
+  width: 100%;
+  left: 0;
+  top: calc(6 * var(--tile-size));
+  pointer-events: none;
+}
+div.rules-popover-container.small::before {
+  height: calc(6.75 * var(--tile-size));
+  transition: none;
+}
 input.rules-popover-radio:checked + label + div.rules-popover-container {
   width: 100%;
   pointer-events: initial;
