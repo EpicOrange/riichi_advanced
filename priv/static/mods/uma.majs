@@ -19,9 +19,9 @@ def apply_uma do
     placement(3) -> add_score(@uma_3rd)
     placement(4) -> add_score(@uma_4th)
   end
-  push_system_message("Applied uma of %{_1st}/%{_2nd}/%{_3rd}/%{_4th}.", %{_1st: @uma_1st, _2nd: @uma_2nd, _3rd: @uma_3rd, _4th: @uma_4th})
 end
 
 on before_conclusion do
-  apply_uma
+  as everyone do apply_uma end
+  push_system_message("Applied uma of %{_1st}/%{_2nd}/%{_3rd}/%{_4th}.", %{_1st: @uma_1st, _2nd: @uma_2nd, _3rd: @uma_3rd, _4th: @uma_4th})
 end

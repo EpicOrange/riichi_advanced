@@ -722,7 +722,7 @@ defmodule RiichiAdvanced.GameState.Conditions do
           point_name = Enum.at(opts, 2, Rules.get(state.rules_ref, "score_calculation")["point_name"])
           min_points = Enum.at(opts, 1, 1)
           min_minipoints = Enum.at(opts, 3, 0)
-          # TODO is this efficient? can we batch in any way?
+          # atozuke = not all waits score enough points
           not Enum.all?(waits, &Scoring.seat_scores_points(
             state,
             point_name, min_points, min_minipoints,

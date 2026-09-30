@@ -343,9 +343,9 @@ defmodule RiichiAdvanced.GameState.Kyoku do
     else past_max_rounds end
   end
 
-  def finalize_game(state) do
+  def finalize_game(state, silent \\ false) do
     # trigger before_conclusion actions
-    state = Actions.trigger_event(state, "before_conclusion", %{seat: state.turn})
+    state = Actions.trigger_event(state, "before_conclusion", %{seat: state.turn, silent: silent})
 
     # IO.puts("Game concluded")
     state = Map.put(state, :visible_screen, :game_end)

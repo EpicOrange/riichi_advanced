@@ -14,9 +14,9 @@ def apply_oka do
     add_score(@oka_ante_loss)
     if placement(1) do add_score(@oka_ante_gain) end
   end
-  push_system_message("Applied oka of %{ante}.", %{ante: @oka_ante_gain})
 end
 
 on before_conclusion do
-  apply_oka
+  as everyone do apply_oka end
+  push_system_message("Applied oka of %{ante}.", %{ante: @oka_ante_gain})
 end
