@@ -42,7 +42,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
           <div class="winning-hand-container">
             <div class="hand winning-hand">
               <div class={Utils.get_tile_class(tile, i, assigns)} :for={{tile, i} <- Enum.with_index(@winner.arranged_hand)}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
-              <%= for {{name, call}, i} <- process_calls(@winner.arranged_calls) do %>
+              <%= for {name, call, i, _j} <- process_calls(@winner.arranged_calls, length(@winner.arranged_hand)) do %>
                 <div class={["call", (name == "_flowers" and length(call) > 3) && "winning-flowers"]}>
                   <div class="flower-count" :if={name == "_flowers" and length(call) > 3}>&#215;<%= length(call) %></div>
                   <div class={Utils.get_tile_class(tile, i, assigns)} :for={tile <- call}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
@@ -64,10 +64,10 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
                   <div class={Utils.get_tile_class(tile, i, assigns, [@yaku_hover_info && i in @yaku_hover_info.hand_ixs && "inactive"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
                 <% end %>
               <% end %>
-              <%= for {{name, call}, i} <- process_calls(@winner.separated_calls) do %>
+              <%= for {name, call, i, j} <- process_calls(@winner.separated_calls, length(@winner.arranged_hand)) do %>
                 <div class={["call", (name == "_flowers" and length(call) > 3) && "winning-flowers"]}>
                   <div class="flower-count" :if={name == "_flowers" and length(call) > 3}>&#215;<%= length(call) %></div>
-                  <div class={Utils.get_tile_class(tile, i, assigns, [@yaku_hover_info && i in @yaku_hover_info.call_ixs && "inactive"])} :for={tile <- call}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
+                  <div class={Utils.get_tile_class(tile, i, assigns, [@yaku_hover_info && (i in @yaku_hover_info.call_ixs or j+k in @yaku_hover_info.hand_ixs) && "inactive"])} :for={{tile, k} <- Enum.with_index(call)}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
                 </div>
               <% end %>
               <%= if not Enum.any?(@winner.separated_hand, &Utils.has_attr?(&1, ["am_winning_tile"])) do %>
@@ -131,11 +131,15 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
     end
   end
 
-  def process_calls(calls) do
+  def process_calls(calls, hand_length) do
     # combine all flower calls into one call
     # the UI will display this specially if there are too many flowers
     {flowers, calls} = Enum.split_with(calls, fn {call_name, _call} -> call_name in Riichi.flower_names() end)
-    Enum.reverse(Enum.with_index(calls)) ++ [{{"_flowers", Enum.flat_map(flowers, &Utils.call_to_tiles/1)}, length(calls)}]
+    flowers_combined = {"_flowers", Enum.flat_map(flowers, &Utils.call_to_tiles/1)}
+    {_, ret} = for {{name, call}, i} <- [{flowers_combined, length(calls)} | Enum.with_index(calls)], reduce: {hand_length, []} do
+      {j, acc} -> {j + length(call), [{name, call, i, j} | acc]}
+    end
+    ret
   end
 
   defp index_separated_hand(hand) do
@@ -170,13 +174,13 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
           dora_tiles = Enum.flat_map(indicators, fn indicator ->
             Map.get(indicator_map, Utils.tile_to_string(indicator), []) |> Enum.map(&Utils.to_tile/1)
           end)
-          hand_ixs = Enum.with_index(hand ++ Enum.flat_map(calls, &Utils.call_to_tiles/1) ++ [winning_tile])
+          hand_ixs = Enum.with_index(Enum.drop(hand, -1) ++ Enum.flat_map(calls, &Utils.call_to_tiles/1) ++ [winning_tile])
           |> Enum.reject(fn {tile, _i} -> Enum.any?(dora_tiles, &Utils.same_tile(tile, &1, tile_behavior)) end)
           |> Enum.map(fn {_tile, i} -> i end)
           {hand_ixs, []}
         value == "aka" ->
           aka_tiles = Rules.get(state.rules_ref, "set_definitions", %{}) |> Map.get("aka", []) |> Enum.map(&Utils.to_tile/1)
-          hand_ixs = Enum.with_index(hand ++ Enum.flat_map(calls, &Utils.call_to_tiles/1) ++ [winning_tile])
+          hand_ixs = Enum.with_index(Enum.drop(hand, -1) ++ Enum.flat_map(calls, &Utils.call_to_tiles/1) ++ [winning_tile])
           |> Enum.reject(fn {tile, _i} -> Enum.any?(aka_tiles, &Utils.same_tile(tile, &1)) end)
           |> Enum.map(fn {_tile, i} -> i end)
           {hand_ixs, []}
