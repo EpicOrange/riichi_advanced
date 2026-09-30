@@ -231,8 +231,8 @@ defmodule RiichiAdvanced.GameState.American do
       |> Enum.map(&{am_match_definition, &1})
     end
     |> Enum.concat()
-    |> Enum.map(&translate_american_match_definitions_postprocess/1)
     |> Enum.uniq()
+    |> Enum.map(&translate_american_match_definitions_postprocess/1)
   end
   defp translate_letter_to_tile_spec(letter, suit) do
     offsets = %{"A" => 0, "B" => 10, "C" => 20}
@@ -450,17 +450,24 @@ defmodule RiichiAdvanced.GameState.American do
     else state end
   end
 
-  def get_viable_am_match_definitions(state, seat, am_match_definitions) do
+  def get_viable_am_match_definitions(state, seat) do
     # replace winner's hand with :any and check which win definitions match, return those
     # TODO take into account concealed hands
-    hand = List.duplicate(:any, length(state.players[seat].hand))
+    calls = state.players[seat].calls
+    hand_concealed? = Enum.empty?(calls)
     tile_behavior = state.players[seat].tile_behavior
-    call_tiles = Utils.replace_jokers_in_calls(state.players[seat].calls, [:"1j"], tile_behavior) |> Enum.flat_map(&Utils.call_to_tiles/1)
-    Enum.filter(am_match_definitions, &Match.match_hand(hand ++ call_tiles, [], Rules.translate_match_definitions(state.rules_ref, [&1]), tile_behavior))
+    call_tiles = Utils.replace_jokers_in_calls(calls, [:"1j"], tile_behavior) |> Enum.flat_map(&Utils.call_to_tiles/1)
+    hand = List.duplicate(:any, length(state.players[seat].hand)) ++ call_tiles
+    Rules.get(state.rules_ref, :am_yaku, %{})
+    |> Map.values()
+    |> Stream.uniq_by(& &1.am_match_definitions)
+    |> Stream.filter(&hand_concealed? or not &1.concealed)
+    |> Stream.flat_map(& &1.am_match_definitions)
+    |> Stream.filter(&Match.match_hand(hand, calls, translate_american_match_definitions(&1), tile_behavior))
   end
 
-  def check_dead_hand(state, seat, am_match_definitions) do
-    viable_am_match_definitions = get_viable_am_match_definitions(state, seat, am_match_definitions)
+  def check_dead_hand(state, seat) do
+    viable_am_match_definitions = get_viable_am_match_definitions(state, seat)
     # IO.inspect(viable_am_match_definitions, label: "viable_am_match_definitions")
 
     # at least one win definition must match the hand (entire wall - visible tiles)
@@ -483,14 +490,15 @@ defmodule RiichiAdvanced.GameState.American do
     # not Enum.any?(ret, fn {_a, b} -> b != nil end)
 
     arrangements = viable_am_match_definitions
-    |> Enum.map(&arrange_american_hand([&1], hand, calls, tile_behavior))
-    |> Enum.reject(& &1 == nil)
+    |> Stream.map(&arrange_american_hand([&1], hand, calls, tile_behavior))
+    |> Stream.reject(& &1 == nil)
 
-    if not Enum.empty?(arrangements) do
-      arrangement = Enum.random(arrangements)
-      push_message(state, [%{text: "Possible hand: "}] ++ Enum.flat_map(arrangement, &Utils.ph/1))
+    case Enum.take(arrangements, 1) do
+      [] -> true
+      [arrangement] ->
+        push_message(state, [%{text: "Possible hand: "}] ++ Enum.flat_map(arrangement, &Utils.ph/1))
+        false
     end
-    Enum.empty?(arrangements)
   end
 
   # using tiles/calls, get a hand that matches the given match definition (omitting any calls that are passed in)

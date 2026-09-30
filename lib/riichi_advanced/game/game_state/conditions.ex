@@ -668,10 +668,8 @@ defmodule RiichiAdvanced.GameState.Conditions do
       "current_turn_is"     -> state.turn == from_seat_spec(state, context, Enum.at(opts, 0, "self"))
       "hand_is_dead"        ->
         seat = from_seat_spec(state, context, Enum.at(opts, 0, "self"))
-        am_match_definitions = Rules.get(state.rules_ref, "win_definition", [])
-        American.check_dead_hand(state, seat, am_match_definitions)
+        American.check_dead_hand(state, seat)
       "all_calls_deaden_hand" ->
-        am_match_definitions = Rules.get(state.rules_ref, "win_definition", [])
         for {button_name, {:call, choices}} <- state.players[context.seat].button_choices,
             {called_tile, call_choices} <- choices,
             call_choice <- call_choices,
@@ -683,7 +681,7 @@ defmodule RiichiAdvanced.GameState.Conditions do
             # since get_viable_am_match_definitions only uses length of hand,
             # we can just drop the first length(call_choice) tiles instead of removing those from hand
             update_player(state, context.seat, &%{ &1 | hand: Enum.drop(&1.hand, length(call_choice)), calls: &1.calls ++ [call] })
-            |> American.get_viable_am_match_definitions(context.seat, am_match_definitions)
+            |> American.get_viable_am_match_definitions(context.seat)
             |> Enum.empty?()
         end
       "is_ai"               -> is_pid(Map.get(state, context.seat))
