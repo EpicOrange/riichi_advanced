@@ -235,7 +235,7 @@ defmodule RiichiAdvanced.RoomState do
         IO.puts("Invalid mod config #{inspect(&1)}")
         []
     end)
-    state = for %{"name" => mod_name, "config" => mod_config} <- enabled_mods, reduce: state do
+    state = for %{"name" => mod_name, "config" => mod_config} <- enabled_mods, Map.has_key?(state.mods, mod_name), reduce: state do
       state -> 
         state = toggle_mod(state, mod_name, true)
         for {config_name, config} <- state.mods[mod_name].config, reduce: state do
