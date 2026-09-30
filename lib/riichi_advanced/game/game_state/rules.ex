@@ -215,12 +215,22 @@ defmodule RiichiAdvanced.GameState.Rules do
               defns = Enum.flat_map(List.wrap(defns), &replace_named_defns(rules_ref, &1, 0))
               |> Enum.filter(&is_list/1)
               split_defns = Enum.map(defns, fn defn ->
-                {highlight, rest} = for elem <- defn, reduce: {[], []} do
+                num_elems = length(defn)
+                {highlight, rest} = for {elem, i} <- Enum.with_index(defn), reduce: {[], []} do
                   {highlight, rest} -> case elem do
-                    [groups, num] -> if groups == ["mentsu"] or [groups, num] == [["pair"], 1] do
-                        {highlight, [elem | rest]}
-                      else
-                        {[elem | highlight], rest}
+                    [groups, num] ->
+                      cond do
+                        num <= 0 -> nil
+                        groups == ["mentsu"] -> false
+                        [groups, num] == [["pair"], 1] -> false
+                        groups == ["pair"] and num < 7 and i == num_elems - 1 -> false # for 7-pair yaku
+                        groups == [%{"attrs" => ["winning_tile"], "tile" => "any"}] -> false
+                        true -> true
+                      end
+                      |> case do
+                        true -> {[elem | highlight], rest}
+                        false -> {highlight, [elem | rest]}
+                        nil -> {highlight, rest}
                       end
                     _ -> {[elem | highlight], [elem | rest]} # keyword
                   end
@@ -245,6 +255,13 @@ defmodule RiichiAdvanced.GameState.Rules do
       targets: Enum.flat_map(rets, & &1.targets) |> Enum.uniq(),
       split_defns: Enum.flat_map(rets, & &1.split_defns) |> Enum.uniq(),
     }} end)
+    # special case yakuhai for now
+    yaku_hints = case Map.get(yaku_hints, "Yakuhai") do
+      nil -> yaku_hints
+      yakuhai -> for name <- ["White Dragon", "Green Dragon", "Red Dragon", "Haku", "Hatsu", "Chun", "Prevalent Wind", "Round Wind", "Seat Wind"], reduce: yaku_hints do
+        yaku_hints -> Map.put(yaku_hints, name, yakuhai)
+      end
+    end
     :ets.insert(rules_ref, {:yaku_hints, yaku_hints})
 
     # get all attributes used in the entire ruleset

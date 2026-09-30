@@ -196,7 +196,7 @@ fn _separate_standard_winner_hand(
     }
   }
   // attempt to remove last instance of winning tile
-  if let Some(ix) = ret.iter().rposition(|t| t.0 == winning_tile.0) { ret.remove(ix); }
+  if let Some(ix) = ret.iter().rposition(|t| *t == winning_tile) { ret.remove(ix); }
   decode_tiles(&ret, &match_info.all_attrs)
 }
 

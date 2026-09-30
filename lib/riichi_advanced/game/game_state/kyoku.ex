@@ -466,6 +466,13 @@ defmodule RiichiAdvanced.GameState.Kyoku do
     # arrange the hand for display on yaku screen
     arranged_hand = Utils.sort_tiles(state.players[seat].hand, cxt.joker_assignment)
 
+    # we need to take the attributes from the assigned hand and put them into this hand
+    smt_hand = for {t1, t2} <- Enum.zip(cxt.smt_hand, cxt.assigned_hand ++ [cxt.assigned_winning_tile]) do
+      {tile, _} = Utils.to_attr_tile(t1)
+      {_, attrs} = Utils.to_attr_tile(t2)
+      Utils.add_attr(tile, attrs)
+    end
+
     # arrange the hand more nicely when you hover over it
     tile_behavior = state.players[seat].tile_behavior
     separated_hand = cond do
@@ -480,7 +487,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
         else arranged_hand end
       true ->
         Match.separate_standard_winner_hand(
-          cxt.smt_hand,
+          smt_hand,
           cxt.smt_calls,
           state.players[seat].calls,
           tile_behavior,
@@ -488,7 +495,6 @@ defmodule RiichiAdvanced.GameState.Kyoku do
           Rules.get(state.rules_ref, :shanten_definitions).win
         )
     end
-
     score_rules = Rules.get(state.rules_ref, "score_calculation", %{})
     winner = cxt
     |> Map.merge(%{
@@ -535,6 +541,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
         arranged_calls: state.players[seat].calls,
         # hand to show on hover in the yaku screen
         separated_hand: separated_hand,
+        separated_winning_tile: Enum.at(smt_hand, -1) |> Utils.remove_attr(["discard", "draw", "highlight"]),
         separated_calls: if state.ruleset == "american" do [] else state.players[seat].calls end,
         # flag to check if after_win has been called for this winner
         needs_after_win: true,

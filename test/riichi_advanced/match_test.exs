@@ -37,6 +37,8 @@ defmodule RiichiAdvanced.MatchTest do
     TestUtils.test_remove_match_definition(state, "1p147j8p09p@dora", [], [ [[["7p", "8p", "9p"]], 1] ], "1p")
     TestUtils.test_remove_match_definition(state, "1p7p8p09p@dora", [], [ [[["7p", "8p", "9p"]], 1] ], "1p")
     TestUtils.test_remove_match_definition(state, "2m3m4m5m5m5m2p3p4p8p1z 09p@dora 147j", [], [ [[["7p", "8p", "9p"]], 1] ], "2m3m4m5m5m5m2p3p4p1z")
+    groups = [[%{"attrs" => ["a2"], "offset" => 0}, %{"attrs" => ["a2"], "offset" => 0}, %{"attrs" => ["a2"], "offset" => 0}]]
+    TestUtils.test_remove_match_definition(state, "147j@a1&a2 1p@a1&a2 1p@a1&a2 2p", [], [[groups, 1]], "2p")
   end
   test "waits are calculated correctly", %{state: state} do
     TestUtils.test_wait_calculation(state, "3344m33p22445s22z", [], "05s")

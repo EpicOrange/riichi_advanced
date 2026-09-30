@@ -71,7 +71,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
               <%= if not Enum.any?(@winner.separated_hand, &Utils.has_attr?(&1, ["am_winning_tile"])) do %>
                 <% i = length(@winner.arranged_hand) + Enum.sum(Enum.map(@winner.arranged_calls, fn {_name, call} -> length(call) end)) %>
                 <div class="winning-tile-container call">
-                  <div class={Utils.get_tile_class(@winner.winning_tile, i, assigns, ["winning-tile", @yaku_hover_info && i in @yaku_hover_info.hand_ixs && "inactive"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(@winner.winning_tile) %></div>
+                  <div class={Utils.get_tile_class(@winner.separated_winning_tile, i, assigns, ["winning-tile", @yaku_hover_info && i in @yaku_hover_info.hand_ixs && "inactive"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(@winner.separated_winning_tile) %></div>
                   <div class="winning-tile-text"><%= dt(@lang, @winner.winning_tile_text) %></div>
                 </div>
               <% end %>
@@ -151,12 +151,16 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
         state = state
         winner = Map.get(state.winners, Enum.at(state.winner_seats, state.winner_index), nil)
         tile_behavior = winner.player.tile_behavior
+        winner.separated_hand
         separated_hand = Utils.to_salient_attrs(winner.separated_hand)
         separated_calls = Enum.map(winner.separated_calls, fn {name, call} -> {name, Utils.to_salient_attrs(call)} end)
         hand_length = 1 + length(winner.arranged_hand) + Enum.sum(Enum.map(winner.arranged_calls, fn {_name, call} -> length(call) end))
-        hand = Enum.reject(separated_hand, & &1 == :"7x") ++ [winner.winning_tile |> Utils.remove_attr(["_discard", "_draw"])]
+        hand = Enum.reject(separated_hand, & &1 == :"7x") ++ [winner.separated_winning_tile]
         calls = separated_calls
+        # {hand, calls} |> IO.inspect(label: "Start", charlists: :as_lists, limit: :infinity)
         Enum.map(yaku_hints.split_defns, fn {highlight, rest} ->
+          # highlight |> IO.inspect(label: "Removing", charlists: :as_lists, limit: :infinity)
+          # tile_behavior.aliases |> IO.inspect(label: "Aliases", charlists: :as_lists, limit: :infinity)
           Enum.flat_map(highlight, &Match.remove_match_definition(hand, calls, &1, tile_behavior))
           |> case do
             [] -> nil
@@ -165,10 +169,14 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
                 Enum.at(result, 0)
               else
                 Enum.find(result, fn [remaining_hand | remaining_calls] ->
+                  # [remaining_hand | remaining_calls]
+                  # |> IO.inspect(label: "Remaining", charlists: :as_lists, limit: :infinity)
+                  # rest |> IO.inspect(label: "Removing", charlists: :as_lists, limit: :infinity)
                   # restore call names in remaining_calls
                   remaining_calls = for call <- remaining_calls do
                     Enum.find(separated_calls, fn {_name, tiles} -> tiles == call end)
                   end
+                  # |> IO.inspect(label: "Result", charlists: :as_lists, limit: :infinity)
                   |> Enum.reject(&is_nil/1)
                   # try to match rest with the remainder
                   Match.match_hand(remaining_hand, remaining_calls, rest, tile_behavior)

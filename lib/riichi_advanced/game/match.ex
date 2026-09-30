@@ -151,10 +151,10 @@ defmodule RiichiAdvanced.Match do
     cond do
       check_tile_match({p2, battrs2}, {p1, battrs1}) -> true
       Enum.any?(Map.get(encoded_aliases, p1, []), fn {battrs, aliases} ->
-        (battrs1 &&& battrs) == battrs1 and Enum.any?(aliases, fn {p3, battrs3} -> check_tile_match({p2, battrs2}, {p3, battrs3}) end)
+        (battrs1 &&& battrs) == battrs and Enum.any?(aliases, fn {p3, battrs3} -> check_tile_match({p2, battrs2}, {p3, battrs3 ||| battrs1}) end)
       end) -> true
       Enum.any?(Map.get(encoded_aliases, @any_prime, []), fn {battrs, aliases} ->
-        (battrs1 &&& battrs) == battrs1 and Enum.any?(aliases, fn {p3, battrs3} -> check_tile_match({p2, battrs2}, {p3, battrs3}) end)
+        (battrs1 &&& battrs) == battrs and Enum.any?(aliases, fn {p3, battrs3} -> check_tile_match({p2, battrs2}, {p3, battrs3 ||| battrs1}) end)
       end) -> true
       true -> false
     end

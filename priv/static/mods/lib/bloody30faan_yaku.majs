@@ -464,7 +464,7 @@ on after_initialization do
   add_rule("10 Faan", "Two Number Hand", "10 Faan for having a hand consisting of only two different numbers (of any suit).")
   update_rule("10 Faan", "Two Number Hand", "%{example_hand}", %{example_hand: ~t"333m333p2233s 2p2P2p 2s"})
 end
-on before_win do
+on before_scoring do
    add_attr(["hand", "calls", "winning_tile"], ["_n1"], ["1"])
    add_attr(["hand", "calls", "winning_tile"], ["_n2"], ["2"])
    add_attr(["hand", "calls", "winning_tile"], ["_n3"], ["3"])

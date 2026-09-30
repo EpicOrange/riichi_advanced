@@ -44,18 +44,18 @@ pub fn check_tile_match((p2, battrs2): &Tile, (p1, battrs1): &Tile) -> bool {
 // pub fn check_equivalence(l: Tile, r: Tile, aliases: Aliases) -> bool {
 //   _check_equivalence(&l, &r, &aliases)
 // }
-// check whether l and r are the same tile and that l has all of r's aliases
-// more importantly, checks that for all aliases as well
+// check whether l and r are the same tile and that l has all of r's attrs
+// more importantly, checks that for all aliases of l as well
 // you can think of this as checking l >= r
 pub fn _check_equivalence(l: &Tile, r: &Tile, aliases: &Aliases) -> bool {
   if l == r || check_tile_match(l, r) { return true; }
   if let Some(entries) = aliases.get(&r.0) {
     if entries.iter().any(|(battrs, aliases)| {
-        (r.1 & *battrs == r.1) && aliases.iter().any(|t| check_tile_match(l, t))
+        (r.1 & *battrs == *battrs) && aliases.iter().any(|t| check_tile_match(l, &(t.0, t.1 | r.1)))
     }) { return true; }}
   if let Some(entries) = aliases.get(&ANY_PRIME) {
     if entries.iter().any(|(battrs, aliases)| {
-        (r.1 & *battrs == r.1) && aliases.iter().any(|t| check_tile_match(l, t))
+        (r.1 & *battrs == *battrs) && aliases.iter().any(|t| check_tile_match(l, &(t.0, t.1 | r.1)))
     }) { return true; }}
   false
 }
@@ -328,7 +328,6 @@ pub fn __subtract_exhaustive(
   // if divides, no need to use jokers
   // otherwise, use jokers, but if not exhaustive, prioritize nonjokers-only if possible
   let aliases = if divides { &empty_aliases } else { aliases };
-
   match _subtract_check_attrs_exhaustive(&hand_attrs, group_attrs, aliases) {
     Some(mut indicess) => {
       indicess.sort_unstable();
