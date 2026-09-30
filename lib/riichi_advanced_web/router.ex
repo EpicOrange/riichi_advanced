@@ -54,6 +54,7 @@ defmodule RiichiAdvancedWeb.Router do
       live "/about", AboutLive
       live "/majstest", MajsTestLive
       live "/scoringtest", ScoringTestLive
+      live "/trainer", TrainerLive
     end
     # import Phoenix.LiveDashboard.Router
     # live_dashboard "/dev/dashboard", metrics: RiichiAdvancedWeb.Telemetry

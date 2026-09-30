@@ -18,7 +18,7 @@ end
 
 # tag all dora "dorahairi_dora" instead of "dora" (which would make it shiny)
 on before_win do
-  add_attr_tagged("dora", "dorahairi_dora")
+  add_attr_tagged("dora", "_dorahairi_dora")
 end
 
 define_yaku !list, !name, [!value, !han],

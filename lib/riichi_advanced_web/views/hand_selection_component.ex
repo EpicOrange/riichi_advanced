@@ -31,7 +31,7 @@ defmodule RiichiAdvancedWeb.HandSelectionComponent do
             <% end %>
           <% end %>
           <%= if length(@hand) < @hand_length do %>
-            <%= for _i <- length(@hand)..(@hand_length - 1) do %>
+            <%= for _i <- length(@hand)..(@hand_length - 1)//1 do %>
               <button type="button"><div class={"tile flat 1x"}></div></button>
             <% end %>
           <% end %>

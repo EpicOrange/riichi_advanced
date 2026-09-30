@@ -24,6 +24,39 @@ defmodule RiichiAdvanced.AIPlayer do
     {:ok, state}
   end
 
+  def get_playables(state, params, playability_check) do
+    %{
+      player: player,
+      open_riichis: open_riichis,
+    } = params
+    playable_hand = player.hand
+    |> Enum.with_index()
+    playable_draw = player.draw
+    |> Enum.with_index()
+    |> Enum.map(fn {tile, i} -> {tile, i + length(player.hand)} end)
+    playables = playable_hand ++ playable_draw
+    |> Enum.filter(fn {tile, _i} -> playability_check.(tile) end)
+
+    non_voided_playables = cond do
+      "void_manzu" in player.status -> Enum.filter(playables, fn {tile, _i} -> Riichi.is_manzu?(tile) end)
+      "void_pinzu" in player.status -> Enum.filter(playables, fn {tile, _i} -> Riichi.is_pinzu?(tile) end)
+      "void_souzu" in player.status -> Enum.filter(playables, fn {tile, _i} -> Riichi.is_souzu?(tile) end)
+      true -> []
+    end
+
+    playables = if Enum.empty?(non_voided_playables) do playables else non_voided_playables end
+    # if anyone is open riichi, don't deal into them
+    playables = if not state.tsumogiri_bot and not Enum.empty?(open_riichis) do
+      danger_tiles = for {hand, calls, tile_behavior} <- open_riichis, into: MapSet.new() do
+        Match.get_waits(hand, calls, state.shanten_definitions.win, tile_behavior)
+        |> MapSet.new()
+      end
+      |> Enum.reduce(MapSet.new(), &MapSet.union/2)
+      safe_playables = Enum.reject(playables, fn {tile, _i} -> Utils.has_matching_tile?([tile], danger_tiles) end)
+      if Enum.empty?(safe_playables) do playables else safe_playables end
+    else playables end
+    playables
+  end
   defp choose_playable_tile(tiles, playables) do
     if not Enum.empty?(playables) do
       playables = Enum.filter(playables, fn {tile, _ix} -> Enum.any?(tiles, &Utils.same_tile(tile, &1)) end)
@@ -38,7 +71,7 @@ defmodule RiichiAdvanced.AIPlayer do
     else nil end
   end
 
-  defp choose_discard(state, playables, _visible_tiles) do
+  def choose_discard(state, playables, _visible_tiles) do
     if length(playables) > 1 do
       # the basic idea here is that if we're n-shanten,
       # we check what tiles let us get (n-1)-shanten
@@ -103,7 +136,7 @@ defmodule RiichiAdvanced.AIPlayer do
     else {Enum.at(playables, 0), state.shanten} end
   end
 
-  defp choose_american_discard(state, playables, closest_american_hands) do
+  def choose_american_discard(state, playables, closest_american_hands) do
     # get shanten
     hand = Utils.strip_attrs(state.player.hand ++ state.player.draw)
     hand_length = length(hand) + length(state.player.calls |> Enum.flat_map(&Utils.call_to_tiles/1))
@@ -264,7 +297,6 @@ defmodule RiichiAdvanced.AIPlayer do
     t = System.os_time(:millisecond)
     %{
       player: player,
-      open_riichis: open_riichis,
       visible_tiles: visible_tiles,
       closest_american_hands: closest_american_hands
     } = params
@@ -272,32 +304,7 @@ defmodule RiichiAdvanced.AIPlayer do
       state = Map.put(state, :player, player)
       if GenServer.call(state.game_state, {:can_discard, state.seat}, :infinity) do
         state = Map.put(state, :player, player)
-        playable_hand = player.hand
-        |> Enum.with_index()
-        playable_draw = player.draw
-        |> Enum.with_index()
-        |> Enum.map(fn {tile, i} -> {tile, i + length(player.hand)} end)
-        playables = playable_hand ++ playable_draw
-        |> Enum.filter(fn {tile, _i} -> GenServer.call(state.game_state, {:is_playable, state.seat, tile}, :infinity) end)
-
-        non_voided_playables = cond do
-          "void_manzu" in player.status -> Enum.filter(playables, fn {tile, _i} -> Riichi.is_manzu?(tile) end)
-          "void_pinzu" in player.status -> Enum.filter(playables, fn {tile, _i} -> Riichi.is_pinzu?(tile) end)
-          "void_souzu" in player.status -> Enum.filter(playables, fn {tile, _i} -> Riichi.is_souzu?(tile) end)
-          true -> []
-        end
-
-        playables = if Enum.empty?(non_voided_playables) do playables else non_voided_playables end
-        # if anyone is open riichi, don't deal into them
-        playables = if not state.tsumogiri_bot and not Enum.empty?(open_riichis) do
-          danger_tiles = for {hand, calls, tile_behavior} <- open_riichis, into: MapSet.new() do
-            Match.get_waits(hand, calls, state.shanten_definitions.win, tile_behavior)
-            |> MapSet.new()
-          end
-          |> Enum.reduce(MapSet.new(), &MapSet.union/2)
-          safe_playables = Enum.reject(playables, fn {tile, _i} -> Utils.has_matching_tile?([tile], danger_tiles) end)
-          if Enum.empty?(safe_playables) do playables else safe_playables end
-        else playables end
+        playables = get_playables(state, params, fn tile -> GenServer.call(state.game_state, {:is_playable, state.seat, tile}, :infinity) end)
 
         if not Enum.empty?(playables) do
           # pick a random tile

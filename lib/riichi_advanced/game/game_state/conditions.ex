@@ -224,11 +224,6 @@ defmodule RiichiAdvanced.GameState.Conditions do
     |> Enum.count(&not Utils.has_attr?(&1, ["skip_draw"]))
   end
 
-  def get_yaku_lists(state) do
-    score_rules = Rules.get(state.rules_ref, "score_calculation", %{})
-    (get_in(score_rules["yaku_lists"]) || []) -- (get_in(score_rules["extra_yaku_lists"]) || [])
-  end
-
   # actual booleans can be passed in if we're using a @constant as a condition
   def check_condition(state, cond_spec, context \\ %{}, opts \\ [])
   def check_condition(_state, true, _context, _opts), do: true

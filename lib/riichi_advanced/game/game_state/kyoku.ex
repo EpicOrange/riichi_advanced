@@ -476,8 +476,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
         else arranged_hand end
       true ->
         Match.separate_standard_winner_hand(
-          cxt.smt_hand, cxt.smt_calls, state.players[seat].calls, tile_behavior, cxt.joker_assignment,
-          Rules.translate_match_definitions(state.rules_ref, ["win"]))
+          cxt.smt_hand, cxt.smt_calls, state.players[seat].calls, tile_behavior, cxt.joker_assignment, Rules.get(state.rules_ref, :shanten_definitions).win)
     end
 
     score_rules = Rules.get(state.rules_ref, "score_calculation", %{})

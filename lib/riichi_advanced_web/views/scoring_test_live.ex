@@ -126,10 +126,10 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
               <% end %>
             </select>
           </form>
-          <label for="show-yaku" class="shuffle-seats"><%= t(@lang, "Yaku") %></label>
-          <label for="show-mods" class="shuffle-seats"><%= t(@lang, "Mods") %></label>
-          <label for="show-config" class="shuffle-seats"><%= t(@lang, "Config") %></label>
-          <label for="show-none" class="shuffle-seats"><%= t(@lang, "None") %></label>
+          <label for="show-yaku"><%= t(@lang, "Yaku") %></label>
+          <label for="show-mods"><%= t(@lang, "Mods") %></label>
+          <label for="show-config"><%= t(@lang, "Config") %></label>
+          <label for="show-none"><%= t(@lang, "None") %></label>
         </header>
         <div class="hand-outer-container">
           <.live_component module={RiichiAdvancedWeb.HandSelectionComponent}

@@ -212,7 +212,7 @@ defmodule RiichiAdvanced.GameState.Buttons do
   end
 
   def press_button(state, seat, button_name) do
-    if Enum.member?(state.players[seat].buttons, button_name) do
+    if button_name in state.players[seat].buttons do
       if Debug.debug_buttons() do
         IO.puts("#{seat} pressed button #{button_name}")
       end

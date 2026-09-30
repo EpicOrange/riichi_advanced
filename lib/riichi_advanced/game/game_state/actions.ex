@@ -45,13 +45,17 @@ defmodule RiichiAdvanced.GameState.Actions do
 
   def temp_disable_play_tile(state, seat) do
     state = Map.update!(state, :play_tile_debounce, &Map.put(&1, seat, true))
-    Debounce.apply(state.play_tile_debouncers[seat])
+    if not state.log_loading_mode do
+      Debounce.apply(state.play_tile_debouncers[seat])
+    end
     state
   end
 
   def temp_display_big_text(state, seat, text) do
     state = update_player(state, seat, &%{ &1 | big_text: text })
-    Debounce.apply(state.big_text_debouncers[seat])
+    if not state.log_loading_mode do
+      Debounce.apply(state.big_text_debouncers[seat])
+    end
     state
   end
 

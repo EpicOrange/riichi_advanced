@@ -564,7 +564,9 @@ defmodule RiichiAdvanced.SMT do
           Utils.is_tile(&1) -> not Map.has_key?(encoding, &1 |> Utils.to_tile() |> Utils.strip_attrs())
           is_list(&1) -> Enum.any?(&1, fn tile -> not Map.has_key?(encoding, tile |> Utils.to_tile() |> Utils.strip_attrs()) end)
           &1 in MatchOld.group_keywords() -> true
-          true -> IO.puts("Unrecognized group #{inspect(&1)}\nGroups are: #{inspect(groups)}"); true
+          true ->
+            # Logger.error("Unrecognized group #{inspect(&1)}\nGroups are: #{inspect(groups)}")
+            true
         end)
         if Enum.empty?(tile_groups) do
           all_tile_groups
