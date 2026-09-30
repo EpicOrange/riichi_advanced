@@ -1,7 +1,3 @@
 default points, 24000
 
 set initial_score, !points
-
-on after_initialization do
-  print("foo $asf", %{asf: !points})
-end

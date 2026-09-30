@@ -407,7 +407,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
   end
 
   def handle_event("export_mods", _assigns, socket) do
-    mods = GenServer.call(socket.assigns.room_state, :export_mods)
+    mods = RoomState.get_enabled_mods(socket.assigns.room_state)
     socket = push_event(socket, "export-mods", %{mods: Jason.encode!(mods)})
     {:noreply, socket}
   end

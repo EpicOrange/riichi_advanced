@@ -271,7 +271,7 @@ define_preset "Touhou Gensou", "Moriya Shrine", [
   +@touhou_mods,
   %{name: "starting_score", config: %{points: 25000}},
   %{name: "oka", config: %{ante: 5}},
-  "moriya_shrine",
+  "touhou/moriya_shrine",
 ]
 
 # define_preset "Touhou Gensou", "Palace of Earth Spirits", [
