@@ -83,7 +83,13 @@ msgstr ""
 msgid "%{man}x %{1m}, %{pin}x %{1p}, and %{sou}x %{1s} are replaced with red \\\"aka dora\\\" ones %{akadora_ones} that are worth one extra han each."
 msgstr ""
 
+msgid "%{man}x %{2m}, %{pin}x %{2p}, and %{sou}x %{2s} are replaced with red \\\"aka dora\\\" ones %{akadora_twos} that are worth one extra han each."
+msgstr ""
+
 msgid "%{man}x %{3m}, %{pin}x %{3p}, and %{sou}x %{3s} are replaced with red \\\"aka dora\\\" threes %{akadora_threes} that are worth one extra han each."
+msgstr ""
+
+msgid "%{man}x %{4m}, %{pin}x %{4p}, and %{sou}x %{4s} are replaced with red \\\"aka dora\\\" fours %{akadora_fours} that are worth one extra han each."
 msgstr ""
 
 msgid "%{man}x %{5m}, %{pin}x %{5p}, and %{sou}x %{5s} are replaced with blue \\\"ao dora\\\" fives %{aodora_fives} that are worth one extra han each."
@@ -95,13 +101,22 @@ msgstr ""
 msgid "%{man}x %{5m}, %{pin}x %{5p}, and %{sou}x %{5s} are replaced with red \\\"aka dora\\\" fives %{akadora_fives} that are worth one extra han each."
 msgstr ""
 
+msgid "%{man}x %{6m}, %{pin}x %{6p}, and %{sou}x %{6s} are replaced with red \\\"aka dora\\\" sixes %{akadora_sixes} that are worth one extra han each."
+msgstr ""
+
 msgid "%{man}x %{7m}, %{pin}x %{7p}, and %{sou}x %{7s} are replaced with red \\\"aka dora\\\" sevens %{akadora_sevens} that are worth one extra han each."
+msgstr ""
+
+msgid "%{man}x %{8m}, %{pin}x %{8p}, and %{sou}x %{8s} are replaced with red \\\"aka dora\\\" eights %{akadora_eights} that are worth one extra han each."
 msgstr ""
 
 msgid "%{man}x %{9m}, %{pin}x %{9p}, and %{sou}x %{9s} are replaced with red \\\"aka dora\\\" nines %{akadora_nines} that are worth one extra han each."
 msgstr ""
 
 msgid "%{mixed_triplet}"
+msgstr ""
+
+msgid "%{num} of each honor tile is replaced with a red \\\"aka dora\\\" honor tile %{aka_honors} that are worth one extra han each."
 msgstr ""
 
 msgid "%{tiles}"
@@ -137,7 +152,7 @@ msgstr ""
 msgid "%{value} %{han} if all four of your sets are sequences."
 msgstr ""
 
-msgid "%{value} %{han} if all four of your sets are triplets."
+msgid "%{value} %{han} if all of your sets are triplets."
 msgstr ""
 
 msgid "%{value} %{han} if as a non-dealer, you win with your initial draw. Calls do not invalidate this."
@@ -179,7 +194,31 @@ msgstr ""
 msgid "%{value} %{han} if you called %{kan} twice."
 msgstr ""
 
+msgid "%{value} %{han} if you have 4 of the same tile in your winning hand, regardless of how it's arranged. Can be scored multiple times."
+msgstr ""
+
+msgid "%{value} %{han} if you have Full Flush with All Triplets."
+msgstr ""
+
+msgid "%{value} %{han} if you have Full Flush with Four Quads."
+msgstr ""
+
+msgid "%{value} %{han} if you have Full Flush with Seven Pairs with One Duplicate."
+msgstr ""
+
+msgid "%{value} %{han} if you have Full Flush with Seven Pairs."
+msgstr ""
+
+msgid "%{value} %{han} if you have Full Flush with Single Wait After 4 Triplets."
+msgstr ""
+
+msgid "%{value} %{han} if you have Full Flush with Terminals In All Sets."
+msgstr ""
+
 msgid "%{value} %{han} if you have a double sequence: two copies of the exact same sequence in one suit, like 123 123."
+msgstr ""
+
+msgid "%{value} %{han} if you have all triplets of only the 2, 5, 8 tiles."
 msgstr ""
 
 msgid "%{value} %{han} if you have chiitoitsu composed of each terminal tile with the seventh pair being dora."
@@ -206,7 +245,7 @@ msgstr ""
 msgid "%{value} %{han} if you have one concealed triplet. A triplet completed by a self-draw win counts as concealed."
 msgstr ""
 
-msgid "%{value} %{han} if you have three concealed triplets. A triplet completed by a self-draw win counts as concealed. A triplet completed by a discard does not count as concealed."
+msgid "%{value} %{han} if you have three concealed triplets. A triplet completed by a self-draw win counts as concealed. A triplet completed by winning on the discard does not count as concealed."
 msgstr ""
 
 msgid "%{value} %{han} if you have three of the exact same sequence in one suit, like 123 123 123."
@@ -237,6 +276,9 @@ msgid "%{value} %{han} if you have two double sequences, each being two copies o
 msgstr ""
 
 msgid "%{value} %{han} if you have two double sequences, each being two copies of the exact same sequence in one suit, like 123 123. Cannot be scored together with seven pairs."
+msgstr ""
+
+msgid "%{value} %{han} if you no other yaku."
 msgstr ""
 
 msgid "%{value} %{han} if you win by drawing the last tile in the wall."
@@ -467,7 +509,10 @@ msgstr ""
 msgid "(Cosmic) If you fuun and then tsumo on the replacement tile, you are awarded rinshan (1 han)."
 msgstr ""
 
-msgid "(Discard Furiten) If you are waiting for a tile to win, but one of your winning tiles is among your discards (including tiles called by other players), then you are 'in furiten' and cannot win by ron (including chankan). You can still win by tsumo."
+msgid "(Discard Furiten) If you are waiting for a tile to win, but one of your winning tiles is among your discards (including tiles called by other players), then you are 'in furiten' and cannot win off a discard. You can still win by self-drawing your winning tile."
+msgstr ""
+
+msgid "(Discard Furiten) You cannot win off a discarded tile that matches one of your own discards. You can still win by self-draw though."
 msgstr ""
 
 msgid "(Dora counts.)"
@@ -492,6 +537,9 @@ msgid "(Golden Chun) Completing a hand via shiro pocchi while using the golden c
 msgstr ""
 
 msgid "(Golden Chun) Winning with a hand that uses the golden chun %{golden_chun} as a five adds %{chips} shuugi to the payment."
+msgstr ""
+
+msgid "(Hakurei Shrine) The red dragon %{chun} is always dora."
 msgstr ""
 
 msgid "(Half Flush) You get 1 Fan if your hand has only tiles of one suit, plus honours. This is always awarded."
@@ -536,13 +584,31 @@ msgstr ""
 msgid "(Kin) Each kin (gold) dora in a winning hand adds %{chips} shuugi to the payment."
 msgstr ""
 
+msgid "(Kourindou) Double riichi is actually 4 Han."
+msgstr ""
+
+msgid "(Kourindou) Riichi is actually 2 Han."
+msgstr ""
+
+msgid "(Kourindou) Yakuhai is actually 2 Han each."
+msgstr ""
+
 msgid "(Kuitan Nashi) Your hand must be closed."
 msgstr ""
 
 msgid "(Lock) When another player reveals your concealed discard, you may bet 4000 additional points to negate the negation of your concealed discard. If this is done, then the tile is never revealed to the table, and this cannot be negated."
 msgstr ""
 
+msgid "(Moriya Shrine) Your seat wind %{wind} is dora, for your hand only."
+msgstr ""
+
+msgid "(Myouren Temple) Fu from all sources are doubled (except the 20 base fu)."
+msgstr ""
+
 msgid "(Nippatsu) If you win on the second go-around after riichi, you are awarded nippatsu (1 han). Any call starting from the riichi onward invalidates nippatsu."
+msgstr ""
+
+msgid "(No Ankan) Ankan (concealed kan) is disabled."
 msgstr ""
 
 msgid "(No Riichi Ankan) You may not call concealed kan while in riichi."
@@ -860,9 +926,6 @@ msgstr ""
 msgid "- (Open) If you have three of a kind, you can claim the fourth if someone discarded it. This awards you an instant payment of 100 from the discarder."
 msgstr ""
 
-msgid "- (Seven Pairs) Seven distinct pairs."
-msgstr ""
-
 msgid "- (Shiisanuushi) Start with 14 disconnected tiles."
 msgstr ""
 
@@ -1169,6 +1232,9 @@ msgstr ""
 msgid "- One %{31j} joker is added to the wall. This joker acts as any honor tile, but can also be used as the middle tile in any sequence."
 msgstr ""
 
+msgid "- One set (a sequence or a triplet) and a pair."
+msgstr ""
+
 msgid "- Plus 8 to 32 Joker tiles %{jokers}"
 msgstr ""
 
@@ -1193,7 +1259,13 @@ msgstr ""
 msgid "- Start with 20 fu."
 msgstr ""
 
+msgid "- Three sets (sequences or triplets) and a pair."
+msgstr ""
+
 msgid "- Tsumo adds 2 fu."
+msgstr ""
+
+msgid "- Two sets (sequences or triplets) and a pair."
 msgstr ""
 
 msgid "- Vietnamese mahjong additionally includes 4 kings %{kings}, 4 queens %{queens}, and the flower joker %{hoa} as additional flower tiles."
@@ -1649,6 +1721,12 @@ msgstr ""
 msgid "13579 #1"
 msgstr ""
 
+msgid "13579 #10"
+msgstr ""
+
+msgid "13579 #11"
+msgstr ""
+
 msgid "13579 #2"
 msgstr ""
 
@@ -1850,6 +1928,9 @@ msgstr ""
 msgid "2+ Han"
 msgstr ""
 
+msgid "2/5/8 Triplets"
+msgstr ""
+
 msgid "20"
 msgstr ""
 
@@ -1892,6 +1973,150 @@ msgstr ""
 msgid "200 嘴 for winning immediately with your initial hand as dealer."
 msgstr ""
 
+msgid "2013 #1"
+msgstr ""
+
+msgid "2013 #2"
+msgstr ""
+
+msgid "2013 #3"
+msgstr ""
+
+msgid "2013 #4"
+msgstr ""
+
+msgid "2014 #1"
+msgstr ""
+
+msgid "2014 #2"
+msgstr ""
+
+msgid "2014 #3"
+msgstr ""
+
+msgid "2014 #4"
+msgstr ""
+
+msgid "2014 #5"
+msgstr ""
+
+msgid "2015 #1"
+msgstr ""
+
+msgid "2015 #2"
+msgstr ""
+
+msgid "2015 #3"
+msgstr ""
+
+msgid "2015 #4"
+msgstr ""
+
+msgid "2015 #5"
+msgstr ""
+
+msgid "2016 #1"
+msgstr ""
+
+msgid "2016 #2"
+msgstr ""
+
+msgid "2016 #3"
+msgstr ""
+
+msgid "2016 #4"
+msgstr ""
+
+msgid "2016 #5"
+msgstr ""
+
+msgid "2017 #1"
+msgstr ""
+
+msgid "2017 #2"
+msgstr ""
+
+msgid "2017 #3"
+msgstr ""
+
+msgid "2017 #4"
+msgstr ""
+
+msgid "2018 #1"
+msgstr ""
+
+msgid "2018 #2"
+msgstr ""
+
+msgid "2018 #3"
+msgstr ""
+
+msgid "2018 #4"
+msgstr ""
+
+msgid "2019 #1"
+msgstr ""
+
+msgid "2019 #2"
+msgstr ""
+
+msgid "2019 #3"
+msgstr ""
+
+msgid "2019 #4"
+msgstr ""
+
+msgid "2020 #1"
+msgstr ""
+
+msgid "2020 #2"
+msgstr ""
+
+msgid "2020 #3"
+msgstr ""
+
+msgid "2020 #4"
+msgstr ""
+
+msgid "2021 #1"
+msgstr ""
+
+msgid "2021 #2"
+msgstr ""
+
+msgid "2021 #3"
+msgstr ""
+
+msgid "2021 #4"
+msgstr ""
+
+msgid "2022 #1"
+msgstr ""
+
+msgid "2022 #2"
+msgstr ""
+
+msgid "2022 #3"
+msgstr ""
+
+msgid "2022 #4"
+msgstr ""
+
+msgid "2022 #5"
+msgstr ""
+
+msgid "2023 #1"
+msgstr ""
+
+msgid "2023 #2"
+msgstr ""
+
+msgid "2023 #3"
+msgstr ""
+
+msgid "2023 #4"
+msgstr ""
+
 msgid "2024 #1"
 msgstr ""
 
@@ -1902,6 +2127,18 @@ msgid "2024 #3"
 msgstr ""
 
 msgid "2024 #4"
+msgstr ""
+
+msgid "2025 #1"
+msgstr ""
+
+msgid "2025 #2"
+msgstr ""
+
+msgid "2025 #3"
+msgstr ""
+
+msgid "2025 #4"
 msgstr ""
 
 msgid "2026"
@@ -2387,6 +2624,27 @@ msgstr ""
 msgid "A"
 msgstr ""
 
+msgid "A Little Odd #1"
+msgstr ""
+
+msgid "A Little Odd #2"
+msgstr ""
+
+msgid "A Little Odd #3"
+msgstr ""
+
+msgid "A Little Odd #4"
+msgstr ""
+
+msgid "A Little Odd #5"
+msgstr ""
+
+msgid "A Little Odd #6"
+msgstr ""
+
+msgid "A Little Odd #7"
+msgstr ""
+
 msgid "A Space Mahjong variant with mixed triplets, more yaku, and more calls."
 msgstr ""
 
@@ -2412,6 +2670,9 @@ msgid "A pair of round+seat winds is worth 4 fu instead of 2 fu."
 msgstr ""
 
 msgid "A pattern is required to win; you cannot win without a pattern. You can browse these patterns in-game by clicking the tabs on the left."
+msgstr ""
+
+msgid "A round repeats if no one is tenpai at draw."
 msgstr ""
 
 msgid "A round repeats if the dealer is tenpai at draw."
@@ -2483,7 +2744,28 @@ msgstr ""
 msgid "Add the following calls: Ton (calls a pair), Chon (calls kontsu), and Fuun (calls a set of 4 different winds). The precedence is Ton < Chii < Chon < Fuun < Pon < Kan."
 msgstr ""
 
-msgid "Added Kong"
+msgid "Addition #1"
+msgstr ""
+
+msgid "Addition #2"
+msgstr ""
+
+msgid "Addition #3"
+msgstr ""
+
+msgid "Addition #4"
+msgstr ""
+
+msgid "Addition Hands #1"
+msgstr ""
+
+msgid "Addition Hands #2"
+msgstr ""
+
+msgid "Addition Hands #3"
+msgstr ""
+
+msgid "Addition Hands #4"
 msgstr ""
 
 msgid "Additional Sevens"
@@ -2561,6 +2843,15 @@ msgstr ""
 msgid "Adds a single souzu joker to the game. The souzu joker looks like 索 and can represent any character tile."
 msgstr ""
 
+msgid "Adds aka eights, worth 1 han each."
+msgstr ""
+
+msgid "Adds aka fours, worth 1 han each."
+msgstr ""
+
+msgid "Adds aka honor tiles, worth 1 han each."
+msgstr ""
+
 msgid "Adds aka nines, worth 1 han each."
 msgstr ""
 
@@ -2570,7 +2861,16 @@ msgstr ""
 msgid "Adds aka sevens, worth 1 han each."
 msgstr ""
 
+msgid "Adds aka sixes, worth 1 han each."
+msgstr ""
+
 msgid "Adds aka threes, worth 1 han each."
+msgstr ""
+
+msgid "Adds aka twos, worth 1 han each."
+msgstr ""
+
+msgid "Adds all the Sichuan yaku."
 msgstr ""
 
 msgid "Adds bonuses for obtaining 7 or 8 flowers. You can also allow instant win upon obtaining 7 or 8 flowers."
@@ -2612,6 +2912,9 @@ msgstr ""
 msgid "After 1 or more repeats, winning requires a minimum of 1 han."
 msgstr ""
 
+msgid "After A Kan"
+msgstr ""
+
 msgid "After Multiple Gongs"
 msgstr ""
 
@@ -2651,6 +2954,12 @@ msgstr ""
 msgid "After someone calls a win, hover over the winning hand to see how it breaks into sets. (On mobile: tap the winning hand.)"
 msgstr ""
 
+msgid "After the Charleston, if you have no flowers or jokers, you may declare Atomic to enable winning with 7 pairs. Drawing a flower or joker cancels Atomic."
+msgstr ""
+
+msgid "After the Charleston, you may declare Atomic to enable winning with 7 pairs for %{points} points. This is necessarily a concealed hand, and you cannot use flowers or jokers for it. If at any point you discard a flower or joker, you are no longer eligible for this hand."
+msgstr ""
+
 msgid "Agarihouki (AI)"
 msgstr ""
 
@@ -2672,16 +2981,34 @@ msgstr ""
 msgid "Aka 1"
 msgstr ""
 
+msgid "Aka 2"
+msgstr ""
+
 #, fuzzy
 msgid "Aka 3"
+msgstr ""
+
+msgid "Aka 4"
+msgstr ""
+
+msgid "Aka 6"
 msgstr ""
 
 #, fuzzy
 msgid "Aka 7"
 msgstr ""
 
+msgid "Aka 8"
+msgstr ""
+
 #, fuzzy
 msgid "Aka 9"
+msgstr ""
+
+msgid "Aka Honors"
+msgstr ""
+
+msgid "All"
 msgstr ""
 
 msgid "All Animals"
@@ -2816,10 +3143,16 @@ msgstr ""
 msgid "All Up"
 msgstr ""
 
+msgid "All calls are forced. If you have multiple call choices, you can still choose between them."
+msgstr ""
+
 msgid "All challenges are issued before the player sees their own hand."
 msgstr ""
 
 msgid "All four of your sets are sequences. In addition, you may not have any honor tiles. Does not stack with No Honors (1 Fan)."
+msgstr ""
+
+msgid "All honor tiles are actually removed from the wall."
 msgstr ""
 
 msgid "All honour tiles are flowers."
@@ -2840,6 +3173,9 @@ msgstr ""
 msgid "All scores are rounded to 1000s instead of 100s."
 msgstr ""
 
+msgid "All wins are forced."
+msgstr ""
+
 msgid "Allow any concealed kan while in riichi, even ones that change your waits."
 msgstr ""
 
@@ -2850,6 +3186,9 @@ msgid "Allow robbing ankans if in tenpai for kokushi musou."
 msgstr ""
 
 msgid "Allow swapping out fei jokers from your own pungs using the same tile."
+msgstr ""
+
+msgid "Alternative Yaku"
 msgstr ""
 
 msgid "Although the player to our left discarded a 3 of bamboo, it cannot be called to complete our 234, because in Tianjin Mahjong you can only call triplets (Pung) or quads (Kong), not sequences."
@@ -2885,6 +3224,9 @@ msgstr ""
 msgid "Anfuun"
 msgstr ""
 
+msgid "Animal Realm"
+msgstr ""
+
 msgid "Animal Set"
 msgstr ""
 
@@ -2910,6 +3252,15 @@ msgid "Any Like Numbers #2"
 msgstr ""
 
 msgid "Any Like Numbers #3"
+msgstr ""
+
+msgid "Any Like Numbers #4"
+msgstr ""
+
+msgid "Any win for less than 8000 points is nullified."
+msgstr ""
+
+msgid "Any win for less than 8000 points is nullified. Han from riichi and yakuhai are doubled."
 msgstr ""
 
 msgid "Anything Joker (縂)"
@@ -2957,10 +3308,16 @@ msgstr ""
 msgid "At exhaustive draw, you are not considered tenpai if all four tiles of each wait is in hand: for example, 123456789m1111p. You may still declare riichi with such a hand, however."
 msgstr ""
 
+msgid "At the beginning of each hand, each player chooses three tiles to swap with other players."
+msgstr ""
+
 msgid "At the beginning of each round, each player in turn may decide to challenge the dealer. This doubles the payment from the dealer if the challenger wins, but it also doubles the payment from the challenger if the dealer wins."
 msgstr ""
 
 msgid "At the beginning of every round, tiles are flipped on the wall until a non-flower tile is flipped. The three other copies of that tile act as jokers (wildcards) for this round."
+msgstr ""
+
+msgid "At the beginning of every round, you must choose a suit to void."
 msgstr ""
 
 msgid "At the beginning of the game, %{start_indicators} dora indicators are revealed in the dead wall."
@@ -2987,10 +3344,13 @@ msgstr ""
 msgid "At the end of the game, only the final ranking matters, and the final score is decided by oka and uma."
 msgstr ""
 
-msgid "At the start of the game, before declaring your voided suit, you must select three tiles to pass to another player (determined by the dice)."
+msgid "At the start of the game, you must declare a voided suit (one of Bams, Chars, Dots)."
 msgstr ""
 
-msgid "At the start of the game, you must declare a voided suit (one of Bams, Chars, Dots)."
+msgid "At the start of the game, you must select three tiles to pass to another player (determined by the dice)."
+msgstr ""
+
+msgid "At the start of the game, you must select three tiles to pass to another player."
 msgstr ""
 
 msgid "At the start of the round, each player chooses to pass 3 tiles to the player to the right. This is one charleston pass. A total of 3 charleston passes are done (right, across, left) and if all players agree, 3 more passes are done (left, across, right). Regardless of the decision, there is a final round where each player decides to pass 0 to 3 tiles across, and both player passes the lower amount of the two decisions."
@@ -3003,6 +3363,12 @@ msgid "Atago Kinue"
 msgstr ""
 
 msgid "Atarashi Ako"
+msgstr ""
+
+msgid "Atomic"
+msgstr ""
+
+msgid "Atomic (beta)"
 msgstr ""
 
 msgid "Atozuke Nashi"
@@ -3179,6 +3545,9 @@ msgstr ""
 msgid "Blessing of Man (win on someone's first discard before your draw) no longer gives 2 mủn."
 msgstr ""
 
+msgid "Bloody 30 Faan Jokers"
+msgstr ""
+
 msgid "Bloody 30-Faan Jokers"
 msgstr ""
 
@@ -3228,6 +3597,9 @@ msgid "By default, Filipino mahjong uses the following 136 tiles:"
 msgstr ""
 
 msgid "By default, Hefei mahjong uses the following 84 tiles:"
+msgstr ""
+
+msgid "By default, Mini Mahjong uses the following 100 tiles:"
 msgstr ""
 
 msgid "By default, Ningbo mahjong uses the following 144 tiles:"
@@ -3348,6 +3720,12 @@ msgid "Charleston"
 msgstr ""
 
 msgid "Chasing Riichi"
+msgstr ""
+
+msgid "Check"
+msgstr ""
+
+msgid "Checking..."
 msgstr ""
 
 msgid "Chicken Hand"
@@ -3540,6 +3918,24 @@ msgstr ""
 msgid "Congrats, you have a chance at 912 sanshoku! Now go ahead and play the 3 of circles so you can wait on 39 bamboo. A 3 bamboo will give us sanshoku."
 msgstr ""
 
+msgid "Consecutive Numbers #1"
+msgstr ""
+
+msgid "Consecutive Numbers #2"
+msgstr ""
+
+msgid "Consecutive Numbers #3"
+msgstr ""
+
+msgid "Consecutive Numbers #4"
+msgstr ""
+
+msgid "Consecutive Numbers #5"
+msgstr ""
+
+msgid "Consecutive Numbers #6"
+msgstr ""
+
 msgid "Consecutive Run #1"
 msgstr ""
 
@@ -3574,6 +3970,9 @@ msgid "Coong"
 msgstr ""
 
 msgid "Copy log"
+msgstr ""
+
+msgid "Correct!"
 msgstr ""
 
 msgid "Cosmic"
@@ -3696,6 +4095,9 @@ msgstr ""
 msgid "Dealer's 13 Consecutive Win"
 msgstr ""
 
+msgid "Dealing Into Win After Kan"
+msgstr ""
+
 msgid "Declare Riichi to find out!"
 msgstr ""
 
@@ -3729,6 +4131,9 @@ msgstr ""
 msgid "Disable Pei"
 msgstr ""
 
+msgid "Disable ankan."
+msgstr ""
+
 msgid "Disable double yakuman. Yakuman still stacks, but each yaku that typically awards double yakuman only awards one stack of yakuman."
 msgstr ""
 
@@ -3736,9 +4141,6 @@ msgid "Disable kazoe yakuman. 13+ han is worth sanbaiman."
 msgstr ""
 
 msgid "Disables the initial Charleston pass."
-msgstr ""
-
-msgid "Disables the initial tile pass."
 msgstr ""
 
 msgid "Disallow any concealed kan while in riichi, not just ones that change your waits."
@@ -3989,6 +4391,30 @@ msgstr ""
 msgid "Dragons"
 msgstr ""
 
+msgid "Dragons & Winds #1"
+msgstr ""
+
+msgid "Dragons & Winds #2"
+msgstr ""
+
+msgid "Dragons & Winds #3"
+msgstr ""
+
+msgid "Dragons & Winds #4"
+msgstr ""
+
+msgid "Dragons & Winds #5"
+msgstr ""
+
+msgid "Dragons & Winds #6"
+msgstr ""
+
+msgid "Dragons & Winds #7"
+msgstr ""
+
+msgid "Dragons & Winds #8"
+msgstr ""
+
 msgid "Draw"
 msgstr ""
 
@@ -4067,6 +4493,9 @@ msgstr ""
 msgid "Each round always starts with a flower declaration round. Starting from the East seat, each player replaces flowers in hand, or declares \\\"No Flowers\\\"."
 msgstr ""
 
+msgid "Each round only ends after three winners. If the wall is exhausted, it counts as a draw, and noten players pay tenpai players 1000 points."
+msgstr ""
+
 msgid "Each suit now runs from one to ten: %{tens}"
 msgstr ""
 
@@ -4076,10 +4505,16 @@ msgstr ""
 msgid "Each ura dora scores shuugi."
 msgstr ""
 
+msgid "Earthly"
+msgstr ""
+
 msgid "Earthly Hand"
 msgstr ""
 
 msgid "Earthly Win"
+msgstr ""
+
+msgid "Earthly hand"
 msgstr ""
 
 msgid "East Round Only"
@@ -4098,6 +4533,15 @@ msgid "Eight Flowers"
 msgstr ""
 
 msgid "Eighteen Arhats"
+msgstr ""
+
+msgid "Eleven Hands #1"
+msgstr ""
+
+msgid "Eleven Hands #2"
+msgstr ""
+
+msgid "Eleven Hands #3"
 msgstr ""
 
 msgid "Empty"
@@ -4166,6 +4610,9 @@ msgstr ""
 msgid "Enable riichi declarations. When you are tenpai with at least 1000 points (and it is not your last discard), you may declare riichi before discarding. If the discard passes, you automatically bet 1000 and can no longer change your hand. If you win under this condition, you get the riichi yaku (1 han). If you riichi on your first discard (calls invalidate), this is called Double Riichi and worth 2 han."
 msgstr ""
 
+msgid "Enable ryanankou. \\\"Two Concealed Triplets\\\". 2 han if your hand contains two closed triplets. A closed triplet is a triplet hidden in hand, or a triplet formed by self-draw."
+msgstr ""
+
 msgid "Enable ryuuiisou. \\\"Green One-Color\\\". Yakuman if your hand is composed only of 23468 bamboo and/or green dragon."
 msgstr ""
 
@@ -4232,6 +4679,9 @@ msgstr ""
 msgid "Enables iipeikou (\\\"Identical Sequences\\\") and ryanpeikou (\\\"Twice Identical Sequences\\\"). 1 han if you have the exact same sequence twice, 3 han if you have two of those in your hand."
 msgstr ""
 
+msgid "Enables instant payments when declaring kan."
+msgstr ""
+
 msgid "Enables ippatsu. \\\"One-shot\\\". 1 han if you win before or during your next draw after riichi. Calls invalidate."
 msgstr ""
 
@@ -4295,6 +4745,51 @@ msgstr ""
 msgid "Even"
 msgstr ""
 
+msgid "Even Numbers #1"
+msgstr ""
+
+msgid "Even Numbers #2"
+msgstr ""
+
+msgid "Even Numbers #3"
+msgstr ""
+
+msgid "Even Numbers #4"
+msgstr ""
+
+msgid "Even Numbers #5"
+msgstr ""
+
+msgid "Even Numbers #6"
+msgstr ""
+
+msgid "Even Numbers #7"
+msgstr ""
+
+msgid "Even Numbers #8"
+msgstr ""
+
+msgid "Evens #1"
+msgstr ""
+
+msgid "Evens #2"
+msgstr ""
+
+msgid "Evens #3"
+msgstr ""
+
+msgid "Evens #4"
+msgstr ""
+
+msgid "Evens #5"
+msgstr ""
+
+msgid "Evens #6"
+msgstr ""
+
+msgid "Evens #7"
+msgstr ""
+
 msgid "Every drawn flower must be replaced immediately."
 msgstr ""
 
@@ -4308,6 +4803,9 @@ msgid "Every player above %{above} score is paid %{chips} chips from others (cal
 msgstr ""
 
 msgid "Every player above %{above} score is paid 1 chip from others (called_game)"
+msgstr ""
+
+msgid "Every player starts with a yakitori marker that is removed after their first win. When the game ends, every player that still has a yakitori marker (i.e. has not won) pays each other player %{penalty} points."
 msgstr ""
 
 msgid "Every win awards a base payment of 1 $."
@@ -4496,6 +4994,9 @@ msgstr ""
 msgid "Five/Honors"
 msgstr ""
 
+msgid "Fix fu at a constant value for every hand."
+msgstr ""
+
 msgid "Fixed Fu"
 msgstr ""
 
@@ -4506,6 +5007,21 @@ msgid "Flower"
 msgstr ""
 
 msgid "Flower Bitten"
+msgstr ""
+
+msgid "Flower Bouquet #1"
+msgstr ""
+
+msgid "Flower Bouquet #2"
+msgstr ""
+
+msgid "Flower Bouquet #3"
+msgstr ""
+
+msgid "Flower Bouquet #4"
+msgstr ""
+
+msgid "Flower Bouquet #5"
 msgstr ""
 
 msgid "Flower Joker (花)"
@@ -4545,6 +5061,9 @@ msgid "Forced Flowers"
 msgstr ""
 
 msgid "Forces you to make all available calls, including riichi (if enabled). You still get to choose if multiple calls are available."
+msgstr ""
+
+msgid "Forces you to win (no skipping)."
 msgstr ""
 
 msgid "Four Closed Sets"
@@ -4640,6 +5159,12 @@ msgstr ""
 msgid "Four blue dragons %{blue_dragon} are added to the wall."
 msgstr ""
 
+msgid "Four flower tiles %{flowers} are added to the wall. Declaring them is mandatory and scores 1 Han each, and a replacement tile is drawn from the live wall."
+msgstr ""
+
+msgid "Four flower tiles are added. Declaring them is mandatory and earns 1 Han each."
+msgstr ""
+
 msgid "Four flowers are added to the game and act as nukidora. Flowers cannot form sequences, triplets, or pairs. North winds are no longer nukidora, but they are now yakuhai: a triplet is worth 1 han, and a pair is worth 2 fu."
 msgstr ""
 
@@ -4659,6 +5184,12 @@ msgid "Fu"
 msgstr ""
 
 msgid "Fu (minipoints) is scored based on the composition of the hand as well as how you win."
+msgstr ""
+
+msgid "Fu from all sources are doubled (except the 20 base fu)."
+msgstr ""
+
+msgid "Fu from all sources are doubled (except the 20 base fu). The last place player earns double points."
 msgstr ""
 
 msgid "Fu is fixed at some amount."
@@ -4739,9 +5270,6 @@ msgstr ""
 msgid "Galaxy Tiles"
 msgstr ""
 
-msgid "Game ended after three winners"
-msgstr ""
-
 msgid "Game ended by abortive draw: (%{draw_name})"
 msgstr ""
 
@@ -4758,6 +5286,12 @@ msgid "Gangshang Pao"
 msgstr ""
 
 msgid "Gathering the Plum Blossom from the Roof"
+msgstr ""
+
+msgid "Generate"
+msgstr ""
+
+msgid "Generating..."
 msgstr ""
 
 msgid "Global"
@@ -4814,6 +5348,21 @@ msgstr ""
 msgid "Green Dragon"
 msgstr ""
 
+msgid "Groups of Five #1"
+msgstr ""
+
+msgid "Groups of Five #2"
+msgstr ""
+
+msgid "Groups of Five #3"
+msgstr ""
+
+msgid "Groups of Five #4"
+msgstr ""
+
+msgid "Groups of Five #5"
+msgstr ""
+
 msgid "Haidilaoyue"
 msgstr ""
 
@@ -4832,6 +5381,9 @@ msgstr ""
 msgid "Hakuban"
 msgstr ""
 
+msgid "Hakurei Shrine"
+msgstr ""
+
 msgid "Half Flush"
 msgstr ""
 
@@ -4839,6 +5391,9 @@ msgid "Han"
 msgstr ""
 
 msgid "Han (pao)"
+msgstr ""
+
+msgid "Han - 1"
 msgstr ""
 
 msgid "Han mult."
@@ -4910,6 +5465,9 @@ msgstr ""
 msgid "Head Bump"
 msgstr ""
 
+msgid "Heavenly"
+msgstr ""
+
 msgid "Heavenly Hand"
 msgstr ""
 
@@ -4973,6 +5531,30 @@ msgstr ""
 msgid "Honitsu/Chinitsu"
 msgstr ""
 
+msgid "Honor The Legacy #1"
+msgstr ""
+
+msgid "Honor The Legacy #2"
+msgstr ""
+
+msgid "Honor The Legacy #3"
+msgstr ""
+
+msgid "Honor The Legacy #4"
+msgstr ""
+
+msgid "Honor The Legacy #5"
+msgstr ""
+
+msgid "Honor The Legacy #6"
+msgstr ""
+
+msgid "Honor The Legacy #7"
+msgstr ""
+
+msgid "Honor The Legacy #8"
+msgstr ""
+
 #, fuzzy
 msgid "Honors Chiitoitsu"
 msgstr ""
@@ -5031,10 +5613,16 @@ msgstr ""
 msgid "If any player starts with a hand of 9 or more terminal and honor tiles, they may end the round in an abortive draw."
 msgstr ""
 
+msgid "If four kans have been declared (not all by the same player), the game ends in an abortive draw."
+msgstr ""
+
 msgid "If fourth kans have been declared (not all by the same player), the game ends in an abortive draw."
 msgstr ""
 
 msgid "If multiple players win on the same tile, only the closest player in turn order gets the win."
+msgstr ""
+
+msgid "If no one is tenpai at draw, the round repeats."
 msgstr ""
 
 msgid "If one Fan always implies another Fan, only one of them can be scored."
@@ -5070,6 +5658,9 @@ msgstr ""
 msgid "If the dealer (East wind) wins, the round repeats."
 msgstr ""
 
+msgid "If the dealer is in first place, their hand is revealed."
+msgstr ""
+
 msgid "If the dealer loses (by discarding the winning tile, or by someone else self-drawing their winning tile) then the dealer pays an extra 1 Tai plus 2 Tai for each dealer continuation. The only way to avoid the dealer penalty while passing on the dealership is if someone else discards into another player's winning hand."
 msgstr ""
 
@@ -5094,6 +5685,9 @@ msgstr ""
 msgid "If the game results in a draw, the round repeats."
 msgstr ""
 
+msgid "If the last round ends without anyone being at least %{goal} points, the game doesn't end, and continues into the next round wind, but no further. The game ends as soon as someone reaches %{goal}+ points."
+msgstr ""
+
 msgid "If the round ends in a draw, the round repeats."
 msgstr ""
 
@@ -5101,6 +5695,9 @@ msgid "If there are multiple winners, then the earliest winner in turn order get
 msgstr ""
 
 msgid "If there are multiple winners, then the earliest winner in turn order gets the full payment for the hand, and the other winners get half each. As for riichi sticks, each winner first takes back their own riichi stick (if any) and any leftover riichi sticks is given to the first winner in turn order."
+msgstr ""
+
+msgid "If two kans have been declared (not both by the same player), the game ends in an abortive draw."
 msgstr ""
 
 msgid "If won by discard, the discarder pays %{discarder_pays}x and all nondiscarders pay %{nondiscarders_pay}x."
@@ -5154,6 +5751,15 @@ msgstr ""
 msgid "If you deal the last tile called for kan for a suukantsu hand, you are responsible for that single yakuman payment if they tsumo, or half of the yakuman payment if they ron off someone else."
 msgstr ""
 
+msgid "If you declare a concealed %{kan}, you are paid %{ankan_pts} point(s) by each other player."
+msgstr ""
+
+msgid "If you declare an added %{kan} using your drawn tile, you are paid %{kakan_pts} point(s) by each other player."
+msgstr ""
+
+msgid "If you declare an open %{kan}, you are paid %{daiminkan_pts} point(s) by the discarder."
+msgstr ""
+
 msgid "If you discard a gold tile, you may only win by self-draw."
 msgstr ""
 
@@ -5187,6 +5793,9 @@ msgstr ""
 msgid "If you scroll down now, or during a game, you can see the JSON representation of the ruleset you're playing. Which you can modify and play in the Custom ruleset."
 msgstr ""
 
+msgid "If you still have a tile of that suit in hand when the wall is exhausted, you pay a penalty of %{penalty} points to each player. This is waived if every tile you discarded is in your voided suit."
+msgstr ""
+
 msgid "If you use no more than 3 jokers it becomes 25 Faan, and if you use no more than one joker it's 30 Faan."
 msgstr ""
 
@@ -5215,6 +5824,27 @@ msgid "Ikeda Kana"
 msgstr ""
 
 msgid "Import mods from clipboard"
+msgstr ""
+
+msgid "In A Row #1"
+msgstr ""
+
+msgid "In A Row #2"
+msgstr ""
+
+msgid "In A Row #3"
+msgstr ""
+
+msgid "In A Row #4"
+msgstr ""
+
+msgid "In A Row #5"
+msgstr ""
+
+msgid "In A Row #6"
+msgstr ""
+
+msgid "In A Row #7"
 msgstr ""
 
 msgid "In MCR, the goal is to obtain 8 Fan, and this is usually done by going for a high-scoring \\\"main\\\" Fan (6+ Fan) and adding some minor Fan (1-2 Fan) to make up the difference."
@@ -5253,10 +5883,22 @@ msgstr ""
 msgid "In practice, this rule is rarely relevant, but it's worth watching out for."
 msgstr ""
 
+msgid "In the east round only, if no one is tenpai at draw, the round repeats."
+msgstr ""
+
+msgid "In the east round only, if the dealer (East wind) is tenpai at exhaustive draw, the round repeats. If honba is enabled, this adds one honba."
+msgstr ""
+
 msgid "In the example above, %{shifted} forms Three Mixed Shifted Sequences and %{linked} forms Three Mixed Linked Sequences."
 msgstr ""
 
 msgid "In the example above, %{shifted} forms Three Pure Shifted Sequences and %{linked} forms Three Pure Linked Sequences."
+msgstr ""
+
+msgid "In the south round only, if no one is tenpai at draw, the round repeats."
+msgstr ""
+
+msgid "In the south round only, if the dealer (East wind) is tenpai at exhaustive draw, the round repeats. If honba is enabled, this adds one honba."
 msgstr ""
 
 msgid "In this case, it's 1 point from the discarder, but if you were to Kong with tiles in your own hand, it's 1 point from all for adding to an existing Pung, and if you declare a concealed Kong with 4 tiles in hand, it's 2 points from all."
@@ -5271,6 +5913,9 @@ msgstr ""
 msgid "Includes Tianjin mahjong joker tiles, but adds more yaku and played with a 4-tai minimum."
 msgstr ""
 
+msgid "Incorrect!"
+msgstr ""
+
 msgid "Initial Score"
 msgstr ""
 
@@ -5280,10 +5925,25 @@ msgstr ""
 msgid "Instant"
 msgstr ""
 
+msgid "Instant Kan Payments"
+msgstr ""
+
+msgid "Instant Payments"
+msgstr ""
+
 msgid "Instant Payouts"
 msgstr ""
 
 msgid "Instead, we have drawn the winning tile ourselves! Declare Zimo to win!"
+msgstr ""
+
+msgid "Instead, you need five sets and a pair to win."
+msgstr ""
+
+msgid "Instead, you need one set and a pair to win."
+msgstr ""
+
+msgid "Instead, you need three sets and a pair to win."
 msgstr ""
 
 msgid "Interrupt call"
@@ -5381,6 +6041,9 @@ msgid "Joker tiles cannot be called (to form a meld, or to win)."
 msgstr ""
 
 msgid "Joker/Flower Count"
+msgstr ""
+
+msgid "Jokerless"
 msgstr ""
 
 msgid "Jokerless hand"
@@ -5547,6 +6210,9 @@ msgstr ""
 msgid "Kouittenrin"
 msgstr ""
 
+msgid "Kourindou"
+msgstr ""
+
 msgid "Kuikae (AI)"
 msgstr ""
 
@@ -5610,6 +6276,12 @@ msgstr ""
 msgid "Liability (self-draw)"
 msgstr ""
 
+msgid "Like Numbers #1"
+msgstr ""
+
+msgid "Like Numbers #2"
+msgstr ""
+
 msgid "Limit"
 msgstr ""
 
@@ -5617,6 +6289,24 @@ msgid "Limit hands are removed. Scores are calculated with the standard han-fu f
 msgstr ""
 
 msgid "Limit the game to the East round only."
+msgstr ""
+
+msgid "Linear Logic #1"
+msgstr ""
+
+msgid "Linear Logic #2"
+msgstr ""
+
+msgid "Linear Logic #3"
+msgstr ""
+
+msgid "Linear Logic #4"
+msgstr ""
+
+msgid "Linear Logic #5"
+msgstr ""
+
+msgid "Linear Logic #6"
 msgstr ""
 
 msgid "Little Four Winds"
@@ -5638,9 +6328,6 @@ msgid "Little Three Winds"
 msgstr ""
 
 msgid "Liuju"
-msgstr ""
-
-msgid "Load"
 msgstr ""
 
 msgid "Loading..."
@@ -5872,6 +6559,24 @@ msgstr ""
 msgid "Lower Tiles (24 Fan)"
 msgstr ""
 
+msgid "Lucky Eights #1"
+msgstr ""
+
+msgid "Lucky Eights #2"
+msgstr ""
+
+msgid "Lucky Eights #3"
+msgstr ""
+
+msgid "Lucky Eights #4"
+msgstr ""
+
+msgid "Lucky Eights #5"
+msgstr ""
+
+msgid "Lucky Eights #6"
+msgstr ""
+
 msgid "Lucky Sevens #1"
 msgstr ""
 
@@ -5879,6 +6584,15 @@ msgid "Lucky Sevens #2"
 msgstr ""
 
 msgid "Lucky Sevens #3"
+msgstr ""
+
+msgid "Lucky “13” #1"
+msgstr ""
+
+msgid "Lucky “13” #2"
+msgstr ""
+
+msgid "Lucky “13” #3"
 msgstr ""
 
 msgid "Luxury Seven Pairs"
@@ -6004,10 +6718,40 @@ msgstr ""
 msgid "Matching Any and Number Jokers"
 msgstr ""
 
+msgid "Math #1"
+msgstr ""
+
+msgid "Math #2"
+msgstr ""
+
+msgid "Math #3"
+msgstr ""
+
+msgid "Math #4"
+msgstr ""
+
+msgid "Math #5"
+msgstr ""
+
+msgid "Math #6"
+msgstr ""
+
+msgid "Math #7"
+msgstr ""
+
+msgid "Math #8"
+msgstr ""
+
+msgid "Math #9"
+msgstr ""
+
 msgid "Matsumi Kuro"
 msgstr ""
 
 msgid "Matsumi Yuu"
+msgstr ""
+
+msgid "Maxi Mahjong"
 msgstr ""
 
 msgid "Maximum Tai"
@@ -6028,16 +6772,25 @@ msgstr ""
 msgid "Melded and Concealed Kongs"
 msgstr ""
 
+msgid "Micro Mahjong"
+msgstr ""
+
 msgid "Middle Tiles"
 msgstr ""
 
 msgid "Middle Tiles (24 Fan)"
 msgstr ""
 
+msgid "Midi Mahjong"
+msgstr ""
+
 msgid "Milky Way"
 msgstr ""
 
 msgid "Minefield"
+msgstr ""
+
+msgid "Mini Mahjong"
 msgstr ""
 
 msgid "Mini-Sangen"
@@ -6124,6 +6877,9 @@ msgstr ""
 msgid "More than one player may win on the same discard at the same time, triggering separate payments for each winning hand."
 msgstr ""
 
+msgid "Moriya Shrine"
+msgstr ""
+
 msgid "Mosquito Hand"
 msgstr ""
 
@@ -6134,6 +6890,9 @@ msgid "Move haitei tile from live wall to dead wall"
 msgstr ""
 
 msgid "Move two tiles instead"
+msgstr ""
+
+msgid "Muenzuka"
 msgstr ""
 
 msgid "Mult"
@@ -6151,6 +6910,9 @@ msgstr ""
 msgid "Mun Bonus"
 msgstr ""
 
+msgid "Myouren Temple"
+msgstr ""
+
 msgid "Mủn"
 msgstr ""
 
@@ -6163,46 +6925,7 @@ msgstr ""
 msgid "NEWS"
 msgstr ""
 
-msgid "NMJL 2013 Card"
-msgstr ""
-
-msgid "NMJL 2014 Card"
-msgstr ""
-
-msgid "NMJL 2015 Card"
-msgstr ""
-
-msgid "NMJL 2016 Card"
-msgstr ""
-
-msgid "NMJL 2017 Card"
-msgstr ""
-
-msgid "NMJL 2018 Card"
-msgstr ""
-
-msgid "NMJL 2019 Card"
-msgstr ""
-
-msgid "NMJL 2020 Card"
-msgstr ""
-
-msgid "NMJL 2021 Card"
-msgstr ""
-
-msgid "NMJL 2022 Card"
-msgstr ""
-
-msgid "NMJL 2023 Card"
-msgstr ""
-
-msgid "NMJL 2024 Card"
-msgstr ""
-
-msgid "NMJL 2025 Card"
-msgstr ""
-
-msgid "NMJL 2026 Card"
+msgid "NMJL Card"
 msgstr ""
 
 msgid "Nagashi"
@@ -6256,6 +6979,9 @@ msgstr ""
 msgid "Network Jr 2025 Card (WIP)"
 msgstr ""
 
+msgid "New Hand"
+msgstr ""
+
 msgid "Nice play!"
 msgstr ""
 
@@ -6289,10 +7015,16 @@ msgstr ""
 msgid "Nippatsu"
 msgstr ""
 
+msgid "No %{kong} payment since the added tile came from hand, not draw"
+msgstr ""
+
 msgid "No 100 sticks"
 msgstr ""
 
 msgid "No Abortive Draws"
+msgstr ""
+
+msgid "No Ankan"
 msgstr ""
 
 msgid "No Baida"
@@ -6390,9 +7122,6 @@ msgid "No Yaku"
 msgstr ""
 
 msgid "No flowers"
-msgstr ""
-
-msgid "No kong payment is awarded since the added tile came from hand, not draw"
 msgstr ""
 
 msgid "No one goes for the meme wait!"
@@ -6557,6 +7286,45 @@ msgstr ""
 msgid "Odd"
 msgstr ""
 
+msgid "Odd Numbers #1"
+msgstr ""
+
+msgid "Odd Numbers #2"
+msgstr ""
+
+msgid "Odd Numbers #3"
+msgstr ""
+
+msgid "Odd Numbers #4"
+msgstr ""
+
+msgid "Odd Numbers #5"
+msgstr ""
+
+msgid "Odd Numbers #6"
+msgstr ""
+
+msgid "Odd Numbers #7"
+msgstr ""
+
+msgid "Odd Numbers #8"
+msgstr ""
+
+msgid "Odds #1"
+msgstr ""
+
+msgid "Odds #2"
+msgstr ""
+
+msgid "Odds #3"
+msgstr ""
+
+msgid "Odds #4"
+msgstr ""
+
+msgid "Odds #5"
+msgstr ""
+
 msgid "Offer 0"
 msgstr ""
 
@@ -6581,7 +7349,13 @@ msgstr ""
 msgid "Okay, do you go for the wider wait by declaring riichi on the wind, or jump for the funny wind wait by discarding 8 of bamboo?"
 msgstr ""
 
+msgid "On a win, the player whose wall contains the next draw doubles their points: if they win, they win 2x points, but if they pay, they pay 2x points."
+msgstr ""
+
 msgid "On ron, each 1s (bird) tile is worth 1 shuugi, unless the discarder's hand contains 7p (pistol) which would shoot the birds dead. That is, unless the winner's hand contains 8s (birdcage) which would protect the birds from gunfire."
+msgstr ""
+
+msgid "On self-draw, players only receive payments from opponents who haven't yet won."
 msgstr ""
 
 msgid "On top of our mixed straight, we get our two flower tiles, plus All Chows (all sequences plus non-honor pair), totalling 12 points."
@@ -6735,6 +7509,36 @@ msgstr ""
 msgid "Pair Wait"
 msgstr ""
 
+msgid "Palace of Earth Spirits"
+msgstr ""
+
+msgid "Palindrome #1"
+msgstr ""
+
+msgid "Palindrome #2"
+msgstr ""
+
+msgid "Palindrome #3"
+msgstr ""
+
+msgid "Palindrome #4"
+msgstr ""
+
+msgid "Palindrome #5"
+msgstr ""
+
+msgid "Palindrome #6"
+msgstr ""
+
+msgid "Palindrome #7"
+msgstr ""
+
+msgid "Palindrome #8"
+msgstr ""
+
+msgid "Palindrome #9"
+msgstr ""
+
 msgid "Paníngit"
 msgstr ""
 
@@ -6820,9 +7624,6 @@ msgstr ""
 msgid "Play"
 msgstr ""
 
-msgid "Play continues after a win. The round only ends when three players have won, or if the wall is exhausted."
-msgstr ""
-
 msgid "Play only the East Round (4 hands), instead of all four rounds (16 hands)"
 msgstr ""
 
@@ -6847,46 +7648,7 @@ msgstr ""
 msgid "Play with the Mahjong Press 2026 Card."
 msgstr ""
 
-msgid "Play with the NMJL 2013 Card."
-msgstr ""
-
-msgid "Play with the NMJL 2014 Card."
-msgstr ""
-
-msgid "Play with the NMJL 2015 Card."
-msgstr ""
-
-msgid "Play with the NMJL 2016 Card."
-msgstr ""
-
-msgid "Play with the NMJL 2017 Card."
-msgstr ""
-
-msgid "Play with the NMJL 2018 Card."
-msgstr ""
-
-msgid "Play with the NMJL 2019 Card."
-msgstr ""
-
-msgid "Play with the NMJL 2020 Card."
-msgstr ""
-
-msgid "Play with the NMJL 2021 Card."
-msgstr ""
-
-msgid "Play with the NMJL 2022 Card."
-msgstr ""
-
-msgid "Play with the NMJL 2023 Card."
-msgstr ""
-
-msgid "Play with the NMJL 2024 Card."
-msgstr ""
-
-msgid "Play with the NMJL 2025 Card."
-msgstr ""
-
-msgid "Play with the NMJL 2026 Card."
+msgid "Play with the NMJL Card of the year of your choice."
 msgstr ""
 
 msgid "Play with the OMM International 2026 Card."
@@ -6920,16 +7682,13 @@ msgstr ""
 msgid "Player %{nickname} joined as %{seat}"
 msgstr ""
 
-msgid "Players only receive payments from opponents who haven't yet won."
-msgstr ""
-
 msgid "Plucking the Moon from the Bottom of the Sea"
 msgstr ""
 
 msgid "Points"
 msgstr ""
 
-msgid "Points are replaced with blood. So 1000 points are now 100 ccs of blood."
+msgid "Points can only be lost, not gained."
 msgstr ""
 
 msgid "Pon"
@@ -6941,10 +7700,22 @@ msgstr ""
 msgid "Pong"
 msgstr ""
 
+msgid "Pop Culture #1: TS - Eras"
+msgstr ""
+
+msgid "Pop Culture #2: Queen Bey"
+msgstr ""
+
+msgid "Pop Culture #3: Slang"
+msgstr ""
+
 msgid "Popular Kansai Sanma variant with a focus on shuugi. Adds shiro pocchi, as well as some yakuman hands: suurenkou, daisharin, nagashi, renhou, manzu honitsu."
 msgstr ""
 
 msgid "Possible hand:"
+msgstr ""
+
+msgid "Pot"
 msgstr ""
 
 msgid "Predecessor of Riichi mahjong, which is basically the same thing except scores are 4 times smaller and max out at 2000 (Mangan)."
@@ -6966,6 +7737,15 @@ msgid "Prevailing Wind"
 msgstr ""
 
 msgid "Prevalent Wind"
+msgstr ""
+
+msgid "Prime Numbers #1"
+msgstr ""
+
+msgid "Prime Numbers #2"
+msgstr ""
+
+msgid "Prime Numbers #3"
 msgstr ""
 
 msgid "Private"
@@ -7004,6 +7784,21 @@ msgstr ""
 msgid "Pung of Winds"
 msgstr ""
 
+msgid "Pungs & Chows #1"
+msgstr ""
+
+msgid "Pungs & Chows #2"
+msgstr ""
+
+msgid "Pungs & Chows #3"
+msgstr ""
+
+msgid "Pungs & Chows #4"
+msgstr ""
+
+msgid "Pungs & Chows #5"
+msgstr ""
+
 msgid "Pungs of Honors"
 msgstr ""
 
@@ -7028,6 +7823,9 @@ msgstr ""
 msgid "Pure Flush"
 msgstr ""
 
+msgid "Pure Four Quads"
+msgstr ""
+
 msgid "Pure Greater Terminals"
 msgstr ""
 
@@ -7046,6 +7844,12 @@ msgstr ""
 msgid "Pure Quadruple Sequence"
 msgstr ""
 
+msgid "Pure Seven Pairs"
+msgstr ""
+
+msgid "Pure Seven Pairs With One Duplicate"
+msgstr ""
+
 msgid "Pure Shifted Chows"
 msgstr ""
 
@@ -7056,6 +7860,9 @@ msgid "Pure Shifted Pungs"
 msgstr ""
 
 msgid "Pure Shifted Pungs (24 Fan)"
+msgstr ""
+
+msgid "Pure Single Wait After 4 Triplets"
 msgstr ""
 
 msgid "Pure Straight"
@@ -7080,6 +7887,9 @@ msgid "Pure Triple Chow (24 Fan)"
 msgstr ""
 
 msgid "Pure Triple Sequence"
+msgstr ""
+
+msgid "Pure Triplets"
 msgstr ""
 
 msgid "Qianggang"
@@ -7130,6 +7940,12 @@ msgstr ""
 msgid "Quints #4"
 msgstr ""
 
+msgid "Quints #5"
+msgstr ""
+
+msgid "Quints #6"
+msgstr ""
+
 msgid "Quintuple Yakuman"
 msgstr ""
 
@@ -7158,6 +7974,9 @@ msgid "Red Dragon"
 msgstr ""
 
 msgid "Red Joker Set"
+msgstr ""
+
+msgid "Red dragon is always dora."
 msgstr ""
 
 msgid "Reduces tiles in hand from 13 to 12. The goal is to achieve a tenpai hand rather than a winning hand. The idea is that your 13th tile is replaced with an invisible 'joker' tile that can be used to complete any hand."
@@ -7194,6 +8013,21 @@ msgid "Rentsuu Honitsu"
 msgstr ""
 
 msgid "Repeat On Draw"
+msgstr ""
+
+msgid "Repeating #1"
+msgstr ""
+
+msgid "Repeating #2"
+msgstr ""
+
+msgid "Repeating #3"
+msgstr ""
+
+msgid "Repeating #4"
+msgstr ""
+
+msgid "Repeating #5"
 msgstr ""
 
 msgid "Replace all flowers"
@@ -7291,6 +8125,9 @@ msgstr ""
 msgid "Rinshan Pao"
 msgstr ""
 
+msgid "Robbing A Kan"
+msgstr ""
+
 msgid "Robbing The Kong"
 msgstr ""
 
@@ -7315,10 +8152,22 @@ msgstr ""
 msgid "Ron"
 msgstr ""
 
+msgid "Ron Multiplier"
+msgstr ""
+
 msgid "Ron loss"
 msgstr ""
 
+msgid "Ron multiplier"
+msgstr ""
+
+msgid "Ron points are multiplied by %{mult}x."
+msgstr ""
+
 msgid "Ron previous discard"
+msgstr ""
+
+msgid "Ron scores are multiplied by the given amount."
 msgstr ""
 
 msgid "Room code"
@@ -7355,10 +8204,16 @@ msgstr ""
 msgid "Rulesets"
 msgstr ""
 
+msgid "Ryanankou"
+msgstr ""
+
 msgid "Ryandoukon"
 msgstr ""
 
 msgid "Ryandoukou"
+msgstr ""
+
+msgid "Ryankaikan"
 msgstr ""
 
 msgid "Ryanpeikou"
@@ -7394,6 +8249,21 @@ msgstr ""
 msgid "Sakicards v1.3"
 msgstr ""
 
+msgid "Same Number #1"
+msgstr ""
+
+msgid "Same Number #2"
+msgstr ""
+
+msgid "Same Number #3"
+msgstr ""
+
+msgid "Same Number #4"
+msgstr ""
+
+msgid "Same Number #5"
+msgstr ""
+
 msgid "Same Number Bonus"
 msgstr ""
 
@@ -7416,6 +8286,21 @@ msgid "Same Number Bonus (7)"
 msgstr ""
 
 msgid "Same Number Bonus (8)"
+msgstr ""
+
+msgid "Same Numbers #1"
+msgstr ""
+
+msgid "Same Numbers #2"
+msgstr ""
+
+msgid "Same Numbers #3"
+msgstr ""
+
+msgid "Same Numbers #4"
+msgstr ""
+
+msgid "Same Numbers #5"
 msgstr ""
 
 msgid "Sanankon"
@@ -7502,6 +8387,9 @@ msgstr ""
 msgid "Sawamura Tomoki"
 msgstr ""
 
+msgid "Scarlet Devil Mansion Basement"
+msgstr ""
+
 msgid "Score"
 msgstr ""
 
@@ -7535,6 +8423,9 @@ msgstr ""
 msgid "Season tiles"
 msgstr ""
 
+msgid "Seat"
+msgstr ""
+
 msgid "Seat Flower"
 msgstr ""
 
@@ -7551,6 +8442,9 @@ msgid "Seat Season"
 msgstr ""
 
 msgid "Seat Wind"
+msgstr ""
+
+msgid "Seat:"
 msgstr ""
 
 msgid "Secret"
@@ -7572,6 +8466,9 @@ msgid "Select any number of the upside-down tiles to blind-pass that many tiles 
 msgstr ""
 
 msgid "Select any number of the upside-down tiles to blind-pass that many tiles right"
+msgstr ""
+
+msgid "Select any of the yaku below to add it to the score."
 msgstr ""
 
 msgid "Select order to place remaining tiles (second selection is haitei)"
@@ -7601,13 +8498,13 @@ msgstr ""
 msgid "Self-Draw"
 msgstr ""
 
+msgid "Self-Draw Bonus"
+msgstr ""
+
 msgid "Self-Draw Seven Pairs"
 msgstr ""
 
 msgid "Self-Drawn"
-msgstr ""
-
-msgid "Self-draw bonus"
 msgstr ""
 
 msgid "Self-drawn payment"
@@ -7655,10 +8552,22 @@ msgstr ""
 msgid "Seven Flowers/Seasons"
 msgstr ""
 
+msgid "Seven Hands #1"
+msgstr ""
+
+msgid "Seven Hands #2"
+msgstr ""
+
+msgid "Seven Hands #3"
+msgstr ""
+
 msgid "Seven Pairs"
 msgstr ""
 
 msgid "Seven Pairs (24 Fan)"
+msgstr ""
+
+msgid "Seven Pairs With One Duplicate"
 msgstr ""
 
 msgid "Seven Rush"
@@ -7806,6 +8715,9 @@ msgstr ""
 msgid "Sichuan Bloody mahjong. Trade tiles, void a suit, and play until three players win (bloody end rules)."
 msgstr ""
 
+msgid "Sichuan Scoring"
+msgstr ""
+
 msgid "Since we also started with a sequence, a triplet, and two pairs, we only need two more sets."
 msgstr ""
 
@@ -7819,6 +8731,9 @@ msgid "Single (0 Phán)"
 msgstr ""
 
 msgid "Single Wait"
+msgstr ""
+
+msgid "Single Wait After 4 Triplets"
 msgstr ""
 
 msgid "Single Wait Fully Closed Bonus"
@@ -7840,6 +8755,9 @@ msgid "Singles and Pairs #5"
 msgstr ""
 
 msgid "Singles and Pairs #6"
+msgstr ""
+
+msgid "Singles and Pairs #7"
 msgstr ""
 
 msgid "Six Consecutive Wins"
@@ -7882,6 +8800,24 @@ msgid "So all you need is to draw another 4 bamboo to complete your pair!"
 msgstr ""
 
 msgid "So go ahead and discard the white dragon."
+msgstr ""
+
+msgid "Solos & Pairs #1"
+msgstr ""
+
+msgid "Solos & Pairs #2"
+msgstr ""
+
+msgid "Solos & Pairs #3"
+msgstr ""
+
+msgid "Solos & Pairs #4"
+msgstr ""
+
+msgid "Solos & Pairs #5"
+msgstr ""
+
+msgid "Solos & Pairs #6"
 msgstr ""
 
 msgid "Someya Mako"
@@ -7944,13 +8880,13 @@ msgstr ""
 msgid "Standard Yaku"
 msgstr ""
 
+msgid "Standard riichi mahjong except you have 7 tiles and win on 8."
+msgstr ""
+
 msgid "Star Suit"
 msgstr ""
 
 msgid "Star Suit (beta)"
-msgstr ""
-
-msgid "Stars"
 msgstr ""
 
 msgid "Start game"
@@ -8141,6 +9077,15 @@ msgstr ""
 msgid "Ten Flowers"
 msgstr ""
 
+msgid "Ten Hands #1"
+msgstr ""
+
+msgid "Ten Hands #2"
+msgstr ""
+
+msgid "Ten Hands #3"
+msgstr ""
+
 msgid "Ten Identical Tiles"
 msgstr ""
 
@@ -8160,6 +9105,9 @@ msgid "Tenpaiyame"
 msgstr ""
 
 msgid "Terminal Sequences"
+msgstr ""
+
+msgid "Terminals In All Sets"
 msgstr ""
 
 msgid "That's about all there is to galaxy mahjong! Feel free to keep playing with the bots."
@@ -8243,6 +9191,9 @@ msgstr ""
 msgid "The gold tile is determined by checking each tile in the dead wall until you find a non-flower tile. Flowers revealed in this process are given to the player whose wall is broken. If all nine tiles on the dead wall are flowers, then there is no gold tile for the round."
 msgstr ""
 
+msgid "The last place player wins double points."
+msgstr ""
+
 msgid "The maximum hand value is 320 points. However, if your winning hand matches a pattern worth more than 320 points, score only that pattern and its points."
 msgstr ""
 
@@ -8264,6 +9215,12 @@ msgstr ""
 msgid "The player to your right just played the 2 of circles. In space mahjong, you can chii from any direction, not just from your left. Try it now!"
 msgstr ""
 
+msgid "The player whose wall is broken is wareme: if they win, they win 2x points, but if they pay, they pay 2x points."
+msgstr ""
+
+msgid "The players that are initially east and west start with 2500 ccs of blood. For every point exchange between these players (no riichi sticks, yes honba), the payer also loses (payment / 10) ccs of blood, and the winner gains back that amount of lost blood. Blood cannot go above the starting 2500 ccs. If either player loses all their blood, the game ends."
+msgstr ""
+
 msgid "The previous player just tossed the 3 of circles, and it's about to be your turn."
 msgstr ""
 
@@ -8276,6 +9233,9 @@ msgstr ""
 msgid "The tile next in sequence to a dora indicator is considered dora, and each copy of dora in hand is worth 1 extra han. A nine indicator %{nine} indicates the one %{one} as dora. For winds, the sequence is %{east} > %{south} > %{west} > %{north} > %{east}. For dragons, the sequence is %{white}, %{green}, %{red} > %{white}."
 msgstr ""
 
+msgid "The tsumo and ron (and riichi) buttons are enabled on every draw and discard. If you make an incorrect win call, your hand is dead and you cannot make a win call for the remainder of the round."
+msgstr ""
+
 msgid "The tsumo and ron buttons are enabled on every draw and discard. If you make an incorrect win call, your hand is dead and you cannot make a win call for the remainder of the round."
 msgstr ""
 
@@ -8283,9 +9243,6 @@ msgid "The uradora indicator is a galaxy white dragon. Since galaxy dragons are 
 msgstr ""
 
 msgid "The very first thing you do (before seeing your hand!) is to up the ante by issuing challenges against the dealer (East player). (The dealer may do the same against all other players, but it is called Double Down.)"
-msgstr ""
-
-msgid "The wall also contains four each of the 1 to 9 of Stars %{stars}"
 msgstr ""
 
 msgid "The wall consists of:"
@@ -8307,6 +9264,9 @@ msgid "There are by default 8 jokers %{joker} in the wall. Any amount of jokers 
 msgstr ""
 
 msgid "There are no abortive draws enabled."
+msgstr ""
+
+msgid "There is a fifth copy of every standard tile."
 msgstr ""
 
 msgid "There is a fourth suit, stars: %{stars}"
@@ -8364,6 +9324,21 @@ msgid "This means that your 91 in circles is actually a double-sided wait for 8 
 msgstr ""
 
 msgid "This rule only takes effect for Fan that care about arrangements of sets, so other Fan like Tile Hog (2 Fan) and All Simples (2 Fan) are unaffected."
+msgstr ""
+
+msgid "Three - Six - Nine #1"
+msgstr ""
+
+msgid "Three - Six - Nine #2"
+msgstr ""
+
+msgid "Three - Six - Nine #3"
+msgstr ""
+
+msgid "Three - Six - Nine #4"
+msgstr ""
+
+msgid "Three - Six - Nine #5"
 msgstr ""
 
 msgid "Three Concealed Pungs"
@@ -8552,6 +9527,12 @@ msgstr ""
 msgid "Touchao Hanchanshue"
 msgstr ""
 
+msgid "Touhou Gensou"
+msgstr ""
+
+msgid "Touhou Gensou Mahjong"
+msgstr ""
+
 msgid "Toukanhou"
 msgstr ""
 
@@ -8607,6 +9588,18 @@ msgid "Tsumo (Shiisanpuutaa)"
 msgstr ""
 
 msgid "Tsumo (Shiisanuushi)"
+msgstr ""
+
+msgid "Tsumo Multiplier"
+msgstr ""
+
+msgid "Tsumo multiplier"
+msgstr ""
+
+msgid "Tsumo points are multiplied by %{mult}x."
+msgstr ""
+
+msgid "Tsumo scores are multiplied by the given amount."
 msgstr ""
 
 msgid "Tsuuiisou"
@@ -8732,7 +9725,13 @@ msgstr ""
 msgid "Unskippable Win"
 msgstr ""
 
+msgid "Upon a win, the player whose wall is the next draw earns or pays double points."
+msgstr ""
+
 msgid "Upon an exhaustive draw (the wall runs out of tiles), players reveal their hands and each player pays each player some amount of points for each Fei Joker in the recipient's hand."
+msgstr ""
+
+msgid "Upon an exhaustive draw, every tenpai player wins by self-draw on their most valuable wait."
 msgstr ""
 
 msgid "Upon winning, every player pays an amount equal to the winning hand's fan value."
@@ -8799,6 +9798,9 @@ msgid "Valued Wind Pung"
 msgstr ""
 
 msgid "Variant:"
+msgstr ""
+
+msgid "Vars"
 msgstr ""
 
 msgid "Vietnamese"
@@ -8943,6 +9945,9 @@ msgstr ""
 msgid "Win After Kong"
 msgstr ""
 
+msgid "Win At Draw"
+msgstr ""
+
 msgid "Win Condition"
 msgstr ""
 
@@ -9015,6 +10020,12 @@ msgstr ""
 msgid "Winds and Dragons #1"
 msgstr ""
 
+msgid "Winds and Dragons #10"
+msgstr ""
+
+msgid "Winds and Dragons #11"
+msgstr ""
+
 msgid "Winds and Dragons #2"
 msgstr ""
 
@@ -9036,7 +10047,31 @@ msgstr ""
 msgid "Winds and Dragons #8"
 msgstr ""
 
+msgid "Winds and Dragons #9"
+msgstr ""
+
 msgid "Winds and dragons can also form sequences! So this is a valid sequence."
+msgstr ""
+
+msgid "Windy Dragons #1"
+msgstr ""
+
+msgid "Windy Dragons #2"
+msgstr ""
+
+msgid "Windy Dragons #3"
+msgstr ""
+
+msgid "Windy Dragons #4"
+msgstr ""
+
+msgid "Windy Dragons #5"
+msgstr ""
+
+msgid "Windy Dragons #6"
+msgstr ""
+
+msgid "Windy Dragons #7"
 msgstr ""
 
 msgid "Winner"
@@ -9058,6 +10093,9 @@ msgid "Winning this way awards the Milky Way yakuman! That's the only yaku galax
 msgstr ""
 
 msgid "Winning with no scoring hand patterns gives Mosquito Hand (0 Phán)."
+msgstr ""
+
+msgid "Wins Are Forced"
 msgstr ""
 
 msgid "With the Show Waits mod on, you can hover over any revealed tenpai hand to see all the tiles it's waiting on. (On mobile: tap the opponent's hand.)Confirm"
@@ -9090,14 +10128,13 @@ msgstr ""
 msgid "Yakitori (AI)"
 msgstr ""
 
-#, fuzzy
-msgid "Yaku"
-msgstr ""
-
 msgid "Yakuhai"
 msgstr ""
 
 msgid "Yakuless (AI)"
+msgstr ""
+
+msgid "Yakuless Win"
 msgstr ""
 
 msgid "Yakuman"
@@ -9136,6 +10173,51 @@ msgstr ""
 msgid "Yeah, that's what I thought."
 msgstr ""
 
+msgid "Year #1"
+msgstr ""
+
+msgid "Year #2"
+msgstr ""
+
+msgid "Year #3"
+msgstr ""
+
+msgid "Year #4"
+msgstr ""
+
+msgid "Year of the Horse 2026 #1"
+msgstr ""
+
+msgid "Year of the Horse 2026 #2"
+msgstr ""
+
+msgid "Year of the Horse 2026 #3"
+msgstr ""
+
+msgid "Year of the Horse 2026 #4"
+msgstr ""
+
+msgid "Year of the Horse 2026 #5"
+msgstr ""
+
+msgid "Year of the Horse 2026 #6"
+msgstr ""
+
+msgid "Year of the Horse | 2026 #1"
+msgstr ""
+
+msgid "Year of the Horse | 2026 #2"
+msgstr ""
+
+msgid "Year of the Horse | 2026 #3"
+msgstr ""
+
+msgid "Year of the Horse | 2026 #4"
+msgstr ""
+
+msgid "Year of the Horse | 2026 #5"
+msgstr ""
+
 msgid "Yes Riichi Ankan"
 msgstr ""
 
@@ -9158,15 +10240,6 @@ msgid "You are only waiting for one kind of tile, and the wait is a pair wait, l
 msgstr ""
 
 msgid "You are only waiting for one kind of tile, and the wait is either 12 waiting for 3, or 89 waiting for 7."
-msgstr ""
-
-msgid "You are paid 1 points by each other player for declaring an added kong with the tile you just drew."
-msgstr ""
-
-msgid "You are paid 2 points by each other player for declaring a concealed kong."
-msgstr ""
-
-msgid "You are paid 2 points by the discarder for declaring an open kong."
 msgstr ""
 
 msgid "You called kan off on a kan replacement tile and won on _that_ tile."
@@ -9232,12 +10305,6 @@ msgstr ""
 msgid "You drew the winning tile yourself."
 msgstr ""
 
-msgid "You get 1 Fan by winning by drawing the last tile in the wall."
-msgstr ""
-
-msgid "You get 1 Fan for Robbing a Kong."
-msgstr ""
-
 msgid "You get 1 Fan for each of the following triplets in your hand:"
 msgstr ""
 
@@ -9262,19 +10329,7 @@ msgstr ""
 msgid "You get 1 Fan for winning off the replacement draw after you declare a flower."
 msgstr ""
 
-msgid "You get 1 Fan for winning off the replacement draw from declaring a Kong."
-msgstr ""
-
 msgid "You get 1 Fan if you win by having seven different pairs."
-msgstr ""
-
-msgid "You get 1 Fan if you win off another player's discard immediately after they declare a Kong."
-msgstr ""
-
-msgid "You get 1 Fan if your hand comprises four triplets and a pair."
-msgstr ""
-
-msgid "You get 1 Fan if your hand comprises seven pairs. Pairs may be repeated."
 msgstr ""
 
 msgid "You get 1 Fan per Fei Joker you've declared as a flower %{tile}. If you declare all four %{tiles}, you instantly win with 10 Fan (!)"
@@ -9301,12 +10356,6 @@ msgstr ""
 msgid "You get 10 points for winning."
 msgstr ""
 
-msgid "You get 2 Fan if you have called four times, and are waiting on a single tile."
-msgstr ""
-
-msgid "You get 2 Fan if your hand comprises only tiles of one suit."
-msgstr ""
-
 msgid "You get 2 Fan if your hand has four triplets and a pair."
 msgstr ""
 
@@ -9323,9 +10372,6 @@ msgid "You get 3 Fan for having two triplets of dragons and a pair of the third.
 msgstr ""
 
 msgid "You get 3 Fan if your hand has only tiles of one suit (i.e. you have no honour tiles.)"
-msgstr ""
-
-msgid "You get one Fan for using all four copies of any given tile. Repeatable."
 msgstr ""
 
 msgid "You hand contains four Gongs."
@@ -9544,9 +10590,6 @@ msgstr ""
 msgid "You might also note the distinct lack of character tiles in your hand. This is because most of the character suit has been removed, except for the 1 and 9 of characters."
 msgstr ""
 
-msgid "You must pay a 16 point penalty to everyone if you have any tiles of the voided suit in hand, and at least one tile of a different suit in your discards."
-msgstr ""
-
 msgid "You win by collecting 14 unique tiles from the following 16-tile set: 147 of one suit, 258 of a second suit, 369 of a third suit, all winds, and all dragons."
 msgstr ""
 
@@ -9733,6 +10776,9 @@ msgstr ""
 msgid "Your pair must not be a value pair (pair of dragons, round wind, or seat wind)."
 msgstr ""
 
+msgid "Your seat wind is dora for your hand."
+msgstr ""
+
 msgid "Your standard hand (4 sets and a pair) includes five different kinds of groups. That is, you have five out of: pair, sequence, triplet, kontsu, kan, fuun."
 msgstr ""
 
@@ -9848,9 +10894,6 @@ msgstr ""
 msgid "_4th"
 msgstr ""
 
-msgid "_clear_yaku"
-msgstr ""
-
 msgid "_no_kontsu"
 msgstr ""
 
@@ -9893,6 +10936,9 @@ msgstr ""
 msgid "allow_kazoe"
 msgstr ""
 
+msgid "ankan"
+msgstr ""
+
 msgid "ante"
 msgstr ""
 
@@ -9915,6 +10961,9 @@ msgid "bet 4000 points to force a facedown discard"
 msgstr ""
 
 msgid "bets their tsumo payment instead of paying out (Ezaki Hitomi)"
+msgstr ""
+
+msgid "blood"
 msgstr ""
 
 msgid "bonus"
@@ -9984,6 +11033,9 @@ msgstr ""
 msgid "dai_value"
 msgstr ""
 
+msgid "daiminkan"
+msgstr ""
+
 msgid "dealt in while tenpai with hand %{hand} which, if won on %{tile} scores a minimum value of %{score} via the following yaku: %{yaku} (Ezaki Hitomi)"
 msgstr ""
 
@@ -9994,6 +11046,9 @@ msgid "declared open riichi"
 msgstr ""
 
 msgid "declared the following yaku:"
+msgstr ""
+
+msgid "dice"
 msgstr ""
 
 msgid "discarded %{tile}"
@@ -10125,6 +11180,9 @@ msgstr ""
 msgid "has tsumo payments increased by 300 per 1000 bet (%{delta}) (Motouchi Naruka)"
 msgstr ""
 
+msgid "hide_winning_hands"
+msgstr ""
+
 msgid "however has $start_cages 8s (cages) in hand each protecting one bird from gunfire"
 msgstr ""
 
@@ -10144,6 +11202,9 @@ msgid "incorrectly declared player on left's hand dead"
 msgstr ""
 
 msgid "incorrectly declared player on right's hand dead"
+msgstr ""
+
+msgid "invisible"
 msgstr ""
 
 msgid "ippatsu_only"
@@ -10272,10 +11333,22 @@ msgstr ""
 msgid "is treated as a dealer for scoring purposes (Ryuumonbuchi Touka)"
 msgstr ""
 
+msgid "joker"
+msgstr ""
+
 msgid "jokers"
 msgstr ""
 
+msgid "kakan"
+msgstr ""
+
 msgid "list"
+msgstr ""
+
+msgid "loses $amt ccs of blood"
+msgstr ""
+
+msgid "loses atomic by discarding a flower or joker"
 msgstr ""
 
 msgid "loses double points for wareme"
@@ -10299,13 +11372,16 @@ msgstr ""
 msgid "min"
 msgstr ""
 
-msgid "must pay 16 to each player for having voided tiles in hand at the end of the round"
+msgid "must pay %{penalty} to each player for having voided tiles in hand at the end of the round"
 msgstr ""
 
 msgid "must pay 4 points to all players for having discarded the first of four consecutive discards"
 msgstr ""
 
-msgid "must return kong payments due to not being ready at the end of the round"
+msgid "must pay 8000 to every player for being noten riichi"
+msgstr ""
+
+msgid "must return kan payments due to not being ready at the end of the round"
 msgstr ""
 
 msgid "name"
@@ -10315,6 +11391,12 @@ msgid "nondiscarders_pay"
 msgstr ""
 
 msgid "north"
+msgstr ""
+
+msgid "noten_payment"
+msgstr ""
+
+msgid "num"
 msgstr ""
 
 msgid "pao_pays_all"
@@ -10330,6 +11412,9 @@ msgid "pays double since the wall ends on their side (Kanbara Satomi)"
 msgstr ""
 
 msgid "pays double to their duelist (Megan Davin)"
+msgstr ""
+
+msgid "pays everyone %{penalty} points for not winning any round"
 msgstr ""
 
 msgid "pays half due to dealing in with their voided suit (Yoshitome Miharu)"
@@ -10353,6 +11438,9 @@ msgstr ""
 msgid "points"
 msgstr ""
 
+msgid "regains $amt ccs of blood"
+msgstr ""
+
 msgid "revealed tiles %{tiles}"
 msgstr ""
 
@@ -10360,6 +11448,9 @@ msgid "ron_chips"
 msgstr ""
 
 msgid "round"
+msgstr ""
+
+msgid "same_suit"
 msgstr ""
 
 msgid "san_closed_bonus"
@@ -10483,6 +11574,9 @@ msgstr ""
 msgid "value"
 msgstr ""
 
+msgid "void_penalty"
+msgstr ""
+
 msgid "was awarded %{payout} chips for placing first"
 msgstr ""
 
@@ -10499,6 +11593,9 @@ msgid "win"
 msgstr ""
 
 msgid "win_on"
+msgstr ""
+
+msgid "winner_is_next_dealer"
 msgstr ""
 
 msgid "wins a haneman hand for arranging three sevens in a straight line in their discards while in riichi"
@@ -10533,6 +11630,9 @@ msgid "yaku"
 msgstr ""
 
 msgid "yakuman"
+msgstr ""
+
+msgid "year"
 msgstr ""
 
 msgid "yon_han"

@@ -28,6 +28,8 @@ Hochi Rules
 The oldest written ruleset for Riichi, featuring 300 point riichi bets and no fu rounding.
 Tokyo Rules (beta)
 Tokyo rules introduces the 1 han minimum, with 100 point riichi bets, dora, and dice providing bonus han.
+Mini Mahjong
+Standard riichi mahjong except you have 7 tiles and win on 8.
 Hong Kong
 Hong Kong Old Style mahjong. Three point minimum, everyone pays for a win, and win instantly if you have seven flowers.
 Sichuan Bloody
@@ -138,6 +140,7 @@ Mods
 Rulesets
 Mods
 Config
+Back
 &lt;disconnected&gt;
 Empty
 Shuffle seats on start?
@@ -194,6 +197,18 @@ Loading...
 Create your own tutorial!
 Play
 Ruleset:
+Ruleset
+Mods
+Config
+None
+Seat:
+Checking...
+Generating...
+Correct!
+Incorrect!
+New Hand
+Check
+Ruleset:
 Dismiss
 Waiting...
 Skip
@@ -209,16 +224,22 @@ Enter room code:
 Loading...
 Room not found!
 Ruleset
-Yaku
+Vars
 Mods
 Config
 None
-Load
+Generating...
+Generate
 Clear
 Scoring...
 Ron
 Tsumo
 Ruleset:
+Seat
+Round
+Pot
+Honba
+Select any of the yaku below to add it to the score.
 Keeping dealership
 Ending game
 Passing dealership
@@ -405,20 +426,8 @@ Zombie Blanks
 Joker/Flower Count
 PIE
 No Charleston
-NMJL 2013 Card
-NMJL 2014 Card
-NMJL 2015 Card
-NMJL 2016 Card
-NMJL 2017 Card
-NMJL 2018 Card
-NMJL 2019 Card
-NMJL 2020 Card
-NMJL 2021 Card
-NMJL 2022 Card
-NMJL 2023 Card
-NMJL 2024 Card
-NMJL 2025 Card
-NMJL 2026 Card
+Atomic (beta)
+NMJL Card
 Network 2025 Card (WIP)
 Network Jr 2025 Card (WIP)
 Press 2026 Card
@@ -484,6 +493,10 @@ MIL rules
 East Round Only
 No Flowers
 Chicken Hand Challenge
+Ryanankou
+Micro Mahjong
+Midi Mahjong
+Maxi Mahjong
 Honba
 Nagashi
 Uma
@@ -499,6 +512,7 @@ Suukantsu Pao
 Rinshan Pao
 No Kazoe Yakuman
 No Double Yakuman
+No Ankan
 Wareme
 Aotenjou
 Yakitori
@@ -515,6 +529,7 @@ Tobi
 Called Game
 Agarirenchan
 Tenpairenchan
+Notenrenchan
 Agariyame
 Tenpaiyame
 Sudden Death
@@ -531,9 +546,14 @@ Kandora
 Ao
 Kin
 Aka 1
+Aka 2
 Aka 3
+Aka 4
+Aka 6
 Aka 7
+Aka 8
 Aka 9
+Aka Honors
 It's All Aka?
 Shiny Dora
 Manzu
@@ -658,6 +678,15 @@ Called Game
 Placement-Only Battle
 Arisu
 Golden Chun
+Sichuan Scoring
+Hakurei Shrine
+Moriya Shrine
+Scarlet Devil Mansion Basement
+Palace of Earth Spirits
+Myouren Temple
+Muenzuka
+Kourindou
+Animal Realm
 Cancellable Riichi
 Ten
 Star Suit
@@ -671,9 +700,18 @@ Blue Dragon
 Shouhai
 Chinitsu
 Washizu
+Fixed Fu
 Yami
+Bloody End
+Instant Kan Payments
+Voided Suit
+Win At Draw
 Grand Cross
 Nobekan
+Charleston
+Ron Multiplier
+Tsumo Multiplier
+Wins Are Forced
 Calls Are Forced
 Chombo
 English Yaku Names
@@ -683,7 +721,7 @@ Disable Pei
 Nuki 19m
 Callable Nukidora
 No Tsumo Loss
-No Charleston
+Charleston
 Ten
 Star Suit
 Space Mahjong
@@ -726,20 +764,8 @@ Adds some \\\"Zombie Blanks\\\" to the wall, which may be swapped out for alread
 Change the numbers of jokers and flowers. Note that this doesn't allow you to play by pre-1971 rules, where flowers are treated as jokers.
 Each player starts with a set amount of points. Players' point totals can't go negative. If a player runs out of points, they need not pay.
 Disables the initial Charleston pass.
-Play with the NMJL 2013 Card.
-Play with the NMJL 2014 Card.
-Play with the NMJL 2015 Card.
-Play with the NMJL 2016 Card.
-Play with the NMJL 2017 Card.
-Play with the NMJL 2018 Card.
-Play with the NMJL 2019 Card.
-Play with the NMJL 2020 Card.
-Play with the NMJL 2021 Card.
-Play with the NMJL 2022 Card.
-Play with the NMJL 2023 Card.
-Play with the NMJL 2024 Card.
-Play with the NMJL 2025 Card.
-Play with the NMJL 2026 Card.
+After the Charleston, if you have no flowers or jokers, you may declare Atomic to enable winning with 7 pairs. Drawing a flower or joker cancels Atomic.
+Play with the NMJL Card of the year of your choice.
 Play with the Mah Jongg Network 2025 Card. Not fully implemented yet.
 Play with the Mah Jongg Network Jr 2025 Card. Not fully implemented yet.
 Play with the Mahjong Press 2026 Card.
@@ -805,6 +831,10 @@ Adds the Mahjong International League rules regarding which fan can be scored wi
 Play only the East Round (4 hands), instead of all four rounds (16 hands)
 Remove flowers from the game.
 Makes everything worth 0 Fan except for flowers and Chicken Hand.
+Enable ryanankou. \\\"Two Concealed Triplets\\\". 2 han if your hand contains two closed triplets. A closed triplet is a triplet hidden in hand, or a triplet formed by self-draw.
+Instead, you need one set and a pair to win.
+Instead, you need three sets and a pair to win.
+Instead, you need five sets and a pair to win.
 Enables honba.
 Enable nagashi mangan. When you discards are all terminals and honors at exhaustive draw, and none of your discards have been called, then you are paid mangan tsumo at draw.
 Enable uma. At the end of the game, points are awarded or deducted based on placement.
@@ -820,6 +850,7 @@ If you deal the last kan tile called for a suukantsu hand, you are responsible f
 If someone calls kan on your discard and wins off the kan draw, you are responsible for the full payment.
 Disable kazoe yakuman. 13+ han is worth sanbaiman.
 Disable double yakuman. Yakuman still stacks, but each yaku that typically awards double yakuman only awards one stack of yakuman.
+Disable ankan.
 In each round, the player whose wall is broken is given the wareme marker. If the wareme player wins, they are paid double the amount of points. If the wareme player has to pay points, they pay double the amount of points. Riichi sticks and honba payments are not affected.
 Removes limit hands. Score grows exponentially with han according to the formula 4 * fu * 2^(2+han). Not recommended with tobi enabled.
 If you do not win any hands by the end of the game, you pay each player a penalty.
@@ -836,6 +867,7 @@ Enable busting. Once anyone's points is reduced below zero (or the specified val
 Enable called game. Once anyone's points reaches above 54999 (or the specified value), the game ends.
 A round repeats if the dealer wins.
 A round repeats if the dealer is tenpai at draw.
+A round repeats if no one is tenpai at draw.
 All Last doesn't repeat if the dealer is first place and wins.
 All Last doesn't repeat if the dealer is in first place and is tenpai at draw.
 Sets the goal points before the game can end. If the game reaches South 4 (or East 4, in the case of tonpuu) and every player is below [goal] points, play continues to the West (South) round until someone surpasses [goal] points, or at the end of West 4 (South 4).
@@ -852,9 +884,14 @@ Enables dora flip on kan.
 Enables ao dora (blue fives), worth 2 han each.
 Enables kin dora (gold fives), worth 3 han each.
 Adds aka ones, worth 1 han each.
+Adds aka twos, worth 1 han each.
 Adds aka threes, worth 1 han each.
+Adds aka fours, worth 1 han each.
+Adds aka sixes, worth 1 han each.
 Adds aka sevens, worth 1 han each.
+Adds aka eights, worth 1 han each.
 Adds aka nines, worth 1 han each.
+Adds aka honor tiles, worth 1 han each.
 Changes all standard tiles to aka.
 Make dora display shiny.
 Adds a single manzu joker to the game. The manzu joker looks like 萬 and can represent any character tile.
@@ -979,6 +1016,15 @@ If a player reaches the called game score, they receive 1 chip from every player
 Final scores are completely determined by oka and uma, using the final score to determine ranking.
 After a concealed win, flip tiles on the wall starting from the visible dora indicator, and gain chips for each matching tile. Repeat until you get no match. Not recommended with joker mods, since it will flip tiles forever.
 Modifies the shuugi values of aka hatsu and golden chun in the Golden Chun mod.
+Adds all the Sichuan yaku.
+Red dragon is always dora.
+Your seat wind is dora for your hand.
+Upon a win, the player whose wall is the next draw earns or pays double points.
+If the dealer is in first place, their hand is revealed.
+Fu from all sources are doubled (except the 20 base fu). The last place player earns double points.
+Points can only be lost, not gained.
+Any win for less than 8000 points is nullified. Han from riichi and yakuhai are doubled.
+Four flower tiles are added. Declaring them is mandatory and earns 1 Han each.
 Riichi declarations happen only after you confirm by discarding a tile.
 Adds 10m, 10p, and 10s. Changes dora accordingly (if dora is enabled). Tanyao now allows nines, and chanta/junchan/honroutou require tens instead. 13 Orphans now requires the ten instead of the nine of each suit. Ittsuu allows 23456789T.
 Adds a fourth suit (stars).
@@ -992,9 +1038,18 @@ Adds the Chinese blue-framed white dragon as a fourth dragon tile (hakuban). Yak
 Reduces tiles in hand from 13 to 12. The goal is to achieve a tenpai hand rather than a winning hand. The idea is that your 13th tile is replaced with an invisible 'joker' tile that can be used to complete any hand.
 Replace the wall with 16 copies of each bamboo tile. Includes 10s if Ten is enabled.
 Each tile in the wall is transparent and visible to all, except for one copy. Unflipped dora indicators are not visible.
+Fix fu at a constant value for every hand.
 You may bet 1000 points to discard facedown. Others can bet 2000 points to force it faceup, but you can bet a further 4000 points to keep it facedown.
+Each round only ends after three winners. If the wall is exhausted, it counts as a draw, and noten players pay tenpai players 1000 points.
+Enables instant payments when declaring kan.
+At the beginning of every round, you must choose a suit to void.
+Upon an exhaustive draw, every tenpai player wins by self-draw on their most valuable wait.
 You may declare NEWS (one of each wind) as a concealed kan worth 16 fu.
 You may kan a sequence of four number tiles.
+At the beginning of each hand, each player chooses three tiles to swap with other players.
+Ron scores are multiplied by the given amount.
+Tsumo scores are multiplied by the given amount.
+Forces you to win (no skipping).
 Forces you to make all available calls, including riichi (if enabled). You still get to choose if multiple calls are available.
 The tsumo and ron buttons are enabled on every draw and discard. If you make an incorrect win call, your hand is dead and you cannot make a win call for the remainder of the round.
 Display English yaku names. (e.g. Tanyao -> All Simples)
@@ -1003,7 +1058,7 @@ North wind is now yakuhai. (1 han for a triplet, 2 fu for a pair)
 You can no longer call north winds as nukidora.
 The 19m tiles can be called as nukidora.
 Nukidora can be called with pon or kan to deny the nukidora.
-Disables the initial tile pass.
+At the beginning of each hand, each player chooses three tiles to swap with other players.
 Adds 10m, 10p, and 10s.
 Adds a fourth suit (stars). Can combine with Ten mod.
 Sequences can wrap (891, 912).
@@ -1043,15 +1098,49 @@ Make the AI faster or slower (default 4).
 Change the tablecloth color from its default green. You can set this to any color by uncommenting the lines at the bottom of the Config tab.
 Change the tile back color from its default orange. Also changes the theme of Riichi Advanced. You can set this to any color by uncommenting the lines at the bottom of the Config tab.
 Mahjong Soul
+Mahjong Soul
+Mahjong Soul
+Mahjong Soul
+Mahjong Soul
+Mahjong Soul
 tenhou.net
 Riichi City
 Amatsuki Mahjong
 WRC 2022
 WRC 2025
 M.League
+Washizu
 Just Like Modded Minecraft
-_clear_yaku
-Chombo
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Touhou Gensou
+Heavenly
+Earthly
+Jokerless
 Gathering the Plum Blossom from the Roof
 Scratching a Carrying-Pole
 Plucking the Moon from the Bottom of the Sea
@@ -1288,17 +1377,6 @@ Winds
 Winds
 Winds
 Root
-Root
-Root
-Root
-All Triplets
-Full Flush
-Seven Pairs
-Golden Single Wait
-Win After Kong
-Robbing The Kong
-Shoot After Kong
-Under The Sea
 All Green
 Little Ping Hu
 Big Ping Hu
@@ -1381,16 +1459,913 @@ Small No Jokers Bonus
 No Jokers Bonus
 Single Wait Fully Closed Bonus
 Aka
-Aka
-Aka
-Aka
-Aka
+Honor The Legacy #1
+Honor The Legacy #2
+Honor The Legacy #3
+Honor The Legacy #4
+Honor The Legacy #5
+Honor The Legacy #6
+Honor The Legacy #7
+Honor The Legacy #8
+Palindrome #1
+Palindrome #2
+Palindrome #3
+Palindrome #4
+Palindrome #5
+Palindrome #6
+Palindrome #7
+Palindrome #8
+Palindrome #9
+A Little Odd #1
+A Little Odd #2
+A Little Odd #3
+A Little Odd #4
+A Little Odd #5
+A Little Odd #6
+A Little Odd #7
+Evens #1
+Evens #2
+Evens #3
+Evens #4
+Evens #5
+Evens #6
+Evens #7
+Prime Numbers #1
+Prime Numbers #2
+Prime Numbers #3
+Linear Logic #1
+Linear Logic #2
+Linear Logic #3
+Linear Logic #4
+Linear Logic #5
+Linear Logic #6
+Repeating #1
+Repeating #2
+Repeating #3
+Repeating #4
+Repeating #5
+Repeating #5
+Pop Culture #1: TS - Eras
+Pop Culture #2: Queen Bey
+Pop Culture #3: Slang
+2016 #1
+2016 #2
+2468 #1
+2468 #2
+Ten Hands #1
+Ten Hands #2
+Ten Hands #3
+Quints #1
+Quints #2
+Consecutive Run #1
+Consecutive Run #2
+Consecutive Run #3
+13579 #1
+13579 #2
+13579 #3
+Winds and Dragons #1
+Winds and Dragons #2
+Winds and Dragons #3
+Winds and Dragons #4
+369 #1
+369 #2
+Singles and Pairs #1
+Singles and Pairs #2
+2468 #1
+2468 #2
+2468 #3
+2468 #4
+2468 #5
+2468 #6
+2468 #7
+2468 #8
+Any Like Numbers #1
+Any Like Numbers #2
+Any Like Numbers #3
+Any Like Numbers #4
+Math #1
+Math #2
+Math #3
+Math #4
+Math #5
+Math #6
+Math #7
+Math #8
+Math #9
+Quints #1
+Quints #2
+Quints #3
+Quints #4
+Quints #5
+Quints #6
+Consecutive Run #1
+Consecutive Run #2
+Consecutive Run #3
+Consecutive Run #4
+Consecutive Run #5
+Consecutive Run #6
+Consecutive Run #7
+Consecutive Run #8
+13579 #1
+13579 #2
+13579 #3
+13579 #4
+13579 #5
+13579 #6
+13579 #7
+13579 #8
+13579 #9
+13579 #10
+13579 #11
+Winds and Dragons #1
+Winds and Dragons #2
+Winds and Dragons #3
+Winds and Dragons #4
+Winds and Dragons #5
+Winds and Dragons #6
+Winds and Dragons #7
+Winds and Dragons #8
+Winds and Dragons #9
+Winds and Dragons #10
+Winds and Dragons #11
+369 #1
+369 #2
+369 #3
+369 #4
+369 #5
+369 #6
+369 #7
+Singles and Pairs #1
+Singles and Pairs #2
+Singles and Pairs #3
+Singles and Pairs #4
+Singles and Pairs #5
+Singles and Pairs #6
+Singles and Pairs #7
+Year #1
+Year #2
+Year #3
+Year #4
+2468 #1
+2468 #2
+2468 #3
+2468 #4
+2468 #5
+2468 #6
+Like Numbers #1
+Like Numbers #2
+Addition #1
+Addition #2
+Addition #3
+Addition #4
+Quints #1
+Quints #2
+Quints #3
+Quints #4
+Consecutive Run #1
+Consecutive Run #2
+Consecutive Run #3
+Consecutive Run #4
+Consecutive Run #5
+Consecutive Run #6
+Consecutive Run #7
+13579 #1
+13579 #2
+13579 #3
+13579 #4
+13579 #5
+13579 #6
+13579 #7
+Winds and Dragons #1
+Winds and Dragons #2
+Winds and Dragons #3
+Winds and Dragons #4
+Winds and Dragons #5
+Winds and Dragons #6
+369 #1
+369 #2
+369 #3
+369 #4
+369 #5
+369 #6
+Singles and Pairs #1
+Singles and Pairs #2
+Singles and Pairs #3
+Singles and Pairs #4
+Singles and Pairs #5
+Singles and Pairs #6
+Year of the Horse 2026 #1
+Year of the Horse 2026 #2
+Year of the Horse 2026 #3
+Year of the Horse 2026 #4
+Year of the Horse 2026 #5
+Year of the Horse 2026 #6
+Pungs & Chows #1
+Pungs & Chows #2
+Pungs & Chows #3
+Pungs & Chows #4
+Pungs & Chows #5
+Flower Bouquet #1
+Flower Bouquet #2
+Flower Bouquet #3
+Flower Bouquet #4
+Flower Bouquet #5
+Consecutive Numbers #1
+Consecutive Numbers #2
+Consecutive Numbers #3
+Consecutive Numbers #4
+Consecutive Numbers #5
+Consecutive Numbers #6
+Same Number #1
+Same Number #2
+Same Number #3
+Same Number #4
+Same Number #5
+Windy Dragons #1
+Windy Dragons #2
+Windy Dragons #3
+Windy Dragons #4
+Windy Dragons #5
+Windy Dragons #6
+Windy Dragons #7
+Evens #1
+Evens #2
+Evens #3
+Evens #4
+Evens #5
+Evens #6
+Odds #1
+Odds #2
+Odds #3
+Odds #4
+Odds #5
+Lucky Eights #1
+Lucky Eights #2
+Lucky Eights #3
+Lucky Eights #4
+Lucky Eights #5
+Lucky Eights #6
 Base Value
 Quints
 Quints
 Pure
 Suit
 Concealed
+Year of the Horse | 2026 #1
+Year of the Horse | 2026 #2
+Year of the Horse | 2026 #3
+Year of the Horse | 2026 #4
+Year of the Horse | 2026 #5
+Three - Six - Nine #1
+Three - Six - Nine #2
+Three - Six - Nine #3
+Three - Six - Nine #4
+Three - Six - Nine #5
+Even Numbers #1
+Even Numbers #2
+Even Numbers #3
+Even Numbers #4
+Even Numbers #5
+Even Numbers #6
+Even Numbers #7
+Even Numbers #8
+Odd Numbers #1
+Odd Numbers #2
+Odd Numbers #3
+Odd Numbers #4
+Odd Numbers #5
+Odd Numbers #6
+Odd Numbers #7
+Odd Numbers #8
+Same Numbers #1
+Same Numbers #2
+Same Numbers #3
+Same Numbers #4
+Same Numbers #5
+In A Row #1
+In A Row #2
+In A Row #3
+In A Row #4
+In A Row #5
+In A Row #6
+In A Row #7
+Dragons & Winds #1
+Dragons & Winds #2
+Dragons & Winds #3
+Dragons & Winds #4
+Dragons & Winds #5
+Dragons & Winds #6
+Dragons & Winds #7
+Dragons & Winds #8
+Groups of Five #1
+Groups of Five #2
+Groups of Five #3
+Groups of Five #4
+Groups of Five #5
+Solos & Pairs #1
+Solos & Pairs #2
+Solos & Pairs #3
+Solos & Pairs #4
+Solos & Pairs #5
+Solos & Pairs #6
+Atomic
+Ao
+Hakuban
+Daisangen
+Shousuugen
+Daisuugen
+Chombo
+Dora
+Kin
+Sangen Pocchi
+Kin
+Seven Pairs
+Kin
+Aka
+2013 #1
+2013 #2
+2013 #3
+2013 #4
+2468 #1
+2468 #2
+2468 #3
+2468 #4
+2468 #5
+2468 #6
+Like Numbers #1
+Like Numbers #2
+Seven Hands #1
+Seven Hands #2
+Seven Hands #3
+Quints #1
+Quints #2
+Quints #3
+Quints #4
+Consecutive Run #1
+Consecutive Run #2
+Consecutive Run #3
+Consecutive Run #4
+Consecutive Run #5
+Consecutive Run #6
+13579 #1
+13579 #2
+13579 #3
+13579 #4
+13579 #5
+13579 #6
+13579 #7
+13579 #8
+Winds and Dragons #1
+Winds and Dragons #2
+Winds and Dragons #3
+Winds and Dragons #4
+Winds and Dragons #5
+Winds and Dragons #6
+369 #1
+369 #2
+369 #3
+369 #4
+369 #5
+369 #6
+Singles and Pairs #1
+Singles and Pairs #2
+Singles and Pairs #3
+Singles and Pairs #4
+Singles and Pairs #5
+Singles and Pairs #6
+Singles and Pairs #7
+2014 #1
+2014 #2
+2014 #3
+2014 #4
+2014 #5
+2468 #1
+2468 #2
+2468 #3
+2468 #4
+2468 #5
+2468 #6
+Like Numbers #1
+Eleven Hands #1
+Eleven Hands #2
+Eleven Hands #3
+Quints #1
+Quints #2
+Quints #3
+Quints #4
+Consecutive Run #1
+Consecutive Run #2
+Consecutive Run #3
+Consecutive Run #4
+Consecutive Run #5
+Consecutive Run #6
+Consecutive Run #7
+13579 #1
+13579 #2
+13579 #3
+13579 #4
+13579 #5
+13579 #6
+13579 #7
+Winds and Dragons #1
+Winds and Dragons #2
+Winds and Dragons #3
+Winds and Dragons #4
+Winds and Dragons #5
+Winds and Dragons #6
+369 #1
+369 #2
+369 #3
+369 #4
+369 #5
+369 #6
+Singles and Pairs #1
+Singles and Pairs #2
+Singles and Pairs #3
+Singles and Pairs #4
+Singles and Pairs #5
+Singles and Pairs #6
+Singles and Pairs #7
+2015 #1
+2015 #2
+2015 #3
+2015 #4
+2015 #5
+2468 #1
+2468 #2
+2468 #3
+2468 #4
+2468 #5
+2468 #6
+Like Numbers #1
+Seven Hands #1
+Seven Hands #2
+Seven Hands #3
+Quints #1
+Quints #2
+Quints #3
+Quints #4
+Consecutive Run #1
+Consecutive Run #2
+Consecutive Run #3
+Consecutive Run #4
+Consecutive Run #5
+Consecutive Run #6
+13579 #1
+13579 #2
+13579 #3
+13579 #4
+13579 #5
+13579 #6
+13579 #7
+Winds and Dragons #1
+Winds and Dragons #2
+Winds and Dragons #3
+Winds and Dragons #4
+Winds and Dragons #5
+Winds and Dragons #6
+369 #1
+369 #2
+369 #3
+369 #4
+369 #5
+369 #6
+Singles and Pairs #1
+Singles and Pairs #2
+Singles and Pairs #3
+Singles and Pairs #4
+Singles and Pairs #5
+Singles and Pairs #6
+Singles and Pairs #7
+2016 #1
+2016 #2
+2016 #3
+2016 #4
+2016 #5
+2468 #1
+2468 #2
+2468 #3
+2468 #4
+2468 #5
+2468 #6
+Like Numbers #1
+Like Numbers #2
+Eleven Hands #1
+Eleven Hands #2
+Eleven Hands #3
+Quints #1
+Quints #2
+Quints #3
+Quints #4
+Consecutive Run #1
+Consecutive Run #2
+Consecutive Run #3
+Consecutive Run #4
+Consecutive Run #5
+Consecutive Run #6
+13579 #1
+13579 #2
+13579 #3
+13579 #4
+13579 #5
+13579 #6
+13579 #7
+Winds and Dragons #1
+Winds and Dragons #2
+Winds and Dragons #3
+Winds and Dragons #4
+Winds and Dragons #5
+Winds and Dragons #6
+369 #1
+369 #2
+369 #3
+369 #4
+369 #5
+369 #6
+Singles and Pairs #1
+Singles and Pairs #2
+Singles and Pairs #3
+Singles and Pairs #4
+Singles and Pairs #5
+Singles and Pairs #6
+Singles and Pairs #7
+2017 #1
+2017 #2
+2017 #3
+2017 #4
+2468 #1
+2468 #2
+2468 #3
+2468 #4
+2468 #5
+2468 #6
+Like Numbers #1
+Like Numbers #2
+Lucky “13” #1
+Lucky “13” #2
+Lucky “13” #3
+Quints #1
+Quints #2
+Quints #3
+Quints #4
+Consecutive Run #1
+Consecutive Run #2
+Consecutive Run #3
+Consecutive Run #4
+Consecutive Run #5
+Consecutive Run #6
+Consecutive Run #7
+13579 #1
+13579 #2
+13579 #3
+13579 #4
+13579 #5
+13579 #6
+13579 #7
+Winds and Dragons #1
+Winds and Dragons #2
+Winds and Dragons #3
+Winds and Dragons #4
+Winds and Dragons #5
+Winds and Dragons #6
+369 #1
+369 #2
+369 #3
+369 #4
+369 #5
+369 #6
+Singles and Pairs #1
+Singles and Pairs #2
+Singles and Pairs #3
+Singles and Pairs #4
+Singles and Pairs #5
+Singles and Pairs #6
+Singles and Pairs #7
+2018 #1
+2018 #2
+2018 #3
+2018 #4
+2468 #1
+2468 #2
+2468 #3
+2468 #4
+2468 #5
+2468 #6
+Any Like Numbers #1
+Any Like Numbers #2
+Any Like Numbers #3
+Addition Hands #1
+Addition Hands #2
+Addition Hands #3
+Quints #1
+Quints #2
+Quints #3
+Quints #4
+Consecutive Run #1
+Consecutive Run #2
+Consecutive Run #3
+Consecutive Run #4
+Consecutive Run #5
+Consecutive Run #6
+Consecutive Run #7
+13579 #1
+13579 #2
+13579 #3
+13579 #4
+13579 #5
+13579 #6
+13579 #7
+Winds and Dragons #1
+Winds and Dragons #2
+Winds and Dragons #3
+Winds and Dragons #4
+Winds and Dragons #5
+Winds and Dragons #6
+Winds and Dragons #7
+369 #1
+369 #2
+369 #3
+369 #4
+369 #5
+369 #6
+Singles and Pairs #1
+Singles and Pairs #2
+Singles and Pairs #3
+Singles and Pairs #4
+Singles and Pairs #5
+Singles and Pairs #6
+Singles and Pairs #7
+2019 #1
+2019 #2
+2019 #3
+2019 #4
+2468 #1
+2468 #2
+2468 #3
+2468 #4
+2468 #5
+2468 #6
+Any Like Numbers #1
+Any Like Numbers #2
+Addition Hands #1
+Addition Hands #2
+Addition Hands #3
+Quints #1
+Quints #2
+Quints #3
+Quints #4
+Consecutive Run #1
+Consecutive Run #2
+Consecutive Run #3
+Consecutive Run #4
+Consecutive Run #5
+Consecutive Run #6
+Consecutive Run #7
+13579 #1
+13579 #2
+13579 #3
+13579 #4
+13579 #5
+13579 #6
+13579 #7
+Winds and Dragons #1
+Winds and Dragons #2
+Winds and Dragons #3
+Winds and Dragons #4
+Winds and Dragons #5
+Winds and Dragons #6
+Winds and Dragons #7
+369 #1
+369 #2
+369 #3
+369 #4
+369 #5
+369 #6
+Singles and Pairs #1
+Singles and Pairs #2
+Singles and Pairs #3
+Singles and Pairs #4
+Singles and Pairs #5
+Singles and Pairs #6
+Singles and Pairs #7
+2020 #1
+2020 #2
+2020 #3
+2020 #4
+2468 #1
+2468 #2
+2468 #3
+2468 #4
+2468 #5
+2468 #6
+2468 #7
+2468 #8
+Any Like Numbers #1
+Any Like Numbers #2
+Any Like Numbers #3
+Quints #1
+Quints #2
+Quints #3
+Quints #4
+Consecutive Run #1
+Consecutive Run #2
+Consecutive Run #3
+Consecutive Run #4
+Consecutive Run #5
+Consecutive Run #6
+Consecutive Run #7
+Consecutive Run #8
+13579 #1
+13579 #2
+13579 #3
+13579 #4
+13579 #5
+13579 #6
+13579 #7
+Winds and Dragons #1
+Winds and Dragons #2
+Winds and Dragons #3
+Winds and Dragons #4
+Winds and Dragons #5
+Winds and Dragons #6
+Winds and Dragons #7
+369 #1
+369 #2
+369 #3
+369 #4
+369 #5
+369 #6
+Singles and Pairs #1
+Singles and Pairs #2
+Singles and Pairs #3
+Singles and Pairs #4
+Singles and Pairs #5
+Singles and Pairs #6
+Singles and Pairs #7
+2021 #1
+2021 #2
+2021 #3
+2021 #4
+2468 #1
+2468 #2
+2468 #3
+2468 #4
+2468 #5
+2468 #6
+2468 #7
+2468 #8
+Any Like Numbers #1
+Any Like Numbers #2
+Any Like Numbers #3
+Quints #1
+Quints #2
+Quints #3
+Quints #4
+Consecutive Run #1
+Consecutive Run #2
+Consecutive Run #3
+Consecutive Run #4
+Consecutive Run #5
+Consecutive Run #6
+Consecutive Run #7
+Consecutive Run #8
+13579 #1
+13579 #2
+13579 #3
+13579 #4
+13579 #5
+13579 #6
+13579 #7
+Winds and Dragons #1
+Winds and Dragons #2
+Winds and Dragons #3
+Winds and Dragons #4
+Winds and Dragons #5
+Winds and Dragons #6
+Winds and Dragons #7
+369 #1
+369 #2
+369 #3
+369 #4
+369 #5
+369 #6
+369 #7
+Singles and Pairs #1
+Singles and Pairs #2
+Singles and Pairs #3
+Singles and Pairs #4
+Singles and Pairs #5
+Singles and Pairs #6
+2022 #1
+2022 #2
+2022 #3
+2022 #4
+2022 #5
+2468 #1
+2468 #2
+2468 #3
+2468 #4
+2468 #5
+2468 #6
+2468 #7
+2468 #8
+Any Like Numbers #1
+Any Like Numbers #2
+Any Like Numbers #3
+Quints #1
+Quints #2
+Quints #3
+Quints #4
+Consecutive Run #1
+Consecutive Run #2
+Consecutive Run #3
+Consecutive Run #4
+Consecutive Run #5
+Consecutive Run #6
+Consecutive Run #7
+Consecutive Run #8
+13579 #1
+13579 #2
+13579 #3
+13579 #4
+13579 #5
+13579 #6
+13579 #7
+Winds and Dragons #1
+Winds and Dragons #2
+Winds and Dragons #3
+Winds and Dragons #4
+Winds and Dragons #5
+Winds and Dragons #6
+Winds and Dragons #7
+369 #1
+369 #2
+369 #3
+369 #4
+369 #5
+369 #6
+369 #7
+Singles and Pairs #1
+Singles and Pairs #2
+Singles and Pairs #3
+Singles and Pairs #4
+Singles and Pairs #5
+Singles and Pairs #6
+2023 #1
+2023 #2
+2023 #3
+2023 #4
+2468 #1
+2468 #2
+2468 #3
+2468 #4
+2468 #5
+2468 #6
+Any Like Numbers #1
+Any Like Numbers #2
+Addition Hands #1
+Addition Hands #2
+Addition Hands #3
+Addition Hands #4
+Quints #1
+Quints #2
+Quints #3
+Consecutive Run #1
+Consecutive Run #2
+Consecutive Run #3
+Consecutive Run #4
+Consecutive Run #5
+Consecutive Run #6
+Consecutive Run #7
+Consecutive Run #8
+13579 #1
+13579 #2
+13579 #3
+13579 #4
+13579 #5
+13579 #6
+13579 #7
+13579 #8
+Winds and Dragons #1
+Winds and Dragons #2
+Winds and Dragons #3
+Winds and Dragons #4
+Winds and Dragons #5
+Winds and Dragons #6
+Winds and Dragons #7
+369 #1
+369 #2
+369 #3
+369 #4
+369 #5
+369 #6
+369 #7
+Singles and Pairs #1
+Singles and Pairs #2
+Singles and Pairs #3
+Singles and Pairs #4
+Singles and Pairs #5
+Singles and Pairs #6
 2024 #1
 2024 #2
 2024 #3
@@ -1446,6 +2421,61 @@ Consecutive Run #8
 13579 #5
 13579 #6
 13579 #7
+2025 #1
+2025 #2
+2025 #3
+2025 #4
+2468 #1
+2468 #2
+2468 #3
+2468 #4
+2468 #5
+2468 #6
+2468 #7
+2468 #8
+Any Like Numbers #1
+Any Like Numbers #2
+Any Like Numbers #3
+Quints #1
+Quints #2
+Quints #3
+Consecutive Run #1
+Consecutive Run #2
+Consecutive Run #3
+Consecutive Run #4
+Consecutive Run #5
+Consecutive Run #6
+Consecutive Run #7
+Consecutive Run #8
+13579 #1
+13579 #2
+13579 #3
+13579 #4
+13579 #5
+13579 #6
+13579 #7
+13579 #8
+13579 #9
+Winds and Dragons #1
+Winds and Dragons #2
+Winds and Dragons #3
+Winds and Dragons #4
+Winds and Dragons #5
+Winds and Dragons #6
+Winds and Dragons #7
+Winds and Dragons #8
+369 #1
+369 #2
+369 #3
+369 #4
+369 #5
+369 #6
+Singles and Pairs #1
+Singles and Pairs #2
+Singles and Pairs #3
+Singles and Pairs #4
+Singles and Pairs #5
+Singles and Pairs #6
 2026 #1
 2026 #2
 2026 #3
@@ -1501,17 +2531,6 @@ Singles and Pairs #3
 Singles and Pairs #4
 Singles and Pairs #5
 Singles and Pairs #6
-Ao
-Hakuban
-Daisangen
-Shousuugen
-Daisuugen
-Dora
-Kin
-Sangen Pocchi
-Kin
-Seven Pairs
-Kin
 Flower
 No Honors or Flowers
 Terminal Sequences
@@ -1636,6 +2655,9 @@ Flower
 Isshoku Yonjun
 Renhou
 Renhou
+Renhou
+Renhou
+Renhou
 Suurenkou
 Seat King
 Seat King
@@ -1742,6 +2764,15 @@ Kin
 Kin
 Toriuchi
 Ura
+Yakuless Win
+2/5/8 Triplets
+Pure Triplets
+Pure Seven Pairs
+All Terminals
+Pure Single Wait After 4 Triplets
+Pure Seven Pairs With One Duplicate
+Pure Four Quads
+Root
 Yonshoku
 Yonshoku
 Yonshoku Doukou
@@ -1751,6 +2782,8 @@ Grand Cross
 Grand Cross
 (grand cross override)
 Rainbow Seven
+Dora
+Dora
 Ura
 Blue Joker Set
 Blue Joker Set
@@ -1808,13 +2841,16 @@ Remove Seven Pairs
 Table Rules
 Card
 Other
+Bloody 30 Faan Jokers
 Cosmic
 Filipino
+Rules
 Rules
 Hands
 Kansai
 Malaysian
 MCR
+Mini Mahjong
 Rules
 Endgames
 Abortive Draws
@@ -1825,17 +2861,24 @@ Local Yaku
 Mangan
 Yakuman
 Shuugi
+Alternative Yaku
+Touhou Gensou Mahjong
 Misc
 Sanma
+Rules
 Super Bingo
+Rules
 Rules
 Hand Patterns
 Other
+Rules
 Global
 count
 jokers
 flowers
 PIE
+points
+year
 scoring_key
 discarder_pays
 nondiscarders_pay
@@ -1870,9 +2913,9 @@ min
 han
 points
 below
-chips
 above
-chips
+round
+round
 round
 first_place_only
 may_choose
@@ -1905,6 +2948,19 @@ sou
 man
 pin
 sou
+man
+pin
+sou
+man
+pin
+sou
+man
+pin
+sou
+man
+pin
+sou
+num
 bet
 drawless
 closed_only
@@ -1960,8 +3016,24 @@ chips
 golden_chun_shuugi
 ippatsu_only
 choose_ura
+joker
 transparents
+blood
+fu
+hide_winning_hands
+noten_payment
+winner_is_next_dealer
+daiminkan
+kakan
+ankan
+void_penalty
+same_suit
+dice
+Ron Multiplier
+Tsumo Multiplier
 method
+same_suit
+dice
 add_gold_pei
 bonus
 bonus
@@ -1990,6 +3062,8 @@ Four Identical Sequences
 Mangan
 tsumo
 Han
+All
+All
 all_last
 all_last
 Suufon Renda
@@ -2010,6 +3084,7 @@ yakuman
 (shou/dai)sharin
 (shou/dai)chikurin
 (shou/dai)suurin
+invisible
 half
 Four Winds Draw
 Nine Terminals Draw
@@ -2042,7 +3117,6 @@ Pung
 Kong
 Quint
 Swap for exposed joker
-Mah Jongg
 Mah Jongg
 Mah Jongg
 Declare hand on right dead
@@ -2085,20 +3159,6 @@ K
 No Win
 Dragons
 Winds
-Select three tiles to pass left
-Select three tiles to pass across
-Select three tiles to pass right
-No Chars
-No Dots
-No Bams
-Pong
-Kong
-Concealed Kong
-Kong
-Hu
-Hu
-Zimo
-V
 Draw last tile
 Skip last draw
 Double Down
@@ -2363,7 +3423,7 @@ C
 D
 Uno
 A
-Sextet
+Atomic
 Ron
 Ton
 Chon
@@ -2378,6 +3438,10 @@ Beauty
 Beauty
 NEWS
 NEWS
+Sextet
+Select three tiles to pass left
+Select three tiles to pass across
+Select three tiles to pass right
 A
 R
 C
@@ -2393,12 +3457,16 @@ Kan
 Ankan
 Kan
 Ron
-No Stars
 Suukantsu
 No Flowers, No Leaves
 No Flowers, No Leaves
 No Flowers, No Leaves
 FF
+No Chars
+No Dots
+No Bams
+No Stars
+V
 Flower
 F
 Tsumo (Shiisanpuutaa)
@@ -2416,6 +3484,8 @@ N
 Pon
 Kan
 Zimo
+Nukidora
+N
 Open Riichi
 Tsumo (Shiisanuushi)
 Conceal
@@ -2440,20 +3510,8 @@ Joker/Flower Count
 PIE
 PIE
 No Charleston
-NMJL 2013 Card
-NMJL 2014 Card
-NMJL 2015 Card
-NMJL 2016 Card
-NMJL 2017 Card
-NMJL 2018 Card
-NMJL 2019 Card
-NMJL 2020 Card
-NMJL 2021 Card
-NMJL 2022 Card
-NMJL 2023 Card
-NMJL 2024 Card
-NMJL 2025 Card
-NMJL 2026 Card
+Atomic (beta)
+NMJL Card
 Network 2025 Card (WIP)
 Network Jr 2025 Card (WIP)
 Press 2026 Card
@@ -2492,7 +3550,6 @@ Quint
 Swap for exposed joker
 Mah Jongg
 Mah Jongg
-Mah Jongg
 Declare hand on right dead
 Declare hand across dead
 Declare hand on left dead
@@ -2507,49 +3564,6 @@ DD
 Chiitoitsu
 Suufon Renda
 Kyuushu Kyuuhai
-All Honours
-Round Wind
-Big Three Dragons
-Little Three Dragons
-Big Three Winds
-Little Three Winds
-Big Four Winds
-Little Four Winds
-All Simples
-Mixed Outside Hand
-Pure Outside Hand
-Pure Terminals
-Mixed Terminals
-All Types
-Full Flush
-Mixed Flush
-Nine Gates
-Two Kongs
-Three Kongs
-Four Kongs
-Two Concealed Triplets
-Three Concealed Triplets
-Four Concealed Triplets
-Three Pure Shifted Triplets
-Four Pure Shifted Triplets
-Small Triple Triplets
-Triple Triplets
-All Triplets
-Triple Sequences
-Pure Triple Sequence
-Pure Quadruple Sequence
-Identical Sequences
-Double Identical Sequences
-All Sequences
-After a Kong
-Robbing a Kong
-Hand of Earth
-Hand of Man
-Hand of Heaven
-Concealed Hand
-Fully Concealed Hand
-Seven Pairs
-Thirteen Orphans
 Faan
 Hu
 Zimo
@@ -2748,6 +3762,10 @@ Kyuushu Kyuuhai
 Suufon Renda
 Choose 13 tiles to form a mangan+ hand
 Select a tile to discard
+Ryanankou
+Micro Mahjong
+Midi Mahjong
+Maxi Mahjong
 Robbing a Kong
 Half Flush
 Pure Flush
@@ -2785,6 +3803,7 @@ Suukantsu Pao
 Rinshan Pao
 No Kazoe Yakuman
 No Double Yakuman
+No Ankan
 Wareme
 Aotenjou
 Yakitori
@@ -2801,6 +3820,7 @@ Tobi
 Called Game
 Agarirenchan
 Tenpairenchan
+Notenrenchan
 Agariyame
 Tenpaiyame
 Sudden Death
@@ -2817,9 +3837,14 @@ Kandora
 Ao
 Kin
 Aka 1
+Aka 2
 Aka 3
+Aka 4
+Aka 6
 Aka 7
+Aka 8
 Aka 9
+Aka Honors
 It's All Aka?
 Shiny Dora
 Manzu
@@ -2935,6 +3960,15 @@ Called Game
 Placement-Only Battle
 Arisu
 Golden Chun
+Sichuan Scoring
+Hakurei Shrine
+Moriya Shrine
+Scarlet Devil Mansion Basement
+Palace of Earth Spirits
+Myouren Temple
+Muenzuka
+Kourindou
+Animal Realm
 Cancellable Riichi
 Ten
 Star Suit
@@ -2948,59 +3982,29 @@ Blue Dragon
 Shouhai
 Chinitsu
 Washizu
+Fixed Fu
 Yami
+Bloody End
+Instant Kan Payments
+Voided Suit
+Win At Draw
 Grand Cross
 Nobekan
+Charleston
+Ron Multiplier
+Ron Multiplier
+Tsumo Multiplier
+Tsumo Multiplier
+Wins Are Forced
 Calls Are Forced
 Chombo
 English Yaku Names
-Suufon Renda
-Kyuushu Kyuuhai
-Hatsu
-Chun
-Haku
-Chiitoitsu
 Hatsu
 Chun
 Haku
 Chiitoitsu
 Suufon Renda
 Kyuushu Kyuuhai
-Hatsu
-Chun
-Haku
-Chiitoitsu
-Suufon Renda
-Kyuushu Kyuuhai
-Hatsu
-Chun
-Haku
-Chiitoitsu
-Suufon Renda
-Kyuushu Kyuuhai
-Hatsu
-Chun
-Haku
-Chiitoitsu
-Suufon Renda
-Kyuushu Kyuuhai
-Hatsu
-Chun
-Haku
-Chiitoitsu
-Hatsu
-Chun
-Haku
-Chiitoitsu
-Hatsu
-Chun
-Haku
-Chiitoitsu
-Suufon Renda
-Kyuushu Kyuuhai
-Sanrenkou
-Suurenkou
-Sanpuukou
 Enable Chii
 North Is Yakuhai
 Disable Pei
@@ -3026,21 +4030,16 @@ Hu
 Zimo
 Hu
 Draw
-Select three tiles to pass left
-Select three tiles to pass across
-Select three tiles to pass right
-No Chars
-No Dots
-No Bams
-Pong
-Kong
-Concealed Kong
-Kong
-Hu
-Hu
-Zimo
-V
-No Charleston
+All Triplets
+Full Flush
+Seven Pairs
+Golden Single Wait
+Win After Kong
+Robbing The Kong
+Shoot After Kong
+Under The Sea
+Under The Sea
+Charleston
 Ten
 Star Suit
 Space Mahjong
@@ -3570,7 +4569,7 @@ D
 Winner
 Uno
 A
-Sextet
+Atomic
 Ron
 Ton
 Chon
@@ -3585,6 +4584,54 @@ Beauty
 Beauty
 NEWS
 NEWS
+Sextet
+All Honours
+Round Wind
+Big Three Dragons
+Little Three Dragons
+Big Three Winds
+Little Three Winds
+Big Four Winds
+Little Four Winds
+All Simples
+Mixed Outside Hand
+Pure Outside Hand
+Pure Terminals
+Mixed Terminals
+All Types
+Full Flush
+Mixed Flush
+Nine Gates
+Two Kongs
+Three Kongs
+Four Kongs
+Two Concealed Triplets
+Three Concealed Triplets
+Four Concealed Triplets
+Three Pure Shifted Triplets
+Four Pure Shifted Triplets
+Small Triple Triplets
+Triple Triplets
+All Triplets
+Triple Sequences
+Pure Triple Sequence
+Pure Quadruple Sequence
+Identical Sequences
+Double Identical Sequences
+Pure Straight
+All Sequences
+After a Kong
+Robbing a Kong
+Hand of Earth
+Hand of Man
+Hand of Heaven
+Concealed Hand
+Fully Concealed Hand
+Seven Pairs
+Thirteen Orphans
+Select three tiles to pass left
+Select three tiles to pass across
+Select three tiles to pass right
 A
 R
 C
@@ -3607,7 +4654,51 @@ Kan
 Ankan
 Kan
 Ron
-No Stars
+Suufon Renda
+Kyuushu Kyuuhai
+Suufon Renda
+Kyuushu Kyuuhai
+Suufon Renda
+Kyuushu Kyuuhai
+Suufon Renda
+Kyuushu Kyuuhai
+Hatsu
+Chun
+Haku
+Chiitoitsu
+Suufon Renda
+Kyuushu Kyuuhai
+Sanrenkou
+Suurenkou
+Sanpuukou
+Suufon Renda
+Kyuushu Kyuuhai
+Hatsu
+Chun
+Haku
+Chiitoitsu
+Suufon Renda
+Kyuushu Kyuuhai
+Hatsu
+Chun
+Haku
+Chiitoitsu
+Suufon Renda
+Kyuushu Kyuuhai
+Suufon Renda
+Kyuushu Kyuuhai
+Hatsu
+Chun
+Haku
+Chiitoitsu
+Suufon Renda
+Kyuushu Kyuuhai
+Suufon Renda
+Kyuushu Kyuuhai
+Suufon Renda
+Kyuushu Kyuuhai
+Suufon Renda
+Kyuushu Kyuuhai
 Chiitoitsu
 Suukantsu
 Trans Rights
@@ -3616,6 +4707,11 @@ No Flowers, No Leaves
 No Flowers, No Leaves
 No Flowers, No Leaves
 FF
+No Chars
+No Dots
+No Bams
+No Stars
+V
 Flower
 F
 Tsumo (Shiisanpuutaa)
@@ -3633,6 +4729,22 @@ N
 Pon
 Kan
 Zimo
+All Triplets
+Full Flush
+Seven Pairs
+Seven Pairs With One Duplicate
+Terminals In All Sets
+Single Wait After 4 Triplets
+Blessing of Heaven
+Blessing of Earth
+Four Quads
+After A Kan
+Dealing Into Win After Kan
+Robbing A Kan
+Under The Sea
+Under The Sea
+Nukidora
+N
 Open Riichi
 Tsumo (Shiisanuushi)
 Conceal
@@ -3672,7 +4784,6 @@ Tiles
 Tiles
 Tiles
 Tiles
-Rules
 Rules
 Rules
 Rules
@@ -4031,6 +5142,12 @@ Tiles
 Tiles
 Tiles
 Tiles
+Rules
+Tiles
+Tiles
+Tiles
+Tiles
+Tiles
 Tiles
 Tiles
 Tiles
@@ -4080,31 +5197,8 @@ Tiles
 Tiles
 Tiles
 Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Instant
-Instant
-Instant
-1 Fan
-1 Fan
-1 Fan
-1 Fan
-1 Fan
-1 Fan
-2 Fan
-2 Fan
-2 Fan
+$value $han
+$value $han
 Tiles
 Tiles
 Tiles
@@ -4292,17 +5386,15 @@ Rules
 Rules
 Tiles
 Tiles
-Shuugi
 Tiles
-Shuugi
 Tiles
-Shuugi
 Tiles
-Shuugi
-2026
-2026
-2026
-2026
+Tiles
+Tiles
+Tiles
+Tiles
+Tiles
+Rules
 Tiles
 Rules
 Rules
@@ -4328,10 +5420,13 @@ Yakuman
 Yakuman
 Rules
 Rules
+Rules
 Tiles
 Rules
 Rules
 Rules
+Rules
+Tiles
 Rules
 Rules
 Rules
@@ -4365,6 +5460,11 @@ Rules
 Rules
 Rules
 Rules
+Shuugi
+2026
+2026
+2026
+2026
 Mangan
 Mangan
 Rules
@@ -4513,6 +5613,10 @@ Rules
 Rules
 Rules
 Rules
+Rules
+Rules
+Rules
+Rules
 $value $han
 $value $han
 $value $han
@@ -4551,36 +5655,45 @@ Rules
 Rules
 Rules
 Rules
-Rules
-Rules
-Rules
-1 Han
-1 Han
-2 Han
-2 Han
-Yakuman
-Yakuman
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
-Rules
 Tiles
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+1 Han
+1 Han
+2 Han
+2 Han
+Yakuman
+Yakuman
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
 Rules
 Rules
 3+ Han
@@ -4591,6 +5704,10 @@ Tiles
 Tiles
 Tiles
 Shuugi
+Rules
+Rules
+Rules
+Rules
 Rules
 Rules
 Rules
@@ -4664,6 +5781,9 @@ Rules
 Rules
 Rules
 Rules
+Rules
+Rules
+Rules
 2 Han
 1 Mủn
 Rules
@@ -4671,6 +5791,18 @@ Rules
 Rules
 Rules
 Rules
+Rules
+Rules
+Rules
+Rules
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
 $value $han
 $value $han
 $value $han
@@ -4713,6 +5845,26 @@ $value $han
 $value $han
 $value $han
 Rules
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
 $value $han
 $value $han
 $value $han
@@ -4756,8 +5908,14 @@ $value $han
 $value $han
 $value $han
 $value $han
+$value $han
+$value $han
 Rules
 Rules
+$value $han
+$value $han
+$value $han
+$value $han
 $value $han
 $value $han
 $value $han
@@ -4816,8 +5974,25 @@ $value $han
 $value $han
 $value $han
 $value $han
+$value $han
+$value $han
+$value $han
 Mangan
 Mangan
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
 $value $han
 $value $han
 $value $han
@@ -4860,6 +6035,32 @@ $value $han
 $value $han
 $value $han
 Rules
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
 $value $han
 $value $han
 $value $han
@@ -4971,6 +6172,7 @@ Rules
 Rules
 Rules
 Rules
+Rules
 1 Han
 1 Han
 3+ Han
@@ -4983,6 +6185,7 @@ Rules
 Rules
 Rules
 Rules
+Rules
 $value $han
 $value $han
 $value $han
@@ -5012,11 +6215,30 @@ Shuugi
 Shuugi
 Shuugi
 Shuugi
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
+$value $han
 Tiles
 3+ Han
 3+ Han
 3+ Han
 3+ Han
+Rules
 Tiles
 Tiles
 Rules
@@ -5043,8 +6265,27 @@ Rules
 Rules
 Rules
 Rules
+1 Han
+1 Han
+2 Han
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
+Rules
 Tiles
 Tiles
+Rules
+Rules
 Rules
 1 Han
 1 Han
@@ -5124,7 +6365,6 @@ Jokers
 Jokers
 Jokers
 Scoring
-Bloody End
 Sheung
 Pung
 Kong
@@ -5481,6 +6721,12 @@ Base Tiles
 Base Tiles
 Base Tiles
 Base Tiles
+Ryankaikan
+Base Tiles
+Base Tiles
+Base Tiles
+Base Tiles
+Base Tiles
 Base Tiles
 Base Tiles
 Base Tiles
@@ -5529,32 +6775,9 @@ Tiles
 Tiles
 Tiles
 Tiles
-Win Condition
-Win Condition
-Win Condition
-Charleston
-Voided Suit
-Voided Suit
-Voided Suit
-Voided Suit
-Bloody End
-Bloody End
-Bloody End
 No Chow
-Pong
-Kong
-Concealed Kong
-Open Kong
-Added Kong
 Root
-All Triplets
-Win After Kong
-Robbing The Kong
-Shoot After Kong
-Under The Sea
-Full Flush
-Seven Pairs
-Golden Single Wait
+Root
 Base Tiles
 Base Tiles
 Base Tiles
@@ -5749,10 +6972,8 @@ Aka
 Aka
 Aka
 Aka
-2026 #1 (25 pts)
-2026 #2 (25 pts)
-2026 #3 (25 pts)
-2026 #4 (30 pts)
+Aka
+Atomic
 Ao
 Aotenjou
 Atozuke Nashi
@@ -5778,10 +6999,13 @@ Daisuugen
 Daisuugen
 Dora
 Called Game
+Calls Are Forced
 Chinitsu
+Chombo
 Dora
 Dora
 Dora
+Fifth Tile
 Ambitions
 Ambitions
 Beauty
@@ -5813,6 +7037,11 @@ Kiriage Mangan
 Chankan
 Agarirenchan
 Honba
+Aka
+2026 #1 (25 pts)
+2026 #2 (25 pts)
+2026 #3 (25 pts)
+2026 #4 (30 pts)
 Chuurenpoutou
 Chuurenpoutou
 Win Condition
@@ -5957,6 +7186,10 @@ Pure Shifted Linked Sequences
 Chicken Hand
 Chicken Hand
 Chicken Hand
+Bloody End
+Bloody End
+Charleston
+Charleston
 Scoring
 Flowers
 Flowers
@@ -5980,6 +7213,10 @@ Daichiishin
 Daichiishin
 Chuurenpoutou
 Chuurenpoutou
+Instant Payments
+Instant Payments
+Instant Payments
+Kuikae Nashi
 Kuikae Nashi
 Minimum Han
 Minimum Han
@@ -5987,11 +7224,16 @@ Minimum $han
 Minimum $han
 Minimum $han
 Minimum $han
+No Honors
+Notenrenchan
+Notenrenchan
+Notenrenchan
 Sekinin Barai (Pao)
 Sekinin Barai (Pao)
 Sekinin Barai (Pao)
 Sekinin Barai (Pao)
 Sekinin Barai (Pao)
+Furiten
 Furiten
 Rinshan
 Chankan
@@ -6017,9 +7259,9 @@ Fu
 Fu
 Fu
 Ryuukyokurenchan
+Bloody End
 Shuugi
 Shuugi
-Stars
 Space Mahjong
 Win Condition
 Open Kokushi Musou
@@ -6031,6 +7273,10 @@ Shiro Pocchi
 Shiro Pocchi
 Shiro Pocchi
 Suukaikan
+Win Condition
+Win Condition
+Win Condition
+Win Condition
 Win Condition
 Win Condition
 Win Condition
@@ -6097,6 +7343,9 @@ Blessing of Heaven
 Blessing of Earth
 Five Concealed Triplets
 Furiten
+Tenpairenchan
+Tenpairenchan
+Tenpairenchan
 Tobi
 Tontonsen
 Head Bump
@@ -6110,6 +7359,10 @@ Win Condition
 Win Condition
 Win Condition
 No Flowers, No Leaves (NFNL)
+Voided Suit
+Voided Suit
+Voided Suit
+Voided Suit
 $name
 $name
 Win Condition
@@ -6161,7 +7414,13 @@ $name
 $name
 $name
 $name
+$name
 Win Condition
+$name
+$name
+$name
+$name
+$name
 $name
 $name
 $name
@@ -6224,6 +7483,7 @@ Mahjong International League Scoring
 Nagashi $is
 Nagashi $is
 Nagashi $is
+Kan
 No Kazoe Yakuman
 Riichi
 Nobekan
@@ -6235,6 +7495,7 @@ Oka
 12 Tile Pao
 Sekinin Barai (Pao)
 Sekinin Barai (Pao)
+Ron
 Sanchahou
 Chii in Sanma
 Nukidora
@@ -6264,11 +7525,30 @@ Yakuman
 Yakuman
 Kazoe Yakuman
 Kazoe Yakuman
+Yakuless Win
+Yakuless Win
+2/5/8 Triplets
+2/5/8 Triplets
+Pure Triplets
+Pure Triplets
+Pure Seven Pairs
+Pure Seven Pairs
+All Terminals
+All Terminals
+Pure Single Wait After 4 Triplets
+Pure Single Wait After 4 Triplets
+Pure Seven Pairs With One Duplicate
+Pure Seven Pairs With One Duplicate
+Pure Four Quads
+Pure Four Quads
+Root
+Root
 Star Suit
 Yonshoku
 Yonshoku
 Yonshoku Doukou
 Yonshoku Doukou
+Sudden Death
 Bases Loaded/Home Run
 Crazy Cherry
 Grand Cross
@@ -6291,12 +7571,31 @@ Tenpairenchan
 Tenpairenchan
 Tenpairenchan
 Tenpairenchan
-Tenpairenchan
+Animal Realm
+Dora
+Kourindou
+Riichi
+Yakuhai
+Double Riichi
+Dora
+Dora
+Dora
+Dora
+Muenzuka
+Fu
+Myouren Temple
+Myouren Temple
+Palace of Earth Spirits
+Scarlet Devil Mansion Basement
+Tsumo
 Uma
 Dora
+Wareme
 Washizu
 Washizu
 Washizu
+Wins Are Forced
+Yakitori
 Chanfuun
 Fuunburi
 Fractional Han
@@ -6374,7 +7673,6 @@ There are 8 jokers in the game: %{jokers}.
 - %{manzu} can represent any character tile.
 You can also replace jokers in hand with a replacement tile during your turn. Each joker declared this way earns 1 Faan.
 You can replace jokers in hand %{jokers} with a replacement tile during your turn. Each joker declared this way earns 1 Faan. Jokers declared in this manner cannot be robbed for a win.
-Play continues after a win. The round only ends when three players have won, or if the wall is exhausted.
 You cannot sheung a discarded joker.
 You cannot pung a discard using more than one joker.
 Concealed kongs are completely hidden until the end of a round.
@@ -6723,6 +8021,12 @@ You have 11 22 33 44 55 66 77 in one suit. It does not have to start at 1. This 
 %{example_hand}
 Your hand is concealed and is all one suit in the nine gates shape (1112345678999 + one extra tile).
 %{example_hand}
+By default, Mini Mahjong uses the following 100 tiles:
+- Four each of the 1 to 9 of circles %{pinzu}
+- Four each of the 1 to 9 of bamboo %{souzu}
+- Four each of the four winds (East, South, West, North) %{winds}
+- Four each of the three dragons (White, Green, Red) %{dragons}
+If two kans have been declared (not both by the same player), the game ends in an abortive draw.
 By default, Ningbo mahjong uses the following 144 tiles:
 - Four each of the 1 to 9 of circles %{pinzu}
 - Four each of the 1 to 9 of bamboo %{souzu}
@@ -6775,31 +8079,9 @@ Sichuan Bloody Rules uses only the 108 suited tiles:
 - Four each of the 1 to 9 of Dots %{pinzu}
 - Four each of the 1 to 9 of Bams %{souzu}
 - Four each of the 1 to 9 of Chars %{manzu}
-You may win with one of the following:
-- Four sets (sequences or triplets) and a pair.
-- (Seven Pairs) Seven distinct pairs.
-At the start of the game, before declaring your voided suit, you must select three tiles to pass to another player (determined by the dice).
-At the start of the game, you must declare a voided suit (one of Bams, Chars, Dots).
-You may not win if any tiles of the voided suit are in your hand.
-You must pay a 16 point penalty to everyone if you have any tiles of the voided suit in hand, and at least one tile of a different suit in your discards.
-Voided suits for each player are shown at the top left of the screen.
-After a player wins, the remaining players at the table continue to play. The game ends either when three players have won, or there are no more tiles in the wall.
-Players only receive payments from opponents who haven't yet won.
-If the game ends due to there being no more tiles in the wall, players in tenpai gain score based off their best wait.
 Calling Chow to complete a sequence of three is forbidden.
-When any player discards a tile you can use to complete a triplet, you may call Pong to take that tile. Then it becomes your turn to discard.
-You are paid 2 points by each other player for declaring a concealed kong.
-You are paid 2 points by the discarder for declaring an open kong.
-You are paid 1 points by each other player for declaring an added kong with the tile you just drew.
-You get one Fan for using all four copies of any given tile. Repeatable.
-You get 1 Fan if your hand comprises four triplets and a pair.
-You get 1 Fan for winning off the replacement draw from declaring a Kong.
-You get 1 Fan for Robbing a Kong.
-You get 1 Fan if you win off another player's discard immediately after they declare a Kong.
-You get 1 Fan by winning by drawing the last tile in the wall.
-You get 2 Fan if your hand comprises only tiles of one suit.
-You get 1 Fan if your hand comprises seven pairs. Pairs may be repeated.
-You get 2 Fan if you have called four times, and are waiting on a single tile.
+%{value} %{han} if you have 4 of the same tile in your winning hand, regardless of how it's arranged. Can be scored multiple times.
+%{example_hand}
 By default, Singaporean mahjong uses the following 148 tiles:
 - Four each of the 1 to 9 of circles %{pinzu}
 - Four each of the 1 to 9 of bamboo %{souzu}
@@ -6985,18 +8267,15 @@ The maximum hand value is 320 points. However, if your winning hand matches a pa
 (Agariyame) An exception is if the dealer ends up in first place -- then the dealership passes.
 %{man}x %{5m}, %{pin}x %{5p}, and %{sou}x %{5s} are replaced with red \\\"aka dora\\\" fives %{akadora_fives} that are worth one extra han each.
 %{man}x %{1m}, %{pin}x %{1p}, and %{sou}x %{1s} are replaced with red \\\"aka dora\\\" ones %{akadora_ones} that are worth one extra han each.
-(Aka) If your hand is closed, each aka dora is worth 1 shuugi chip.
+%{man}x %{2m}, %{pin}x %{2p}, and %{sou}x %{2s} are replaced with red \\\"aka dora\\\" ones %{akadora_twos} that are worth one extra han each.
 %{man}x %{3m}, %{pin}x %{3p}, and %{sou}x %{3s} are replaced with red \\\"aka dora\\\" threes %{akadora_threes} that are worth one extra han each.
-(Aka) If your hand is closed, each aka dora is worth 1 shuugi chip.
+%{man}x %{4m}, %{pin}x %{4p}, and %{sou}x %{4s} are replaced with red \\\"aka dora\\\" fours %{akadora_fours} that are worth one extra han each.
+%{man}x %{6m}, %{pin}x %{6p}, and %{sou}x %{6s} are replaced with red \\\"aka dora\\\" sixes %{akadora_sixes} that are worth one extra han each.
 %{man}x %{7m}, %{pin}x %{7p}, and %{sou}x %{7s} are replaced with red \\\"aka dora\\\" sevens %{akadora_sevens} that are worth one extra han each.
-(Aka) If your hand is closed, each aka dora is worth 1 shuugi chip.
+%{man}x %{8m}, %{pin}x %{8p}, and %{sou}x %{8s} are replaced with red \\\"aka dora\\\" eights %{akadora_eights} that are worth one extra han each.
 %{man}x %{9m}, %{pin}x %{9p}, and %{sou}x %{9s} are replaced with red \\\"aka dora\\\" nines %{akadora_nines} that are worth one extra han each.
-(Aka) If your hand is closed, each aka dora is worth 1 shuugi chip.
-%{hand} in two different suits.
-%{hand1} or
-%{hand2} in two different suits.
-%{hand} in three suits.
-%{hand} in two different suits.
+%{num} of each honor tile is replaced with a red \\\"aka dora\\\" honor tile %{aka_honors} that are worth one extra han each.
+After the Charleston, you may declare Atomic to enable winning with 7 pairs for %{points} points. This is necessarily a concealed hand, and you cannot use flowers or jokers for it. If at any point you discard a flower or joker, you are no longer eligible for this hand.
 %{man}x %{5m}, %{pin}x %{5p}, and %{sou}x %{5s} are replaced with blue \\\"ao dora\\\" fives %{aodora_fives} that are worth one extra han each.
 Limit hands are removed. Scores are calculated with the standard han-fu formula: a standard nondealer ron is worth 4 * fu * 2^(2+han), rounded up.
 If a hand is in tenpai (about to win) but one of the tiles it is waiting on wins no yaku, then the hand cannot win at all (on any wait).
@@ -7022,10 +8301,13 @@ A triplet of blue dragons is yakuhai.
 %{example_hand}
 (Blue Dragon) For dragons, the sequence for dora indicators is White, Green, Red, Blue.
 After a round, if anyone has more than %{above} points, the game ends.
+All calls are forced. If you have multiple call choices, you can still choose between them.
 The wall is composed of 16 copies of each bamboo tile.
+The tsumo and ron (and riichi) buttons are enabled on every draw and discard. If you make an incorrect win call, your hand is dead and you cannot make a win call for the remainder of the round.
 At the beginning of the game, 1 dora indicator is revealed in the dead wall.
 At the beginning of the game, %{start_indicators} dora indicators are revealed in the dead wall.
 The tile next in sequence to a dora indicator is considered dora, and each copy of dora in hand is worth 1 extra han. A nine indicator %{nine} indicates the one %{one} as dora. For winds, the sequence is %{east} > %{south} > %{west} > %{north} > %{east}. For dragons, the sequence is %{white}, %{green}, %{red} > %{white}.
+There is a fifth copy of every standard tile.
 - Declaring a beauty %{beauty} at the start of the round ($0.50 from all)
 - Declaring NEWS %{news} at the start of the round ($0.50 from all)
 Before your first discard, you may declare any %{beauty} as a Beauty, either by having it in hand or by taking from a player's discard. Doing so awards $0.50 from all players. You may not declare a Beauty after your first discard.
@@ -7059,6 +8341,12 @@ If a player starts with nine different kinds of terminals, they have the option 
 %{example_hand}
 If the dealer (East wind) wins, the round repeats.
 (Agarirenchan) One honba stick is also added if the dealer (East wind) wins.
+(Aka) If your hand is closed, each aka dora is worth 1 shuugi chip.
+%{hand} in two different suits.
+%{hand1} or
+%{hand2} in two different suits.
+%{hand} in three suits.
+%{hand} in two different suits.
 Mangan if your hand was 1112345678999 in one suit, and you won via its nine-sided wait.
 %{example_hand}
 You may win with one of the following:
@@ -7202,6 +8490,10 @@ In the example above, %{shifted} forms Three Pure Shifted Sequences and %{linked
 Another way to think about it is to have either 123 234 345 567 or 123 345 456 567.
 15 Faan for having none of the other scoring patterns.
 %{example_hand}
+After a player wins, the remaining players at the table continue to play. The game ends either when three players have won, or there are no more tiles in the wall.
+On self-draw, players only receive payments from opponents who haven't yet won.
+At the start of the game, you must select three tiles to pass to another player (determined by the dice).
+At the start of the game, you must select three tiles to pass to another player.
 When the player to your left discards a tile you can use to complete a 3 tile sequence, you may call %{chii_name} to take that tile instead of drawing.
 - A flower tile is worth %{value} %{han} if its number matches your seat (1=east, 2=south, 3=west, 4=north).
 %{value} %{han} for each flower tile whose number matches your seat. Since your current seat is East, that would be the following flowers: %{flowers}
@@ -7215,7 +8507,7 @@ You won with eight flowers.
 %{example_hand}
 - As soon as you draw a seventh flower, you may declare a win for an additional 3 Fan, or 8 Fan if you have eight flowers.
 - As soon as you draw an eighth flower, you may declare a win for an additional 8 Fan.
-(Discard Furiten) If you are waiting for a tile to win, but one of your winning tiles is among your discards (including tiles called by other players), then you are 'in furiten' and cannot win by ron (including chankan). You can still win by tsumo.
+(Discard Furiten) You cannot win off a discarded tile that matches one of your own discards. You can still win by self-draw though.
 Opposing winds are also round winds. So in East round, West is also a round wind.
 One of each tile is replaced with a blue 'galaxy' tile that acts as a wildcard of its number. For example, %{galaxy_3s} can be used as any of %{threes}. Galaxy winds are wind wildcards, and galaxy dragons are dragon wildcards.
 - (Galaxy Mahjong) Having 14 galaxy tiles in hand, or having 13 galaxy tiles in hand and winning off a discarded galaxy tile.
@@ -7228,7 +8520,11 @@ Shoumangan if you have one pair of each of the seven honor tiles.
 %{example_hand}
 Baimangan if you have no calls and your winning hand is the pattern 1112345678999 in one suit, plus one additional tile.
 %{example_hand}
+If you declare a concealed %{kan}, you are paid %{ankan_pts} point(s) by each other player.
+If you declare an open %{kan}, you are paid %{daiminkan_pts} point(s) by the discarder.
+If you declare an added %{kan} using your drawn tile, you are paid %{kakan_pts} point(s) by each other player.
 %{ankan} are hidden: its tiles are not visible for the rest of the table until the end of the round.
+Swap-calling is disallowed. That is, if you call %{tile} with %{tiles}, you cannot discard a tile that could have made a set with %{tiles}. (e.g. calling %{aka}, then discarding %{tile}, or calling %{tile}, then discarding %{tile2})
 Swap-calling is disallowed. That is, if you call %{tile} with %{tiles}, you cannot discard a tile that could have made a set with %{tiles}. (e.g. calling %{aka}, then discarding %{tile}, or calling %{tile}, then discarding %{tile2})
 Your hand must score at least mangan to win.
 Only yakuman hands can win.
@@ -7236,12 +8532,17 @@ Your hand must score at least %{score} %{han} to win.
 (Dora does not count.)
 (Dora counts.)
 (Flowers do not count.)
+All honor tiles are actually removed from the wall.
+If no one is tenpai at draw, the round repeats.
+In the east round only, if no one is tenpai at draw, the round repeats.
+In the south round only, if no one is tenpai at draw, the round repeats.
 (Chinroutou Pao) Discarding a tile that is called by another player to form their fourth terminal triplet counts, but only if the winner wins tsuuiisou by self-draw.
 If you deal the last dragon called for a daisangen hand, or the last wind called for a daisuushii hand, you are responsible for that single yakuman payment if they tsumo, or half of the yakuman payment if they ron off someone else.
 (Suukantsu Pao) Dealing the last tile called for kan for a suukantsu hand also counts.
 If you deal the last tile called for kan for a suukantsu hand, you are responsible for that single yakuman payment if they tsumo, or half of the yakuman payment if they ron off someone else.
 (Tsuuiisou Pao) Discarding a tile that is called by another player to form their fourth honor triplet counts, but only if the winner wins tsuuiisou by self-draw.
 When any player discards a tile you can use to complete a triplet, you may call %{pon_name} to take that tile. Then it becomes your turn to discard.
+(Discard Furiten) If you are waiting for a tile to win, but one of your winning tiles is among your discards (including tiles called by other players), then you are 'in furiten' and cannot win off a discard. You can still win by self-drawing your winning tile.
 (Temporary Furiten) If you discard your winning tile, or skip winning on someone else's discard, you cannot win off ANY discard until your next draw. You can still win by self-drawing your winning tile.
 If you kan and then tsumo on the replacement tile, you are awarded rinshan (1 han).
 If someone calls kan to upgrade an open triplet, and you are waiting to win on that tile, you may specially call ron on that added tile. Doing so awards the 1 han yaku Chankan.
@@ -7267,9 +8568,9 @@ Exceptions:
 - If you have a closed hand and won with tsumo (20+2 fu) but not scoring any more fu, it is treated as 20 fu (and awards you the 1 han yaku Pinfu).
 - An open hand is minimum 30 fu. You still start at 20 fu, but if you end with 20 fu open, it becomes 30 fu.
 If the game results in a draw, the round repeats.
+If the game ends due to there being no more tiles in the wall, players in tenpai gain score based off their best wait.
 Part of the player's starting score is composed of shuugi chips worth %{worth} each, which are gained and lost separately from points.
 Each player starts with %{starting_shuugi} chips.
-The wall also contains four each of the 1 to 9 of Stars %{stars}
 Sequences can wrap (891, 912). Winds and dragons can make sequences. You can chii from any direction.
 - (Space Mahjong) Seven Pairs is no longer a winning hand.
 (Space Mahjong) Open kokushi musou is worth 3 han.
@@ -7282,10 +8583,14 @@ One of the green dragons %{6z} is replaced with hatsu pocchi %{hatsu_pocchi}. Ha
 (Shiro Pocchi) Winning in riichi via shiro pocchi is worth 1 shuugi.
 If fourth kans have been declared (not all by the same player), the game ends in an abortive draw.
 You may win with one of the following:
+- One set (a sequence or a triplet) and a pair.
+- Two sets (sequences or triplets) and a pair.
+- Three sets (sequences or triplets) and a pair.
 - Four sets (sequences or triplets) and a pair.
+- Five sets (sequences or triplets) and a pair.
 - (Super Bingo) While in riichi, you instantly win with haneman if you discard three sevens in a row.
 - (Super Bingo) While in riichi, you instantly win with haneman if your riichi discards form a line of three sevens in your discards (orthogonal or diagonal).
-If fourth kans have been declared (not all by the same player), the game ends in an abortive draw.
+If four kans have been declared (not all by the same player), the game ends in an abortive draw.
 By default, Taiwanese mahjong uses the following 136 tiles:
 - Four each of the 1 to 9 of circles %{pinzu}
 - Four each of the 1 to 9 of bamboo %{souzu}
@@ -7343,6 +8648,9 @@ If the dealer loses (by discarding the winning tile, or by someone else self-dra
 40 Tai for winning immediately with your initial hand and the dealer's first discard.
 40 Tai for having five triplets (hidden including concealed kongs) hidden in your winning hand.
 (Temporary Furiten) If you discard your winning tile, or skip winning on someone else's discard, you cannot win off the same tile until your next draw. You can still win on other tiles, or by self-drawing your winning tile.
+If the dealer (East wind) is tenpai at exhaustive draw, the round repeats. If honba is enabled, this adds one honba.
+In the east round only, if the dealer (East wind) is tenpai at exhaustive draw, the round repeats. If honba is enabled, this adds one honba.
+In the south round only, if the dealer (East wind) is tenpai at exhaustive draw, the round repeats. If honba is enabled, this adds one honba.
 After a round, if anyone has less than %{below} points, the game ends.
 The game consists of two east rounds.
 If there are multiple winners, then the earliest winner in turn order gets the full payment for the hand, and the other winners get half each. As for riichi sticks, each winner first takes back their own riichi stick (if any) and any leftover riichi sticks are evenly divided among winners.
@@ -7355,12 +8663,24 @@ This invalidates No Jokers bonuses, including No Jokers Mosquito Hand.
 - (Vietnamese NFNL) Starting with no flowers in your hand, you discard three flowers or jokers, and proceed to discard until you have no honors, flowers or jokers, at which point you can win on the next discarded or drawn number tile.
 - (Vietnamese NFNL) Starting with no flowers in your hand, you discard a third flower without having discarded any joker tiles.
 - (Vietnamese NFNL) Starting with no flowers in your hand, you discard a third tile from the set %{blue_jokers} (blue jokers + number joker) without having discarded any flowers or %{red_jokers}.
+At the start of the game, you must declare a voided suit (one of Bams, Chars, Dots).
+You may not win if any tiles of the voided suit are in your hand.
+If you still have a tile of that suit in hand when the wall is exhausted, you pay a penalty of %{penalty} points to each player. This is waived if every tile you discarded is in your voided suit.
+Voided suits for each player are shown at the top left of the screen.
 %{value} %{han} if you win off a player adding a drawn tile to an existing %{pung} to form a %{kong}.
 %{value} %{han} if every set/pair in your hand contains at least one terminal or honor tile. +%{bonus} %{han} if closed.
 %{value} %{han} if every set/pair in your hand contains at least one terminal or honor tile.
 %{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
 %{value} %{han} if every set/pair in your hand contains at least one terminal tile. +%{bonus} %{han} if closed.
 %{value} %{han} if every set/pair in your hand contains at least one terminal tile.
+%{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
 %{example_hand}
 %{value} %{han} if your hand didn't earn any points.
 You may win with one of the following:
@@ -7402,13 +8722,29 @@ If the dice rolled doubles this round, the resulting payment this round is doubl
 %{value} %{han} if you win off a discard after the last tile in the wall is drawn.
 %{value} %{han} if your hand consists of only one suit plus honor tiles.
 %{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
 +%{bonus} %{han} if your hand is closed (no calls besides ankan).
 %{value} %{han} if your hand consists of only one suit, no honor tiles.
+%{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
 %{example_hand}
 +%{bonus} %{han} if your hand is closed (no calls besides ankan).
 %{value} %{han} if your hand consists only of 1, 9, and honor tiles.
 %{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
 %{value} %{han} if your hand consists only of 1 and 9 tiles.
+%{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
 %{example_hand}
 %{value} %{han} if you have one concealed triplet. A triplet completed by a self-draw win counts as concealed.
 %{example_hand}
@@ -7417,8 +8753,12 @@ If the dice rolled doubles this round, the resulting payment this round is doubl
 %{value} %{han} if you have a double sequence: two copies of the exact same sequence in one suit, like 123 123.
 Your hand must be closed.
 %{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
 %{value} %{han} if you have two double sequences, each being two copies of the exact same sequence in one suit, like 123 123. Cannot be scored as a seven pairs hand.
 Your hand must be closed.
+%{example_hand}
 %{example_hand}
 \\\"Plucking the Moon from the Bottom of the Sea\\\". Mangan if you win with haitei (not houtei) on %{tile}.
 %{example_hand}
@@ -7436,6 +8776,8 @@ Your hand must be closed.
 %{example_hand}
 %{value} %{han} if your hand contains the sequences 123 456 879 in one suit. +%{bonus} %{han} if closed.
 %{value} %{han} if your hand contains the sequences 123 456 879 in one suit.
+%{example_hand}
+%{example_hand}
 %{example_hand}
 %{value} %{han} if you win off the tile discarded by a player who just called kan.
 \\\"Missing Tile\\\". Win with an edge or middle wait on a tile for which three copies are already publicly visible in discards. (Tiles in hand don't count.)
@@ -7461,6 +8803,10 @@ You have triplets of three guest winds. This requires the round wind to match yo
 %{example_hand}
 %{value} %{han} if your hand only scores base fu (%{pinfu_ron} for ron and %{pinfu_tsumo} for tsumo). To achieve this, you must win off a double-sided sequence wait, with an all-sequence hand, with a non-yakuhai pair.
 %{value} %{han} if your hand is closed and only scores base fu (%{pinfu_ron} for ron and %{pinfu_tsumo} for tsumo). To achieve this, you must win off a double-sided sequence wait, with a closed all-sequence hand, with a non-yakuhai pair.
+%{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
 %{example_hand}
 %{value} %{han} if all four of your sets are sequences.
 %{example_hand}
@@ -7492,6 +8838,9 @@ Winning in the first go-around after your %{name} declaration does not award Ipp
 %{value} %{han} if you win off a %{kan} replacement tile drawn after another %{kan}.
 %{value} %{han} if you have two concealed triplets. A triplet completed by a self-draw win counts as concealed.
 %{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
 \\\"Twice Double Triplets\\\". The four sets in your hand form two pairs of double triplets. A double triplet is when you have two triplets of the same number in different suits, like 333m 333p. Stacks with toitoi.
 \\\"Twice Double Triplets\\\". The four sets in your hand form two pairs of double triplets. A double triplet is when you have two triplets of the same number in different suits, like 333m 333p.
 %{example_hand}
@@ -7506,13 +8855,23 @@ Your hand must be closed.
 %{example_hand}
 %{value} %{han} if your hand only consists of %{tiles} (all green tiles)
 %{example_hand}
-%{value} %{han} if you have three concealed triplets. A triplet completed by a self-draw win counts as concealed. A triplet completed by a discard does not count as concealed.
+%{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
+%{value} %{han} if you have three concealed triplets. A triplet completed by a self-draw win counts as concealed. A triplet completed by winning on the discard does not count as concealed.
+%{example_hand}
+%{example_hand}
 %{example_hand}
 %{value} %{han} if you have four concealed triplets. A triplet completed by a self-draw win counts as concealed. A triplet completed by a discard does not count as concealed.
 %{example_hand}
+%{example_hand}
 %{value} %{han} if you have four concealed triplets, and won by completing your pair.
 %{example_hand}
+%{example_hand}
 %{value} %{han} if you called %{kan} three times.
+%{example_hand}
+%{example_hand}
 %{example_hand}
 %{value} %{han} if you have triplets of two different winds, and a pair of a third.
 %{example_hand}
@@ -7525,7 +8884,11 @@ Your hand must be closed.
 %{value} %{han} if your hand contains the same number sequence in all three suits. +%{bonus} %{han} if closed.
 %{value} %{han} if your hand contains the same number sequence in all three suits.
 %{example_hand}
+%{example_hand}
+%{example_hand}
 %{value} %{han} if your hand contains the same number triplet in all three suits.
+%{example_hand}
+%{example_hand}
 %{example_hand}
 %{value} %{han} for having a three-color straight (%{example}, for example). +%{bonus} %{han} if closed.
 %{value} %{han} for having a three-color straight (%{example}, for example).
@@ -7546,7 +8909,12 @@ Your starting hand is made of 13 disconnected tiles, plus one forming a pair. Ca
 - (%{name}) Start with 13 disconnected tiles, plus one forming a pair.
 %{value} %{han} if you have triplets of two different dragons, and a pair of the third.
 %{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
 %{value} %{han} if you have triplets of all three dragons.
+%{example_hand}
+%{example_hand}
 %{example_hand}
 Your closed winning hand is 11223344556677 or 33445566778899 of circles.
 %{example_hand}
@@ -7565,14 +8933,27 @@ Your closed winning hand is 22334455667788 of characters.
 %{example_hand}
 %{value} %{han} if you have triplets of three different winds, and a pair of the fourth.
 %{example_hand}
+%{example_hand}
+%{example_hand}
 %{value} %{han} if you have triplets of all four winds.
+%{example_hand}
 %{example_hand}
 %{value} %{han} if you have four concealed triplets. A triplet completed by a self-draw win counts as concealed.
 %{example_hand}
 %{value} %{han} if you called %{kan} four times.
 %{example_hand}
+%{example_hand}
 %{value} %{han} if your hand consists only of 2-8 number tiles.
 (Kuitan Nashi) Your hand must be closed.
+%{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
 %{example_hand}
 %{value} %{han} if as dealer, you win with your initial draw. Calls invalidate.
 %{value} %{han} if as a non-dealer, you win with your initial draw. Calls invalidate.
@@ -7582,10 +8963,18 @@ Your closed winning hand is 22334455667788 of characters.
 %{value} %{han} if as a non-dealer, you win with your initial draw. Calls do not invalidate this.
 %{value} %{han} if you win on the dealer's first discard. Calls do not invalidate this.
 %{value} %{han} if you win on someone's discard, before your first draw. Calls do not invalidate this.
-%{value} %{han} if all four of your sets are triplets.
+%{value} %{han} if all of your sets are triplets.
+%{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
 %{example_hand}
 %{value} %{han} if you win by self-draw.
 %{value} %{han} if your hand consists only of honor tiles.
+%{example_hand}
+%{example_hand}
+%{example_hand}
+%{example_hand}
 %{example_hand}
 %{value} %{han} if your hand includes all 5 suits (character, circle, bamboo, wind, dragon).
 %{example_hand}
@@ -7648,6 +9037,7 @@ Everything here is actually worth 0 Fan (excluding flowers.)
 If you end with an exhaustive draw, and no one has called any of your discards, and your discards are all terminal or honor tiles, a nagashi payment occurs, which is equivalent to a %{is} tsumo.
 Nagashi is treated as a tsumo win, i.e. it takes honba and riichi bets
 Nagashi is treated as an exhaustive draw, and does not take honba or riichi bets.
+(No Ankan) Ankan (concealed kan) is disabled.
 13+ han is worth sanbaiman, not yakuman.
 (No Riichi Ankan) You may not call concealed kan while in riichi.
 You may kan a sequence of four number tiles. The replacement tile is drawn from the live wall. This flips kandora and can be robbed like a normal kan, but is worth half fu (4 fu open, 8 fu closed). When calculating yaku, either side of the nobekan can be used as a sequence. For example, 6789 can be used for both tanyao and chanta.
@@ -7659,6 +9049,7 @@ At the end of the game, 1st/2nd/3rd/4th receive a bonus of %{1st}/%{2nd}/%{3rd}/
 If your discard is called by another player with three existing calls (yours being the fourth), you are liable for paying their whole hand if they win.
 (Rinshan Pao) Dealing a discard called for kan by a player, who then immediately wins with rinshan, also counts, except you pay for the full hand (not just rinshan).
 If someone kans your discard and tsumos off the replacement tile (rinshan), you pay the full amount.
+Ron points are multiplied by %{mult}x.
 A triple ron ends the game in an abortive draw.
 (Chii in Sanma) Chii is allowed.
 %{19m} can also be declared in the same manner as north winds.
@@ -7691,11 +9082,30 @@ At the end of the game, 1st/2nd/3rd/4th receive a bonus of %{1st}/%{2nd}/%{3rd}/
 (Yakuman) A yakuman win adds %{ron_chips} shuugi to the payment if ron or %{tsumo_chips} shuugi if tsumo.
 (Yakuman) Kazoe yakuman counts as yakuman for shuugi purposes.
 (Yakuman) Kazoe yakuman does not count as yakuman for shuugi purposes.
+%{value} %{han} if you no other yaku.
+%{example_hand}
+%{value} %{han} if you have all triplets of only the 2, 5, 8 tiles.
+%{example_hand}
+%{value} %{han} if you have Full Flush with All Triplets.
+%{example_hand}
+%{value} %{han} if you have Full Flush with Seven Pairs.
+%{example_hand}
+%{value} %{han} if you have Full Flush with Terminals In All Sets.
+%{example_hand}
+%{value} %{han} if you have Full Flush with Single Wait After 4 Triplets.
+%{example_hand}
+%{value} %{han} if you have Full Flush with Seven Pairs with One Duplicate.
+%{example_hand}
+%{value} %{han} if you have Full Flush with Four Quads.
+%{example_hand}
+%{value} %{han} if you have 4 of the same tile in your winning hand, regardless of how it's arranged. Can be scored multiple times.
+%{example_hand}
 There is a fourth suit, stars: %{stars}
 5 han if your hand contains the same number sequence in all four suits. 6 han if closed.
 %{example_hand}
 5 han if your hand contains the same number triplet in all four suits. Stacks with toitoi.
 %{example_hand}
+If the last round ends without anyone being at least %{goal} points, the game doesn't end, and continues into the next round wind, but no further. The game ends as soon as someone reaches %{goal}+ points.
 (Super Bingo)
 (Super Bingo)
 (Super Bingo) Grand Cross is instead worth 1 han.
@@ -7712,7 +9122,6 @@ Each suit now runs from one to ten: %{tens}
 These tiles are considered terminals, so the nines %{nines} are no longer terminals.
 Each suit now runs from one to ten: %{tens}
 These tiles are considered terminals, so the nines %{nines} are no longer terminals.
-If the dealer (East wind) is tenpai at exhaustive draw, the round repeats. If honba is enabled, this adds one honba.
 (Tenpaiyame) An exception is if it's the last round and the tenpai dealer becomes first place -- then the dealer may choose whether to end the game.
 (Tenpaiyame) An exception is if it's the last round -- then the dealer may choose whether to end the game.
 (Tenpaiyame) An exception is if the tenpai dealer becomes first place -- then the dealer may choose whether to pass the dealership.
@@ -7720,11 +9129,31 @@ If the dealer (East wind) is tenpai at exhaustive draw, the round repeats. If ho
 (Tenpaiyame) An exception is if it's the last round and the tenpai dealer becomes first place -- then the game just ends.
 (Tenpaiyame) An exception is if it's the last round -- then the game just ends.
 (Tenpaiyame) An exception is if the tenpai dealer becomes first place -- then the dealership passes.
+Four flower tiles %{flowers} are added to the wall. Declaring them is mandatory and scores 1 Han each, and a replacement tile is drawn from the live wall.
+(Hakurei Shrine) The red dragon %{chun} is always dora.
+Any win for less than 8000 points is nullified.
+(Kourindou) Riichi is actually 2 Han.
+(Kourindou) Yakuhai is actually 2 Han each.
+(Kourindou) Double riichi is actually 4 Han.
+(Moriya Shrine) Your seat wind %{wind} is dora, for your hand only.
+(Moriya Shrine) Your seat wind %{wind} is dora, for your hand only.
+(Moriya Shrine) Your seat wind %{wind} is dora, for your hand only.
+(Moriya Shrine) Your seat wind %{wind} is dora, for your hand only.
+Points can only be lost, not gained.
+(Myouren Temple) Fu from all sources are doubled (except the 20 base fu).
+Fu from all sources are doubled (except the 20 base fu).
+The last place player wins double points.
+If the dealer is in first place, their hand is revealed.
+On a win, the player whose wall contains the next draw doubles their points: if they win, they win 2x points, but if they pay, they pay 2x points.
+Tsumo points are multiplied by %{mult}x.
 At the end of the game, 1st/2nd/3rd/4th receive a bonus of %{1st}/%{2nd}/%{3rd}/%{4th} points.
 (Ura) Players in riichi are also eligible for ura dora, worth 1 extra han each. Ura dora are indicated by ura dora indicators, the tiles underneath each dora indicator at the time a win is declared.
+The player whose wall is broken is wareme: if they win, they win 2x points, but if they pay, they pay 2x points.
 For every type of tile in the wall, a single copy of each one is now transparent, and visible to all (e.g. %{transparent_8m}). Unflipped dora indicators are not visible.
 For every type of tile in the wall, %{num} copies of each one are now transparent, and visible to all (e.g. %{transparent_8m}). Unflipped dora indicators are not visible.
-Points are replaced with blood. So 1000 points are now 100 ccs of blood.
+The players that are initially east and west start with 2500 ccs of blood. For every point exchange between these players (no riichi sticks, yes honba), the payer also loses (payment / 10) ccs of blood, and the winner gains back that amount of lost blood. Blood cannot go above the starting 2500 ccs. If either player loses all their blood, the game ends.
+All wins are forced.
+Every player starts with a yakitori marker that is removed after their first win. When the game ends, every player that still has a yakitori marker (i.e. has not won) pays each other player %{penalty} points.
 If someone calls fuun to upgrade a chon of winds, you may call ron on the added tile. Doing so awards chanfuun (1 han).)
 Win off the tile discarded by a player who just called fuun.
 (Cosmic Riichi) Half han can be awarded, with the corresponding score determined by the standard han/fu formula. (Each half han multiplies the score by 1.414, the square root of 2.)
@@ -7811,8 +9240,6 @@ revealed tiles %{tiles}
 revealed tiles %{tiles}
 is considering declaring a player's hand dead
 Possible hand:
-Game ended after three winners
-called %{call} on %{tile} with hand %{hand}
 scored a %{score}-point hand
 with yaku:
 Game ended by exhaustive draw
@@ -8073,7 +9500,6 @@ Quint
 Swap
 Mah Jongg
 Mah Jongg
-Mah Jongg
 Dead hand
 Not dead
 Dead hand
@@ -8114,17 +9540,6 @@ Pei
 No Win
 Dragons
 Winds
-No Chars
-No Dots
-No Bams
-Pong
--$score
-Kong
-Kong
-Kong
-Hu
-Hu
-Zimo
 -$amt
 -$amt
 -$amt
@@ -8152,7 +9567,8 @@ Kong
 Kong
 Kong
 Zimo
-Sextet
+Atomic
+Chombo
 Ron
 Ton
 Chon
@@ -8167,21 +9583,26 @@ Beauty
 Beauty
 NEWS
 NEWS
+Sextet
 No Flowers
 Kan
+-$score
 Flower
 Pao
 Kan
 Kan
 Kan
 Ron
-No Stars
 Tsumo
 Chỉ Mó
 Ù
 No Flowers, No Leaves
 No Flowers, No Leaves
 Pao
+No Chars
+No Dots
+No Bams
+No Stars
 Flower
 Tsumo
 Joker
@@ -8204,6 +9625,7 @@ Kan
 Zimo
 -20
 -10
+Nukidora
 Open Riichi
 Tsumo
 Ù
@@ -8234,8 +9656,6 @@ is paid 100 from all players for making a concealed gong
 is paid 50 from all players for making an added gong
 is paid 50 from all players for completing a set of flowers
 must pay 4 points to all players for having discarded the first of four consecutive discards
-must pay 16 to each player for having voided tiles in hand at the end of the round
-must return kong payments due to not being ready at the end of the round
 is paid 4 from all players for having both their seat flower and their seat season in their starting hand
 is paid 2 from all players for having both their seat flower and their seat season
 is paid 4 from all players for having both the cat and the mouse in their starting hand
@@ -8253,6 +9673,8 @@ is paid 2 from all players for making a concealed kong
 is paid 1 from all players for making an added kong
 earns 2 chips for kazoe yakuman
 The dealer pays everyone a discard chase bonus of $amt
+loses atomic by discarding a flower or joker
+must pay 8000 to every player for being noten riichi
 is paid 0.5 $ from all players for declaring a beauty
 is paid 0.5 $ from all players for declaring a beauty
 is paid 0.5 $ from all players for declaring NEWS
@@ -8262,6 +9684,7 @@ gets a bonus of 10 chips for having all four flowers (kansai)
 was awarded %{payout} chips for placing first
 was awarded %{payout} chips for placing second with %{points} points
 was awarded %{payout} chips for placing third with %{points} points
+must return kan payments due to not being ready at the end of the round
 : %{score}
 wins a haneman hand for discarding %{num} sevens in a row while in riichi
 wins a haneman hand for arranging three sevens in a straight line in their discards while in riichi
@@ -8290,6 +9713,7 @@ loses one life
 has run out of lives, ending with a total payment of $chips extra chips from all other players
 has run out of lives, ending with a total payment of $chips extra chips from the discarder
 adds $diff chip(s) to the payment for matching $matches tile(s)
+must pay %{penalty} to each player for having voided tiles in hand at the end of the round
 declared $riichi
 declared $riichi
 is paid 100 from all players for completing a set of flowers before the first turn
@@ -8313,15 +9737,18 @@ is paid 10 shuugi from all players for declaring grand cross
 gains a tier for having both rainbow sevens
 gains a tier for having both rainbow sevens
 gains a tier for having both rainbow sevens
+loses $amt ccs of blood
+regains $amt ccs of blood
+pays everyone %{penalty} points for not winning any round
 declared open riichi
 bet 1000 points to discard facedown
 bet 2000 points to prevent a facedown discard
 bet 4000 points to force a facedown discard
 Select any number of the upside-down tiles to blind-pass that many tiles left
 Select any number of the upside-down tiles to blind-pass that many tiles right
-No kong payment is awarded since the added tile came from hand, not draw
 Everyone pays %{chips} chips for golden chun used as a five (golden chun)
 Discarder pays %{chips} chips for golden chun used as a five (golden chun)
+No %{kong} payment since the added tile came from hand, not draw
 Final scores:
 Converted each shuugi to %{worth} points.
 Applied oka of %{ante}.
@@ -8440,6 +9867,9 @@ Patterns
 24+ $han
 Limit
 Mangan
+Haneman
+Baiman
+Sanbaiman
 Yakuman
 Shuugi
 2
@@ -8519,6 +9949,7 @@ Yakuman
 3+ Han
 3+ Han
 3+ Han
+3+ Han
 Shoumangan
 Daimangan
 Choumangan
@@ -8548,6 +9979,7 @@ Kansai Sanma
 Malaysian
 MCR
 Minefield
+Mini Mahjong
 Ningbo Mahjong
 Riichi
 Sanma
@@ -8563,11 +9995,12 @@ Tokyo Rules (c. 1957)
 Vietnamese
 Zan Sanma
 Zung Jung
+total
 hand_score
 total
 base_score
 hand_score
-Best
+display_total
 hand_score
 Mangan
 Mangan
@@ -8599,6 +10032,7 @@ Mangan
 Mangan
 display_total
 ★
+Best
 Choumangan
 Daimangan
 Hanemangan
@@ -8619,12 +10053,22 @@ Baiman
 Haneman
 Mangan
 Sanbaiman
-display_total
 Pts
+Pts
+Pts
+Pts
+Pts
+Pts
+Pts
+Pts
+Pts
+Pts
+Pts
+Heavenly hand
+Earthly hand
+Jokerless hand
 Self Draw
 Discarder penalty
-Heavenly hand
-Jokerless hand
 Faan
 0 Faan
 1-2 Faan
@@ -8690,11 +10134,7 @@ Fan
 2 Fan → 4 pts
 1 Fan → 2 pts
 0 Fan → 1 pts
-Self-draw bonus
-Voided Tile Penalty
-Kong payment return
-Kong payment return
-Kong payment return
+Self-Draw Bonus
 Tai
 10 Tai (double limit)
 5 Tai (limit)
@@ -8722,6 +10162,9 @@ Payment (value ≤ 25)
 Overall payment
 Discarder payment
 Non-discarder payment
+Han mult.
+Fu
+Base
 Self-pick payment
 Discarder payment
 Discarder payment
@@ -8763,6 +10206,9 @@ Partial head bump
 Reclaim riichi bet
 Split remaining bets
 Riichi bet
+Kong payment return
+Kong payment return
+Kong payment return
 Pao dealer tsumo
 Pao nondealer tsumo
 ★
@@ -8849,6 +10295,7 @@ Double (deal-in)
 Double (self-draw)
 Liability (self-draw)
 Liability (deal-in)
+Voided Tile Penalty
 Double dice roll
 Yakuman ron
 Han
@@ -8910,6 +10357,7 @@ Nagashi nondealer payment
 Honba
 Honba
 Sanbaiman base
+Ron multiplier
 No tsumo loss (half)
 No tsumo loss (full)
 No tsumo loss (equalize)
@@ -8920,7 +10368,15 @@ No tsumo loss (oya_pays)
 No tsumo loss (ko_pays)
 No tsumo loss (add_1000)
 Ron loss
+Han - 1
+Multiplier
+Base Score
+Self-Draw Bonus
+Kourindou
+Myouren Temple
+Scarlet Devil Mansion Basement
+Scarlet Devil Mansion Basement
+Tsumo multiplier
 Mủn bonus
 Quad bonus
-Washizu
-Washizu
+Wareme
