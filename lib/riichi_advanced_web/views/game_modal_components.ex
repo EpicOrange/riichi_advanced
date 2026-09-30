@@ -158,7 +158,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
       winning_tile = winner.separated_winning_tile |> Utils.add_attr(["winning_tile"])
       hand = Enum.reject(separated_hand, & &1 == :"7x") ++ [winning_tile]
       calls = separated_calls
-      {hand, calls} |> IO.inspect(label: "Start", charlists: :as_lists, limit: :infinity)
+      # {hand, calls} |> IO.inspect(label: "Start", charlists: :as_lists, limit: :infinity)
       {hand_ixs, call_ixs} = cond do
         value in ~w"dora ura" ->
           indicators = case value do
@@ -182,7 +182,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
           {hand_ixs, []}
         not Enum.empty?(yaku_hints.targets) and not Enum.empty?(yaku_hints.split_defns) ->
           Enum.map(yaku_hints.split_defns, fn {highlight, rest} ->
-            highlight |> IO.inspect(label: "Removing", charlists: :as_lists, limit: :infinity)
+            # highlight |> IO.inspect(label: "Removing", charlists: :as_lists, limit: :infinity)
             # tile_behavior.aliases |> IO.inspect(label: "Aliases", charlists: :as_lists, limit: :infinity)
             Enum.flat_map(highlight, &Match.remove_match_definition(hand, calls, &1, tile_behavior))
             |> case do
@@ -192,13 +192,13 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
                   Enum.at(result, 0)
                 else
                   Enum.find(result, fn [remaining_hand | remaining_calls] ->
-                    [remaining_hand | remaining_calls] |> IO.inspect(label: "Remaining", charlists: :as_lists, limit: :infinity)
-                    rest |> IO.inspect(label: "Removing", charlists: :as_lists, limit: :infinity)
+                    # [remaining_hand | remaining_calls] |> IO.inspect(label: "Remaining", charlists: :as_lists, limit: :infinity)
+                    # rest |> IO.inspect(label: "Removing", charlists: :as_lists, limit: :infinity)
                     # restore call names in remaining_calls
                     remaining_calls = for call <- remaining_calls do
                       Enum.find(separated_calls, fn {_name, tiles} -> tiles == call end)
                     end
-                    |> IO.inspect(label: "Result", charlists: :as_lists, limit: :infinity)
+                    # |> IO.inspect(label: "Result", charlists: :as_lists, limit: :infinity)
                     |> Enum.reject(&is_nil/1)
                     # try to match rest with the remainder
                     Match.match_hand(remaining_hand, remaining_calls, rest, tile_behavior)

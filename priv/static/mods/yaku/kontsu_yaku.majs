@@ -213,7 +213,7 @@ on before_scoring do
   add_counter("mini_sangen", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"kontsu_567:1")
   multiply_counter("mini_sangen", 0.5)
 end
-define_yaku yaku, "Mini-Sangen", ["mini_sangen", "Han"], counter_at_least("mini_sangen", 0.5)
+define_yaku yaku, "Mini-Sangen", ["mini_sangen", "Han"], counter_at_least("mini_sangen", 0.5) and match(["hand", "calls", "winning_tile"], ~m"exhaustive, kontsu_567:1, mentsu:3, pair:1")
 
 # handle mixed winds counting
 # must remove yakuhai wind first for this to work
@@ -287,7 +287,7 @@ on before_scoring do
   mixed_winds *= 0.5
   remove_attr_all("wind", "prevalent", "seat")
 end
-define_yaku yaku, "Mixed Winds", ["mixed_winds", "Han"], counter_at_least("mixed_winds", 0.5)
+define_yaku yaku, "Mixed Winds", ["mixed_winds", "Han"], counter_at_least("mixed_winds", 0.5) and match(["hand", "calls", "winning_tile"], ~m"exhaustive, (kontsu_123 kontsu_124 kontsu_134 kontsu_234):1, mentsu:3, pair:1")
 define_const triplets_fu, [
   %{groups: ~s"0@tanyao 0@tanyao 0@tanyao", value: 4},
   %{groups: ~s"0@yaochuu 0@yaochuu 0@yaochuu", value: 8},
