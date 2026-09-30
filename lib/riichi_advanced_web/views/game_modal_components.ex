@@ -116,6 +116,37 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
 
 
 
+  attr :lang, :any, required: true
+  attr :client_settings, :any, required: true
+  attr :seat, :any, required: true
+  attr :dir, :any, required: true
+  attr :delta_score, :any, required: true
+  attr :name, :any, required: true
+  attr :score, :any, required: true
+  attr :placement, :any, required: true
+  def score_badge(assigns) do
+    ~H"""
+    <div class={["score-badge", @dir]} phx-hover="hover" phx-focus="hover" phx-hover-off="hover_off" phx-blur="hover_off" phx-value-key={@dir}>
+      <div class="initial-score"><%= @score %></div>
+      <%= if @delta_score != 0 do %>
+        <div class={["delta-score", if @delta_score >= 0 do "positive" else "negative" end]}>
+          <%= if @delta_score >= 0 do "+" else "−" end %>
+          <%= Utils.try_integer(round(abs(@delta_score) * 100) / 100) %>
+        </div>
+      <% end %>
+      <div class="hline"></div>
+      <div class="player-name"><%= if @name == "" do "Player" else @name end %></div>
+      <div class="placement"><div class="placement-place"><%= dt(@lang, @placement) %></div></div>
+    </div>
+    """
+  end
+
+
+
+
+
+
+
 
 
 
@@ -154,17 +185,16 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
         <%= if not Enum.empty?(@delta_scores) do %>
           <div class="delta-score-reason" style={"--width: #{String.length(@delta_scores_reason)}"} :if={@delta_scores_reason}><%= dt(@lang, @delta_scores_reason) %></div>
           <% placements = calculate_placements(@players, @delta_scores) %>
-          <%= for dir <- [:self, :shimocha, :toimen, :kamicha] do %>
-            <.live_component module={RiichiAdvancedWeb.ScoreBadgeComponent}
-              id={"score-badge-#{dir}"}
-              dir={dir}
+          <%= for dir <- [:self, :shimocha, :toimen, :kamicha], Utils.get_seat(@seat, dir) in @available_seats do %>
+            <.score_badge
               lang={@lang}
+              client_settings={@client_settings}
               seat={Utils.get_seat(@seat, dir)}
-              placement={placements[Utils.get_seat(@seat, dir)]}
+              dir={dir}
+              delta_score={@delta_scores[Utils.get_seat(@seat, dir)]}
               name={@players[Utils.get_seat(@seat, dir)].nickname}
               score={@players[Utils.get_seat(@seat, dir)].score}
-              delta_score={@delta_scores[Utils.get_seat(@seat, dir)]}
-              :if={Utils.get_seat(@seat, dir) in @available_seats} />
+              placement={placements[Utils.get_seat(@seat, dir)]} />
           <% end %>
         <% end %>
         <div class={["score-ledger-container"] ++ [@arrow_hovered]} :if={@txns != nil and @players != nil}>
