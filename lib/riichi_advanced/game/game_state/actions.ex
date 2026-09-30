@@ -280,7 +280,7 @@ defmodule RiichiAdvanced.GameState.Actions do
         state = trigger_event(state, "after_draw", %{seat: seat})
 
         # update playable_indices
-        GenServer.cast(self(), :calculate_playable_indices)
+        GenServer.cast(self(), {:calculate_playable_indices, seat, false})
 
         # update closest american hands
         state = if state.ruleset == "american" do
@@ -308,7 +308,7 @@ defmodule RiichiAdvanced.GameState.Actions do
       end
     else
       # update playable_indices
-      GenServer.cast(self(), :calculate_playable_indices)
+      GenServer.cast(self(), {:calculate_playable_indices, seat, false})
       state
     end
   end
@@ -2642,7 +2642,7 @@ defmodule RiichiAdvanced.GameState.Actions do
             IO.puts("Clearing choices for all seats")
           end
           state = update_all_players(state, fn _seat, player -> %{ player | choice: nil } end)
-          GenServer.cast(self(), :calculate_playable_indices) # need to newly calculate playable indices
+          GenServer.cast(self(), {:calculate_playable_indices, state.turn, true}) # need to newly calculate playable indices
           state = broadcast_state_change(state, false)
           state
         else state end

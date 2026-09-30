@@ -950,6 +950,11 @@ defmodule RiichiAdvanced.GameState do
     # IO.inspect(Process.info(self(), :current_stacktrace))
     GenServer.cast(self(), :notify_ai)
   end
+  def notify_ai(_state, seats) do
+    # IO.puts("Notifying ai")
+    # IO.inspect(Process.info(self(), :current_stacktrace))
+    GenServer.cast(self(), {:notify_ai, List.wrap(seats)})
+  end
   def notify_ai_new_round(_state) do
     GenServer.cast(self(), :notify_ai_new_round)
   end
@@ -1219,7 +1224,7 @@ defmodule RiichiAdvanced.GameState do
     kill_all_tasks(state) # kill existing async calls
 
     # async calculate playable indices for current turn player
-    GenServer.cast(self(), :calculate_playable_indices)
+    GenServer.cast(self(), {:calculate_playable_indices, state.turn, false})
     # notify ai marking for all other players
     for seat <- state.available_seats, seat != state.turn, Marking.needs_marking?(state, seat) do
       notify_ai_marking(state, seat)
@@ -2229,21 +2234,11 @@ defmodule RiichiAdvanced.GameState do
     {:noreply, state}
   end
 
-  def handle_cast(:calculate_playable_indices, state) do
-    {:ok, pid} = async_calculate_playable_indices(state, state.turn, false)
-    # set interim playable indices to include every tile
-    state = state
-    |> update_player(state.turn, &%{ &1 | cache: %{ &1.cache | playable_indices: Enum.with_index(&1.hand ++ &1.draw) |> Enum.map(fn {_, i} -> i end) } })
-    |> Map.update!(:calculate_playable_indices_pids, &Map.put(&1, state.turn, pid))
-    # IO.puts("done calculating playable indices for #{state.turn}")
-    {:noreply, state}
-  end
-
   def handle_cast({:calculate_playable_indices, seat, ignore_buttons?}, state) do
     {:ok, pid} = async_calculate_playable_indices(state, seat, ignore_buttons?)
-    # set interim playable indices to include every tile
+    # set interim playable indices to include no tiles
     state = state
-    |> update_player(seat, &%{ &1 | cache: %{ &1.cache | playable_indices: Enum.with_index(&1.hand ++ &1.draw) |> Enum.map(fn {_, i} -> i end) } })
+    |> update_player(seat, &%{ &1 | cache: %{ &1.cache | playable_indices: [] } })
     |> Map.update!(:calculate_playable_indices_pids, &Map.put(&1, seat, pid))
     # IO.puts("done calculating playable indices for #{seat}")
     {:noreply, state}
@@ -2284,10 +2279,12 @@ defmodule RiichiAdvanced.GameState do
       state = broadcast_state_change(state, false)
       if Marking.needs_marking?(state, seat) do
         notify_ai_marking(state, seat)
+      else
+        notify_ai(state, seat)
       end
       {:noreply, state}
     else
-      # async_calculate_playable_indices(state, seat, false)
+      # state = sync_calculate_playable_indices(state, seat, false)
       {:noreply, state}
     end
   end
