@@ -1124,7 +1124,7 @@ defmodule RiichiAdvanced.GameState do
     hand = player.hand ++ player.draw
     hand = if index != nil do List.delete_at(hand, index) else hand end
     calls = player.calls
-    win_definitions = Rules.translate_match_definitions(state.rules_ref, Rules.get(state.rules_ref, "show_waits", %{}) |> Map.get("win_definitions", []))
+    win_definitions = Rules.get(state.rules_ref, :show_waits_definitions, [])
     tile_behavior = player.tile_behavior
     visible_tiles = get_visible_tiles(state, seat) ++ get_revealed_tiles(state)
     Match.get_waits_and_ukeire(hand, calls, win_definitions, visible_tiles, tile_behavior)

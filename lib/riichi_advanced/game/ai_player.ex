@@ -281,8 +281,8 @@ defmodule RiichiAdvanced.AIPlayer do
 
     # chinitsu needs match definitions so we don't chombo
     state = if state.ruleset == "chinitsu" do
-      win = Rules.translate_match_definitions(state.rules_ref, "win", true)
-      win = if win == nil or win == [] do [] else win end
+      win = Rules.get(state.rules_ref, :shanten_definitions, %{})
+      |> Map.get(:win, [])
       state = Map.put(state, :win_defn, win)
       state
     else state end

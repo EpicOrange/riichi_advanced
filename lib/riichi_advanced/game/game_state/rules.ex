@@ -7,6 +7,7 @@ defmodule RiichiAdvanced.GameState.Rules do
   alias RiichiAdvanced.ModLoader.ModState
   alias RiichiAdvanced.Utils
   require Logger
+  use Nebulex.Caching
 
   def decode_ruleset_json(ruleset_json, ruleset \\ "unknown") do
     # decode the rules json
@@ -285,6 +286,15 @@ defmodule RiichiAdvanced.GameState.Rules do
     # IO.inspect(Map.new(shanten_definitions, fn {shanten, definition} -> {shanten, length(definition)} end))
     # IO.inspect(shanten_definitions.ryanshanten, limit: :infinity, charlists: :as_lists)
 
+    show_waits_definitions = get(rules_ref, "show_waits", %{}) |> Map.get("win_definitions", [])
+    show_waits_definitions = translate_match_definitions(rules_ref, show_waits_definitions)
+    :ets.insert(rules_ref, {:show_waits_definitions, show_waits_definitions})
+
+    smt_win_definition = get(rules_ref, "smt_win")
+    smt_win_definition = if smt_win_definition != nil do
+      translate_match_definitions(rules_ref, smt_win_definition)
+    else shanten_definitions.win end
+    :ets.insert(rules_ref, {:smt_win, smt_win_definition})
   end
 
   def get(rules_ref, key, default \\ nil)
@@ -368,6 +378,7 @@ defmodule RiichiAdvanced.GameState.Rules do
   # ]
   def translate_match_definitions(rules_ref, match_definitions, fail_silently? \\ false, depth \\ 0)
   def translate_match_definitions(_rules_ref, _match_definitions, _fail_silently?, depth) when depth >= 5, do: []
+  @decorate cacheable(cache: RiichiAdvanced.Cache.Memo, key: {:translate_match_definitions, rules_ref, match_definitions}, opts: [ttl: :timer.seconds(300)])
   def translate_match_definitions(rules_ref, match_definitions, fail_silently?, depth) do
     set_definitions = get(rules_ref, "set_definitions", %{})
     for match_definition <- List.wrap(match_definitions), reduce: [] do
