@@ -1056,7 +1056,7 @@ defmodule RiichiAdvanced.GameState do
     if last_call_action != nil do
       update_in(state.players[last_call_action.seat].calls, fn calls ->
         {name, call} = Enum.at(calls, -1)
-        ix = Enum.find_index(call, &Utils.same_tile(&1, last_call_action.called_tile))
+        ix = Enum.find_index(call, &Utils.same_tile(&1, last_call_action.called_tile, state.players[last_call_action.seat].tile_behavior))
         if ix == nil do
           Logger.error("Tried to update winning called tile #{inspect(last_call_action.called_tile)} in call #{inspect(call)}, but none found")
         end
