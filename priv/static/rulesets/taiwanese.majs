@@ -218,8 +218,6 @@ define_button last_tile_skip,
     advance_turn
   end
 
-set tsumogiri_bots, true
-
 require "yaku/riichi", %{name: "Ting", bet: 0, drawless: true, double_name: "Ready Hand", double_value: 10}
 set display_riichi_sticks, false
 
