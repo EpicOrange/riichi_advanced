@@ -17,36 +17,11 @@
 
 let Hooks = {};
 
-function getSortableHoverTarget(elem) {
-  if (!elem) return null;
-  const isTile = elem.classList.contains("tile");
-  const isCall = elem.classList.contains("call");
-  if ((isTile || isCall) && elem.attributes.hasOwnProperty("data-id")) return elem;
-  return getHoverTarget(elem.parentElement);
-}
-
 // sortable.js
 window.dragging = false;
 import Sortable from "sortablejs";
 Hooks.SortableHand = {
   mounted() {
-    // need to not let the liveview send hover diffs while dragging
-    // so we manually orchestrate the firing of hover events, instead of using phx-hove
-    this.el.addEventListener("mouseenter", e => {
-      if (window.dragging) return;
-      const target = getSortableHoverTarget(e.target);
-      if (target === null) return;
-      const ix = target.attributes.getNamedItem("data-id");
-      this.pushEventTo(target, target.classList.contains("tile") ? "hover_tile" : "hover_call", {index: +ix.value});
-    }, true);
-    this.el.addEventListener("mouseleave", e => {
-      if (window.dragging) return;
-      const target = getSortableHoverTarget(e.target);
-      if (target === null) return;
-      const ix = target.attributes.getNamedItem("data-id");
-      this.pushEventTo(target, "hover_off", {index: +ix.value});
-    }, true);
-
     new Sortable(this.el, {
       animation: 150,
       delay: 0,
@@ -74,7 +49,116 @@ Hooks.SortableHand = {
       },
     });
   }
+};
+
+function getHoveredTileElement(elem) {
+  if (!elem) return null;
+  const isTile = elem.classList.contains("tile") || elem.classList.contains("hand-piano-key");
+  const isCall = elem.classList.contains("call");
+  if ((isTile || isCall) && elem.attributes.hasOwnProperty("data-id")) return elem;
+  return getHoverTarget(elem.parentElement);
 }
+Hooks.ShowWaitsHand = {
+  mounted() {
+    // need to not let the liveview send hover diffs while dragging
+    // so we manually orchestrate the firing of hover events, instead of using phx-hover
+    this.el.addEventListener("mouseenter", e => {
+      if (window.dragging) return;
+      const target = getHoveredTileElement(e.target);
+      if (target === null) return;
+      const showWaits = document.getElementById("show-waits");
+      if (showWaits === null) return;
+      const ix = +target.attributes.getNamedItem("data-id").value;
+      const seat = this.el.attributes.getNamedItem("data-seat").value;
+      const viewer = this.el.attributes.getNamedItem("data-viewer").value;
+      const turn = this.el.attributes.getNamedItem("data-turn").value;
+      showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {seat, viewer, turn, ix}}));
+    }, true);
+    this.el.addEventListener("mouseleave", e => {
+      if (window.dragging) return;
+      const target = getHoveredTileElement(e.target);
+      if (target === null) return;
+      const showWaits = document.getElementById("show-waits");
+      if (showWaits === null) return;
+      const seat = this.el.attributes.getNamedItem("data-seat").value;
+      const viewer = this.el.attributes.getNamedItem("data-viewer").value;
+      const turn = this.el.attributes.getNamedItem("data-turn").value;
+      showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {seat, viewer, turn, ix: null}}));
+    }, true);
+  }
+};
+
+Hooks.ShowWaits = {
+  mounted() {
+    this.currentKey = null;
+    this.waitsByKey = {};
+    this.lastHash = null;
+    this.el.addEventListener("ra:render-waits", e => {
+      const key = e.detail.viewer === e.detail.seat && e.detail.seat == e.detail.turn ? e.detail.ix : e.detail.seat;
+      this.currentKey = key;
+      if (e.detail.ix === null) {
+        this.el.replaceChildren();
+      } else {
+        const waits = this.waitsByKey[key];
+        if (waits === undefined || waits === "loading") {
+          this.el.replaceChildren();
+          this.el.appendChild(document.importNode(document.getElementById("visible-waits-loading").content, true));
+          if (waits !== "loading") {
+            // retrieve waits
+            this.waitsByKey[key] = "loading";
+            this.seat = e.detail.seat;
+            this.viewer = e.detail.viewer;
+            this.pushEvent("retrieve_waits", {ix: key, seat: e.detail.seat});
+          }
+        } else {
+          this.el.replaceChildren();
+          if (waits[0] !== undefined) {
+            let total = 0;
+            for (const {tile, num, label} of waits) {
+              const waitElement = document.createElement("div");
+              waitElement.className = "visible-wait";
+              const numElement = document.createElement("div");
+              numElement.textContent = num;
+              numElement.className = "visible-wait-num";
+              waitElement.appendChild(numElement);
+              if (label) {
+                const labelElement = document.createElement("div");
+                labelElement.textContent = label;
+                labelElement.className = "visible-wait-label";
+                waitElement.appendChild(labelElement);
+              }
+              const tileElement = document.createElement("div");
+              tileElement.className = tile;
+              waitElement.appendChild(tileElement);
+              total += num;
+              this.el.appendChild(waitElement);
+            }
+            if (total > 0) {
+              const totalElem = document.createElement("div");
+              totalElem.textContent = ` = ${total}`;
+              this.el.appendChild(totalElem);
+            }
+          }
+        }
+      }
+    });
+    window.addEventListener("phx:save-waits", e => {
+      const ixs = e.detail.ixs;
+      const waits = e.detail.waits;
+      if (e.detail.viewer === e.detail.seat && e.detail.seat == e.detail.turn) {
+        for (const ix of ixs) this.waitsByKey[ix] = waits;
+      } else {
+        this.waitsByKey[e.detail.seat] = waits;
+      }
+      const showWaits = document.getElementById("show-waits");
+      if (showWaits === null) return;
+      showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {...e.detail, ix: this.currentKey}}));
+    });
+    window.addEventListener("phx:clear-waits", e => {
+      this.waitsByKey = {};
+    });
+  }
+};
 
 function getCancellableClickTarget(elem) {
   if (!elem) return null;
@@ -173,7 +257,7 @@ function addCancellableClickListeners() {
       window.hoverElement = target;
     }
   });
-}
+};
 Hooks.ClickListener = {
   mounted() {
     addCancellableClickListeners.bind(this)();
@@ -322,7 +406,7 @@ Hooks.CollaborativeTextarea = {
       window.textarea_initialized = false;
     });
   }
-}
+};
 
 window.addEventListener("phx:play-sound", e => {
   const audio = new Audio(e.detail.path);
@@ -363,7 +447,7 @@ Hooks.SaveModsButton = {
       })
     });
   }
-}
+};
 Hooks.LoadModsButton = {
   mounted() {
     let restoreTimeoutId;
@@ -387,7 +471,7 @@ Hooks.LoadModsButton = {
     window.addEventListener("phx:load-mods", () => { loadMods("auto"); });
     loadMods("auto"); // load last mods on mount
   }
-}
+};
 
 window.addEventListener("phx:export-mods", e => {
   navigator.clipboard.writeText(JSON.stringify(e.detail.mods));
@@ -408,7 +492,7 @@ Hooks.ExportModsButton = {
       })
     });
   }
-}
+};
 Hooks.ImportModsButton = {
   mounted() {
     let restoreTimeoutId;
@@ -428,13 +512,13 @@ Hooks.ImportModsButton = {
       }
     });
   }
-}
+};
 
 Hooks.RAClientSettings = {
   mounted() {
     this.pushEvent("load_client_settings", localStorage.getItem("ra_client_settings_v1"));
   }
-}
+};
 window.addEventListener("phx:save-client-settings", e => {
   localStorage.setItem("ra_client_settings_v1", JSON.stringify(e.detail))
 });
@@ -447,9 +531,9 @@ Hooks.LoadHand = {
   mounted() {
     this.pushEvent("load_hand", localStorage.getItem("ra_scorer_hand") || "");
   }
-}
+};
 window.addEventListener("phx:save-hand", e => {
-  console.log(e.detail.hand_str);
+  // console.log(e.detail.hand_str);
   localStorage.setItem("ra_scorer_hand", e.detail.hand_str);
 });
 
@@ -464,10 +548,10 @@ let liveSocket = new LiveSocket("/live", Socket, {
   // longPollFallbackMs: 2500,
   params: {_csrf_token: csrfToken},
   hooks: Hooks
-})
+});
 
 // connect if there are any LiveViews on the page
-liveSocket.connect()
+liveSocket.connect();
 
 // expose liveSocket on window for web console debug logs and latency simulation:
 // >> liveSocket.enableDebug()

@@ -324,7 +324,7 @@ defmodule RiichiAdvanced.Utils do
     highlight = has_attr?(tile, ["highlight"])
     reversed = transparent and id == :"1x"
     id = if reversed do strip_attrs(tile) else id end
-    facedown = has_attr?(tile, ["facedown"]) and not (Map.get(assigns, :your_hand?, true) and Map.get(assigns, :hover_index, nil) == i)
+    facedown = has_attr?(tile, ["facedown"])
     concealed = has_attr?(tile, ["concealed"])
     not_visible = (facedown or concealed) and not Map.get(assigns, :your_hand?, true) # i.e. send 1x to other players
     anim = has_attr?(tile, ["anim"])

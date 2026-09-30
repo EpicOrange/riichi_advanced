@@ -255,11 +255,6 @@ defmodule RiichiAdvancedWeb.LogLive do
     {:noreply, socket}
   end
 
-  def handle_event("hover_off", _assigns, socket) do
-    socket = update_interaction_state(socket, &%{&1 | hovered_called_tile: nil, hovered_call_choice: nil})
-    {:noreply, socket}
-  end
-
   def handle_event("hover_hand", %{"seat" => seat}, socket) do
     socket = update_interaction_state(socket, &%{&1 | hovered_hand: String.to_existing_atom(seat)})
     {:noreply, socket}
@@ -415,8 +410,6 @@ defmodule RiichiAdvancedWeb.LogLive do
   def handle_info({:play_tile, _index, _force?}, socket), do: {:noreply, socket}
   def handle_info({:mark_tile, _seat, _index, _source}, socket), do: {:noreply, socket}
   def handle_info({:unmark_tile, _seat, _index, _source}, socket), do: {:noreply, socket}
-  def handle_info({:hover, _index}, socket), do: {:noreply, socket}
-  def handle_info({:hover_off, _index}, socket), do: {:noreply, socket}
   def handle_info({:reindex_hand, _from, _to}, socket), do: {:noreply, socket}
   def handle_info({:play_scene, _next_scene}, socket), do: {:noreply, socket}
   def handle_info({:await_click, _next_scene}, socket), do: {:noreply, socket}

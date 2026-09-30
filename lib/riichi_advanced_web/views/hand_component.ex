@@ -8,7 +8,6 @@ defmodule RiichiAdvancedWeb.HandComponent do
     socket = assign(socket, :your_hand?, false)
     socket = assign(socket, :revealed?, false)
     socket = assign(socket, :awaiting_discard?, nil)
-    socket = assign(socket, :hover_index, nil) # 0-99 = hand/draw, 100- = call
     socket = assign(socket, :played_tile, nil)
     socket = assign(socket, :played_tile_index, nil)
     socket = assign(socket, :just_called, nil)
@@ -30,7 +29,7 @@ defmodule RiichiAdvancedWeb.HandComponent do
 
   def render(assigns) do
     ~H"""
-    <div class={[@id, @just_called != nil && "just-called", @just_upgraded != nil && "just-upgraded", @just_called_flower != nil && "just-called-flower", @just_drew && "just-drew", not Enum.empty?(@marking) && "marking"]}>
+    <div id={@id} class={[@id, @just_called != nil && "just-called", @just_upgraded != nil && "just-upgraded", @just_called_flower != nil && "just-called-flower", @just_drew && "just-drew", not Enum.empty?(@marking) && "marking"]} phx-hook="ShowWaitsHand" data-seat={@seat} data-viewer={@viewer} data-turn={@turn}>
       <%= if @your_hand? do %>
         <%= if not Enum.empty?(@marking) and @viewer != :spectator do %>
           <div class="tiles" phx-hook="SortableHand" id={@id <> " tiles"}>
@@ -80,7 +79,7 @@ defmodule RiichiAdvancedWeb.HandComponent do
         <% end %>
       <% else %>
         <%= if @revealed? do %>
-          <div class="tiles" phx-hover="hover_hand" phx-hover-off="hover_off_hand" phx-value-seat={@seat}>
+          <div class="tiles">
             <%= for {i, tile, removed, highlight} <- prepare_hand(assigns) do %>
               <div class={Utils.get_tile_class(tile, i, assigns, [removed && "removed", highlight && "highlight"], true)} data-id={i}><%= raw debug_tile(tile) %></div>
             <% end %>
@@ -166,24 +165,6 @@ defmodule RiichiAdvancedWeb.HandComponent do
     {:noreply, socket}
   end
 
-  def handle_event("hover_tile", %{"index" => ix}, socket) do
-    socket = assign(socket, :hover_index, ix)
-    socket.assigns.hover.(ix)
-    {:noreply, socket}
-  end
-
-  def handle_event("hover_call", %{"index" => ix}, socket) do
-    socket = assign(socket, :hover_index, ix+100)
-    socket.assigns.hover.(ix+100)
-    {:noreply, socket}
-  end
-
-  def handle_event("hover_off", _assigns, socket) do
-    socket = assign(socket, :hover_index, nil)
-    socket.assigns.hover_off.()
-    {:noreply, socket}
-  end
-
   def handle_event("reposition", %{"new" => to, "old" => from}, socket) do
     socket.assigns.reindex_hand.(from, to)
     {:noreply, socket}
@@ -219,14 +200,17 @@ defmodule RiichiAdvancedWeb.HandComponent do
     {:noreply, socket}
   end
 
-  def hide_tiles(tiles, revealed?) do
-    if revealed? do tiles else Enum.map(tiles, fn tile ->
+  def hide_tiles(tiles, public?, your_hand?) do
+    Enum.map(tiles, fn tile ->
       cond do
         Utils.strip_attrs(tile) == :"4x" -> :"4x"
-        Utils.has_attr?(tile, ["revealed"]) -> tile
-        true -> if Debug.debug_hands() do {:"1x", ["#{Utils.strip_attrs(tile)}" | Utils.get_attrs(tile)]} else :"1x" end
+        Utils.has_attr?(tile, "revealed") -> tile
+        Utils.has_attr?(tile, "facedown") and not your_hand? -> :"1x"
+        public? or your_hand? -> tile
+        Debug.debug_hands() -> {:"1x", ["#{Utils.strip_attrs(tile)}" | Utils.get_attrs(tile)]}
+        true -> :"1x"
       end
-    end) end
+    end)
   end
 
   def sort_value_by_visibility({tile, i}, assigns) do
@@ -250,7 +234,7 @@ defmodule RiichiAdvancedWeb.HandComponent do
       indices
     else [] end
     assigns.hand
-    |> hide_tiles(assigns.revealed?)
+    |> hide_tiles(assigns.revealed?, assigns.your_hand?)
     |> Enum.with_index()
     |> Enum.sort_by(&sort_value_by_visibility(&1, assigns))
     |> Enum.map(fn {tile, i} -> {
@@ -266,7 +250,7 @@ defmodule RiichiAdvancedWeb.HandComponent do
     # even if we didn't use assigns, we need to pass in assigns so that marking changes will update these tiles
     hand_length = length(assigns.hand)
     assigns.draw
-    |> hide_tiles(assigns.revealed?)
+    |> hide_tiles(assigns.revealed?, assigns.your_hand?)
     |> Enum.with_index()
     |> Enum.map(fn {tile, ix} -> {tile, ix + hand_length} end)
     |> Enum.sort_by(&sort_value_by_visibility(&1, assigns))
@@ -292,7 +276,7 @@ defmodule RiichiAdvancedWeb.HandComponent do
     # map tiles to [{tile, index}]
     # even if we didn't use assigns, we need to pass in assigns so that marking changes will update these tiles
     assigns.aside
-    |> hide_tiles(assigns.revealed?)
+    |> hide_tiles(assigns.revealed?, assigns.your_hand?)
     |> Enum.with_index()
     |> Enum.sort_by(&sort_value_by_visibility(&1, assigns))
   end

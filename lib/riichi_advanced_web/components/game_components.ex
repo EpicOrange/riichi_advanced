@@ -71,6 +71,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
         awaiting_discard?={@state.awaiting_discard and player.last_discard == nil}
         seat={seat}
         viewer={@viewer}
+        turn={@state.turn}
         hand={player.hand}
         draw={player.draw}
         calls={player.calls}
@@ -89,8 +90,6 @@ defmodule RiichiAdvancedWeb.GameComponents do
         force_play_tile={&send(self(), {:play_tile, &1, true})}
         mark_tile={&send(self(), {:mark_tile, seat, &1, &2})}
         unmark_tile={&send(self(), {:unmark_tile, seat, &1, &2})}
-        hover={&send(self(), {:hover, &1})}
-        hover_off={fn -> send(self(), :hover_off) end}
         reindex_hand={&send(self(), {:reindex_hand, &1, &2})}
         :for={{seat, player} <- @state.players} />
       <.live_component module={RiichiAdvancedWeb.PondComponent}
@@ -203,15 +202,13 @@ defmodule RiichiAdvancedWeb.GameComponents do
           game_state={@game_state}
           seat={@seat}
           viewer={@viewer}
+          turn={@state.turn}
           marking={@state.marking[@seat]}
           your_turn?={@seat == @state.turn}
           playable_indices={@interaction_state.playable_indices}
           play_tile={&send(self(), {:play_tile, &1, false})}
           mark_tile={&send(self(), {:mark_tile, @seat, &1, &2})}
-          unmark_tile={&send(self(), {:unmark_tile, @seat, &1, &2})}
-          hover={&send(self(), {:hover, &1})}
-          hover_off={fn -> send(self(), :hover_off) end}
-          selected_index={@interaction_state.selected_index} />
+          unmark_tile={&send(self(), {:unmark_tile, @seat, &1, &2})} />
         <div class="call-buttons-container">
           <%= for {called_tile, choices} <- @state.players[@seat].call_buttons do %>
             <%= if not Enum.empty?(choices) do %>
@@ -335,36 +332,21 @@ defmodule RiichiAdvancedWeb.GameComponents do
           <% end %>
         </div>
       <% end %>
-      <%= if Rules.has_key?(@state.rules_ref, "show_waits") do %>
-        <% waits = if @interaction_state.hovered_hand != nil and @interaction_state.hovered_hand != @seat and is_map(@interaction_state.visible_opponent_waits) do
-             Map.get(@interaction_state.visible_opponent_waits, @interaction_state.hovered_hand, :loading)
-           else
-             if @interaction_state.show_waits_index != nil and is_map(@interaction_state.visible_waits) do
-               Map.get(@interaction_state.visible_waits, @interaction_state.show_waits_index, :loading)
-             else [] end
-           end %>
-        <%= if waits == :loading do %>
-          <div class="visible-waits-container">
-            <div class="visible-waits visible-waits-loading">
-              <%= t(@lang, "Calculating waits...") %>
-            </div>
+      <div class="visible-waits-container" :if={Rules.has_key?(@state.rules_ref, "show_waits")}>
+        <template id="visible-wait">
+          <div class="visible-wait">
+            <div class="visible-wait-num"></div>
+            <div class="visible-wait-label"></div>
+            <div class="visible-wait-tile"></div>
           </div>
-        <% else %>
-          <div class="visible-waits-container" :if={not Enum.empty?(waits)}>
-            <% has_label = Enum.any?(waits, fn {_wait, _num, label} -> label != nil end) %>
-            <div class={["visible-waits"] ++ if has_label do ["spaced"] else [] end}>
-              <%= for {wait, num, label} <- waits do %>
-                <div class="visible-wait">
-                  <div class="visible-wait-num"><%= num %></div>
-                  <div class="visible-wait-label" :if={label != nil}><%= label %></div>
-                  <div class={Utils.get_tile_class(wait, 0, %{}, if num == 0 do ["inactive"] else [] end)}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(wait) %></div>
-                </div>
-              <% end %>
-              &nbsp;=&nbsp;<%= waits |> Enum.map(fn {_wait, num, _label} -> num end) |> Enum.sum() %>
-            </div>
+        </template>
+        <template id="visible-waits-loading">
+          <div class="visible-waits-loading">
+            <%= t(@lang, "Calculating waits...") %>
           </div>
-        <% end %>
-      <% end %>
+        </template>
+        <div id="show-waits" class="visible-waits" phx-hook="ShowWaits" phx-update="ignore"></div>
+      </div>
       <div class="tutorial-overlay" :if={@tutorial_state != nil}>
         <.live_component module={RiichiAdvancedWeb.TutorialOverlayComponent}
           id="tutorial-overlay"

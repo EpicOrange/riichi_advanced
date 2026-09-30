@@ -243,7 +243,6 @@ defmodule RiichiAdvanced.GameState do
       north: nil,
       messages_states: Map.new([:east, :south, :west, :north], fn seat -> {seat, nil} end),
       calculate_playable_indices_pids: Map.new([:east, :south, :west, :north], fn seat -> {seat, nil} end),
-      get_visible_waits_pid: nil,
       calculate_closest_american_hands_pid: nil,
       get_best_minefield_hand_pid: nil,
       # remember to edit :put_state if you change anything above
@@ -1121,7 +1120,7 @@ defmodule RiichiAdvanced.GameState do
 
   def get_visible_waits(state, seat, index) do
     player = state.players[seat]
-    hand = player.hand
+    hand = player.hand ++ player.draw
     hand = if index != nil do List.delete_at(hand, index) else hand end
     calls = player.calls
     win_definitions = Rules.get(state.rules_ref, :show_waits_definitions, [])
@@ -1291,9 +1290,6 @@ defmodule RiichiAdvanced.GameState do
       if state.calculate_playable_indices_pids[seat] do
         Process.exit(state.calculate_playable_indices_pids[seat], :kill)
       end
-    end
-    if state.get_visible_waits_pid do
-      Process.exit(state.get_visible_waits_pid, :kill)
     end
     if state.calculate_closest_american_hands_pid do
       Process.exit(state.calculate_closest_american_hands_pid, :kill)
@@ -2124,30 +2120,22 @@ defmodule RiichiAdvanced.GameState do
   end
 
   def handle_cast({:get_visible_waits, from, seat, index}, state) do
+    hand = state.players[seat].hand ++ state.players[seat].draw
+    tile = if index != nil do Enum.at(hand, index) else nil end
     if Rules.has_key?(state.rules_ref, "show_waits") do
-      if state.get_visible_waits_pid do
-        Process.exit(state.get_visible_waits_pid, :kill)
+      waits = cond do
+        index == nil -> get_visible_waits(state, seat, nil)
+        is_playable?(state, seat, tile) -> get_visible_waits(state, seat, index)
+        true -> []
       end
-      {:ok, pid} = Task.start(fn ->
-        hand = state.players[seat].hand ++ state.players[seat].draw
-        tile = if index != nil do Enum.at(hand, index) else nil end
-        waits = cond do
-          index == nil -> get_visible_waits(state, seat, nil)
-          is_playable?(state, seat, tile) -> get_visible_waits(state, seat, index)
-          true -> %{}
-        end
-        # since this is called so often we don't want to broadcast_state_change
-        # so as an optimization we use send() to send it to the caller
-        # we will send %{tile => waits} but caller translates and saves %{index => waits}
-        send(from, {:set_visible_waits, seat, hand, tile, waits})
-        # then calculate labels for it
-        waits = get_visible_wait_labels(state, seat, index, waits)
-        send(from, {:set_visible_waits, seat, hand, tile, waits})
-      end)
-      state = state
-      |> Map.put(:get_visible_waits_pid, pid)
+      # since this is called so often we don't want to broadcast_state_change
+      # so as an optimization we use send() to send it to the caller
+      send(from, {:set_visible_waits, %{seat: seat, hand: hand, tile: tile, waits: waits}})
+      waits = get_visible_wait_labels(state, seat, index, waits)
+      send(from, {:set_visible_waits, %{seat: seat, hand: hand, tile: tile, waits: waits}})
       {:noreply, state}
     else
+      send(from, {:set_visible_waits, %{seat: seat, hand: hand, tile: tile, waits: []}})
       {:noreply, state}
     end
   end

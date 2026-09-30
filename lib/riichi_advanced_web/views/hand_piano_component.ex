@@ -8,7 +8,6 @@ defmodule RiichiAdvancedWeb.HandPianoComponent do
     |> assign(:num_hand_keys, 0)
     |> assign(:num_draw_keys, 0)
     |> assign(:selected_index, nil)
-    |> assign(:hover_index, nil)
     |> assign(:marking, %{})
     |> assign(:your_turn?, [])
     |> assign(:playable_indices, [])
@@ -17,24 +16,24 @@ defmodule RiichiAdvancedWeb.HandPianoComponent do
 
   def render(assigns) do
     ~H"""
-    <div class="hand-piano-container">
+    <div id="hand-piano-container" class="hand-piano-container" phx-hook="ShowWaitsHand" data-seat={@seat} data-viewer={@viewer} data-turn={@turn}>
       <%= if not Enum.empty?(@marking) do %>
         <%= for {i, can_mark, is_marked} <- prepare_mark_keys(assigns) do %>
           <%= cond do %>
             <% is_marked -> %>
-              <div class={["hand-piano-key", "marked", "selected", i >= @num_hand_keys && "draw"]} phx-cancellable-click="unmark_tile" phx-hover="hover_tile" phx-hover-off="hover_off" phx-target={@myself} phx-value-index={i}></div>
+              <div class={["hand-piano-key", "marked", "selected", i >= @num_hand_keys && "draw"]} phx-cancellable-click="unmark_tile" phx-target={@myself} phx-value-index={i} data-id={i}></div>
             <% can_mark -> %>
-              <div class={["hand-piano-key", "markable", i >= @num_hand_keys && "draw"]} phx-cancellable-click="mark_tile" phx-hover="hover_tile" phx-hover-off="hover_off" phx-target={@myself} phx-value-index={i}></div>
+              <div class={["hand-piano-key", "markable", i >= @num_hand_keys && "draw"]} phx-cancellable-click="mark_tile" phx-target={@myself} phx-value-index={i} data-id={i}></div>
             <% true -> %>
-              <div class={["hand-piano-key", "inactive", i >= @num_hand_keys && "draw"]} phx-hover="hover_tile" phx-hover-off="hover_off" phx-target={@myself} phx-value-index={i}></div>
+              <div class={["hand-piano-key", "inactive", i >= @num_hand_keys && "draw"]} data-id={i}></div>
           <% end %>
         <% end %>
       <% else %>
         <%= for i <- prepare_keys(@hand) do %>
           <%= if not @your_turn? or i in @playable_indices do %>
-            <div class={["hand-piano-key", @selected_index == i && "selected", i >= @num_hand_keys && "draw"]} phx-cancellable-click="play_tile" phx-hover="hover_tile" phx-hover-off="hover_off" phx-target={@myself} phx-value-index={i}></div>
+            <div class={["hand-piano-key", @selected_index == i && "selected", i >= @num_hand_keys && "draw"]} phx-cancellable-click="play_tile" phx-target={@myself} phx-value-index={i} data-id={i}></div>
           <% else %>
-            <div class={["hand-piano-key", "inactive", i >= @num_hand_keys && "draw"]} phx-hover="hover_tile" phx-hover-off="hover_off" phx-target={@myself} phx-value-index={i}></div>
+            <div class={["hand-piano-key", "inactive", i >= @num_hand_keys && "draw"]} data-id={i}></div>
           <% end %>
         <% end %>
       <% end %>
@@ -58,19 +57,6 @@ defmodule RiichiAdvancedWeb.HandPianoComponent do
   def handle_event("unmark_tile", %{"index" => index}, socket) do
     {ix, _} = Integer.parse(index)
     socket.assigns.unmark_tile.(ix, :hand)
-    {:noreply, socket}
-  end
-
-  def handle_event("hover_tile", %{"index" => index}, socket) do
-    {ix, _} = Integer.parse(index)
-    socket = assign(socket, :hover_index, ix)
-    socket.assigns.hover.(ix)
-    {:noreply, socket}
-  end
-
-  def handle_event("hover_off", _assigns, socket) do
-    socket = assign(socket, :hover_index, nil)
-    socket.assigns.hover_off.()
     {:noreply, socket}
   end
 

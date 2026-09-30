@@ -290,7 +290,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
   attr :placement, :any, required: true
   def score_badge(assigns) do
     ~H"""
-    <div class={["score-badge", @dir]} phx-hover="hover" phx-focus="hover" phx-hover-off="hover_off" phx-blur="hover_off" phx-value-key={@dir}>
+    <div class={["score-badge", @dir]}>
       <div class="initial-score"><%= @score %></div>
       <%= if @delta_score != 0 do %>
         <div class={["delta-score", if @delta_score >= 0 do "positive" else "negative" end]}>

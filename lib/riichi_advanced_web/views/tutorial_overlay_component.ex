@@ -52,7 +52,6 @@ defmodule RiichiAdvancedWeb.TutorialOverlayComponent do
       "trigger_auto_button" ->
         seat = Enum.at(opts, 0, "east") |> String.to_existing_atom()
         auto_button_name = Enum.at(opts, 1, "_5_auto_flower")
-        |> IO.inspect(label: "asdf", charlists: :as_lists, limit: :infinity)
         GenServer.cast(socket.assigns.game_state, {:trigger_auto_button, seat, auto_button_name})
         socket
       "sleep" ->

@@ -23,7 +23,7 @@ defmodule RiichiAdvancedWeb.PondComponent do
     <div class={[@four_rows? && "four-rows"]}>
       <div class={[@id, @highlight? and not @secondary_pond? && "highlight"]}>
         <%= if not Enum.empty?(@marking) do %>
-          <%= for {tile, i} <- prepare_pond(@pond, @marking) |> Enum.take(24) do %>
+          <%= for {tile, i} <- prepare_pond(@pond |> Enum.take(24), @seat == @viewer, @marking) do %>
             <%= if GenServer.call(@game_state, {:can_mark?, @viewer, @seat, i, :discard}) do %>
               <div class={Utils.get_tile_class(tile, i, assigns, ["markable"])} phx-cancellable-click="mark_tile" phx-target={@myself} phx-value-index={i}><%= raw debug_tile(tile) %></div>
             <% else %>
@@ -35,12 +35,12 @@ defmodule RiichiAdvancedWeb.PondComponent do
             <% end %>
           <% end %>
         <% else %>
-          <div :for={{tile, i} <- Enum.take(Enum.with_index(@pond), 24)} class={Utils.get_tile_class(tile, i, assigns)}><%= raw debug_tile(tile) %></div>
+          <div :for={{tile, i} <- prepare_pond(@pond |> Enum.take(24), @seat == @viewer, nil)} class={Utils.get_tile_class(tile, i, assigns)}><%= raw debug_tile(tile) %></div>
         <% end %>
       </div>
       <div class={[@id, "secondary-pond", @highlight? && "highlight"]} :if={@secondary_pond?}>
         <%= if not Enum.empty?(@marking) do %>
-          <%= for {tile, i} <- prepare_pond(@pond, @marking) |> Enum.drop(24) do %>
+          <%= for {tile, i} <- prepare_pond(@pond, @seat == @viewer, @marking) |> Enum.drop(24) do %>
             <%= if GenServer.call(@game_state, {:can_mark?, @viewer, @seat, i, :discard}) do %>
               <div class={Utils.get_tile_class(tile, i, assigns, ["markable"])} phx-cancellable-click="mark_tile" phx-target={@myself} phx-value-index={i}><%= raw debug_tile(tile) %></div>
             <% else %>
@@ -52,16 +52,18 @@ defmodule RiichiAdvancedWeb.PondComponent do
             <% end %>
           <% end %>
         <% else %>
-          <div :for={{tile, i} <- Enum.drop(Enum.with_index(@pond), 24)} class={Utils.get_tile_class(tile, i, assigns)}><%= raw debug_tile(tile) %></div>
+          <div :for={{tile, i} <- prepare_pond(@pond, @seat == @viewer, nil) |> Enum.drop(24)} class={Utils.get_tile_class(tile, i, assigns)}><%= raw debug_tile(tile) %></div>
         <% end %>
       </div>
     </div>
     """
   end
 
-  def prepare_pond(pond, _marking) do
+  def prepare_pond(pond, is_yours?, _marking) do
     # need to pass in the marking arg, so the pond updates when marking updates
-    Enum.with_index(pond)
+    pond
+    |> RiichiAdvancedWeb.HandComponent.hide_tiles(true, is_yours?)
+    |> Enum.with_index()
   end
 
   def handle_event("mark_tile", %{"index" => index}, socket) do
