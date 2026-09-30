@@ -203,9 +203,10 @@ defmodule RiichiAdvanced.GameState.Rules do
     :ets.insert(rules_ref, {:yaku_by_key, Enum.group_by(toposorted_yaku, & &1.key)})
     :ets.insert(rules_ref, {:yaku_skip_map, skip_map})
 
-    yaku_hints = for %{"when" => condition, :value_num => _value, "display_name" => display_name} <- toposorted_yaku do
+    yaku_hints = for %{"when" => condition, "value" => value, "display_name" => display_name} <- toposorted_yaku do
       ret = %RiichiAdvancedWeb.GameModalComponents.YakuHoverInfo{
-        display_name: display_name
+        display_name: display_name,
+        value: value,
       }
       ret = for c <- List.flatten(condition), reduce: ret do
         nil -> nil
