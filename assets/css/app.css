@@ -2183,9 +2183,7 @@ div.hand-piano-container > div.hand-piano-key {
     & ~ .game-bottom-element:not(.ruleset) {
       top: calc(20.5 * var(--tile-size));
     }
-    & ~ .ruleset {
-      margin-top: calc(8 * var(--tile-size));
-    }
+    & ~ .ruleset,
     & ~ .messages-outer-container {
       margin-top: calc(4 * var(--tile-size));
     }
@@ -3434,7 +3432,7 @@ div.placement span.placement-score {
 /* ruleset textbox */
 div.ruleset {
   position: absolute;
-  top: calc(100svh - (2 * var(--tile-size)) + 1.2em);
+  top: calc(100svh + (2 * var(--tile-size)) + 1.2em);
   left: calc(50% - min(90vw, 80svh) / 2);
   width: min(90vw, 80svh);
   height: calc(20 * var(--tile-size));
