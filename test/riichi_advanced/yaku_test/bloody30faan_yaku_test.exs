@@ -231,7 +231,7 @@ defmodule RiichiAdvanced.YakuTest.Bloody30FaanYaku do
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
     ], %{
       east: %{
-        yaku: [{"All Green", [30, "Faan"]}, {"Mixed Flush", [5, "Faan"]}, {"Identical Sequences", [2, "Faan"]}, {"Green Dragon", [1, "Faan"]}, {"Tile Hog", [5, "Faan"]}, @closed, @seven]
+        yaku: [{"All Green", [30, "Faan"]}, {"Mixed Flush", [5, "Faan"]}, {"Identical Sequences", [2, "Faan"]}, {"Green Dragon", [1, "Faan"]}, {"Four In Three", [5, "Faan"]}, @closed, @seven]
       }
     })
   end
@@ -253,7 +253,7 @@ defmodule RiichiAdvanced.YakuTest.Bloody30FaanYaku do
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
     ], %{
       east: %{
-        yaku: [{"All Green", [30, "Faan"]}, {"Full Flush", [10, "Faan"]}, {"All Simples", [2, "Faan"]}, {"Three Concealed Triplets", [8, "Faan"]}, {"Tile Hog", [2, "Faan"]}, @closed, @seven, @no_honors]
+        yaku: [{"All Green", [30, "Faan"]}, {"Full Flush", [10, "Faan"]}, {"All Simples", [2, "Faan"]}, {"Three Concealed Triplets", [8, "Faan"]}, {"Four In Two", [2, "Faan"]}, @closed, @seven, @no_honors]
       }
     })
   end
@@ -641,7 +641,7 @@ defmodule RiichiAdvanced.YakuTest.Bloody30FaanYaku do
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
     ], %{
       east: %{
-        yaku: [{"All Sequences", [2, "Faan"]}, {"All Simples", [2, "Faan"]}, {"Pure Double Identical Sequences", [15, "Faan"]}, {"Tile Hog", [15, "Faan"]}, {"Full Flush", [10, "Faan"]}, {"No Jokers", [2, "Faan"]}, @closed, @seven, @no_honors],
+        yaku: [{"All Sequences", [2, "Faan"]}, {"All Simples", [2, "Faan"]}, {"Pure Double Identical Sequences", [15, "Faan"]}, {"Four In Four", [15, "Faan"]}, {"Full Flush", [10, "Faan"]}, {"No Jokers", [2, "Faan"]}, @closed, @seven, @no_honors],
       }
     })
   end
@@ -663,7 +663,7 @@ defmodule RiichiAdvanced.YakuTest.Bloody30FaanYaku do
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
     ], %{
       east: %{
-        yaku: [{"All Simples", [2, "Faan"]}, {"Full Flush", [10, "Faan"]}, {"No Honors or Flowers", [2, "Faan"]}, {"No Jokers", [2, "Faan"]}, {"Small Three Pure Shifted Triplets", [5, "Faan"]}, {"Tile Hog", [5, "Faan"]}, {"Identical Sequences", [2, "Faan"]}, @closed, @seven],
+        yaku: [{"All Simples", [2, "Faan"]}, {"Full Flush", [10, "Faan"]}, {"No Honors or Flowers", [2, "Faan"]}, {"No Jokers", [2, "Faan"]}, {"Small Three Pure Shifted Triplets", [5, "Faan"]}, {"Four In Three", [5, "Faan"]}, {"Identical Sequences", [2, "Faan"]}, @closed, @seven],
       }
     })
   end
@@ -685,7 +685,7 @@ defmodule RiichiAdvanced.YakuTest.Bloody30FaanYaku do
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
     ], %{
       east: %{
-        yaku: [{"Full Flush", [10, "Faan"]}, {"No Honors or Flowers", [2, "Faan"]}, {"No Jokers", [2, "Faan"]}, {"Tile Hog", [5, "Faan"]}, {"Two Concealed Triplets", [2, "Faan"]}, @closed, @seven],
+        yaku: [{"Full Flush", [10, "Faan"]}, {"No Honors or Flowers", [2, "Faan"]}, {"No Jokers", [2, "Faan"]}, {"Four In Three", [5, "Faan"]}, {"Two Concealed Triplets", [2, "Faan"]}, @closed, @seven],
       }
     })
   end
