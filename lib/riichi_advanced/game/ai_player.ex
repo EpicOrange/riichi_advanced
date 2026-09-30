@@ -447,11 +447,13 @@ defmodule RiichiAdvanced.AIPlayer do
           num_manzu = hand |> Enum.filter(&Riichi.is_manzu?/1) |> length()
           num_pinzu = hand |> Enum.filter(&Riichi.is_pinzu?/1) |> length()
           num_souzu = hand |> Enum.filter(&Riichi.is_souzu?/1) |> length()
-          minimum = min(num_manzu, num_pinzu) |> min(num_souzu)
+          num_stars = if "void_stars" in player.buttons do hand |> Enum.filter(&Riichi.is_star?/1) |> length() else :infinity end
+          minimum = min(num_manzu, num_pinzu) |> min(num_souzu) |> min(num_stars)
           cond do
             num_manzu == minimum -> "void_manzu"
             num_pinzu == minimum -> "void_pinzu"
             num_souzu == minimum -> "void_souzu"
+            num_stars == minimum -> "void_stars"
           end
         state.ruleset == "american" ->
           cond do
@@ -568,6 +570,7 @@ defmodule RiichiAdvanced.AIPlayer do
         "extra_turn" in player.buttons -> "extra_turn"
         "reveal" in player.buttons -> if "riichi" in last_discarder_status do "reveal" else "reveal_skip" end
         "lock_skip" in player.buttons -> "lock_skip"
+        "last_tile_draw" in player.buttons -> "last_tile_draw"
         "skip" in player.buttons and state.seat != turn -> "skip"
         true -> Enum.random(player.buttons -- ["kyuushu_kyuuhai"])
       end
