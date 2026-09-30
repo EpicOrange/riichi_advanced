@@ -225,7 +225,7 @@ defmodule RiichiAdvanced.TestUtils do
     hand = interpret_hand(hand)
     calls = interpret_calls(calls)
     expected_waits = interpret_hand(expected_waits)
-    win_definitions = Rules.get(rules_ref, :shanten_definitions, %{}) |> Map.get(:win, [])
+    win_definitions = Rules.get(state.rules_ref, :shanten_definitions, %{}) |> Map.get(:win, [])
 
     waits = Match.get_waits(hand, calls, win_definitions, state.players.east.tile_behavior)
     assert MapSet.new(waits) == MapSet.new(expected_waits)
@@ -235,7 +235,7 @@ defmodule RiichiAdvanced.TestUtils do
     hand = interpret_hand(hand)
     calls = interpret_calls(calls)
     expected_tiles = interpret_hand(expected_tiles)
-    tenpai_definitions = Rules.get(rules_ref, :shanten_definitions, %{}) |> Map.get(:tenpai, [])
+    tenpai_definitions = Rules.get(state.rules_ref, :shanten_definitions, %{}) |> Map.get(:tenpai, [])
 
     tiles = Match.get_unneeded_tiles_v2(hand, calls, tenpai_definitions, state.players.east.tile_behavior)
     assert MapSet.new(tiles) == MapSet.new(expected_tiles)
