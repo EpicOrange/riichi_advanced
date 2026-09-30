@@ -127,6 +127,7 @@ define_button anfuun,
     and has_draw
     and status_missing("just_reached")
     and (status_missing("riichi") or not_call_would_change_waits("win"))
+    and status_missing(+@disable_button_statuses)
     and self_call_available,
   call_conditions: match(["called_tile"], ~m"(1z 2z 3z 4z):1") and (status_missing("riichi") or not_call_changes_waits("win")),
   call: [[1, 2, 3]],

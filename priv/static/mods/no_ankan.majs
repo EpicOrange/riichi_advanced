@@ -1,4 +1,4 @@
-on before_initialization do
+on after_initialization do
   add_rule("Rules", "Kan", "(No Ankan) Ankan (concealed kan) is disabled.")
 end
 

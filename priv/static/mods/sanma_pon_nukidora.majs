@@ -10,6 +10,7 @@ define_button pon_nukidora,
     and not_no_tiles_remaining
     and someone_else_just_called
     and last_call_is("pei", "flower", "nukidora")
+    and status_missing(+@disable_button_statuses)
     and call_available,
   precedence_over: ["chii", "pon"],
   call: [[0, 0]],
@@ -33,6 +34,7 @@ define_button daiminkan_nukidora,
     and someone_else_just_called
     and last_call_is("pei", "flower", "nukidora")
     and tile_not_drawn(-4)
+    and status_missing(+@disable_button_statuses)
     and call_available,
   precedence_over: ["chii", "pon", "pon_nukidora", "daiminkan", "daiminkan_nukidora"],
   call: [[0, 0, 0]],

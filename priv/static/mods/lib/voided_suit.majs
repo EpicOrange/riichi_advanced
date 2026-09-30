@@ -8,6 +8,8 @@ on after_initialization do
   add_rule("Rules", "Voided Suit", "Voided suits for each player are shown at the top left of the screen.")
 end
 
+apply set_append, "constants.disable_button_statuses", ["choose_void"]
+
 on after_start do
   set_status_all("choose_void")
 end

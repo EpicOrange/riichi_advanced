@@ -13,6 +13,7 @@ define_button annobekan,
     and not_no_tiles_remaining
     and not_just_discarded
     and not_just_called
+    and status_missing("charleston_left", "charleston_across", "charleston_right", "choose_void", "initial_flowers")
     and self_call_available,
   call: [[1, 2, 3]],
   call_style: %{

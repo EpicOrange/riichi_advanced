@@ -12,6 +12,7 @@ define_button nukidora,
     and has_draw
     and status_missing("just_reached")
     and match(["hand", "draw"], ~m"(1m 9m):1")
+    and status_missing(+@disable_button_statuses)
     and tile_not_drawn(-8)
   do
     big_text("Nukidora")

@@ -1,0 +1,31 @@
+# this mod allows players to set the number of jokers and flowers in the set.
+# useful for beginners who want extra jokers, or for players who wish to play
+# a historical variation. support for flowers acting as jokers (as in
+# pre-1970s rules) and jokers acting as more-powerful flowers (as in 1960s
+# rules) will come some other day.
+
+apply subtract, "wall", ~t"1234f1234g11111111j"
+cond do
+  !jokers == 2 -> apply append, "wall", ~t"11j"
+  !jokers == 4 -> apply append, "wall", ~t"1111j"
+  !jokers == 6 -> apply append, "wall", ~t"111111j"
+  !jokers == 8 -> apply append, "wall", ~t"11111111j"
+  !jokers == 10 -> apply append, "wall", ~t"1111111111j"
+  !jokers == 12 -> apply append, "wall", ~t"111111111111j"
+  !jokers == 14 -> apply append, "wall", ~t"11111111111111j"
+  !jokers == 16 -> apply append, "wall", ~t"1111111111111111j"
+end
+cond do
+  !flowers == 2 -> apply append, "wall", ~t"12f"
+  !flowers == 4 -> apply append, "wall", ~t"1234f"
+  !flowers == 6 -> apply append, "wall", ~t"1234f12g"
+  !flowers == 8 -> apply append, "wall", ~t"1234f1234g"
+  !flowers == 10 -> apply append, "wall", ~t"1234f1234g12f"
+  !flowers == 12 -> apply append, "wall", ~t"1234f1234g1234f"
+  !flowers == 14 -> apply append, "wall", ~t"1234f1234g1234f12g"
+  !flowers == 16 -> apply append, "wall", ~t"1234f1234g1234f1234g"
+  !flowers == 18 -> apply append, "wall", ~t"1234f1234g1234f1234g12f"
+  !flowers == 20 -> apply append, "wall", ~t"1234f1234g1234f1234g1234f"
+  !flowers == 22 -> apply append, "wall", ~t"1234f1234g1234f1234g1234f12g"
+  !flowers == 24 -> apply append, "wall", ~t"1234f1234g1234f1234g1234f1234g"
+end

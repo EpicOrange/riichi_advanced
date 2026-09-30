@@ -56,6 +56,7 @@ define_button ankan,
     and not_just_called
     and tile_not_drawn(-4)
     and not_is_winner # for bloody end mod
+    and status_missing(+@disable_button_statuses)
     and self_call_available,
   call: [[0, 0, 0]],
   call_style: %{self: [["1x", 2], 0, 1, ["1x", 3]]}

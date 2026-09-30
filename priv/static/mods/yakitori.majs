@@ -1,0 +1,26 @@
+on after_initialization do
+  add_rule("Rules", "Yakitori", "Every player starts with a yakitori marker that is removed after their first win. When the game ends, every player that still has a yakitori marker (i.e. has not won) pays each other player %{penalty} points.", %{penalty: !penalty})
+end
+
+apply set_append, "persistent_statuses", ["yakitori"]
+apply set_append, "shown_statuses_public", ["yakitori"]
+
+on after_start do
+  if kyoku == 0 and status_missing("set_yakitori", as: "east") do
+    set_status("set_yakitori", as: "east")
+    as everyone do set_status("yakitori") end
+  end
+end
+
+on before_win do unset_status("yakitori") end
+
+on before_conclusion do
+  as everyone do
+    if status("yakitori") do
+      push_message("pays everyone %{penalty} points for not winning any round", %{penalty: !penalty})
+      subtract_score(!penalty); add_score(!penalty, as: "shimocha")
+      subtract_score(!penalty); add_score(!penalty, as: "toimen")
+      subtract_score(!penalty); add_score(!penalty, as: "kamicha")
+    end
+  end
+end

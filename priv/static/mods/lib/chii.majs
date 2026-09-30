@@ -19,7 +19,7 @@ define_button chii,
   show_when: not_our_turn
     and not_no_tiles_remaining
     and kamicha_discarded
-    and status_missing("initial_flowers") # for default_flowers mod
+    and status_missing(+@disable_button_statuses)
     and not_is_winner # for bloody end mod
     and call_available,
   call: [[-2, -1], [-1, 1], [1, 2]],

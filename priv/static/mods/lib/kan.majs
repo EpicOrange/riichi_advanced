@@ -49,7 +49,7 @@ unless !ankan_only do
     show_when: not_our_turn
       and not_no_tiles_remaining
       and someone_else_just_discarded
-      and status_missing("initial_flowers") # for default_flowers mod
+      and status_missing(+@disable_button_statuses)
       and not_is_winner # for bloody end mod
       and call_available,
     precedence_over: ["chii", "pon"],
@@ -78,7 +78,7 @@ define_button ankan,
     and not_no_tiles_remaining
     and not_just_discarded
     and not_just_called
-    and status_missing("initial_flowers") # for default_flowers mod
+    and status_missing(+@disable_button_statuses)
     and not_is_winner # for bloody end mod
     and self_call_available,
   call: [[0, 0, 0]],
@@ -106,7 +106,7 @@ unless !ankan_only do
       and not_no_tiles_remaining
       and not_just_discarded
       and not_just_called
-      and status_missing("initial_flowers") # for default_flowers mod
+      and status_missing(+@disable_button_statuses)
       and not_is_winner # for bloody end mod
       and can_upgrade_call,
     call: [[0, 0, 0]],

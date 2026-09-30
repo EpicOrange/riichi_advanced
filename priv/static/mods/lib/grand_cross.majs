@@ -9,7 +9,8 @@ define_button grand_cross,
     and not_no_tiles_remaining
     and not_just_discarded
     and not_just_called
-    and status_missing("initial_flowers") # for default_flowers mod
+    and status_missing(+@disable_button_statuses)
+    and status_missing("charleston_left", "charleston_across", "charleston_right", "choose_void")
     and tile_not_drawn(-8)
     and self_call_available,
   call: [["1z", "2z", "3z"]],

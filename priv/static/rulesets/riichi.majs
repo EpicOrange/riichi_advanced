@@ -92,8 +92,7 @@ define_yaku_precedence "Junsei Chuurenpoutou", ["Chuurenpoutou"]
 define_yaku_precedence "Kokushi Musou Juusan Menmachi", ["Kokushi Musou"]
 define_yaku_precedence "yakuman", ["yaku", "meta_yaku", "extra_yaku"]
 
-# globals
-define "limit" # for min_han mod
+define_const disable_button_statuses, []
 
 # mods
 define_mod_category "Rules"

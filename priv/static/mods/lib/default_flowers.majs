@@ -38,6 +38,7 @@ define_const south_flowers, ~t"2f2g"
 define_const west_flowers, ~t"3f3g"
 define_const north_flowers, ~t"4f4g"
 apply append, "wall", +@all_flowers
+apply set_append, "constants.disable_button_statuses", ["initial_flowers"]
 
 if !matching_flower_value > 0 do
   define_yaku yaku, "Seat Flower", [!matching_flower_value, !matching_flower_han], seat_is("east") and match(["flowers"], ~m"1f:1")

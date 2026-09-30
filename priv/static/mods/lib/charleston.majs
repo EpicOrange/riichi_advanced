@@ -1,6 +1,8 @@
 default same_suit, false
 default dice, false
 
+apply set_append, "constants.disable_button_statuses", ["charleston_left", "charleston_across", "charleston_right"]
+
 if !dice do
   on after_initialization do
     add_rule("Rules", "Charleston", "At the start of the game, you must select three tiles to pass to another player (determined by the dice).")
