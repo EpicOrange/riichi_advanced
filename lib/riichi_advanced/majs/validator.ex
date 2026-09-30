@@ -148,6 +148,18 @@ defmodule RiichiAdvanced.Validator do
   end
   def validate_variable(name), do: {:error, "non-string variable name: #{inspect(name)}"}
 
+  @tile_specs ~w"any same not_same manzu pinzu souzu star jihai dragon wind terminal yaochuuhai tanyaohai flower joker flower_or_joker 1 2 3 4 5 6 7 8 9 10 tedashi tsumogiri dora kuikae"
+  def validate_tile_spec(tile_spec) when is_binary(tile_spec) do
+    negated = String.starts_with?(tile_spec, "not_")
+    tile_spec = if negated do String.replace_leading(tile_spec, "not_", "") else tile_spec end
+    if tile_spec in @tile_specs or Utils.is_tile(tile_spec) do
+      {:ok, tile_spec}
+    else
+      {:error, "invalid tile spec: #{inspect(tile_spec)}"}
+    end
+  end
+  def validate_tile_spec(tile_spec), do: {:error, "non-string tile spec: #{inspect(tile_spec)}"}
+
   @valid_ruleset_name_regex ~r/^[a-z0-9_]+$/
   def validate_ruleset_name(name) when is_binary(name) do
     if Regex.match?(@valid_ruleset_name_regex, name) do

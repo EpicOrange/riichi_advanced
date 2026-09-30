@@ -582,10 +582,11 @@ defmodule RiichiAdvanced.Compiler do
       [{fn_name, _pos, nil}] when is_binary(fn_name) -> {:ok, [["run", Validator.sanitize_string(fn_name)]]}
       _ -> compile_action_list(args, line, column)
     end
-    with {:ok, body} <- body,
+    with {:ok, decoded_name} <- Jason.decode(name),
+         {:ok, _} <- Validator.validate_tile_spec(decoded_name),
+         {:ok, body} <- body,
          {:ok, body} <- Jason.encode(body) do
       if prepend do
-        # TODO verify name is a tile spec
         {:ok, ".play_effects |= [[#{name}, #{body}]] + ."}
       else
         {:ok, ".play_effects += [[#{name}, #{body}]]"}
