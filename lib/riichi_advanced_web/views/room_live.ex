@@ -1,7 +1,8 @@
 defmodule RiichiAdvancedWeb.RoomLive do
-  alias RiichiAdvanced.RoomState.Room, as: Room
-  alias RiichiAdvanced.GameState.Rules, as: Rules
-  alias RiichiAdvanced.Utils, as: Utils
+  alias RiichiAdvanced.RoomState
+  alias RiichiAdvanced.RoomState.Room
+  alias RiichiAdvanced.GameState.Rules
+  alias RiichiAdvanced.Utils
   use RiichiAdvancedWeb, :live_view
   import RiichiAdvancedWeb.GameComponents
   import RiichiAdvancedWeb.Translations
@@ -257,6 +258,8 @@ defmodule RiichiAdvancedWeb.RoomLive do
   end
 
   def handle_event("back", _assigns, socket) do
+    mods = GenServer.call(socket.assigns.room_state, :export_mods)
+    socket = push_event(socket, "save-mods", %{key: "auto", ruleset: socket.assigns.ruleset, mods: mods})
     socket = push_event(socket, "left-page", %{})
     socket = case socket.assigns.from do
       "lobby" -> push_navigate(socket, to: ~p"/lobby/#{socket.assigns.ruleset}?nickname=#{socket.assigns.nickname}&lang=#{socket.assigns.lang}")
@@ -335,6 +338,8 @@ defmodule RiichiAdvancedWeb.RoomLive do
       :north in socket.assigns.state.available_seats and get_in(socket.assigns.state.seats.north.id) == socket.assigns.session_id -> :north
       true                                      -> :spectator
     end
+    mods = GenServer.call(socket.assigns.room_state, :export_mods)
+    socket = push_event(socket, "save-mods", %{key: "auto", ruleset: socket.assigns.ruleset, mods: mods})
     socket = push_event(socket, "left-page", %{})
     push_navigate(socket, to: ~p"/game/#{socket.assigns.ruleset}/#{socket.assigns.room_code}?nickname=#{socket.assigns.nickname}&lang=#{socket.assigns.lang}&seat=#{seat}")
   end

@@ -332,26 +332,28 @@ window.addEventListener("phx:copy-log", e => {
   navigator.clipboard.writeText(e.detail.log);
 });
 
-function retrieveMods() {
-  let mods;
+function retrieveMods(key) {
+  let mods = {};
   try {
-    mods = JSON.parse(localStorage.getItem("ra_mods"));
-    if (typeof mods !== "object") mods = {};
+    mods = JSON.parse(localStorage.getItem(`ra_mods_${key}`));
+    if (mods === null) mods = {};
   } catch (e) { mods = {}; }
   return mods;
 }
 window.addEventListener("phx:save-mods", e => {
-  const mods = retrieveMods();
+  const mods = retrieveMods(e.detail.key);
   mods[e.detail.ruleset] = e.detail.mods;
-  localStorage.setItem("ra_mods", JSON.stringify(mods));
+  localStorage.setItem(`ra_mods_${e.detail.key}`, JSON.stringify(mods));
 });
 Hooks.LoadModsButton = {
   mounted() {
-    this.el.addEventListener("click", e => {
-      const mods = retrieveMods();
+    const loadMods = (key => {
+      const mods = retrieveMods(key);
       const saved_mods = mods[this.el.dataset.ruleset];
-      this.pushEvent("import_mods", {mods: JSON.stringify(saved_mods)});
-    });
+      if (saved_mods) this.pushEvent("import_mods", {mods: JSON.stringify(saved_mods)});
+    }).bind(this);
+    this.el.addEventListener("click", () => loadMods("manual"));
+    loadMods("auto"); // load last mods on mount
   }
 }
 

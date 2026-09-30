@@ -600,7 +600,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
     else
       RoomState.get_enabled_mods(socket.assigns.room_state)
     end
-    socket = push_event(socket, "save-mods", %{ruleset: socket.assigns.ruleset, mods: mods})
+    socket = push_event(socket, "save-mods", %{key: "manual", ruleset: socket.assigns.ruleset, mods: mods})
     {:halt, socket}
   end
 
