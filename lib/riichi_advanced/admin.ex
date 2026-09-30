@@ -30,7 +30,7 @@ defmodule RiichiAdvanced.Admin do
   # RiichiAdvanced.Admin.logs_to_test_case(["riichi"])
   def log_to_test_case(log_id, kyoku_index \\ nil) do
     # read in the log
-    log_json = case File.read(Application.app_dir(:riichi_advanced, "/priv/static/logs/#{log_id <> ".json"}")) do
+    log_json = case File.read(Application.app_dir(:riichi_advanced, "/priv/logs/#{log_id <> ".json"}")) do
       {:ok, log_json} -> log_json
       {:error, _err}  -> nil
     end

@@ -48,7 +48,7 @@ defmodule RiichiAdvanced.LogControlState do
     [{log_walker, _}] = Registry.lookup(:game_registry, Utils.to_registry_name("log_walker", state.ruleset, state.room_code))
 
     # read in the log
-    log_json = case File.read(Application.app_dir(:riichi_advanced, "/priv/static/logs/#{state.log_id <> ".json"}")) do
+    log_json = case File.read(Application.app_dir(:riichi_advanced, "/priv/logs/#{state.log_id <> ".json"}")) do
       {:ok, log_json} -> log_json
       {:error, _err}  -> nil
     end

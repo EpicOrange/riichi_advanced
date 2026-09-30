@@ -143,7 +143,7 @@ defmodule RiichiAdvancedWeb.IndexLive do
     # sanitize
     if Regex.match?(~r/^[0-9a-z\-]+$/, log_id) do
       # check if this log exists
-      if File.exists?(Application.app_dir(:riichi_advanced, "/priv/static/logs/#{log_id}.json")) do
+      if File.exists?(Application.app_dir(:riichi_advanced, "/priv/logs/#{log_id}.json")) do
         socket = push_navigate(socket, to: ~p"/log/#{log_id}?nickname=#{socket.assigns.nickname}&lang=#{socket.assigns.lang}")
         {:noreply, socket}
       else
