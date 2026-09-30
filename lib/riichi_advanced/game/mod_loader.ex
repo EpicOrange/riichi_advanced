@@ -13,6 +13,7 @@ defmodule RiichiAdvanced.ModLoader.ModState do
   alias RiichiAdvanced.Compiler.Defs, as: Defs
   alias RiichiAdvanced.Parser, as: Parser
   alias RiichiAdvanced.ModLoader, as: ModLoader
+  alias RiichiAdvanced.Utils, as: Utils
   alias RiichiAdvanced.Validator, as: Validator
   defstruct [
     # invariant: ruleset_json is always the result of `ruleset_jq` applied to base_ruleset
@@ -25,6 +26,7 @@ defmodule RiichiAdvanced.ModLoader.ModState do
     ruleset: "",
     mods: [], # unapplied require_after mods
     applied_mods: [],
+    global_table: %{}, # if any mod sets globals, they are stored here to be applied when needed
 
     # these are all globals that come from compiler, we don't set these
     globals: %{},
@@ -186,13 +188,13 @@ defmodule RiichiAdvanced.ModLoader.ModState do
           body = state.ruleset_jq
           |> Enum.map(fn {_, jq} -> jq end)
           |> Enum.reverse()
-          |> compile_state_jq(state.globals, [])
+          |> compile_state_jq(state.globals, state.global_table, [])
           encoded_mod = case mod do
             %{config: config} = mod -> %{ mod | config: ModLoader.normalize_config(config) }
             mod -> mod
           end
           |> Jason.encode!()
-          header = "def require_#{String.replace(ModLoader.get_mod_name(mod), "/", "_")}: .enabled_mods += [#{encoded_mod}] | #{body};"
+          header = "def require_#{String.replace(ModLoader.get_mod_name(mod), "/", "_")}($v): .enabled_mods += [#{encoded_mod}] | #{body};"
           %{state | headers: [{mod, header} | state.headers], applied_mods: [mod | state.applied_mods]}
         end
     end
@@ -266,9 +268,15 @@ defmodule RiichiAdvanced.ModLoader.ModState do
             IO.puts("Reading mod #{inspect(mod)} with defines #{inspect(state.defines)}")
           end
           {jq, defs} = read_mod(mod, %Defs{globals: state.globals, defines: state.defines, libs: state.libs})
+          new_globals = Utils.map_difference(defs.globals, state.globals)
+          encoded_mod = case mod do
+            %{config: config} = mod -> %{ mod | config: ModLoader.normalize_config(config) }
+            mod -> mod
+          end
           %{state |
             applied_mods: [mod | state.applied_mods],
             globals: defs.globals,
+            global_table: if not Enum.empty?(new_globals) do Map.put(state.global_table, encoded_mod, new_globals) else state.global_table end,
             defines: defs.defines,
             libs: defs.libs,
             mods: defs.post_mods ++ state.mods,
@@ -297,18 +305,30 @@ defmodule RiichiAdvanced.ModLoader.ModState do
     |> apply_mods() # apply all post_mods
   end
 
-  defp compile_state_jq(jqs, globals, headers) do
+  defp compile_state_jq(jqs, globals, global_table, headers) do
     # compile the final jq query
     # for some reason pipelines are limited to 65536 bytes, so just wrap each jq into its own function
     jqs = Enum.reject(jqs, & &1 == ".")
     jqs = if Enum.empty?(jqs) do ["."] else jqs end
     declarations = jqs
     |> Enum.with_index()
-    |> Enum.map_join("\n", fn {jq, i} -> "def _f#{i}: #{jq};" end)
-    header = headers |> Enum.map(fn {_mod, jq} -> jq end) |> Enum.reverse() |> Enum.join("\n")
-    globals = for {name, val} <- globals, ModLoader.is_jq_var?(name), do: "(#{Jason.encode!(val)}) as $#{name}\n|"
-    invocations = Enum.map_join(0..(length(jqs)-1)//1, "|", &"_f#{&1}")
-    jq = Enum.join(globals) <> header <> declarations <> "\n" <> invocations
+    |> Enum.map_join("\n", fn {jq, i} -> "def _f#{i}($v): #{jq};" end)
+    global_check = {nil, """
+      def _g($v):
+        .enabled_mods as $ms
+        | $v
+        #{for {mod, globals} <- global_table do
+          "| if any($ms[]; . == #{Jason.encode!(mod)}) then . + #{Jason.encode!(globals)} else . end"
+        end};
+      """}
+    # IO.inspect({global_table, Enum.map(headers, fn {mod, _jq} -> mod end)})
+    header = [global_check | headers] |> Enum.map(fn {_mod, jq} -> jq end) |> Enum.reverse() |> Enum.join("\n")
+    globals = "(#{Jason.encode!(globals)}) as $v\n|"
+    invocations = Enum.map(0..(length(jqs)-1)//1, &"_f#{&1}($v)")
+    |> Enum.intersperse("_g($v) as $v")
+    # |> Enum.intersperse("_g($v) as $v|.asdf += [[.enabled_mods, $v]]")
+    |> Enum.join("|")
+    jq = globals <> header <> declarations <> "\n" <> invocations
     if Debug.print_jq() do
       IO.puts("===")
       IO.puts(jq)
@@ -339,7 +359,7 @@ defmodule RiichiAdvanced.ModLoader.ModState do
         jqs = state.ruleset_jq
         |> Enum.map(fn {_, jq} -> jq end)
         |> Enum.reverse()
-        state = %{state | ruleset_json: JQ.query_string_with_string!(state.ruleset_json, compile_state_jq(jqs, state.globals, state.headers))}
+        state = %{state | ruleset_json: JQ.query_string_with_string!(state.ruleset_json, compile_state_jq(jqs, state.globals, state.global_table, state.headers))}
         # cache and return
         if not Debug.skip_ruleset_caching() and use_cache do
           if Debug.debug_cache() do
@@ -395,7 +415,7 @@ defmodule RiichiAdvanced.ModLoader.ModState do
         vars = Map.merge(defaults, config, fn _k, l, nil -> l; _k, _l, r -> r end)
         config_queries = for {key, val} <- vars,
                              is_number(val) or is_boolean(val) or is_binary(val) or Validator.is_variable?(val),
-                             ModLoader.is_jq_var?(key), do: "(#{Jason.encode!(val)}) as $#{key}\n|\n"
+                             ModLoader.is_jq_var?(key), do: "($v + {#{key}: #{Jason.encode!(val)}}) as $v\n|\n"
         jq = Enum.join(config_queries) <> "(" <> mod_contents <> ")"
         if name in Debug.debug_specific_mods() do
           IO.puts("Debugging mod #{name}")

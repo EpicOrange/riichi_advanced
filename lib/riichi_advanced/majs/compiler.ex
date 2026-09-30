@@ -18,7 +18,7 @@ end
 
 defimpl Jason.Encoder, for: RiichiAdvanced.Compiler.Variable do
   def encode(%RiichiAdvanced.Compiler.Variable{name: name}, _opts) do
-    "$" <> name
+    "$v." <> name
   end
 end
 
@@ -533,7 +533,7 @@ defmodule RiichiAdvanced.Compiler do
         {:ok, "all"} -> {:ok, "walk(if . == #{value1} then #{value2} else . end)"}
         {:ok, n} when is_integer(n) -> {:ok, "reduce limit(#{n}; paths(. == #{value1})) as $_path (.; setpath($_path; #{value2}))"}
         {:error, _} -> case name do
-          <<"$" <> _>> = var -> {:ok, "if (#{var} | type == \"number\") then reduce limit(#{var}; paths(. == #{value1})) as $_path (.; setpath($_path; #{value2})) else . end"}
+          <<"$v." <> _>> = var -> {:ok, "if (#{var} | type == \"number\") then reduce limit(#{var}; paths(. == #{value1})) as $_path (.; setpath($_path; #{value2})) else . end"}
           _ -> {:error, "Compiler.compile: at line #{line}:#{column}, `replace` got invalid method #{name}"}
         end
       end
@@ -1192,7 +1192,7 @@ defmodule RiichiAdvanced.Compiler do
         {:ok, {".", update_in(defs.defines, &MapSet.put(&1, Validator.sanitize_string(name)))}}
       {"require", _pos, [name | opts]} ->
         require_name = "lib/" <> name
-        wrapped_call = "_once(\"#{require_name}\"; require_#{String.replace(require_name, "/", "_")})"
+        wrapped_call = "_once(\"#{require_name}\"; require_#{String.replace(require_name, "/", "_")}($v))"
         with {:ok, name} <- Validator.validate_lib(name) do
           if name in defs.libs do
             {:ok, {wrapped_call, defs}}
