@@ -3844,8 +3844,8 @@ div#container > form.ruleset-selection-form > div.ruleset-selection {
     justify-content: center;
     align-items: center;
     gap: calc(0.0625 * var(--tile-size));
-    &.riichi-ruleset-selection { flex-basis: 50%; text-align: right; justify-content: flex-end; }
-    &.other-ruleset-selection { flex-basis: 47.5%; text-align: left; justify-content: flex-start; }
+    &.riichi-ruleset-selection { max-width: 50%; flex-basis: 50%; text-align: right; justify-content: flex-end; }
+    &.other-ruleset-selection { max-width: 47.5%; flex-basis: 47.5%; text-align: left; justify-content: flex-start; }
     &.unimplemented-selection {
       margin-left: calc(0.75 * var(--tile-size)); 
       padding: 0 calc(0.5 * var(--tile-size));
