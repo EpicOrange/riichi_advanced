@@ -10,7 +10,6 @@ defmodule RiichiAdvancedWeb.HandComponent do
     socket = assign(socket, :hover_index, nil) # 0-99 = hand/draw, 100- = call
     socket = assign(socket, :played_tile, nil)
     socket = assign(socket, :played_tile_index, nil)
-    socket = assign(socket, :animating_played_tile, false)
     socket = assign(socket, :just_called, nil)
     socket = assign(socket, :just_upgraded, nil)
     socket = assign(socket, :just_called_flower, nil)
@@ -353,7 +352,7 @@ defmodule RiichiAdvancedWeb.HandComponent do
           true -> :just_called
         end
         socket = assign(socket, key, changed_call_index)
-        # :timer.apply_after(750, Kernel, :send, [self(), {:reset_call_anim, assigns.seat}])
+        :timer.apply_after(750, Kernel, :send, [self(), {:reset_call_anim, assigns.seat}])
         socket
       else socket end
     else socket end
@@ -361,7 +360,7 @@ defmodule RiichiAdvancedWeb.HandComponent do
     # animate incoming draws
     socket = if Map.has_key?(assigns, :draw) and length(assigns.draw) > length(socket.assigns.draw) do
       socket = assign(socket, :just_drew, true)
-      # :timer.apply_after(750, Kernel, :send, [self(), {:reset_draw_anim, assigns.seat}])
+      :timer.apply_after(750, Kernel, :send, [self(), {:reset_draw_anim, assigns.seat}])
       socket
     else socket end
 
