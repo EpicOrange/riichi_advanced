@@ -313,7 +313,7 @@ defmodule RiichiAdvanced.GameState.Actions do
     if state.game_active do
       # run after_turn_change, unless this turn change was triggered by an action
       state = if not via_action and seat != prev_turn do
-        trigger_event(state, "after_turn_change", %{seat: seat})
+        trigger_event(state, "after_turn_change", %{seat: seat, prev_seat: prev_turn})
       else state end
 
       # sort hands if debug mode is on
