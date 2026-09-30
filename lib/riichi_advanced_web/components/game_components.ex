@@ -23,6 +23,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
   attr :game_state, :any, required: true
   attr :viewer, :any, required: true
   attr :lang, :any, required: true
+  attr :client_settings, :any, required: true
   attr :display_riichi_sticks, :any, required: true
   attr :display_honba, :any, required: true
   attr :waiting_on_timer, :any, required: true
@@ -374,7 +375,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
 
   attr :back_button, :boolean, default: false
   attr :log_button, :boolean, default: false
-  attr :client_settings, :map, required: true
+  attr :client_settings, :map, default: %{}
   attr :lang, :string, required: true
   def menu_buttons(assigns) do
     ~H"""
