@@ -181,11 +181,6 @@ defmodule RiichiAdvanced.GameState.Marking do
         "toimen"            -> Utils.get_relative_seat(marking_player, seat) == :toimen
         "kamicha"           -> Utils.get_relative_seat(marking_player, seat) == :kamicha
         "current_turn"      -> seat == state.turn
-        "open"              ->
-          with {call_type, _call} <- tile do
-            # TODO don't hardcode these
-            call_type in ["chii", "pon", "daiminkan", "kakan"]
-          end
         "wind"              -> Riichi.is_wind?(tile)
         "dragon"            -> Riichi.is_dragon?(tile)
         "terminal_honor"    -> Riichi.is_yaochuuhai?(tile)
