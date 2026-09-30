@@ -698,12 +698,15 @@ defmodule RiichiAdvanced.Utils do
         delimiter = Enum.at(@call_dirs, delimiter_ix)
         seat = Enum.at(@call_seats, delimiter_ix) |> Atom.to_string()
         case String.split(name_call, delimiter, trim: true) do
-          [name, call] ->
-            [called_tile | call_choice] = _deserialize_hand(call)
-            ret = Map.get(buttons[name], "call_style", %{})
-            |> Map.get(seat, 0..length(call_choice))
-            |> style_call(call_choice, called_tile)
-            [{name, ret}]
+          [name, call] when is_map_key(buttons, name) ->
+            case _deserialize_hand(call) do
+              [] -> []
+              [called_tile | call_choice] ->
+                ret = Map.get(buttons[name], "call_style", %{})
+                |> Map.get(seat, 0..length(call_choice))
+                |> style_call(call_choice, called_tile)
+                [{name, ret}]
+            end
           _ -> 
             Logger.error("parse_hand_notation: failed to parse call #{inspect(name_call)}")
             []

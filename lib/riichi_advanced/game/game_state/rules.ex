@@ -217,7 +217,7 @@ defmodule RiichiAdvanced.GameState.Rules do
               split_defns = Enum.map(defns, fn defn ->
                 {highlight, rest} = for elem <- defn, reduce: {[], []} do
                   {highlight, rest} -> case elem do
-                    [groups, _] -> if groups == ["mentsu"] or groups == ["pair"] do
+                    [groups, num] -> if groups == ["mentsu"] or (groups == ["pair"] and num == 1) do
                         {highlight, [elem | rest]}
                       else
                         {[elem | highlight], rest}

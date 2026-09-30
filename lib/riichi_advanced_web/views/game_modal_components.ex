@@ -189,7 +189,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
                   |> Enum.reverse()
                   {_, hand_ixs} = for tile <- remaining_hand, reduce: {hand, []} do
                     {hand, ixs} ->
-                      case Enum.find_index(hand, fn {tile2, _i} -> Utils.same_tile(tile2, tile) end) do
+                      case Enum.find_index(hand, fn {tile2, _i} -> tile2 == tile end) do
                         nil -> {hand, ixs}
                         pos ->
                           {{_, ix}, hand} = List.pop_at(hand, pos)
