@@ -413,6 +413,7 @@ defmodule RiichiAdvanced.AIPlayer do
       turn: turn,
       last_discard: last_discard,
       last_discarder_status: last_discarder_status,
+      last_called_tile: last_called_tile,
     } = params
     if state.initialized do
       state = Map.put(state, :player, player)
@@ -525,6 +526,7 @@ defmodule RiichiAdvanced.AIPlayer do
             true -> Enum.random(player.buttons)
           end
         "ron" in player.buttons and Match.match_hand(player.hand ++ [last_discard], player.calls, state.shanten_definitions.win, player.tile_behavior) -> "ron"
+        "chankan" in player.buttons and Match.match_hand(player.hand ++ [last_called_tile], player.calls, state.shanten_definitions.win, player.tile_behavior) -> "chankan"
         "tsumo" in player.buttons and Match.match_hand(player.hand ++ player.draw, player.calls, state.shanten_definitions.win, player.tile_behavior) -> "tsumo"
         "hu" in player.buttons and Match.match_hand(player.hand ++ [last_discard], player.calls, state.shanten_definitions.win, player.tile_behavior) -> "hu"
         "zimo" in player.buttons and Match.match_hand(player.hand ++ player.draw, player.calls, state.shanten_definitions.win, player.tile_behavior) -> "zimo"

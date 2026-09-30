@@ -1798,6 +1798,8 @@ defmodule RiichiAdvanced.GameState do
           last_discard_action = get_last_discard_action(state)
           last_discard = if last_discard_action != nil do Map.get(last_discard_action, :tile, nil) else nil end
           last_discarder_status = if last_discard_action != nil do state.players[last_discard_action.seat].status else nil end
+          last_call_action = get_last_call_action(state)
+          last_called_tile = if last_call_action != nil do Map.get(last_call_action, :called_tile, nil) else nil end
           cond do
             has_marking_ui -> notify_ai_marking(state, seat)
             has_call_buttons -> notify_ai_call_buttons(state, seat)
@@ -1809,6 +1811,7 @@ defmodule RiichiAdvanced.GameState do
                 turn: state.turn,
                 last_discard: last_discard,
                 last_discarder_status: last_discarder_status,
+                last_called_tile: last_called_tile,
                 closest_american_hands: state.players[seat].cache.closest_american_hands,
               }
               send(Map.get(state, seat), {:buttons, params})
