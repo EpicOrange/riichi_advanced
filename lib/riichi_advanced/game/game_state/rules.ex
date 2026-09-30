@@ -212,14 +212,8 @@ defmodule RiichiAdvanced.GameState.Rules do
         ret ->
           case c do
             %{"name" => "match", "opts" => [targets, defns]} ->
-              defns = Enum.flat_map(defns, fn defn ->
-                if is_binary(defn) do
-                  case get(rules_ref, defn <> "_definition", nil) do
-                    nil -> [defn]
-                    defns -> defns
-                  end
-                else [defn] end
-              end)
+              defns = Enum.flat_map(List.wrap(defns), &replace_named_defns(rules_ref, &1, 0))
+              |> Enum.filter(&is_list/1)
               split_defns = Enum.map(defns, fn defn ->
                 {highlight, rest} = for elem <- defn, reduce: {[], []} do
                   {highlight, rest} -> case elem do
@@ -385,6 +379,15 @@ defmodule RiichiAdvanced.GameState.Rules do
         end
       end
     end
+  end
+
+  def replace_named_defns(rules_ref, defn, depth \\ 0) do
+    if is_binary(defn) and depth < 5 do
+      case get(rules_ref, defn <> "_definition", nil) do
+        nil -> [defn]
+        defns -> Enum.flat_map(defns, &replace_named_defns(rules_ref, &1, depth + 1))
+      end
+    else [defn] end
   end
 
   # match_definitions is a list of match definitions, each of which is itself
