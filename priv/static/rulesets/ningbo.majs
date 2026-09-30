@@ -36,9 +36,9 @@ require "yaku/yakuhai", %{rules_name: "Value Pung"}
 require "yaku/tsuuiisou", %{name: "All Honours", value: 10}
 require "yaku/tenhou", %{chiihou_is_tsumo: false, chiihou_name: "Earthly Hand", chiihou_value: 10, tenhou_name: "Heavenly Hand", tenhou_value: 10}
 
-define_match edge_wait, ~m"exhaustive, penchan:1, mentsu:3, pair:1"
-define_match closed_wait, ~m"exhaustive, kanchan:1, mentsu:3, pair:1"
-define_match single_wait, ~m"exhaustive, tanki:1, mentsu:4"
+define_match edge_wait, ~m"exhaustive, mentsu:3, pair:1, penchan:1"
+define_match closed_wait, ~m"exhaustive, mentsu:3, pair:1, kanchan:1"
+define_match single_wait, ~m"exhaustive, mentsu:4, tanki:1"
 define_yaku yaku, "Edge Wait", [1, "Tai"], match(["hand", "calls", "winning_tile"], ["edge_wait"]), ["Single Wait"]
 define_yaku yaku, "Closed Wait", [1, "Tai"], match(["hand", "calls", "winning_tile"], ["closed_wait"])
 define_yaku yaku, "Single Wait", [1, "Tai"], match(["hand", "calls", "winning_tile"], ["single_wait"]), ["Closed Wait"]

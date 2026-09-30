@@ -226,6 +226,7 @@ defmodule RiichiAdvanced.GameState.Rules do
                         [groups, num] == [["pair"], 1] -> false
                         groups == ["pair"] and num < 7 and i == num_elems - 1 -> false # for 7-pair yaku
                         groups == [%{"attrs" => ["winning_tile"], "tile" => "any"}] -> false
+                        groups == ["knit_straight"] and not String.contains?(display_name, "Knit") -> false
                         true -> true
                       end
                       |> case do
