@@ -48,8 +48,10 @@ end
 
 on after_win do
   shuugi_payment += shuugi_gain # gained from yaku that score ⛀
-  announce_shuugi_payment
-  execute_shuugi_payment
+  if shuugi_payment > 0 do
+    announce_shuugi_payment
+    execute_shuugi_payment
+  end
 end
 
 def convert_shuugi do
