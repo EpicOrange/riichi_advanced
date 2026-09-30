@@ -464,7 +464,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
     # {assigned_hand, assigned_calls, _, _} = JokerSolver.apply_joker_assignment(cxt.smt_hand, orig_calls, cxt.winning_tile, cxt.joker_assignment)
 
     # arrange the hand for display on yaku screen
-    arranged_hand = Utils.sort_tiles(state.players[seat].hand, cxt.joker_assignment)
+    arranged_hand = Utils.sort_tiles(cxt.assigned_hand, cxt.joker_assignment)
 
     # arrange the hand more nicely when you hover over it
     tile_behavior = state.players[seat].tile_behavior
@@ -479,8 +479,10 @@ defmodule RiichiAdvanced.GameState.Kyoku do
             cxt.yaku, Rules.get(state.rules_ref, "yaku", []))
         else arranged_hand end
       true ->
-        Match.separate_standard_winner_hand(
-          cxt.smt_hand, cxt.smt_calls, state.players[seat].calls, tile_behavior, cxt.joker_assignment, Rules.get(state.rules_ref, :shanten_definitions).win)
+        # we actually want attributes here, so can't use cxt.smt_hand, cxt.smt_calls
+        hand = arranged_hand ++ [cxt.assigned_winning_tile]
+        calls = cxt.assigned_calls |> Enum.reject(fn {call_name, _call} -> call_name in Riichi.flower_names() end)
+        Match.separate_standard_winner_hand(hand, calls, calls, tile_behavior, cxt.joker_assignment, Rules.get(state.rules_ref, :shanten_definitions).win)
     end
 
     score_rules = Rules.get(state.rules_ref, "score_calculation", %{})
@@ -526,7 +528,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
         opponents: opponents,
         # hand to show in the yaku screen
         arranged_hand: arranged_hand,
-        arranged_calls: state.players[seat].calls,
+        arranged_calls: cxt.assigned_calls,
         # hand to show on hover in the yaku screen
         separated_hand: separated_hand,
         separated_calls: if state.ruleset == "american" do [] else state.players[seat].calls end,

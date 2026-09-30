@@ -235,8 +235,10 @@ defmodule RiichiAdvanced.GameState.Rules do
       end
       {display_name, ret}
     end
-    |> Enum.sort_by(fn {_name, ret} -> not Enum.empty?(ret.targets) end) # so yaku with targets win during the following merge
-    |> Map.new()
+    |> Enum.with_index()
+    # so yaku with targets win during the following merge, and later-evaluated yaku get to go first
+    |> Enum.sort_by(fn {{_name, ret}, i} -> {not Enum.empty?(ret.targets), -i} end)
+    |> Map.new(fn {entry, _i} -> entry end)
     :ets.insert(rules_ref, {:yaku_hints, yaku_hints})
 
     # get all attributes used in the entire ruleset

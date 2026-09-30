@@ -615,7 +615,6 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
             end
         end
         hand_length = 1 + length(winner.arranged_hand) + Enum.sum(Enum.map(winner.arranged_calls, fn {_name, call} -> length(call) end))
-
         Enum.reduce_while(yaku_hints.split_defns, {[], []}, fn {highlight, _rest}, _ -> # TODO check remainder against rest via match_hand
           case Match.remove_match_definition(hand, calls, highlight, tile_behavior) do
             [] -> {:cont, {[], []}}
