@@ -238,9 +238,8 @@ defmodule RiichiAdvancedWeb.HandComponent do
     # map tiles to [{index, tile, is_last_discard, is highlighted}]
     # even if we didn't use assigns, we need to pass in assigns so that marking changes will update these tiles
     highlighted_indices = if assigns.your_hand? and assigns.called_tile != nil do
-      highlighted_tiles = if assigns.your_turn? do
-        [assigns.called_tile] ++ (if assigns.call_choice != nil do assigns.call_choice else [] end)
-      else assigns.call_choice end
+      call_choice = if assigns.call_choice != nil do assigns.call_choice else [] end
+      highlighted_tiles = if assigns.your_turn? do [assigns.called_tile] ++ call_choice else call_choice end
       {indices, _call_choice} = for {tile, i} <- Enum.with_index(assigns.hand), reduce: {[], highlighted_tiles} do
         {indices, tiles} ->
           case Enum.find_index(tiles, &Utils.same_tile(&1, tile)) do
