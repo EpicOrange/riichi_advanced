@@ -100,7 +100,7 @@ window.ignoreDoubleClick = false;
 function addCancellableClickListeners() {
   this.el.addEventListener('mousedown', e => {
     var target = getCancellableClickTarget(e.target);
-    if (target !== null) {
+    if (target !== null && !target.disabled) {
       window.mouseDownElement = target;
     }
     // prevent double click if the first click was on a button
@@ -108,7 +108,7 @@ function addCancellableClickListeners() {
   });
   this.el.addEventListener('mouseup', e => {
     var target = getCancellableClickTarget(e.target);
-    if (target !== null) {
+    if (target !== null && !target.disabled) {
       if (window.mouseDownElement == target) {
         var params = {};
         for (let attr of target.attributes) {
@@ -332,7 +332,7 @@ window.addEventListener("phx:copy-log", e => {
   navigator.clipboard.writeText(e.detail.log);
 });
 
-function retrieveMods(key) {
+function retrieveModStore(key) {
   let mods = {};
   try {
     mods = JSON.parse(localStorage.getItem(`ra_mods_${key}`));
@@ -341,18 +341,49 @@ function retrieveMods(key) {
   return mods;
 }
 window.addEventListener("phx:save-mods", e => {
-  const mods = retrieveMods(e.detail.key);
-  mods[e.detail.ruleset] = e.detail.mods;
-  localStorage.setItem(`ra_mods_${e.detail.key}`, JSON.stringify(mods));
+  const modStore = retrieveModStore(e.detail.key);
+  modStore[e.detail.ruleset] = e.detail.mods;
+  localStorage.setItem(`ra_mods_${e.detail.key}`, JSON.stringify(modStore));
 });
+Hooks.SaveModsButton = {
+  mounted() {
+    let restoreTimeoutId;
+    let origText = this.el.textContent;
+    this.el.addEventListener("click", () => {
+      clearTimeout(restoreTimeoutId);
+      this.el.disabled = true;
+      this.el.textContent = this.el.dataset.savingText;
+      this.pushEvent("save_mods", {}, ({key, ruleset, mods}) => {
+        const modStore = retrieveModStore(key);
+        modStore[ruleset] = mods;
+        localStorage.setItem(`ra_mods_${key}`, JSON.stringify(modStore));
+        this.el.disabled = false;
+        this.el.textContent = this.el.dataset.savedText;
+        restoreTimeoutId = window.setTimeout(() => {this.el.textContent = origText;}, 1000);
+      })
+    });
+  }
+}
 Hooks.LoadModsButton = {
   mounted() {
+    let restoreTimeoutId;
+    let origText = this.el.textContent;
     const loadMods = (key => {
-      const mods = retrieveMods(key);
-      const saved_mods = mods[this.el.dataset.ruleset];
-      if (saved_mods) this.pushEvent("import_mods", {mods: JSON.stringify(saved_mods)});
+      clearTimeout(restoreTimeoutId);
+      this.el.disabled = true;
+      this.el.textContent = this.el.dataset.loadingText;
+      const modStore = retrieveModStore(key);
+      const mods = modStore[this.el.dataset.ruleset];
+      if (mods) {
+        this.pushEvent("import_mods", {mods: JSON.stringify(mods)});
+        this.el.disabled = false;
+        this.el.textContent = this.el.dataset.loadedText;
+        restoreTimeoutId = window.setTimeout(() => {this.el.textContent = origText;}, 1000);
+      } else {
+        this.el.textContent = origText;
+      }
     }).bind(this);
-    this.el.addEventListener("click", () => loadMods("manual"));
+    this.el.addEventListener("click", () => { loadMods("manual"); });
     loadMods("auto"); // load last mods on mount
   }
 }
@@ -360,11 +391,40 @@ Hooks.LoadModsButton = {
 window.addEventListener("phx:export-mods", e => {
   navigator.clipboard.writeText(JSON.stringify(e.detail.mods));
 });
+Hooks.ExportModsButton = {
+  mounted() {
+    let restoreTimeoutId;
+    let origText = this.el.textContent;
+    this.el.addEventListener("click", () => {
+      clearTimeout(restoreTimeoutId);
+      this.el.disabled = true;
+      this.el.textContent = this.el.dataset.savingText;
+      this.pushEvent("save_mods", {}, ({mods}) => {
+        navigator.clipboard.writeText(JSON.stringify(mods));
+        this.el.disabled = false;
+        this.el.textContent = this.el.dataset.savedText;
+        restoreTimeoutId = window.setTimeout(() => {this.el.textContent = origText;}, 1000);
+      })
+    });
+  }
+}
 Hooks.ImportModsButton = {
   mounted() {
+    let restoreTimeoutId;
+    let origText = this.el.textContent;
     this.el.addEventListener("click", async e => {
+      clearTimeout(restoreTimeoutId);
+      this.el.disabled = true;
+      this.el.textContent = this.el.dataset.loadingText;
       const mods = await navigator.clipboard.readText();
-      this.pushEvent("import_mods", {mods: mods});
+      if (mods) {
+        this.pushEvent("import_mods", {mods: mods});
+        this.el.disabled = false;
+        this.el.textContent = this.el.dataset.loadedText;
+        restoreTimeoutId = window.setTimeout(() => {this.el.textContent = origText;}, 1000);
+      } else {
+        this.el.textContent = origText;
+      }
     });
   }
 }

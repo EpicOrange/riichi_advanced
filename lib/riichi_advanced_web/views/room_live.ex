@@ -1,5 +1,4 @@
 defmodule RiichiAdvancedWeb.RoomLive do
-  alias RiichiAdvanced.RoomState
   alias RiichiAdvanced.RoomState.Room
   alias RiichiAdvanced.GameState.Rules
   alias RiichiAdvanced.Utils

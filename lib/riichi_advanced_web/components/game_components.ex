@@ -439,11 +439,11 @@ defmodule RiichiAdvancedWeb.GameComponents do
           <div class="mod-category-spacer"></div>
         <% end %>
         <div class="mods-bottom-buttons">
-          <button class="mod-menu-button" phx-cancellable-click="save_mods"><%= t(@lang, "Save mods in browser") %></button>
-          <button class="mod-menu-button" id="load-mods-button" phx-hook="LoadModsButton" data-ruleset={@ruleset}><%= t(@lang, "Load mods from browser") %></button>
+          <button class="mod-menu-button" id="save-mods-button" phx-hook="SaveModsButton" data-ruleset={@ruleset} data-saving-text={t(@lang, "Saving mods in browser...")} data-saved-text={t(@lang, "Saved mods in browser!")}><%= t(@lang, "Save mods in browser") %></button>
+          <button class="mod-menu-button" id="load-mods-button" phx-hook="LoadModsButton" data-ruleset={@ruleset} data-loading-text={t(@lang, "Loading mods from browser...")} data-loaded-text={t(@lang, "Loaded mods from browser!")}><%= t(@lang, "Load mods from browser") %></button>
           <br/>
-          <button class="mod-menu-button" phx-cancellable-click="export_mods"><%= t(@lang, "Export mods to clipboard") %></button>
-          <button class="mod-menu-button" id="import-mods-button" phx-hook="ImportModsButton"><%= t(@lang, "Import mods from clipboard") %></button>
+          <button class="mod-menu-button" id="export-mods-button" phx-hook="ExportModsButton" data-ruleset={@ruleset} data-saving-text={t(@lang, "Exporting mods to clipboard...")} data-saved-text={t(@lang, "Exported mods to clipboard!")}><%= t(@lang, "Export mods to clipboard") %></button>
+          <button class="mod-menu-button" id="import-mods-button" phx-hook="ImportModsButton" data-ruleset={@ruleset} data-loading-text={t(@lang, "Importing mods from clipboard...")} data-loaded-text={t(@lang, "Imported mods from clipboard!")}><%= t(@lang, "Import mods from clipboard") %></button>
           <br/>
           <button class="mod-menu-button" phx-cancellable-click="reset_mods_to_default"><%= t(@lang, "Reset mods to default") %></button>
           <button class="mod-menu-button" phx-cancellable-click="randomize_mods"><%= t(@lang, "Randomize mods") %></button>
@@ -600,18 +600,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
     else
       RoomState.get_enabled_mods(socket.assigns.room_state)
     end
-    socket = push_event(socket, "save-mods", %{key: "manual", ruleset: socket.assigns.ruleset, mods: mods})
-    {:halt, socket}
-  end
-
-  defp handle_event("export_mods", _assigns, socket) do
-    mods = if is_pid(socket.assigns.room_state) do
-      GenServer.call(socket.assigns.room_state, :export_mods)
-    else
-      RoomState.get_enabled_mods(socket.assigns.room_state)
-    end
-    socket = push_event(socket, "export-mods", %{mods: mods})
-    {:halt, socket}
+    {:halt, %{key: "manual", ruleset: socket.assigns.ruleset, mods: mods}, socket}
   end
 
   defp handle_event("import_mods", %{"mods" => mods_json}, socket) do
