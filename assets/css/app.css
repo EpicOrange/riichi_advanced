@@ -128,6 +128,9 @@ main div.messages-outer-container button.clear-messages-button {
 }
 /* landscape */
 @media (min-aspect-ratio: 6/5) {
+  :root {
+    --messages-width: min(50%, calc(38vw - 20% - 0.5 * var(--tile-size)));
+  }
   main::before {
     left: calc(-20svh + 0.5 * var(--tile-size));
   }
@@ -136,7 +139,6 @@ main div.messages-outer-container button.clear-messages-button {
   }
   main div.messages-outer-container {
     left: calc(100% + var(--tile-size));
-    --messages-width: min(50%, calc(40vw - 20% - 0.5 * var(--tile-size)));
     width: var(--messages-width);
     height: calc(100% + var(--tile-size));
     bottom: calc(-0.5 * var(--tile-size));
@@ -218,7 +220,7 @@ main div.messages-outer-container button.clear-messages-button {
 /* global styles */
 
 /* standardize padding */
-select, button, input { padding: 0 calc(0.125 * var(--tile-size)); }
+select, button, .button, input { padding: 0 calc(0.125 * var(--tile-size)); }
 /* toggle buttons */
 input[type="radio"], input[type="checkbox"] { display: none; }
 label {
@@ -249,7 +251,9 @@ textarea::-webkit-scrollbar {
   display: none; /* Safari/Chrome */
 }
 /* buttons */
-button {
+button, .button {
+  font-family: "Open Sans", Avenir, Montserrat, Corbel, "URW Gothic", source-sans-pro, sans-serif;
+  line-height: 1.6;
   background: var(--tile-front);
   color: black;
   border-width: 0;
@@ -262,7 +266,7 @@ button {
   text-align: center;
   transform: translateY(calc(var(--tile-size) / -8));
 }
-button:active, button.pressed {
+button:active, button.pressed, .button:active, .button.pressed {
   filter: drop-shadow(0 calc(var(--tile-size) / 8) 0 var(--tile-front-side));
   transform: translateY(0);
 }
@@ -4089,6 +4093,34 @@ div.room > header > div.room-header-bottom {
     }
   }
 }
+div.room > input#room-settings-toggle {
+  & ~ label.room-settings-toggle-back {
+    position: absolute;
+    top: calc(-1.5 * var(--tile-size));
+    width: calc(1.1 * var(--tile-size));
+    height: calc(0.8 * var(--tile-size));
+    font-size: calc(0.5 * var(--tile-size));
+    z-index: 100;
+    display: none;
+    box-shadow: 0 calc(var(--tile-size) / -8) black; /* hide the button underneath when pressed */
+  }
+  &:checked ~ label.room-settings-toggle-back {
+    display: block;
+  }
+}
+/* landscape */
+@media (min-aspect-ratio: 6/5) {
+  div.room > input#room-settings-toggle ~ label.room-settings-toggle-back {
+    left: calc(-1.6 * var(--tile-size) + 100% + var(--messages-width));
+  }
+}
+/* portrait (mobile) */
+@media (max-aspect-ratio: 6/5) {
+  div.room > input#room-settings-toggle ~ label.room-settings-toggle-back {
+    right: calc(0.75 * var(--tile-size));
+  }
+}
+
 div.room div.tips-component {
   position: absolute;
   width: 100%;
@@ -4398,6 +4430,7 @@ div.menu-buttons {
 }
 div.menu-buttons > button.language-dropdown-container {
   position: relative;
+  width: calc(1 * var(--tile-size));
 }
 div.menu-buttons > button.language-dropdown-container form.language-dropdown > select {
   appearance: none;
@@ -4434,7 +4467,7 @@ div.menu-buttons > button.language-dropdown-container form.language-dropdown + d
 /* landscape */
 @media (min-aspect-ratio: 6/5) {
   div.top-right-container {
-    width: min(50%, calc(40vw - 20% - 0.5 * var(--tile-size)));
+    width: var(--messages-width);
     left: calc(100% + var(--tile-size));
   }
 }

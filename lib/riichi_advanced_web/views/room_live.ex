@@ -196,6 +196,9 @@ defmodule RiichiAdvancedWeb.RoomLive do
           </div>
         <% end %>
       </div>
+      <label for="room-settings-toggle" class="button back room-settings-toggle-back">
+        <%= t(@lang, "Back") %>
+      </label>
       <div class="seats">
         <%= for seat <- @state.available_seats do %>
           <div class={["player-slot", @state.seats[seat] != nil && "filled"]}>
