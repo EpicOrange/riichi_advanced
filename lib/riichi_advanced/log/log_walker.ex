@@ -76,7 +76,7 @@ defmodule RiichiAdvanced.LogWalker do
           "confirm_mark"    -> LogControl.send_confirm_mark(state, true, event)
           _                 -> state
         end
-        state = put_in(state.game_states[kyoku_index][event["index"]], state.game_state)
+        state = put_in(state.game_states[kyoku_index][event["index"]], GenServer.call(state.game_state_pid, :get_state, 30000))
         state
     end
     {:noreply, state}
