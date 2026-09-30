@@ -23,6 +23,7 @@ require "ron", %{scoring_key: "win"}
 require "tsumo", %{scoring_key: "win"}
 require "standard_win"
 require "kuikae_nashi"
+require "bloody_end", %{hide_winning_hands: false, winner_is_next_dealer: false, noten_payment: 0}
 require "bloody30faan_yaku"
 require "yaku/tsuuiisou", %{name: "All Honours", value: 30}
 require "yaku/yakuhai", %{round_wind_name: "Round Wind", value: 1}
@@ -85,7 +86,6 @@ on after_initialization do
     - 30-39 Faan = 128 points
     On Hu, the discarder pays the full amount. On Zimo, all players who have not yet won pay the full amount.
     """)
-  update_rule("Rules", "Bloody End", "Play continues after a win. The round only ends when three players have won, or if the wall is exhausted.")
   update_rule("Rules", "Sheung", "You cannot sheung a discarded joker.")
   update_rule("Rules", "Pung", "You cannot pung a discard using more than one joker.")
   update_rule("Rules", "Kong", "Concealed kongs are completely hidden until the end of a round.")
@@ -101,7 +101,6 @@ set interruptible_actions, ["play_tile", "draw", "call", "self_call", "upgrade_c
 set initial_score, 0
 set starting_tiles, 13
 set four_rows_discards, true
-set bloody_end, true
 set max_rounds, 16
 set win_timer, 30
 
@@ -218,20 +217,11 @@ set score_calculation, %{
   exhaustive_draw_name: "Draw"
 }
 
-define_play_restriction any, just_called and last_called_tile_matches("kuikae")
-
 on before_turn_change do
   unset_status("kan", "joker")
   unset_status_all("call_made")
   if status_missing("match_start") do
     unset_status("first_turn")
-  end
-end
-
-define_const can_draw_condition, status_missing("match_start", "won")
-on after_turn_change do
-  if status("won") and not_everyone_status("won") and not_no_tiles_remaining do
-    advance_turn
   end
 end
 
@@ -247,27 +237,9 @@ on before_win do
   flip_own_calls_faceup
 end
 
-on before_scoring do
-  if won_by_draw do
-    if status_missing("won", as: "shimocha") do make_responsible_for("shimocha") end
-    if status_missing("won", as: "toimen") do make_responsible_for("toimen") end
-    if status_missing("won", as: "kamicha") do make_responsible_for("kamicha") end
-  else
-    if won_by_discard do
-      make_responsible_for("last_discarder")
-    else
-      make_responsible_for("last_caller")
-    end
-  end
-end
-
-on after_scoring do
-  if three_winners do flip_all_calls_faceup end
-end
+on after_scoring do if num_winners >= 3 do flip_all_calls_faceup end end
 on before_exhaustive_draw do flip_all_calls_faceup end
 on before_abortive_draw do flip_all_calls_faceup end
-
-on before_continue do advance_turn end
 
 define_play_effect any, do: unset_status("discards_empty")
 
@@ -281,7 +253,6 @@ on after_start do
   set_tile_alias_all(["16j"], ["1p","2p","3p","4p","5p","6p","7p","8p","9p"])
   set_tile_alias_all(["17j"], ["1s","2s","3s","4s","5s","6s","7s","8s","9s"])
   set_tile_alias_all(["18j"], ["1m","2m","3m","4m","5m","6m","7m","8m","9m"])
-  recalculate_buttons
 end
 
 apply append, "buttons.chii.call_conditions", not_call_contains(["10j", "12j", "3j", "14j", "15j", "16j", "17j", "18j"], 1)
@@ -301,17 +272,6 @@ apply append, "buttons.kakan.call_conditions", not_call_contains(["10j", "12j", 
 apply append, "buttons.ankan.call_conditions", not_call_contains(["10j", "12j", "3j", "14j", "15j", "16j", "17j", "18j"], 1)
 apply append, "buttons.ron.show_when", not_match(["hand", "calls"], ["joker_tanki_tenpai"]) and status_missing("match_start", "won")
 apply append, "buttons.chankan.show_when", not_match(["hand", "calls"], ["joker_tanki_tenpai"]) and status_missing("match_start", "won")
-apply append, "buttons.chii.show_when", status_missing("won")
-apply append, "buttons.pon.show_when", status_missing("won")
-apply append, "buttons.daiminkan.show_when", status_missing("won")
-apply append, "buttons.kakan.show_when", status_missing("won")
-apply append, "buttons.ankan.show_when", status_missing("won")
-apply append, "buttons.ron.show_when", status_missing("won")
-apply append, "buttons.chankan.show_when", status_missing("won")
-apply append, "buttons.tsumo.show_when", status_missing("won")
-apply append, "buttons.ron.actions", do: set_status("won")
-apply append, "buttons.chankan.actions", do: set_status("won")
-apply append, "buttons.tsumo.actions", do: set_status("won")
 
 define_button joker,
   display_name: "Replace joker",
@@ -331,5 +291,6 @@ define_button joker,
     end
   end
 
+define_mod_category "Bloody 30 Faan Jokers"
 define_mod b30fj_chicken_hand_challenge, name: "Chicken Hand Challenge", desc: "Makes everything worth 0 Faan except for Chicken Hand. Also requires you to have at least 1 Faan to win (i.e. Chicken Hand)."
 define_mod b30fj_zh, name: "Chinese Yaku Names", desc: "Display yaku names in Traditional Chinese."
