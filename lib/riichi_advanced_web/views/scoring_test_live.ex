@@ -587,6 +587,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     end
   end
 
+  @ignored_attrs ["discard", "draw", "winning_tile", "terminal", "yaochuu", "jihai", "not_yakuhai", "tanyao", "ron", "tsumo"]
   defp load_pregenerated_hand(socket) when not socket.assigns.generating, do: socket
   defp load_pregenerated_hand(socket) do
     # IO.puts("loading pregenerated hand")
@@ -599,13 +600,13 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
         socket = assign(socket, result)
         socket = assign(socket, :generating, false)
         socket = assign(socket, :visible_screen, nil)
-        hand = Utils.strip_attrs(result.hand, :invisible)
-        calls = Enum.map(result.calls, fn {name, call} -> {name, Utils.strip_attrs(call, :invisible)} end)
-        assign(socket, :hand_str, Utils.serialize_hand(Enum.drop(hand, -1), calls, Enum.take(hand, -1)))
+        hand = Utils.remove_attr(result.hand, @ignored_attrs)
+        calls = Enum.map(result.calls, fn {name, call} -> {name, Utils.remove_attr(call, @ignored_attrs)} end)
+        assign(socket, :hand_str, Utils.serialize_hand(Enum.drop(hand, -1), calls, Enum.at(hand, -1)))
     end
   end
-  defp load_generated_hand(socket, result) when not is_map_key(result, :hand), do: socket
-  defp load_generated_hand(socket, result) do
+  defp store_generated_hand(socket, result) when not is_map_key(result, :hand), do: socket
+  defp store_generated_hand(socket, result) do
     rules_ref = Map.get(result, :rules_ref)
     socket = assign(socket, :generating_processes, & &1 - 1)
     socket = if rules_ref != socket.assigns.generated_hands_rules_ref do # TODO also clear when changing mods
@@ -672,7 +673,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     tile = Utils.construct_tile(tile, attrs)
     hand = Enum.take(socket.assigns.hand ++ [tile], 1 + socket.assigns.hand_length)
     hand_str = if length(hand) > socket.assigns.hand_length do
-      Utils.serialize_hand(Enum.drop(hand, -1), socket.assigns.calls, Enum.take(hand, -1))
+      Utils.serialize_hand(Enum.drop(hand, -1), socket.assigns.calls, Enum.at(hand, -1))
     else Utils.serialize_hand(hand, socket.assigns.calls) end
     socket = socket
     |> assign(:hand, hand)
@@ -707,7 +708,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
       hand = socket.assigns.hand -- call_tiles
       calls = [new_call | socket.assigns.calls]
       hand_str = if length(hand) > hand_length do
-        Utils.serialize_hand(Enum.drop(hand, -1), calls, Enum.take(hand, -1))
+        Utils.serialize_hand(Enum.drop(hand, -1), calls, Enum.at(hand, -1))
       else Utils.serialize_hand(hand, calls) end
       socket = socket
       |> assign(:hand, hand)
@@ -888,11 +889,11 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     {:noreply, socket}
   end
 
-  def handle_async(:load_generated_hand_1, {:ok, result}, socket), do: {:noreply, socket |> load_generated_hand(result) |> load_pregenerated_hand()}
-  def handle_async(:load_generated_hand_2, {:ok, result}, socket), do: {:noreply, socket |> load_generated_hand(result) |> load_pregenerated_hand()}
-  def handle_async(:load_generated_hand_3, {:ok, result}, socket), do: {:noreply, socket |> load_generated_hand(result) |> load_pregenerated_hand()}
-  def handle_async(:load_generated_hand_4, {:ok, result}, socket), do: {:noreply, socket |> load_generated_hand(result) |> load_pregenerated_hand()}
-  def handle_async(:load_generated_hand_5, {:ok, result}, socket), do: {:noreply, socket |> load_generated_hand(result) |> load_pregenerated_hand()}
+  def handle_async(:load_generated_hand_1, {:ok, result}, socket), do: {:noreply, socket |> store_generated_hand(result) |> load_pregenerated_hand()}
+  def handle_async(:load_generated_hand_2, {:ok, result}, socket), do: {:noreply, socket |> store_generated_hand(result) |> load_pregenerated_hand()}
+  def handle_async(:load_generated_hand_3, {:ok, result}, socket), do: {:noreply, socket |> store_generated_hand(result) |> load_pregenerated_hand()}
+  def handle_async(:load_generated_hand_4, {:ok, result}, socket), do: {:noreply, socket |> store_generated_hand(result) |> load_pregenerated_hand()}
+  def handle_async(:load_generated_hand_5, {:ok, result}, socket), do: {:noreply, socket |> store_generated_hand(result) |> load_pregenerated_hand()}
   def handle_async(:load_generated_hand_abort, {:ok, _}, socket), do: {:noreply, socket |> assign(:generating, false) |> assign(:generating_processes, 0)}
 
   def handle_async(:put_state, {:ok, state}, socket) do

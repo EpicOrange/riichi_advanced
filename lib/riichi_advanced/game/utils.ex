@@ -66,8 +66,14 @@ defmodule RiichiAdvanced.Utils do
   def add_attr(tile, attrs), do: {tile, attrs}
 
   def remove_attr(tile, []), do: tile
-  def remove_attr({tile, existing_attrs}, attrs) when is_list(attrs), do: construct_tile(tile, Enum.uniq(existing_attrs -- attrs))
-  def remove_attr({tile, existing_attrs}, attrs), do: construct_tile(tile, Enum.uniq(existing_attrs -- [attrs]))
+  def remove_attr({tile, existing_attrs}, attrs) do
+    attrs = List.wrap(attrs)
+    attrs = Enum.flat_map(attrs, fn
+      <<"_" <> attr>> = invis -> [attr, invis]
+      attr -> [attr, "_" <> attr]
+    end)
+    construct_tile(tile, Enum.uniq(existing_attrs -- List.wrap(attrs)))
+  end
   def remove_attr(tiles, attrs) when is_list(tiles), do: Enum.map(tiles, &remove_attr(&1, attrs))
   def remove_attr(tiles, attrs) when is_struct(tiles, MapSet), do: MapSet.new(tiles, &remove_attr(&1, attrs))
   def remove_attr(tile, _attrs), do: tile
