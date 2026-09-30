@@ -251,20 +251,26 @@ pub fn __subtract(
       Some(hand)
     },
     None if num_nonjokers == hand_attrs.len() => None, // don't need to rerun with jokers if no jokers exist
-    None => match _subtract_check_attrs(&hand_attrs, group_attrs, aliases) {
-      Some(mut indices) => {
-        let mut hand = TileSet{
-          hash: hand.hash,
-          attrs: hand_attrs,
-          name: None,
-          nojoker: false
-        };
-        indices.sort_unstable();
-        indices.dedup();
-        remove_tileset_indices(&mut hand, indices, joker_tiles);
-        Some(hand)
-      },
-      None => None,
+    None => {
+      // implementation detail: currently subtract_check_attrs removes from the right end first
+      // so if we want jokers to be chosen last, we gotta reverse so jokers appear first in the vec
+      hand_attrs.reverse();
+      match _subtract_check_attrs(&hand_attrs, group_attrs, aliases) {
+        Some(mut indices) => {
+          let mut hand = TileSet{
+            hash: hand.hash,
+            attrs: hand_attrs,
+            name: None,
+            nojoker: false
+          };
+          indices.sort_unstable();
+          indices.dedup();
+          remove_tileset_indices(&mut hand, indices, joker_tiles);
+          hand.attrs.reverse(); // undo previous reverse
+          Some(hand)
+        },
+        None => None,
+      }
     }
   }
 }
