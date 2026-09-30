@@ -9,34 +9,26 @@ define_yaku yaku, "Atomic", [!points, "Pts"], match(["hand", "winning_tile"], ["
 apply set_append, "win_definition", ["atomic_win"]
 
 def set_atomic do
-  if not_anyone_status("match_start") do
-    as everyone do
-      if match(["hand", "draw"], ~m"nojoker, (1j 1f 2f 3f 4f 1g 2g 3g 4g):-1") do
-        set_status("can_declare_atomic")
-      end
+  as everyone do
+    if match(["hand", "draw"], ~m"nojoker, (1j 1f 2f 3f 4f 1g 2g 3g 4g):-1") do
+      set_status("can_declare_atomic")
     end
-    recalculate_buttons
   end
 end
 
-apply append, "buttons.charleston_across_0.actions" do set_atomic end
-apply append, "buttons.charleston_across_1.actions" do set_atomic end
-apply append, "buttons.charleston_across_2.actions" do set_atomic end
-apply append, "buttons.charleston_across_3.actions" do set_atomic end
-
-on after_start do set_atomic end # if no charleston is on
+def start_match, prepend: true do set_atomic end
+on after_start do if not_anyone_status("match_start") do set_atomic end end # if no charleston is on
 
 on before_turn_change do
-  if just_discarded do
-    unset_status("can_declare_atomic")
-  end
+  unset_status("can_declare_atomic")
 end
 
 define_play_restriction "4x", true
 
 define_play_effect flower_or_joker do
+  push_message("loses atomic by discarding a flower or joker")
   unset_status("atomic")
-  delete_tiles("4x")
+  delete_tiles(%{hand: ["4x"], draw: ["4x"]})
 end
 
 define_button atomic,
