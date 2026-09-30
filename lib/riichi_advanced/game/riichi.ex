@@ -95,9 +95,9 @@ defmodule RiichiAdvanced.Riichi do
   def is_terminal?(tile), do: Enum.any?(@terminal, &Utils.same_tile(tile, &1))
   def is_yaochuuhai?(tile), do: is_terminal?(tile) or is_wind?(tile) or is_dragon?(tile)
   def is_tanyaohai?(tile), do: is_suited?(tile) and not is_terminal?(tile)
-  def is_flower?(tile), do: Enum.any?(@flower, &Utils.same_tile(tile, &1))
-  def is_joker?(tile), do: Enum.any?(@joker, &Utils.same_tile(tile, &1))
-  def is_aka?(tile), do: Enum.any?(@aka, &Utils.same_tile(tile, &1))
+  def is_flower?(tile), do: Utils.has_matching_tile?(@flower, [tile])
+  def is_joker?(tile), do: Utils.has_matching_tile?(@joker, [tile])
+  def is_aka?(tile), do: Utils.has_matching_tile?(@aka, [tile])
 
   @one [:"1m", :"1p", :"1s", :"1t", :"01m", :"01p", :"01s", :"01t", :"11m", :"11p", :"11s", :"11t", :"21m", :"21p", :"21s", :"21t", :"31m", :"31p", :"31s", :"31t", :"41m", :"41p", :"41s", :"41t"]
   @two [:"2m", :"2p", :"2s", :"2t", :"02m", :"02p", :"02s", :"02t", :"12m", :"12p", :"12s", :"12t", :"22m", :"22p", :"22s", :"22t", :"32m", :"32p", :"32s", :"32t", :"42m", :"42p", :"42s", :"42t"]

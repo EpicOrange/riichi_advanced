@@ -806,6 +806,7 @@ defmodule RiichiAdvanced.GameState do
     |> Map.put(:delta_scores_reason, nil)
     |> Map.put(:next_dealer, nil)
     |> Map.update!(:tags, &Enum.filter(&1, fn {tag, _tiles} -> tag in persistent_tags end) |> Map.new())
+    |> Map.put(:marking, Map.new(state.available_seats, fn seat -> {seat, []} end))
     |> Map.put(:txns, [])
     # initialize marking
     state = Marking.initialize_marking(state)

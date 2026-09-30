@@ -1,17 +1,22 @@
 defmodule RiichiAdvancedWeb.ScoringTestLive do
+  alias RiichiAdvanced.AIPlayer
   alias RiichiAdvanced.Constants
   alias RiichiAdvanced.GameState
   alias RiichiAdvanced.GameState.Actions
+  alias RiichiAdvanced.GameState.Buttons
+  alias RiichiAdvanced.GameState.American
   alias RiichiAdvanced.GameState.Game
   alias RiichiAdvanced.GameState.Kyoku
   alias RiichiAdvanced.GameState.Player
   alias RiichiAdvanced.GameState.Rules
   alias RiichiAdvanced.GameState.Scoring
+  alias RiichiAdvanced.Match
   alias RiichiAdvanced.ModLoader
   alias RiichiAdvanced.RoomState
   alias RiichiAdvanced.Utils
   use RiichiAdvancedWeb, :live_view
   import RiichiAdvancedWeb.Translations
+  require Logger
 
   def mount(params, session, socket) do
     socket = socket
@@ -79,6 +84,8 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     |> assign(:rules_ref, nil)
     |> assign(:ruleset_json, "{}")
     |> assign(:hand_str, "")
+    |> assign(:generated_hands, [])
+    |> assign(:generated_hands_rules_ref, nil)
     # |> assign(:hand, [:"4m", :"2m", :"3m", :"4p", :"4p", :"4p", :"5p", :"6p", :"7p", :"3s", :"4s", :"2s", :"2s", :"2s"])
 
     if connected?(socket) do
@@ -107,7 +114,9 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     end
   end
 
+  @excluded_rulesets ["minefield", "saki", "custom"]
   def render(assigns) do
+    excluded_rulesets = @excluded_rulesets
     ~H"""
     <div id="container" phx-hook="ClickListener">
       <input id="tile-numbers-checkbox" type="checkbox" class="tile-numbers-checkbox" phx-update="ignore">
@@ -121,7 +130,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
           <div><%= t(@lang, "Ruleset") %></div>
           <form>
             <select name="ruleset" class="ruleset-dropdown" phx-change="switch_ruleset">
-              <%= for {ruleset, name, _desc} <- Constants.available_rulesets(), ruleset != "custom" do %>
+              <%= for {ruleset, name, _desc} <- Constants.available_rulesets(), ruleset not in excluded_rulesets do %>
                 <%= if ruleset == @ruleset do %>
                   <option value={ruleset} selected><%= name %></option>
                 <% else %>
@@ -242,6 +251,11 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
       ruleset: ruleset,
       room_code: socket.assigns.uuid,
     } |> RoomState.start_update_rules_task())
+    socket = assign(socket, :state, %{ socket.assigns.state | ruleset: ruleset })
+    # pregenerate a hand
+    state = socket.assigns.state
+    hand_length = socket.assigns.hand_length
+    socket = start_async(socket, :load_generated_hand, fn -> generate_new_hand_v2(state, hand_length) end)
     socket
   end
   def switch_to_ruleset(socket, _ruleset), do: socket
@@ -341,7 +355,8 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     # add manually selected fu
     state = if minipoints > 0 do update_in(state.players[seat].counters, &Map.put(&1, "fu", minipoints)) else state end
     # score using this fu
-    state = Kyoku.calculate_winner_details_v2(state, seat, win_source, scoring_key)
+    state = Kyoku.win(state, seat, win_source, scoring_key)
+    state = Map.put(state, :timer, -1)
     # add manually selected yaku
     state = update_in(state.winners[seat].yaku, & &1 ++ selected_yaku)
     # calculate delta_scores
@@ -352,6 +367,251 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     |> Map.put(:delta_scores, delta_scores)
     |> Map.put(:delta_scores_reason, delta_scores_reason)
     |> Map.put(:visible_screen, :winner)
+  end
+
+  defp make_hand_flowerless(state, seat) do
+    state = put_in(state.turn, seat)
+    state = Buttons.recalculate_buttons(state)
+    player = state.players[seat]
+    # IO.inspect(Utils.sort_tiles(player.hand), label: "hand")
+    # IO.inspect(player.buttons, label: "buttons")
+    if not Enum.empty?(player.buttons) do
+      button = cond do
+        "start_flower" in player.buttons -> "start_flower"
+        "start_no_flower" in player.buttons -> "start_no_flower"
+        "flower" in player.buttons -> "flower"
+        "nukidora" in player.buttons -> "nukidora"
+        "skip" in player.buttons -> "skip"
+        true -> Enum.random(player.buttons)
+      end
+      state = Buttons.press_button(state, seat, button)
+      state = case Map.get(state.players[seat].button_choices, button, nil) do
+        {:call, call_choices} ->
+          {called_tile, choices} = Enum.at(call_choices, 0)
+          call_choice = Enum.at(choices, 0)
+          Buttons.press_call_button(state, seat, call_choice, called_tile)
+        _ -> state
+      end
+      # RiichiAdvanced.LogControlState.print_game_state(%{game_state: state})
+      if button != "skip" do
+        make_hand_flowerless(state, seat)
+      else state end
+    else state end
+  end
+  defp obtain_nonflower_tile(state, seat, eligible_tiles) do
+    # find a tile that exists in the wall and is not a flower
+    wall = Enum.drop(state.wall, state.wall_index)
+    Enum.reduce_while(Enum.shuffle(eligible_tiles), {state, nil}, fn tile, {state, _} ->
+      case Enum.find_index(wall, & &1 == tile) do
+        nil -> {:cont, {state, nil}}
+        tile_ix ->
+          # swap-replace
+          state = update_in(state.wall, &List.replace_at(&1, state.wall_index + tile_ix, Enum.at(state.wall, 0)))
+          state = update_in(state.wall, &List.replace_at(&1, state.wall_index, tile))
+          state = GameState.update_player(state, seat, &%{ &1 | hand: &1.draw ++ &1.hand, draw: [] })
+          state = Actions.draw_tile(state, seat, 1)
+          num_calls = length(state.players[seat].calls)
+          state = make_hand_flowerless(state, seat)
+          if num_calls != length(state.players[seat].calls) do
+            state = put_in(state.players[seat].draw, [])
+            {:cont, {state, nil}}
+          else {:halt, {state, tile}} end
+      end
+    end)
+  end
+
+  def _generate_new_hand_v2(state, hand_length, seat, win_source) do
+    # generate a 13-tile hand + a draw
+    # then repeatedly:
+    # - replace all flowers
+    # - delete a tile
+    # - calculate waits
+    # - if tenpai:
+    #   + draw the first wait that gives enough han
+    # - otherwise:
+    #   + draw a random wait (using draw action do avoid just_discarded)
+
+    shanten_definitions = Rules.get(state.rules_ref, :shanten_definitions, %{})
+    defns = [
+      Map.get(shanten_definitions, :win),
+      Map.get(shanten_definitions, :tenpai),
+      Map.get(shanten_definitions, :iishanten),
+      Map.get(shanten_definitions, :ryanshanten),
+      Map.get(shanten_definitions, :sanshanten),
+      Map.get(shanten_definitions, :suushanten),
+      Map.get(shanten_definitions, :uushanten),
+      Map.get(shanten_definitions, :roushanten),
+    ] |> Enum.reject(&is_nil/1)
+    min_han = Rules.get(state.rules_ref, "constants", %{}) |> Map.get("min_points", 0)
+    state = update_in(state.wall, &Enum.shuffle/1)
+    state = put_in(state.players[seat].hand, Enum.take(state.wall, hand_length))
+    state = put_in(state.players[seat].draw, [Enum.at(state.wall, hand_length)])
+    state = put_in(state.wall_index, hand_length + 1)
+    state = make_hand_flowerless(state, seat)
+    tile_behavior = state.players[seat].tile_behavior
+    ai_state = %{
+      initialized: true,
+      ruleset: state.ruleset,
+      tsumogiri_bot: false,
+      player: state.players[seat],
+      shanten_definitions: shanten_definitions,
+      shanten: -1,
+    }
+
+    {state, _ai_state} = Enum.reduce_while(1..hand_length, {state, ai_state}, fn _, {state, ai_state} ->
+      hand = state.players[seat].hand
+      draw = state.players[seat].draw
+      # IO.inspect(Utils.sort_tiles(hand), label: "hand (#{length(hand)}/#{hand_length})")
+      # IO.inspect(Utils.sort_tiles(draw), label: "draw (#{length(draw)})")
+      # discard a tile
+      playables = Enum.with_index(hand ++ draw) # assume every tile is discardable
+      ai_state = put_in(ai_state.player, state.players[seat])
+      {{_discard, index}, shanten} = cond do
+        state.ruleset == "american" ->
+          closest_american_hands = American.calculate_closest_american_hands(state, seat, 5)
+          case AIPlayer.choose_american_discard(ai_state, playables, closest_american_hands) do
+            {nil, _} -> {{nil, nil}, :infinity}
+            t -> t
+          end
+        true ->
+          case AIPlayer.choose_discard(ai_state, playables, []) do
+            {nil, _} -> {{nil, nil}, :infinity}
+            t -> t
+          end
+      end
+      state = cond do
+        index == nil -> nil
+        index < hand_length -> update_in(state.players[seat].hand, &List.delete_at(&1, index))
+        index == hand_length -> update_in(state.players[seat].draw, &List.delete_at(&1, 0))
+        true -> nil
+      end
+      cond do
+        state == nil ->
+          # IO.puts("could not discard, aborting")
+          {:halt, {nil, nil}}
+        state.ruleset != "american" and ai_state.shanten != -1 and ai_state.shanten - 1 != shanten ->
+          # IO.puts("could not discard #{index}: failed to advance shanten (#{ai_state.shanten}->#{shanten}), aborting")
+          {:halt, {nil, nil}}
+        true ->
+          state = GameState.update_player(state, seat, &%{ &1 | hand: &1.draw ++ &1.hand, draw: [] })
+          # calculate new waits based on shanten
+          hand = state.players[seat].hand
+          waits = if state.ruleset == "american" do
+            case American.calculate_closest_american_hands(state, seat, 1) do
+              [] -> [:"1j"]
+              [am_hand | _] -> am_hand.missing_tiles
+            end
+          else
+            IO.inspect(state.ruleset, label: "ruleset")
+            IO.inspect(shanten, label: "shanten")
+            ai_state = put_in(ai_state.shanten, shanten)
+            defn = Enum.at(defns, shanten, Enum.at(defns, 0, []))
+            Match.get_waits(hand, [], defn, tile_behavior)
+          end
+          case waits do
+            [] ->
+              # IO.puts("no waits, aborting")
+              {:halt, {nil, nil}}
+            waits when shanten > 0 -> 
+              # add any nonflower wait to our hand
+              # IO.inspect(Utils.sort_tiles(waits), label: "waits")
+              {state, wait} = obtain_nonflower_tile(state, seat, waits)
+              if wait == nil do {:halt, {nil, nil}} else {:cont, {state, ai_state}} end
+            waits ->
+              # IO.inspect(Utils.sort_tiles(hand), label: "final hand")
+              # IO.inspect(Utils.sort_tiles(waits), label: "final waits")
+              # add the first wait to our hand that scores well
+              state = Enum.reduce_while(Enum.shuffle(waits), state, fn winning_tile, state ->
+                {state, winning_tile} = obtain_nonflower_tile(state, seat, [winning_tile])
+                if winning_tile != nil do
+                  scoring_logic = Rules.get(state.rules_ref, "scoring_logic", %{})
+                  scoring_key = Enum.find([if win_source == :draw do "tsumo" else "ron" end, "win"], &Map.has_key?(scoring_logic, &1))
+                  state = Kyoku.win(state, seat, win_source, scoring_key)
+                  winner = state.winners[seat]
+                  # IO.inspect(winner, limit: :infinity)
+                  enough? = winner.points >= min_han or winner.points2 > 0
+                  {if enough? do :halt else :cont end, state}
+                else {:cont, state} end
+              end)
+              {:halt, if Enum.empty?(state.winner_seats) do {nil, nil} else {state, ai_state} end}
+          end
+      end
+    end)
+    state
+  end
+
+  @removed_statuses MapSet.new(["initial_flowers", "match_start", "first_charleston", "charleston_right", "charleston_across", "charleston_left"])
+  def generate_new_hand_v2(state, hand_length) do
+    if Rules.get(state.rules_ref, :shanten_definitions) == nil do
+      # IO.puts("can't generate hands due to no shanten definitions")
+      %{}
+    else
+      seat = Enum.random(state.available_seats)
+      win_source = Enum.random([:discard, :draw])
+
+      # prepare state
+      state = GameState.initialize_new_round(state)
+      state = for seat2 <- state.available_seats, reduce: state do
+        state -> GameState.update_player(state, seat2, &%{ &1 | hand: [], draw: [], status: MapSet.difference(&1.status, @removed_statuses) })
+      end
+      state = for seat2 <- state.available_seats, reduce: state do
+        state ->
+          state = Actions.change_turn(state, seat2)
+          state = put_in(state.players[seat2].draw, [:"1x"])
+          state = Actions.play_tile(state, seat2, :"1x", 0, true)
+          state
+      end
+      state = Actions.change_turn(state, seat)
+      state = put_in(state.players[seat].draw, [])
+
+      case _generate_new_hand_v2(state, hand_length, seat, win_source) do
+        nil ->
+          # IO.puts("failed to generate hand")
+          %{}
+        state -> 
+          # IO.puts("successfully generated hand")
+          state = Map.put(state, :win_source, win_source)
+          state = Map.put(state, :timer, -1)
+          state = Map.put(state, :visible_screen, nil)
+          %{
+            state: state,
+            rules_ref: state.rules_ref,
+            hand: Utils.sort_tiles(state.players[seat].hand) ++ state.players[seat].draw,
+            calls: state.players[seat].calls,
+            win_source: win_source,
+            seat: seat,
+          }
+      end
+    end
+  end
+
+  def load_pregenerated_hand(socket) when not socket.assigns.generating, do: socket
+  def load_pregenerated_hand(socket) do
+    # IO.puts("loading pregenerated hand")
+    case socket.assigns.generated_hands do
+      [] ->
+        # IO.puts("generated_hands is empty")
+        socket
+      [result | generated_hands] ->
+        socket = assign(socket, :generated_hands, generated_hands)
+        socket = assign(socket, result)
+        socket = assign(socket, :generating, false)
+        socket = assign(socket, :visible_screen, nil)
+        hand = Utils.strip_attrs(result.hand, :invisible)
+        calls = Enum.map(result.calls, fn {name, call} -> {name, Utils.strip_attrs(call, :invisible)} end)
+        assign(socket, :hand_str, Utils.serialize_hand(Enum.drop(hand, -1), calls, Enum.take(hand, -1)))
+    end
+  end
+  def load_generated_hand(socket, result) when not is_map_key(result, :hand), do: socket
+  def load_generated_hand(socket, result) do
+    rules_ref = Map.get(result, :rules_ref)
+    socket = if rules_ref != socket.assigns.generated_hands_rules_ref do
+      socket = assign(socket, :generated_hands, [])
+      socket = assign(socket, :generated_hands_rules_ref, rules_ref)
+      socket
+    else socket end
+    socket = assign(socket, :generated_hands, [result | Enum.take(socket.assigns.generated_hands, 9)])
+    socket
   end
 
   # how many hand tiles should a length n call represent?
@@ -608,13 +868,20 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
       Map.has_key?(assigns, "clear") ->
         socket = assign(socket, :hand_str, "")
         socket = assign(socket, :hand, [])
+        socket = assign(socket, :calls, [])
         {:noreply, socket}
       Map.has_key?(assigns, "generate") ->
         state = socket.assigns.state
         hand_length = socket.assigns.hand_length
         socket = socket
         |> assign(:generating, true)
-        |> start_async(:load_generated_hand, fn -> RiichiAdvancedWeb.TrainerLive.generate_new_hand(state, hand_length) end)
+        |> start_async(:load_generated_hand_1, fn -> generate_new_hand_v2(state, hand_length) end)
+        |> start_async(:load_generated_hand_2, fn -> generate_new_hand_v2(state, hand_length) end)
+        |> start_async(:load_generated_hand_3, fn -> generate_new_hand_v2(state, hand_length) end)
+        |> start_async(:load_generated_hand_4, fn -> generate_new_hand_v2(state, hand_length) end)
+        |> start_async(:load_generated_hand_5, fn -> generate_new_hand_v2(state, hand_length) end)
+        |> start_async(:load_generated_hand_abort, fn -> Process.sleep(5000) end)
+        |> load_pregenerated_hand()
         {:noreply, socket}
       Map.has_key?(assigns, "ron") or Map.has_key?(assigns, "tsumo") ->
         # silent 4MB limit
@@ -628,10 +895,13 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
           seat = if socket.assigns.seat not in state.available_seats do :east else socket.assigns.seat end
           state = state
           |> Map.put(:ruleset, socket.assigns.ruleset)
+          |> Map.put(:players, Map.new(state.available_seats, fn seat -> {seat, %Player{}} end))
+          |> Map.put(:marking, Map.new(state.available_seats, fn seat -> {seat, []} end))
           |> Map.put(:config, socket.assigns.config)
           |> Map.put(:room_code, "scoringtest_" <> String.slice(socket.assigns.session_id, 0..7))
           |> Map.put(:rules_ref, socket.assigns.rules_ref)
           |> Map.put(:messages_states, Map.new([{seat, [{socket.assigns.session_id, socket.assigns.messages_state}]}]))
+          |> GameState.initialize_new_round()
           is_ron? = Map.has_key?(assigns, "ron")    
           hand = Enum.map(socket.assigns.hand, &Utils.to_tile(&1))
           calls = socket.assigns.calls
@@ -653,14 +923,12 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     {:noreply, socket}
   end
 
-  def handle_async(:load_generated_hand, {:ok, result}, socket) do
-    socket = assign(socket, result)
-    socket = assign(socket, :generating, false)
-    socket = assign(socket, :visible_screen, nil)
-    hand = Utils.strip_attrs(result.hand, :invisible)
-    socket = assign(socket, :hand_str, Utils.serialize_hand(Enum.drop(hand, -1), result.calls, Enum.take(hand, -1)))
-    {:noreply, socket}
-  end
+  def handle_async(:load_generated_hand_1, {:ok, result}, socket), do: {:noreply, socket |> load_generated_hand(result) |> load_pregenerated_hand()}
+  def handle_async(:load_generated_hand_2, {:ok, result}, socket), do: {:noreply, socket |> load_generated_hand(result) |> load_pregenerated_hand()}
+  def handle_async(:load_generated_hand_3, {:ok, result}, socket), do: {:noreply, socket |> load_generated_hand(result) |> load_pregenerated_hand()}
+  def handle_async(:load_generated_hand_4, {:ok, result}, socket), do: {:noreply, socket |> load_generated_hand(result) |> load_pregenerated_hand()}
+  def handle_async(:load_generated_hand_5, {:ok, result}, socket), do: {:noreply, socket |> load_generated_hand(result) |> load_pregenerated_hand()}
+  def handle_async(:load_generated_hand_abort, {:ok, _}, socket), do: {:noreply, socket |> assign(:generating, false)}
 
   def handle_async(:put_state, {:ok, state}, socket) do
     socket = socket
@@ -717,7 +985,14 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
       {:ok, rules_ref} = Rules.load_rules(ruleset_json, ruleset)
 
       # IO.puts("Dropping old rules_ref (length #{String.length(Rules.get(socket.assigns.rules_ref, :ruleset_json, "{}"))})")
-      if socket.assigns.rules_ref != nil do :ets.delete(socket.assigns.rules_ref) end
+      if socket.assigns.rules_ref != nil do
+        try do
+          :ets.delete(socket.assigns.rules_ref)
+        rescue
+          err -> :ok
+        end
+      end
+
       socket = assign(socket, :rules_ref, rules_ref)
       # IO.puts("Adding new rules_ref (length #{String.length(Rules.get(socket.assigns.rules_ref, :ruleset_json, "{}"))})")
 

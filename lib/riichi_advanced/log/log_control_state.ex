@@ -88,8 +88,9 @@ defmodule RiichiAdvanced.LogControlState do
   end
 
   def print_game_state(state) do
-    south = :south in state.available_seats
-    north = :north in state.available_seats
+    available_seats = Map.get(state, :available_seats, state.game_state.available_seats)
+    south = :south in available_seats
+    north = :north in available_seats
     IO.puts("===")
     IO.inspect({"current turn", state.game_state.turn})
     IO.inspect({"game active?", state.game_state.game_active})

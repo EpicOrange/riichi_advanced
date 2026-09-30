@@ -2381,6 +2381,9 @@ defmodule RiichiAdvanced.GameState.Actions do
           end
           run_deferred_actions(state, seat)
         else state end
+        if not Map.has_key?(state.marking, seat) do
+          Logger.error("state.marking has seats #{inspect(Map.keys(state.marking))} but not #{inspect(seat)}")
+        end
         state = if not Enum.empty?(state.marking[seat]) and Marking.is_done?(state, seat) do
           Marking.reset_marking(state, seat)
         else state end
