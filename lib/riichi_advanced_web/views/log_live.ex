@@ -15,7 +15,6 @@ defmodule RiichiAdvancedWeb.LogLive do
     |> assign(:session_id, session["session_id"])
     |> assign(:log_id, params["log_id"])
     |> assign(:nickname, Map.get(params, "nickname", ""))
-    |> assign(:lang, Map.get(params, "lang", "en"))
     |> assign(:ruleset, "riichi")
     |> assign(:game_state, nil)
     |> assign(:log_control_state, nil)
@@ -128,6 +127,7 @@ defmodule RiichiAdvancedWeb.LogLive do
       game_state={@game_state}
       viewer={@viewer}
       lang={@lang}
+      client_settings={@client_settings}
       display_riichi_sticks={@display_riichi_sticks}
       display_honba={@display_honba}
       waiting_on_timer={@waiting_on_timer}

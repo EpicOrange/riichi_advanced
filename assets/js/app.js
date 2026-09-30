@@ -343,6 +343,15 @@ window.addEventListener("phx:export-mods", e => {
   navigator.clipboard.writeText(e.detail.mods);
 });
 
+Hooks.RAClientSettings = {
+  mounted() {
+    this.pushEvent("load_client_settings", localStorage.getItem("ra_client_settings_v1"));
+  }
+}
+window.addEventListener("phx:save-client-settings", e => {
+  localStorage.setItem("ra_client_settings_v1", JSON.stringify(e.detail))
+});
+
 // Include phoenix_html to handle method=PUT/DELETE in forms and buttons.
 import "phoenix_html"
 // Establish Phoenix Socket and LiveView configuration.

@@ -10,7 +10,6 @@ defmodule RiichiAdvancedWeb.LogMenuLive do
     |> assign(:messages, [])
     |> assign(:messages_state, nil)
     |> assign(:nickname, Map.get(params, "nickname", ""))
-    |> assign(:lang, Map.get(params, "lang", "en"))
     |> assign(:log_id, "")
     |> assign(:error_message, nil)
     |> assign(:version, Constants.version())
@@ -51,7 +50,7 @@ defmodule RiichiAdvancedWeb.LogMenuLive do
         <button phx-click="goto_index"><%= t(@lang, "Back") %></button>
       </div>
       <div class="top-right-container">
-        <.menu_buttons lang={@lang} back_button={true}/>
+        <.menu_buttons lang={@lang} back_button={true} client_settings={@client_settings}/>
       </div>
       <.live_component module={RiichiAdvancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
     </div>

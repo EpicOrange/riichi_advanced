@@ -25,7 +25,6 @@ defmodule RiichiAdvancedWeb.TrainerLive do
     |> assign(:messages, [])
     |> assign(:messages_state, nil)
     |> assign(:nickname, Map.get(params, "nickname", ""))
-    |> assign(:lang, Map.get(params, "lang", "en"))
     |> assign(:config, ModLoader.default_config())
     |> assign(:result, "")
     |> assign(:loading, false)
@@ -236,7 +235,7 @@ defmodule RiichiAdvancedWeb.TrainerLive do
         <.live_component module={RiichiAdvancedWeb.RulesPopoverComponent} id="rules-popover" rules_text={@state.rules_text} rules_text_order={@state.rules_text_order} lang={@lang} />
       </div>
       <div class="top-right-container">
-        <.menu_buttons lang={@lang} back_button={true}/>
+        <.menu_buttons lang={@lang} back_button={true} client_settings={@client_settings}/>
       </div>
       <.live_component module={RiichiAdvancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
       <div class="ruleset">

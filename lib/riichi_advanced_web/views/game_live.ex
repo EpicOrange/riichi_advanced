@@ -138,7 +138,6 @@ defmodule RiichiAdvancedWeb.GameLive do
     |> assign(:ruleset, params["ruleset"])
     |> assign(:nickname, Map.get(params, "nickname", ""))
     |> assign(:seat_param, params["seat"])
-    |> assign(:lang, Map.get(params, "lang", "en"))
     |> assign(:game_state, nil)
     |> assign(:messages, [])
     |> assign(:messages_state, nil)
@@ -252,6 +251,7 @@ defmodule RiichiAdvancedWeb.GameLive do
       game_state={@game_state}
       viewer={@viewer}
       lang={@lang}
+      client_settings={@client_settings}
       display_riichi_sticks={@display_riichi_sticks}
       display_honba={@display_honba}
       waiting_on_timer={@waiting_on_timer}

@@ -38,7 +38,6 @@ defmodule RiichiAdvancedWeb.AboutLive do
     |> assign(:messages, [])
     |> assign(:messages_state, nil)
     |> assign(:nickname, Map.get(params, "nickname", ""))
-    |> assign(:lang, Map.get(params, "lang", "en"))
     |> assign(:beta_testers, @beta_testers)
     |> assign(:version, Constants.version())
     messages_init = RiichiAdvanced.MessagesState.link_player_socket(socket.root_pid, socket.assigns.session_id)
@@ -79,7 +78,7 @@ defmodule RiichiAdvancedWeb.AboutLive do
         <button phx-click="goto_logs"><%= t(@lang, "Logs") %></button>
       </div>
       <div class="top-right-container">
-        <.menu_buttons lang={@lang} back_button={true}/>
+        <.menu_buttons lang={@lang} back_button={true} client_settings={@client_settings}/>
       </div>
       <.live_component module={RiichiAdvancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
     </div>

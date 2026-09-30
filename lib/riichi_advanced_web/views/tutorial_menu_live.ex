@@ -21,7 +21,6 @@ defmodule RiichiAdvancedWeb.TutorialMenuLive do
     |> assign(:ruleset, params["ruleset"])
     |> assign(:nickname, Map.get(params, "nickname", ""))
     |> assign(:display_name, params["ruleset"])
-    |> assign(:lang, Map.get(params, "lang", "en"))
     |> assign(:available_tutorials, Map.get(Constants.tutorials(), params["ruleset"], []))
     |> assign(:clicked_index, nil)
     |> assign(:state, %Game{
@@ -122,7 +121,7 @@ defmodule RiichiAdvancedWeb.TutorialMenuLive do
         </button>
       </footer>
       <div class="top-right-container">
-        <.menu_buttons lang={@lang} back_button={true}/>
+        <.menu_buttons lang={@lang} back_button={true} client_settings={@client_settings}/>
       </div>
       <.live_component module={RiichiAdvancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
       <div class="ruleset">

@@ -11,7 +11,7 @@ defmodule RiichiAdvancedWeb.IndexLive do
     socket = socket
     |> assign(:session_id, session["session_id"])
     |> assign(:nickname, Map.get(params, "nickname", ""))
-    |> assign(:lang, Map.get(params, "lang", "en"))
+    |> assign(:client_settings, %{})
     |> assign(:ruleset, Map.get(params, "ruleset", "riichi"))
     |> assign(:messages, [])
     |> assign(:messages_state, nil)
@@ -90,7 +90,7 @@ defmodule RiichiAdvancedWeb.IndexLive do
         <button phx-click="goto_logs"><%= t(@lang, "Logs") %></button>
       </div>
       <div class="top-right-container">
-        <.menu_buttons lang={@lang}/>
+        <.menu_buttons lang={@lang} client_settings={@client_settings}/>
       </div>
       <.live_component module={RiichiAdvancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
     </div>

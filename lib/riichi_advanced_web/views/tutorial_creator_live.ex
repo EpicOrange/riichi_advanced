@@ -38,7 +38,6 @@ defmodule RiichiAdvancedWeb.TutorialCreatorLive do
     |> assign(:seat, Map.get(params, "seat", "east"))
     |> assign(:tutorial_id, Map.get(params, "tutorial_id", nil))
     |> assign(:from, Map.get(params, "from", nil))
-    |> assign(:lang, Map.get(params, "lang", "en"))
     |> assign(:loading, false)
 
     {:ok, sequence_json} = RiichiAdvanced.Cache.get({:cache_sequences, socket.assigns.tutorial_id}, @initial_sequence_json)
@@ -81,7 +80,7 @@ defmodule RiichiAdvancedWeb.TutorialCreatorLive do
         </button>
       </form>
       <div class="top-right-container">
-        <.menu_buttons lang={@lang} back_button={true}/>
+        <.menu_buttons lang={@lang} back_button={true} client_settings={@client_settings}/>
       </div>
       <.live_component module={RiichiAdvancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
     </div>

@@ -14,7 +14,6 @@ defmodule RiichiAdvancedWeb.MajsTestLive do
     |> assign(:messages, [])
     |> assign(:messages_state, nil)
     |> assign(:nickname, Map.get(params, "nickname", ""))
-    |> assign(:lang, Map.get(params, "lang", "en"))
     |> assign(:config, ModLoader.default_config())
     |> assign(:result, "")
     |> assign(:loading, false)
@@ -65,7 +64,7 @@ defmodule RiichiAdvancedWeb.MajsTestLive do
         </form>
       </div>
       <div class="top-right-container">
-        <.menu_buttons lang={@lang} back_button={true}/>
+        <.menu_buttons lang={@lang} back_button={true} client_settings={@client_settings}/>
       </div>
       <.live_component module={RiichiAdvancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
     </div>

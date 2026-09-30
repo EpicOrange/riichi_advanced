@@ -9,8 +9,12 @@ defmodule RiichiAdvancedWeb.GameComponents do
   import Phoenix.LiveView
   import RiichiAdvancedWeb.Translations
 
-  def on_mount(:default, _assigns, _session, socket) do
-    {:cont, attach_hook(socket, __MODULE__, :handle_event, &handle_event/3)}
+  def on_mount(:default, assigns, _session, socket) do
+    socket = socket
+    |> assign(:lang, Map.get(assigns, "lang", "en"))
+    |> assign(:client_settings, %{})
+    |> attach_hook(__MODULE__, :handle_event, &handle_event/3)
+    {:cont, socket}
   end
 
   attr :state, :any, required: true
@@ -346,7 +350,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
           riichi_sticks={Utils.try_integer(@state.pot / max(1, Rules.get(@state.rules_ref, "score_calculation", %{}) |> Map.get("riichi_value", 1)))}
           display_riichi_sticks={@display_riichi_sticks}
           display_honba={@display_honba} />
-        <.menu_buttons back_button={true} log_button={true} lang={@lang}/>
+        <.menu_buttons lang={@lang} back_button={true} log_button={true} client_settings={@client_settings}/>
       </div>
       <.live_component module={RiichiAdvancedWeb.RulesPopoverComponent} id="rules-popover" rules_text={@state.rules_text} rules_text_order={@state.rules_text_order} lang={@lang} />
       <.live_component module={RiichiAdvancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
@@ -370,10 +374,36 @@ defmodule RiichiAdvancedWeb.GameComponents do
 
   attr :back_button, :boolean, default: false
   attr :log_button, :boolean, default: false
+  attr :client_settings, :map, required: true
   attr :lang, :string, required: true
   def menu_buttons(assigns) do
     ~H"""
     <div class="menu-buttons">
+      <.live_component module={RiichiAdvancedWeb.CustomStyleComponent} id="custom-style" style={@client_settings}/>
+      <input id="show-client-settings-checkbox" type="checkbox" class="show-client-settings-checkbox" phx-update="ignore">
+      <label for="show-client-settings-checkbox" class="button">
+        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="none" viewBox="0 0 24 24">
+          <path stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13v-2a1 1 0 0 0-1-1h-.757l-.707-1.707.535-.536a1 1 0 0 0 0-1.414l-1.414-1.414a1 1 0 0 0-1.414 0l-.536.535L14 4.757V4a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v.757l-1.707.707-.536-.535a1 1 0 0 0-1.414 0L4.929 6.343a1 1 0 0 0 0 1.414l.536.536L4.757 10H4a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h.757l.707 1.707-.535.536a1 1 0 0 0 0 1.414l1.414 1.414a1 1 0 0 0 1.414 0l.536-.535 1.707.707V20a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-.757l1.707-.708.536.536a1 1 0 0 0 1.414 0l1.414-1.414a1 1 0 0 0 0-1.414l-.535-.536.707-1.707H20a1 1 0 0 0 1-1Z"/>
+          <path stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+        </svg>
+      </label>
+      <div class="client-settings-container" id="client-settings" phx-hook="RAClientSettings">
+        <form class="client-settings" phx-change="change_client_settings">
+          <%= t(@lang, "Color") %>:
+          <select name="tile_back">
+            <%= for {name, color, _color2} <- Constants.tile_colors() do %>
+              <%= if color == Map.get(@client_settings, "tile_back_color") do %>
+                <option value={color} selected><%= dt(@lang, name) %></option>
+              <% else %>
+                <option value={color}><%= dt(@lang, name) %></option>
+              <% end %>
+            <% end %>
+          </select>
+          <br>
+          <%= t(@lang, "(WIP)") %>
+        </form>
+      </div>
+      <input type="checkbox" class="toggle-client-settings-button">
       <button class="language-dropdown-container">
         <form class="language-dropdown" phx-change="change_language">
           <select id="language-dropdown" name="lang">
@@ -402,6 +432,28 @@ defmodule RiichiAdvancedWeb.GameComponents do
     """
   end
 
+  defp handle_event("change_client_settings", assigns, socket) do
+    socket = if not Map.has_key?(assigns, :client_settings) do
+      assign(socket, :client_settings, %{
+        "tile_back_color" => "#f0974c"
+      })
+    else socket end
+    socket = case assigns do
+      %{"tile_back" => tile_back} -> assign(socket, :client_settings, %{socket.assigns.client_settings | "tile_back_color" => tile_back})
+      _ -> socket
+    end
+    socket = push_event(socket, "save-client-settings", socket.assigns.client_settings)
+    {:halt, socket}
+  end
+  defp handle_event("load_client_settings", assigns, socket) do
+    try do
+      client_settings = Jason.decode!(assigns)
+      socket = assign(socket, :client_settings, client_settings)
+      {:halt, socket}
+    rescue
+      _e -> {:halt, socket}
+    end
+  end
   defp handle_event("change_language", %{"lang" => lang}, socket), do: {:halt, assign(socket, :lang, lang)}
   defp handle_event(_event, _assigns, socket), do: {:cont, socket}
 
