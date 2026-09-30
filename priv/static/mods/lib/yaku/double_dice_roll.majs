@@ -18,7 +18,7 @@ else
   on after_initialization do
     add_rule("Rules", "Double Dice Roll", "If the dice rolled doubles this round, the resulting payment this round is doubled.")
   end
-  define_scoring !scoring_key do
+  define_scoring !scoring_key, append: true do
     if     (die1_equals(1) and die2_equals(1))
         or (die1_equals(2) and die2_equals(2))
         or (die1_equals(3) and die2_equals(3))
