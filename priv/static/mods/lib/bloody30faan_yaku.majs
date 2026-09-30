@@ -195,7 +195,7 @@ on after_initialization do
   update_rule("2 Faan", "One Voided Suit", "%{example_hand}", %{example_hand: ~t"111456m2234579p 8p"})
   add_rule("20 Faan", "Open Nine Gates", "20 Faan for having an open hand that contains 1112345678999 plus another number tile all in the same suit.")
   update_rule("20 Faan", "Open Nine Gates", "%{example_hand}", %{example_hand: ~t"1234568999p 1P11p 7p"})
-  add_rule("40 Faan", "Jokerless Nine Gates", "40 Faan for having closed 9 gates with no jokers open hand that contains 1112345678999 plus another number tile all in the same suit.")
+  add_rule("40 Faan", "Jokerless Nine Gates", "40 Faan for having a closed hand that contains 1112345678999 plus another number tile all in the same suit, with no jokers.")
   update_rule("40 Faan", "Jokerless Nine Gates", "%{example_hand}", %{example_hand: ~t"1111234568999p 7p"})
 end
 define_yaku yaku, "One Voided Suit", [2, "Faan"],
@@ -234,7 +234,7 @@ require "yaku/ryuuiisou", %{name: "All Green", value: 30} # stacks with half/ful
 
 on after_initialization do
   add_rule("1 Faan", "Open Kong", "1 Faan for having an open kong. This could be a kong formed by calling a discard %{daiminkan}, or a kong formed by adding onto an existing pung %{kakan}.", %{daiminkan: ~t"1p1P11p", kakan: ~t"1p11P1p"})
-  add_rule("2 Faan", "Concealed Kong", "2 Faan for having a concealed kong %{ankan}, a kong declared with four identical tiles in your hand.", %{ankan: ~t"1111x"})
+  add_rule("2 Faan", "Concealed Kong", "2 Faan for having a concealed kong %{ankan}, which is a kong declared using all four of a tile in your hand (no jokers).", %{ankan: ~t"1111x"})
   add_rule("2 Faan", "Two Pure Terminal Triplets", "2 Faan for having 111 999 in the same suit.")
   update_rule("2 Faan", "Two Pure Terminal Triplets", "%{example_hand}", %{example_hand: ~t"22m11199p234789s 9p"})
   add_rule("2 Faan", "Two Pure Shifted Triplets", "2 Faan for having two consecutive triplets like 111 222 in the same suit.")
@@ -702,20 +702,19 @@ on after_initialization do
     This boils down to the following:
     - Have no declared jokers (as flowers).
     - Have at least one joker used in hand.
-    - You must win off a discard, and not on a hell wait.
-      - (rare) It must also be a discard after the 11th tile is drawn.
-    - You must have two winds or two dragons as your pair, or a number pair if you get a triplet of guest winds.
-    - Your four sets (not pair) must all be numeric and include all three suits, one sequence, and one triplet.
+    - You must win off the 11th discard or later, and not on a hell wait.
+    - You must have two honor tiles as your pair, or have a triplet of guest winds.
+    - All other sets must all be numeric and include all three suits, one sequence, and one triplet.
     - You must have at least one but not four calls, with no kongs.
     - You must not include all four of a single tile in hand (not calls).
     - Sequences must avoid the following (be wary of jokers):
-      - Same-suit 123 123, 123 789, 123 456, 456 789, or 123 456 789.
+      - Same-suit 123/123, 123/789, 123/456, or 123/456/789.
       - Mixed-suit 123/123, 123/234/345, 123/345/567, or 123/456/789.
     - Triplets must avoid the following (be wary of jokers):
-      - Mixed-suit 111/111, 111/222, or 111/22/333 (that's a pair in the middle)
+      - Mixed-suit 111/111
+      - Same-suit 111/222, 111/444, 111/777, 111/999
       - More than one concealed triplet.
-      - (rare) They don't form All Evens, All Odds, One Suji Only, or Three Number Hand.
-    If you are familiar with MCR, the major differences from MCR's Chicken Hand are flowers counting against Chicken Hand, terminal and guest wind triplets being okay, and the last part sequences and triplets. Also that short straights can only be 123456 or 456789. Also you can have a single wait, as that scores nothing, and you care about avoiding Hell Wait and not Last Tile. Also you need a triplet to not score All Sequences. Also (rare) Upper/Lower Four are not a thing, instead you worry about All Evens/All Odds/One Suji Only/Three Number Hand.
+    If you are familiar with MCR, the major differences from MCR's Chicken Hand are flowers counting against Chicken Hand, terminal and guest wind triplets being okay, and the last part about sequences and triplets. Also you can have a single wait, and you care about avoiding Hell Wait and not Last Tile. Also you need a triplet to not score All Sequences. Also (rare) Upper/Lower Four are not a thing, instead you worry about All Evens/All Odds/One Suji Only/Three Number Hand.
     """)
 end
 define_set 將眼, ~s"0@n2 0|0@n5 0|0@n7 0"

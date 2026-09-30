@@ -28,8 +28,7 @@ on after_initialization do
   rename_rule_tab("15", "10+")
   rename_rule_tab("20", "10+")
   rename_rule_tab("30", "10+")
-  rename_rule_tab("20+", "10+")
-  rename_rule_tab("30+", "10+")
+  rename_rule_tab("25+", "10+")
   add_rule("10+", "Chicken Hand Challenge", "Everything here is actually worth 0 Faan (excluding flowers.)", -1)
 end
 

@@ -62,10 +62,10 @@ on after_initialization do
   rename_rule_tab("8 Faan", "8")
   rename_rule_tab("10 Faan", "10")
   rename_rule_tab("15 Faan", "15")
-  rename_rule_tab("20 Faan", "20+")
-  rename_rule_tab("25 Faan", "20+")
-  rename_rule_tab("30 Faan", "30+")
-  rename_rule_tab("40 Faan", "30+")
+  rename_rule_tab("20 Faan", "20")
+  rename_rule_tab("25 Faan", "25+")
+  rename_rule_tab("30 Faan", "25+")
+  rename_rule_tab("40 Faan", "25+")
 end
 
 set interruptible_actions, ["play_tile", "draw", "call", "self_call", "upgrade_call"]
