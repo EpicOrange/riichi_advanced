@@ -154,7 +154,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
         separated_hand = Utils.to_salient_attrs(winner.separated_hand)
         separated_calls = Enum.map(winner.separated_calls, fn {name, call} -> {name, Utils.to_salient_attrs(call)} end)
         hand_length = 1 + length(winner.arranged_hand) + Enum.sum(Enum.map(winner.arranged_calls, fn {_name, call} -> length(call) end))
-        hand = Enum.reject(separated_hand, & &1 == :"7x") ++ [winner.winning_tile]
+        hand = Enum.reject(separated_hand, & &1 == :"7x") ++ [winner.winning_tile |> Utils.remove_attr(["_discard", "_draw"])]
         calls = separated_calls
         Enum.map(yaku_hints.split_defns, fn {highlight, rest} ->
           Enum.flat_map(highlight, &Match.remove_match_definition(hand, calls, &1, tile_behavior))

@@ -397,7 +397,6 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
           # swap-replace
           state = update_in(state.wall, &List.replace_at(&1, state.wall_index + tile_ix, Enum.at(wall, 0)))
           state = update_in(state.wall, &List.replace_at(&1, state.wall_index, tile))
-          IO.inspect({state.wall_index, tile_ix, state.wall})
           state = GameState.update_player(state, seat, &%{ &1 | hand: Utils.remove_attr(&1.draw, "_draw") ++ &1.hand, draw: [] })
           state = Actions.draw_tile(state, seat, 1)
           num_calls = length(state.players[seat].calls)
