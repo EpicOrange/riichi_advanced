@@ -25,7 +25,6 @@ defmodule RiichiAdvancedWeb.TipsComponent do
     "If you want to play with every player showing their hands, enable the \"Open Hands\" mod in Room Settings.",
     "If the AI is too fast or too slow, try toggling the \"Change AI Speed\" mod in Room Settings.",
     "The endgame screen takes 30 seconds to advance. If you want it to take longer, toggle the \"Win Timer\" mod in Room Settings.",
-    "It is possible to customize the color of the table using the \"Tablecloth Color\" and \"Tile Color\" mods in Room Settings.",
     "With the Show Waits mod on, you can hover over any revealed tenpai hand to see all the tiles it's waiting on. (On mobile: tap the opponent's hand.)",
 
     # can also add tips about specific rulesets
