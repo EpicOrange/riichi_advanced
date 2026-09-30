@@ -131,7 +131,6 @@ pub fn __remove_match_definition<'a>(
         else if s == "almost" {
           // simply add an any-joker to hand
           Box::new(acc.map(|mut hands| {
-            hands[0].hash *= ANY_PRIME;
             hands[0].attrs.push((ANY_PRIME, 0));
             hands
           }))

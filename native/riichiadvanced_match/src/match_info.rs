@@ -4,7 +4,7 @@ use std::collections::HashSet;
 use crate::encode::{convert_to_mapping, encode, encode_aliases, encode_tiles};
 use crate::primes::to_prime;
 use crate::tileset::_check_equivalence;
-use crate::types::{ElixirAliases, ElixirHand, ElixirHandCalls, ElixirTile, ElixirTileOrdering, MatchInfo, Tile, TileOrdering};
+use crate::types::{ANY_PRIME, ElixirAliases, ElixirHand, ElixirHandCalls, ElixirTile, ElixirTileOrdering, MatchInfo, Tile, TileOrdering};
 
 // move all tiles from (hand, calls) into two structures:
 // - orig_hands, basically a copy of what was passed in minus call names
@@ -40,6 +40,7 @@ pub fn prepare_tiles<'a>(
   // (we use relevant_tiles to calculate base tiles)
   let mut relevant_tiles: Vec<Tile> = Vec::with_capacity(num_tiles_in_hand);
   let mut joker_tiles: HashSet<Tile> = HashSet::new();
+  joker_tiles.insert((ANY_PRIME, 0)); // :any is always a joker, and it could be added by `almost` keyword
   for tile in encode_tiles(hand_tiles, &all_attrs) {
     relevant_tiles.push(tile);
     for (tile2, tile2_aliases) in mapping.iter() {

@@ -158,6 +158,7 @@ on after_turn_change do
     end
   end
 end
+define_play_effect any, unset_status("first_turn")
 
 # 7/8 flower zone
 default seven_list, "yaku"
