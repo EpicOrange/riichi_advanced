@@ -3784,7 +3784,7 @@ div#container > form {
   align-items: space-around;
   gap: 0;
 }
-div#container > form::before {
+div#container > form.ruleset-selection-form::before {
   content: "";
   position: absolute;
   width: calc(16.5 * var(--tile-size));
@@ -4664,8 +4664,8 @@ footer.tutorial-menu-footer > button {
 div#container > form.tutorial-menu-container {
   top: 0;
   left: 0;
-  width: calc(100% - var(--tile-size));
-  height: calc(100% - var(--tile-size));
+  width: calc(100% - 0.25 * var(--tile-size));
+  height: calc(100% - 0.25 * var(--tile-size));
   transition: none;
   display: flex;
   flex-direction: column;
@@ -4683,6 +4683,7 @@ form.tutorial-menu-container > header > select.ruleset-dropdown {
   background-color: var(--tile-front);
   border: none;
   border-radius: calc(0.25 * var(--tile-size));
+  margin: 0;
   flex-grow: 1;
 }
 form.tutorial-menu-container > header > label {
