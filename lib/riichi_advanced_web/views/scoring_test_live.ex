@@ -910,11 +910,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
       socket
     else
       socket = if socket.assigns.switching_ruleset do
-        hand_length = min(17, Rules.get(rules_ref, "starting_tiles", 13))
         socket
-        |> assign(:hand_length, hand_length)
-        |> assign(:hand, socket.assigns.hand |> Enum.take(hand_length + 1))
-        |> assign(:calls, [])
         |> assign(:call_selection_ixs, [])
         |> assign(:call_buttons, %{})
         |> assign(:selected_call_button, nil)
@@ -937,6 +933,10 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
       # IO.puts("Adding new rules_ref (length #{String.length(Rules.get(socket.assigns.rules_ref, :ruleset_json, "{}"))})")
 
       hand_length = min(17, Rules.get(rules_ref, "starting_tiles", 13))
+      calls_length = socket.assigns.calls
+      |> Enum.map(fn {name, call} -> call_repr_size(length(call)) end)
+      |> Enum.sum()
+      hand_length = hand_length - calls_length
       socket = socket
       |> assign(:hand_length, hand_length)
       |> assign(:hand, socket.assigns.hand |> Enum.take(hand_length + 1))
