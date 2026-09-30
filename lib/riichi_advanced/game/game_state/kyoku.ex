@@ -550,7 +550,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
         # hand to show in the yaku screen
         arranged_hand: arranged_hand,
         arranged_calls: arranged_calls,
-        winning_tile: arranged_winning_tile |> Utils.remove_attr(["discard", "draw", "highlight"]),
+        winning_tile: arranged_winning_tile |> Utils.remove_attr(["discard", "draw", "highlight"]) |> Utils.add_attr(["winning_tile"]),
         # hand to show on hover in the yaku screen
         separated_hand: separated_hand,
         separated_calls: separated_calls,
