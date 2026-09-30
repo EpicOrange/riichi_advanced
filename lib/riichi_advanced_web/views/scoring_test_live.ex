@@ -175,14 +175,13 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
         <div class="config-container">
           <textarea name="config" phx-blur="save_config"><%= @config %></textarea>
         </div>
-        <form phx-submit="submit_hand" class="scoring-test-bottom-buttons">
+        <form phx-submit="submit_hand" phx-change="submit_hand" class="scoring-test-bottom-buttons">
           <input type="text" name="hand_str" value={@hand_str}>
           <%= if @generating do %>
             <button><%= t(@lang, "Generating...") %></button>
           <% else %>
-            <button name="generate" phx-cancellable-click="generate_hand" class="shrink"><%= t(@lang, "Generate") %></button>
-            <button name="load" type="submit" class="shrink"><%= t(@lang, "Load") %></button>
-            <button name="clear" phx-cancellable-click="clear_hand" class="shrink"><%= t(@lang, "Clear") %></button>
+            <button name="generate" type="submit" class="shrink"><%= t(@lang, "Generate") %></button>
+            <button name="clear" type="submit" class="shrink"><%= t(@lang, "Clear") %></button>
           <% end %>
           <%= if @loading do %>
             <button><%= t(@lang, "Scoring...") %></button>
@@ -589,18 +588,6 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     {:noreply, socket}
   end
 
-  def handle_event("generate_hand", _assigns, socket) do
-    state = socket.assigns.state
-    hand_length = socket.assigns.hand_length
-    socket = socket
-    |> assign(:generating, true)
-    |> start_async(:load_generated_hand, fn -> RiichiAdvancedWeb.TrainerLive.generate_new_hand(state, hand_length) end)
-    {:noreply, socket}
-  end
-  def handle_event("clear_hand", _assigns, socket) do
-    socket = assign(socket, :hand, [])
-    {:noreply, socket}
-  end
   def handle_event("submit_hand", assigns, socket) do
     # load the hand from hand_str if it differs
     hand_str = Map.get(assigns, "hand_str")
@@ -618,6 +605,17 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
       |> assign(:hand_str, hand_str)
     else socket end
     cond do
+      Map.has_key?(assigns, "clear") ->
+        socket = assign(socket, :hand_str, "")
+        socket = assign(socket, :hand, [])
+        {:noreply, socket}
+      Map.has_key?(assigns, "generate") ->
+        state = socket.assigns.state
+        hand_length = socket.assigns.hand_length
+        socket = socket
+        |> assign(:generating, true)
+        |> start_async(:load_generated_hand, fn -> RiichiAdvancedWeb.TrainerLive.generate_new_hand(state, hand_length) end)
+        {:noreply, socket}
       Map.has_key?(assigns, "ron") or Map.has_key?(assigns, "tsumo") ->
         # silent 4MB limit
         if byte_size(socket.assigns.config) <= 4 * 1024 * 1024 do

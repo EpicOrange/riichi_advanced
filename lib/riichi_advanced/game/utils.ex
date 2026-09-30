@@ -686,7 +686,8 @@ defmodule RiichiAdvanced.Utils do
       winning_tile = _deserialize_hand(winning_tile |> Enum.at(0)) |> Enum.at(0)
       {hand, winning_tile}
     else {hand, nil} end
-    hand = Enum.join(hand)
+    hand = hand
+    |> Enum.join()
 
     buttons = Rules.get(rules_ref, "buttons", %{})
     hand = _deserialize_hand(hand)
@@ -728,6 +729,7 @@ defmodule RiichiAdvanced.Utils do
       end
     end)
     acc
+    |> Enum.filter(&is_tile/1)
     |> Enum.map(&to_tile/1)
     |> sort_tiles()
   end
