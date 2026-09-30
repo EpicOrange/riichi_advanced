@@ -43,6 +43,15 @@ cond do
     define_const kakan_call_style, %{}
 end
 
+def do_kan_draw do
+  if no_tiles_remaining do
+    advance_turn
+  else
+    if !shift_dead_wall do shift_tile_to_dead_wall(1) end
+    if !replace_from_dead_wall do draw(1, "opposite_end") else draw end
+  end
+end
+
 unless !ankan_only do
   define_button daiminkan,
     display_name: !kan_name,
@@ -63,12 +72,7 @@ unless !ankan_only do
         set_status("double_kan")
       end
       set_status("kan")
-      if no_tiles_remaining do
-        advance_turn
-      else
-        if !shift_dead_wall do shift_tile_to_dead_wall(1) end
-        if !replace_from_dead_wall do draw(1, "opposite_end") else draw end
-      end
+      do_kan_draw
     end
 end
 
@@ -90,12 +94,7 @@ define_button ankan,
       set_status("double_kan")
     end
     set_status("kan")
-    if no_tiles_remaining do
-      advance_turn
-    else
-      if !shift_dead_wall do shift_tile_to_dead_wall(1) end
-      if !replace_from_dead_wall do draw(1, "opposite_end") else draw end
-    end
+    do_kan_draw
   end
 
 unless !ankan_only do
@@ -121,12 +120,7 @@ unless !ankan_only do
       upgrade_call
       unset_status("can_chankan")
       discard_passed
-      if no_tiles_remaining do
-        advance_turn
-      else
-        if !shift_dead_wall do shift_tile_to_dead_wall(1) end
-        if !replace_from_dead_wall do draw(1, "opposite_end") else draw end
-      end
+      do_kan_draw
     end
 end
 

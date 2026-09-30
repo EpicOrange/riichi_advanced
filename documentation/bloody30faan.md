@@ -56,25 +56,25 @@ Adding a tile to a pung to make a kong is eligible for Robbing a Kong, but flowe
 
 The faan table for B30FJ is extensive and as such will be broken down into thirteen subsections:
 
-- Flowers and Honors
-- Terminals and Nonterminals
-- Suits
-- Kongs
-- Triplets
-- Sequences
-- Tile Hog
-- Numbers
-- Special Win Methods
-- Concealed
-- Pairs
-- Unconnected Hands
-- Miscellaneous
+- [Flowers and Honors](#flowers-and-honors)
+- [Terminals and Nonterminals](#terminals-and-nonterminals)
+- [Suits](#suits)
+- [Kongs](#kongs)
+- [Triplets](#triplets)
+- [Sequences](#sequences)
+- [Tile Hog](#tile-hog)
+- [Numbers](#numbers)
+- [Special Win Methods](#special-win-methods)
+- [Concealed](#concealed)
+- [Pairs](#pairs)
+- [Unconnected Hands](#unconnected-hands)
+- [Miscellaneous](#miscellaneous)
 
 ### Flowers and Honors
 
 - __Flower__ (1 faan): Each called joker counts as 1 faan.
 - __No Honors or Flowers__ (2 faan) (MCR fan #76): You have no honor tiles or flowers.
-- __No Jokers__ (2 faan): You have no jokers in hand. Does not include flowers.
+- __No Jokers__ (2 faan): You have no jokers in hand. Flowers (declared jokers) are OK, they do not count.
 - __Dragons__/__Round Wind__/__Seat Wind__ (1 faan) (MCR fan #59,60,61): A triplet of dragons/round winds/seat winds is worth 1 faan each.
 - __Little Three Winds__ (5 faan): You have two wind triplets and a wind pair.
 - __Big Three Winds__ (10 faan) (MCR fan #38): Instead, you have three wind triplets and no wind pair.
@@ -171,20 +171,20 @@ For the following, triplets can include kongs.
 
 ### Tile Hog
 
-Note that you are only awarded the highest scoring of the three Tile Hogs.
+Note that you are only awarded the highest-scoring of the five Tile Hogs.
 
 - __Tile Hog__ (2 faan) (MCR fan #64): Two of your sets in hand (not calls) use up all four of a given tile. e.g. 111 123
 - __Tile Hog__ (5 faan) (MCR fan #64): Two of your sets in hand (not calls) and one pair use up all four of a given tile. e.g.  123 234 22
 - __Tile Hog__ (15 faan) (MCR fan #64): Four of your sets in hand (not calls) use up all four of a given tile. e.g. 123 234 345 345
-- __Double Tile Hog__ (8 faan): Your hand (not calls) altogether uses up all eight of two different tiles.
-- __Triple Tile Hog__ (30 faan): Your hand (not calls) altogether uses up all twelve of three different tiles.
+- __Double Tile Hog__ (8 faan): Three of your groups use up all eight of two different tiles. This is only achievable with 123 111 222, 123 111 333, or 123 222 333.
+- __Triple Tile Hog__ (30 faan): Your hand (not calls) altogether uses up all twelve of three different tiles. This is only achievable with 123 111 222 333 or 123 123 123 123.
 
 ### Numbers
 
 - __All Like Numbers__ (8 faan): All of your sets and your pair contain the same number. e.g. 44 234 345 345 456 all contain 4.
 - __All Odds__ (5 faan): Your hand consists of odd numbers only.
 - __All Evens__ (5 faan) (MCR fan #21): Your hand consists of even numbers only.
-- __One Suji Only__ (5 faan): Your hand consists of 147 only, 258 only, or 369 only. Stacks with Three Number Hand below.
+- __One Suji Only__ (5 faan): Your (non-knitted) hand consists of 147 only, 258 only, or 369 only, in any suit. Stacks with Three Number Hand below.
 - __Three Number Hand__ (5 faan): Your hand consists of three numbers only.
 - __Two Number Hand__ (10 faan): Instead, your hand consists of two numbers only.
 
@@ -213,7 +213,7 @@ Note that you are only awarded the highest scoring of the three Tile Hogs.
 The following are related to seven-pair hands.
 
 - __Seven Pairs__ (5 faan) (MCR fan #19): You won with a seven-pair hand.
-- __Duplicate Pair__ (2 faan): You have a set of identical pairs in a seven-pair hand.
+- __Duplicate Pair__ (2 faan): You have a set of identical pairs in a seven-pair hand, like 11 11 22 44 55 77 88.
 - __Two Duplicate Pairs__ (8 faan): You have two sets of identical pairs in a seven-pair hand.
 - __Three Duplicate Pairs__ (30 faan): You have three sets of identical pairs in a seven-pair hand.
 - __Three Consecutive Pairs__ (2 faan): You have something like 11 22 33.
@@ -238,7 +238,7 @@ The rest of the hands in this section must all satisfy Thirteen Unconnected, and
 ### Miscellaneous
 
 - __Eyes of the General__ (1 faan): Your pair is 22, 55, or 88.
-- __Chicken Hand__ (15 faan): You score none of the other hands. e.g. 123m345p3344z + J77s, winning on 3z after 10 tiles have been discarded
+- __Chicken Hand__ (15 faan): You score none of the other hands. e.g. 123m345p3344z + J77s, winning on 3z after 10 tiles have been discarded.
 - __Thirteen Orphans__ (20 faan): You have one of each terminal and honor tile, plus one extra terminal/honor. Does not stack with All Types.
 - __Thirteen Orphans__ (25 faan): Same, but you use at most three jokers.
 - __Thirteen Orphans__ (30 faan) (MCR fan #7): Same, but you use at most one joker.

@@ -380,8 +380,8 @@ define_match 四同刻, ~m"四同刻:1, pair:1"
 define_yaku yaku, "Quadruple Number Triplets", [40, "Faan"], match(["hand", "calls", "winning_tile"], ["四同刻"])
 # yaku/toitoi.majs adds All Triplets (5 Faan)
 require "yaku/toitoi", %{name: "All Triplets", value: 5}
-define_yaku_precedence "Closed Kong", ["Open Kong"]
-define_yaku_precedence "Two Kongs", ["Closed Kong"]
+define_yaku_precedence "Concealed Kong", ["Open Kong"]
+define_yaku_precedence "Two Kongs", ["Concealed Kong"]
 define_yaku_precedence "Three Kongs", ["Two Kongs"]
 define_yaku_precedence "Four Kongs", ["Three Kongs"]
 define_yaku_precedence "Three Concealed Triplets", ["Two Concealed Triplets"]
@@ -410,9 +410,9 @@ on after_initialization do
   update_rule("5 Faan", "Tile Hog", "%{example_hand}", %{example_hand: ~t"2344456s 4P56p 88m8M 4s"})
   add_rule("15 Faan", "Tile Hog", "15 Faan if you have four sequences in hand (not calls) that all overlap, using up all four of a given tile. Does not stack with Tile Hog (5 Faan) or Tile Hog (2 Faan).")
   update_rule("15 Faan", "Tile Hog", "%{example_hand}", %{example_hand: ~t"12233344455s 4P56p 88m8M 3s"})
-  add_rule("8 Faan", "Double Tile Hog", "8 Faan if your hand (not calls) use up all eight of two different tiles.")
+  add_rule("8 Faan", "Double Tile Hog", "8 Faan if your hand (not calls) use up all eight of two different tiles. This is only achievable with 123 111 222, 123 111 333, or 123 222 333.")
   update_rule("8 Faan", "Double Tile Hog", "%{example_hand}", %{example_hand: ~t"22224444s77z 88m8M 3s"})
-  add_rule("30 Faan", "Triple Tile Hog", "30 Faan if your hand (not calls) use up all twelve of three different tiles. Without jokers, you can only get this via the shapes 111 123 33 345 555, 11 123 123 234 234, or 11 234 234 234 234 (closed pure quadruple sequence).")
+  add_rule("30 Faan", "Triple Tile Hog", "30 Faan if your four sets use up all twelve of three different tiles. This is only achievable with 123 111 222 333 or 123 123 123 123.")
   update_rule("30 Faan", "Triple Tile Hog", "%{example_hand}", %{example_hand: ~t"2222444456666m 3s"})
 end
 define_set 四歸二, ~s"0 0 0, 0 1 2|0 1 2, 1 1 1|0 1 2, 2 2 2"
@@ -524,6 +524,7 @@ on after_initialization do
   add_rule("2 Faan", "Under the Sea", "2 Faan if you win off the last draw or last discard.")
   add_rule("5 Faan", "Within Ten Tiles", "5 Faan if you win before the eleventh tile is drawn.")
   add_rule("8 Faan", "Within Seven Tiles", "8 Faan if you win before the eighth tile is drawn.")
+  add_rule("2 Faan", "After a Replacement", "2 additional Faan per replacement if you win after a chain of replacement tiles via calling Flower or Kong multiple times. One replacement also counts (2 faan). Stacks with After a Flower/Kong.")
 end
 define_yaku yaku, "After a Flower", [2, "Faan"], status("joker")
 # yaku/rinshan.majs adds After a Kong (2 Faan)
@@ -537,6 +538,13 @@ define_yaku yaku, "Within Seven Tiles", [8, "Faan"], tiles_remaining(85)
 require "yaku/tenhou", %{chiihou_is_tsumo: true, chiihou_name: "Hand of Earth", chiihou_value: 40, renhou_name: "Hand of Man", renhou_value: 15, tenhou_name: "Hand of Heaven", tenhou_value: 40}
 define_yaku_precedence "Hand of Man", ["Within Seven Tiles"]
 define_yaku_precedence "Within Seven Tiles", ["Within Ten Tiles"]
+apply prepend, "buttons.kakan.actions" do replace_count += 2 end
+apply prepend, "buttons.ankan.actions" do replace_count += 2 end
+apply prepend, "buttons.daiminkan.actions" do replace_count += 2 end
+apply prepend, "buttons.flower.actions" do replace_count += 2 end
+define_play_effect any, set_counter("replace_count", 0)
+define_yaku yaku, "After a Replacement", [2, "Faan"], replace_count == 2
+define_yaku yaku, "After Multiple Replacements", ["replace_count", "Faan"], replace_count > 2
 
 # (8) 狀態類
 

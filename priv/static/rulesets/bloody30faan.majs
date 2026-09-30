@@ -17,7 +17,7 @@ require "global_mods"
 require "default_auto_buttons"
 require "chii"
 require "pon"
-require "kan", %{hide_ankans: true}
+require "kan", %{hide_ankans: true, replace_from_dead_wall: false}
 require "riichi_call_style"
 require "ron", %{scoring_key: "win"}
 require "tsumo", %{scoring_key: "win"}
@@ -38,6 +38,7 @@ on after_initialization do
   update_rule("Tiles", "Jokers", "- %{manzu} can represent any character tile.", %{manzu: ~T"18j"})
   update_rule("Tiles", "Jokers", "You can also replace jokers in hand with a replacement tile during your turn. Each joker declared this way earns 1 Faan.")
   update_rule("Rules", "Jokers", "You can replace jokers in hand %{jokers} with a replacement tile during your turn. Each joker declared this way earns 1 Faan. Jokers declared in this manner cannot be robbed for a win.", %{jokers: ~T"10j12j3j14j15j6j17j18j"})
+  update_rule("Rules", "Win Condition", "Note that if you are waiting for a pair with the any-tile joker %{any} or the number-tile joker %{suit}, then you cannot win on a discard; you can only win by self-draw.", %{any: ~T"10j", suit: ~T"12j"})
   update_rule("Rules", "Scoring", """
     When scoring, add up all faan earned. The amount of points exchanged is based on total faan:
     - 0 Faan = 1 points
@@ -255,11 +256,7 @@ define_button joker,
     big_text("Flower")
     flower("10j", "12j", "3j", "14j", "15j", "16j", "17j", "18j")
     set_status("joker")
-    if no_tiles_remaining do
-      advance_turn
-    else
-      draw(1, "opposite_end")
-    end
+    do_kan_draw
   end
 
 define_mod_category "Bloody 30 Faan Jokers"

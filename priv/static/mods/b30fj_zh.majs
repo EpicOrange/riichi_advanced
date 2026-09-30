@@ -125,6 +125,8 @@ apply merge, "translations", %{
   "Mixed Shifted Linked Sequences": "三色巧連環",
   "Pure Shifted Linked Sequences": "一色巧連環",
   "Chicken Hand": "雞糊",
+  "After a Replacement": "槓花連摸",
+  "After Multiple Replacements": "偶然類連摸",
   "Faan": "飜",
 }
 
