@@ -13,6 +13,7 @@ on after_initialization do
   update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"234m33777p45s 678s 6s"})
 end
 
+# we have to do it this way because of nobekan, which can ignore yaochuuhai on either side
 define_set tanyao_mentsu, ~s"0@tanyao 0@tanyao 0@tanyao|0@tanyao 1@tanyao 2@tanyao"
 define_set tanyao_pair, ~s"0@tanyao 0@tanyao"
 define_match tanyao, ~m"exhaustive, tanyao_mentsu:4, tanyao_pair:1"

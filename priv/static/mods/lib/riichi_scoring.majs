@@ -1,4 +1,5 @@
 require "tenpai_check"
+require "value_honors"
 
 define_const calls_fu, %{pon: 2}
 

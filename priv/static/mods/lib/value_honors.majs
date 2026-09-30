@@ -20,10 +20,10 @@ on before_scoring do
     not_round_wind_is("north") and not_seat_is("north") -> add_attr(["hand", "calls", "winning_tile"], ["_guest"], ["4z"])
   end
   # terminals and honors
-  add_attr(["hand", "calls", "winning_tile"], ["_terminal"], ["terminal"])
-  add_attr(["hand", "calls", "winning_tile"], ["_yaochuu"], ["yaochuuhai"])
-  add_attr(["hand", "calls", "winning_tile"], ["_jihai"], ["jihai"])
-  add_attr(["hand", "calls", "winning_tile"], ["_tanyao"], ["tanyaohai"])
+  add_attr(["hand", "calls", "winning_tile"], ["terminal"], ["terminal"])
+  add_attr(["hand", "calls", "winning_tile"], ["yaochuu"], ["yaochuuhai"])
+  add_attr(["hand", "calls", "winning_tile"], ["jihai"], ["jihai"])
+  add_attr(["hand", "calls", "winning_tile"], ["tanyao"], ["tanyaohai"])
 end
 define_set jihai, ~s"any@jihai"
 define_set yaochuuhai, ~s"any@yaochuu"
