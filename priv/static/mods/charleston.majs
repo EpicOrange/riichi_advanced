@@ -2,6 +2,9 @@ default same_suit, false
 
 on after_start do
   cond do
+    num_players == 2 -> set_status_all("charleston_across")
+    num_players == 3 and mod(kyoku, 2) == 0 -> set_status_all("charleston_right")
+    num_players == 3 -> set_status_all("charleston_left")
     mod(kyoku, 3) == 1 -> set_status_all("charleston_right")
     mod(kyoku, 3) == 2 -> set_status_all("charleston_left")
     true -> set_status_all("charleston_across")

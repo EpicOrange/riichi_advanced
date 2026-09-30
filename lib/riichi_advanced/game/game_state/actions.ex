@@ -1006,7 +1006,12 @@ defmodule RiichiAdvanced.GameState.Actions do
         {seat, marked}
       end)
       state = for {seat, src_targets} <- all_src_targets, reduce: state do
-        state -> move_all_tiles(state, seat, src_targets, {Utils.get_seat(seat, dir), "draw"})
+        state -> case dir do
+          :shimocha -> move_all_tiles(state, seat, src_targets, {Utils.get_next_player_turn(seat, state.available_seats), "draw"})
+          :toimen -> move_all_tiles(state, seat, src_targets, {Utils.get_seat(seat, :toimen), "draw"})
+          :kamicha -> move_all_tiles(state, seat, src_targets, {Utils.get_prev_player_turn(seat, state.available_seats), "draw"})
+          _ -> state
+        end
       end
       state = for {seat, _} <- all_src_targets, reduce: state do
         state -> Marking.mark_done(state, seat)
