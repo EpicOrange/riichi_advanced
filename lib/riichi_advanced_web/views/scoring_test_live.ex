@@ -650,7 +650,6 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     push_event(socket, "save-mods", %{key: "auto", ruleset: socket.assigns.ruleset, mods: mods})
   end
   defp autoload_mods(socket) do
-    mods = RoomState.get_enabled_mods(socket.assigns.room_state)
     push_event(socket, "load-mods", %{key: "auto", ruleset: socket.assigns.ruleset})
   end
 
