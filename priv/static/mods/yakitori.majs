@@ -2,7 +2,7 @@ on after_initialization do
   add_rule("Rules", "Yakitori", "Every player starts with a yakitori marker that is removed after their first win. When the game ends, every player that still has a yakitori marker (i.e. has not won) pays each other player %{penalty} points.", %{penalty: !penalty})
 end
 
-apply set_append, "persistent_statuses", ["yakitori"]
+apply set_append, "persistent_statuses", ["set_yakitori", "yakitori"]
 apply set_append, "shown_statuses_public", ["yakitori"]
 
 on after_start do
