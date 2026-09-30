@@ -1,0 +1,24 @@
+on after_initialization do
+  cond do
+    seat_is("east")  -> add_rule("Rules", "Dora", "(Moriya Shrine) Your seat wind %{wind} is dora, for your hand only.", %{wind: ~t"1z"})
+    seat_is("south") -> add_rule("Rules", "Dora", "(Moriya Shrine) Your seat wind %{wind} is dora, for your hand only.", %{wind: ~t"2z"})
+    seat_is("west")  -> add_rule("Rules", "Dora", "(Moriya Shrine) Your seat wind %{wind} is dora, for your hand only.", %{wind: ~t"3z"})
+    seat_is("north") -> add_rule("Rules", "Dora", "(Moriya Shrine) Your seat wind %{wind} is dora, for your hand only.", %{wind: ~t"4z"})
+  end
+end
+
+on after_start do
+  tag_tiles("dora", "7z")
+end
+
+def calculate_dora, append: true do
+  seat_dora = 0
+  cond do
+    seat_is("east")  -> unless match(["revealed_tiles"], ~m"4z:1") do add_counter("seat_dora", "count_dora", "4z", ["hand", "calls", "flowers", "winning_tile"]) end
+    seat_is("south") -> unless match(["revealed_tiles"], ~m"1z:1") do add_counter("seat_dora", "count_dora", "1z", ["hand", "calls", "flowers", "winning_tile"]) end
+    seat_is("west")  -> unless match(["revealed_tiles"], ~m"2z:1") do add_counter("seat_dora", "count_dora", "2z", ["hand", "calls", "flowers", "winning_tile"]) end
+    seat_is("north") -> unless match(["revealed_tiles"], ~m"3z:1") do add_counter("seat_dora", "count_dora", "3z", ["hand", "calls", "flowers", "winning_tile"]) end
+  end
+end
+# need to have this separate yaku, in case dora mod is disabled
+define_yaku extra_yaku, "Dora", ["seat_dora", "Han"], seat_dora >= 1

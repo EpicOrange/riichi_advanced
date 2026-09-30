@@ -1,0 +1,12 @@
+if defined("shuugi") do
+  unless defined("aka") do
+    define "aka"
+    on after_initialization do
+      add_rule("Shuugi", "Aka", "(Aka) If your hand is closed, each aka dora is worth 1 shuugi chip.")
+    end
+  end
+end
+
+# remove extra_yaku "Aka" if it already exists beforehand, so there should only ever be one copy of "Aka"
+remove_yaku extra_yaku, "Aka"
+define_yaku extra_yaku, "Aka", "aka", counter_at_least("aka", 1)

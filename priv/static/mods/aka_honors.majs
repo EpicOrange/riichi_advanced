@@ -1,0 +1,40 @@
+require "aka_base"
+
+on after_initialization do
+  add_rule("Tiles", "Aka", "%{num} of each honor tile is replaced with a red \"aka dora\" honor tile %{aka_honors} that are worth one extra han each.", %{num: !num, aka_honors: ~T"01z 02z 03z 04z 05z 06z 07z"}, -99)
+end
+
+replace !num, "wall", "1z", "01z"
+replace !num, "wall", "2z", "02z"
+replace !num, "wall", "3z", "03z"
+replace !num, "wall", "4z", "04z"
+replace !num, "wall", "5z", "05z"
+replace !num, "wall", "6z", "06z"
+replace !num, "wall", "7z", "07z"
+
+on after_start do
+  set_tile_alias_all(["01z"], ["1z"])
+  set_tile_alias_all(["02z"], ["2z"])
+  set_tile_alias_all(["03z"], ["3z"])
+  set_tile_alias_all(["04z"], ["4z"])
+  set_tile_alias_all(["05z"], ["5z"])
+  set_tile_alias_all(["06z"], ["6z"])
+  set_tile_alias_all(["07z"], ["7z"])
+  tag_tiles("dora", ["01z", "02z", "03z", "04z", "05z", "06z", "07z"])
+end
+
+# count aka
+on before_win do
+  # use add_counter to be compatible with other aka mods
+  add_counter("aka", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, (01z 02z 03z 04z 05z 06z 07z):1")
+end
+
+apply set_merge, "dora_indicators", %{
+  "01z": ["2z"],
+  "02z": ["3z"],
+  "03z": ["4z"],
+  "04z": ["1z"],
+  "05z": ["6z"],
+  "06z": ["7z"],
+  "07z": ["5z"],
+}

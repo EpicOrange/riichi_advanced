@@ -38,7 +38,7 @@ if defined("sanma") do
   apply merge, "dora_indicators", %{"1m": ["9m"]}
 end
 
-def calculate_dora do
+def calculate_dora, append: true do
   dora = 0
   if tile_revealed(-6) do add_counter("dora", "count_dora", -6, ["hand", "calls", "flowers", "winning_tile"]) end
   if tile_revealed(-8) do add_counter("dora", "count_dora", -8, ["hand", "calls", "flowers", "winning_tile"]) end

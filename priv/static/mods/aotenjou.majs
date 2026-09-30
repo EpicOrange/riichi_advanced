@@ -4,8 +4,16 @@ end
 
 set score_e_notation, true
 
-# turn check_limit into a no-op
-def check_limit do end
+def calculate_base_score do
+  cond do
+    total > 0 -> noop
+    true ->
+      han_mult = 2 ** (points + 2) :: "Han mult."
+      total = minipoints :: "Fu"
+      total *= han_mult :: "Base"
+  end
+  base_score = total # save base_score for mods to use
+end
 
 # copy of yakuman 13 han mod below
 

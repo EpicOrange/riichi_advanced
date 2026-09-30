@@ -1,0 +1,36 @@
+require "aka_base"
+
+on after_initialization do
+  add_rule("Tiles", "Aka", "%{man}x %{6m}, %{pin}x %{6p}, and %{sou}x %{6s} are replaced with red \"aka dora\" sixes %{akadora_sixes} that are worth one extra han each.", %{man: !man, pin: !pin, sou: !sou, "6m": ["6m"], "6p": ["6p"], "6s": ["6s"], akadora_sixes: ["06m", "06p", "06s"]}, -99)
+end
+
+replace !man, "wall", "6m", "06m"
+replace !pin, "wall", "6p", "06p"
+replace !sou, "wall", "6s", "06s"
+replace !man, "wall", "6t", "06t" # just reuse !man, keep it simple
+
+on after_start do
+  set_tile_alias_all(["06m"], ["6m"])
+  set_tile_alias_all(["06p"], ["6p"])
+  set_tile_alias_all(["06s"], ["6s"])
+  set_tile_alias_all(["06t"], ["6t"])
+  tag_tiles("dora", ["06m", "06p", "06s", "06t"])
+end
+
+# count aka
+on before_win do
+  # use add_counter to be compatible with other aka mods
+  add_counter("aka", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, (06m 06p 06s 06t):1")
+end
+
+apply set_merge, "dora_indicators", %{
+  "06m": ["7m"],
+  "06p": ["7p"],
+  "06s": ["7s"],
+  "06t": ["7t"]
+}
+
+# add tile indices for stars, tens, and so on
+apply set_merge, "custom_style.tile_indices", %{
+  "06t": "6"
+}

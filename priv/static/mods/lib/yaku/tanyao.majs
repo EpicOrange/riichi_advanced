@@ -22,4 +22,3 @@ if !closed_only do
 else
   define_yaku !list, !name, [!value, !han], match(["hand", "calls", "winning_tile"], ["tanyao"])
 end
-

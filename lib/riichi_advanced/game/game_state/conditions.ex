@@ -89,7 +89,7 @@ defmodule RiichiAdvanced.GameState.Conditions do
           "any_discard" -> Enum.map(state.players[context.seat].discards, fn discard -> {hand ++ [discard], calls} end)
           "all_calls" -> [{hand, calls ++ Enum.flat_map(state.players, fn {_seat, player} -> player.calls end)}]
           "all_call_tiles" -> [{hand ++ Enum.flat_map(state.players, fn {_seat, player} -> Enum.flat_map(player.calls, &Utils.call_to_tiles/1) end), calls}]
-          "revealed_tiles" -> [{hand ++ get_revealed_tiles(state), calls}]
+          "revealed_tiles" -> [{hand ++ (get_revealed_tiles(state) |> IO.inspect()), calls}]
           "visible_tiles" -> [{hand ++ get_visible_tiles(state), calls}]
           "any_visible_tile" -> Enum.map(get_visible_tiles(state), fn tile -> {hand ++ [tile], calls} end)
           "hand_draw_nonjoker_any" ->

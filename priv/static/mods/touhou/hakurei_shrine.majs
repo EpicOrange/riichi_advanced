@@ -1,0 +1,16 @@
+on after_initialization do
+  add_rule("Rules", "Dora", "(Hakurei Shrine) The red dragon %{chun} is always dora.", %{chun: ~t"7z"})
+end
+
+on after_start do
+  tag_tiles("dora", "7z")
+end
+
+def calculate_dora, append: true do
+  unless match(["revealed_tiles"], ~m"6z:1") do
+    chun_dora = 0
+    add_counter("chun_dora", "count_dora", "6z", ["hand", "calls", "flowers", "winning_tile"])
+  end
+end
+# need to have this separate yaku, in case dora mod is disabled
+define_yaku extra_yaku, "Dora", ["chun_dora", "Han"], chun_dora >= 1

@@ -1,12 +1,7 @@
+require "aka_base"
+
 on after_initialization do
   add_rule("Tiles", "Aka", "%{man}x %{7m}, %{pin}x %{7p}, and %{sou}x %{7s} are replaced with red \"aka dora\" sevens %{akadora_sevens} that are worth one extra han each.", %{man: !man, pin: !pin, sou: !sou, "7m": ["7m"], "7p": ["7p"], "7s": ["7s"], akadora_sevens: ["07m", "07p", "07s"]}, -99)
-end
-
-unless defined("aka") do
-  define "aka"
-  on after_initialization do
-    add_rule("Shuugi", "Aka", "(Aka) If your hand is closed, each aka dora is worth 1 shuugi chip.")
-  end
 end
 
 replace !man, "wall", "7m", "07m"
@@ -28,10 +23,6 @@ on before_win do
   add_counter("aka", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, (07m 07p 07s 07t):1")
 end
 
-# remove extra_yaku "Aka" if it already exists beforehand, so there should only ever be one copy of "Aka"
-remove_yaku extra_yaku, "Aka"
-define_yaku extra_yaku, "Aka", "aka", counter_at_least("aka", 1)
-
 apply set_merge, "dora_indicators", %{
   "07m": ["8m"],
   "07p": ["8p"],
@@ -41,6 +32,6 @@ apply set_merge, "dora_indicators", %{
 
 # add tile indices for stars, tens, and so on
 apply set_merge, "custom_style.tile_indices", %{
-    "07t": "7"
+  "07t": "7"
 }
 

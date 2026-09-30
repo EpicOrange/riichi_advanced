@@ -119,6 +119,7 @@ define_mod "lib/pao_suukantsu", deps: ["lib/yaku/suukantsu"], name: "Suukantsu P
 define_mod pao_rinshan, name: "Rinshan Pao", desc: "If someone calls kan on your discard and wins off the kan draw, you are responsible for the full payment."
 define_mod no_kazoe_yakuman, order: -1, name: "No Kazoe Yakuman", desc: "Disable kazoe yakuman. 13+ han is worth sanbaiman."
 define_mod no_double_yakuman, name: "No Double Yakuman", desc: "Disable double yakuman. Yakuman still stacks, but each yaku that typically awards double yakuman only awards one stack of yakuman."
+define_mod no_ankan, order: 5, name: "No Ankan", desc: "Disable ankan."
 define_mod wareme, order: 1, name: "Wareme", desc: "In each round, the player whose wall is broken is given the wareme marker. If the wareme player wins, they are paid double the amount of points. If the wareme player has to pay points, they pay double the amount of points. Riichi sticks and honba payments are not affected."
 define_mod aotenjou, order: 2, name: "Aotenjou", desc: "Removes limit hands. Score grows exponentially with han according to the formula 4 * fu * 2^(2+han). Not recommended with tobi enabled."
 define_mod yakitori, name: "Yakitori", desc: "If you do not win any hands by the end of the game, you pay each player a penalty."
@@ -132,7 +133,7 @@ define_mod "lib/no_fifth_tile_tenpai", deps: ["lib/yaku/riichi"], name: "No Fift
 define_mod kokushi_ankan_chankan, name: "Kokushi Chankan", desc: "Allow robbing ankans if in tenpai for kokushi musou."
 define_mod first_gets_riichi_sticks, deps: ["lib/yaku/riichi"], name: "First Gets Riichi Sticks", desc: "At the end of the game, all leftover riichi sticks on the table are given to first place. (Otherwise they are lost.)"
 define_mod starting_score, order: -2, name: "Starting Points", desc: "Number of points each player starts with. You can also set this by writing the following in the Config tab: \"initial_score\": 100000"
-config_mod starting_score, name: "points", values: [0,5000,10000,15000,20000,25000,30000,35000,40000,45000,50000,100000], default: 25000
+config_mod starting_score, name: "points", values: [0,5000,10000,15000,20000,25000,30000,35000,40000,45000,50000,100000,10000000], default: 25000
 define_mod "lib/riichi_furiten", name: "Furiten", desc: "Enable furiten. Furiten prevents you from winning on a discard if you have previously discarded that tile, or if you skipped winning on the same tile this turn."
 
 define_mod_category "Endgames"
@@ -166,7 +167,7 @@ define_mod kyuushu_kyuuhai, name: "Kyuushu Kyuuhai", desc: "Enable 9 distinct te
 config_mod kyuushu_kyuuhai, name: "name", values: ["Kyuushu Kyuuhai"]
 define_mod_category "Dora"
 define_mod dora, name: "Dora", desc: "Enables dora."
-config_mod dora, name: "start_indicators", values: [1,2,3,4,5]
+config_mod dora, name: "start_indicators", values: [0,1,2,3,4,5]
 define_mod ura, deps: ["dora"], name: "Ura", desc: "Enables ura dora."
 define_mod shadow_dora, deps: ["dora"], order: 1, name: "Shadow Dora", desc: "Enables shadow dora. This doubles the value of regular dora, but the dora indicator becomes shadow dora, which is worth negative 1 Han. This will not put your score below 1 Han."
 define_mod aka, order: 3, name: "Aka", desc: "Enables aka dora (red fives), worth 1 han each."
@@ -187,18 +188,38 @@ define_mod aka1, order: 3, name: "Aka 1", desc: "Adds aka ones, worth 1 han each
 config_mod aka1, name: "man", values: [0,1,2,3,4], default: 1
 config_mod aka1, name: "pin", values: [0,1,2,3,4], default: 1
 config_mod aka1, name: "sou", values: [0,1,2,3,4], default: 1
+define_mod aka2, order: 3, name: "Aka 2", desc: "Adds aka twos, worth 1 han each."
+config_mod aka2, name: "man", values: [0,1,2,3,4], default: 1
+config_mod aka2, name: "pin", values: [0,1,2,3,4], default: 1
+config_mod aka2, name: "sou", values: [0,1,2,3,4], default: 1
 define_mod aka3, order: 3, name: "Aka 3", desc: "Adds aka threes, worth 1 han each."
 config_mod aka3, name: "man", values: [0,1,2,3,4], default: 1
 config_mod aka3, name: "pin", values: [0,1,2,3,4], default: 1
 config_mod aka3, name: "sou", values: [0,1,2,3,4], default: 1
+define_mod aka4, order: 3, name: "Aka 4", desc: "Adds aka fours, worth 1 han each."
+config_mod aka4, name: "man", values: [0,1,2,3,4], default: 1
+config_mod aka4, name: "pin", values: [0,1,2,3,4], default: 1
+config_mod aka4, name: "sou", values: [0,1,2,3,4], default: 1
+define_mod aka6, order: 3, name: "Aka 6", desc: "Adds aka sixes, worth 1 han each."
+config_mod aka6, name: "man", values: [0,1,2,3,4], default: 1
+config_mod aka6, name: "pin", values: [0,1,2,3,4], default: 1
+config_mod aka6, name: "sou", values: [0,1,2,3,4], default: 1
 define_mod aka7, order: 3, name: "Aka 7", desc: "Adds aka sevens, worth 1 han each."
 config_mod aka7, name: "man", values: [0,1,2,3,4], default: 1
 config_mod aka7, name: "pin", values: [0,1,2,3,4], default: 1
 config_mod aka7, name: "sou", values: [0,1,2,3,4], default: 1
+define_mod aka8, order: 3, name: "Aka 8", desc: "Adds aka eights, worth 1 han each."
+config_mod aka8, name: "man", values: [0,1,2,3,4], default: 1
+config_mod aka8, name: "pin", values: [0,1,2,3,4], default: 1
+config_mod aka8, name: "sou", values: [0,1,2,3,4], default: 1
 define_mod aka9, order: 3, name: "Aka 9", desc: "Adds aka nines, worth 1 han each."
 config_mod aka9, name: "man", values: [0,1,2,3,4], default: 1
 config_mod aka9, name: "pin", values: [0,1,2,3,4], default: 1
 config_mod aka9, name: "sou", values: [0,1,2,3,4], default: 1
+define_mod aka_honors, order: 3, name: "Aka 9", desc: "Adds aka honor tiles, worth 1 han each."
+config_mod aka_honors, name: "num", values: [0,1,2,3,4], default: 1
+define_mod "touhou/hakurei_shrine", order: -1, deps: ["dora"], name: "Hakurei Shrine", desc: "Red dragon is always dora."
+define_mod "touhou/moriya_shrine", order: -1, deps: ["dora"], name: "Moriya Shrine", desc: "Your seat wind is dora for your hand."
 define_mod its_all_aka, order: 3, deps: ["aka"], conflicts: ["chinitsu", "ao", "kin"], order: 3, name: "It's All Aka?", desc: "Changes all standard tiles to aka."
 define_mod shiny_dora, order: 4, deps: ["dora"], name: "Shiny Dora", desc: "Make dora display shiny."
 define_mod_category "Jokers"
@@ -388,8 +409,10 @@ define_mod "shuugi/placement_only_battle", order: 5, name: "Placement-Only Battl
 define_mod "shuugi/arisu", order: 5, name: "Arisu", deps: ["lib/shuugi", "dora"], desc: "After a concealed win, flip tiles on the wall starting from the visible dora indicator, and gain chips for each matching tile. Repeat until you get no match. Not recommended with joker mods, since it will flip tiles forever."
 define_mod "shuugi/golden_chun", order: 6, name: "Golden Chun", deps: ["lib/shuugi", "golden_chun"], desc: "Modifies the shuugi values of aka hatsu and golden chun in the Golden Chun mod."
 config_mod "shuugi/golden_chun", name: "golden_chun_shuugi", values: [0, 1, 2, 3, 4, 5], default: 2
+
 define_mod_category "Alternative Yaku"
 define_mod sichuan_scoring, name: "Sichuan Scoring", desc: "Adds all the Sichuan yaku."
+
 define_mod_category "Misc"
 define_mod cancellable_riichi, order: 1, deps: ["lib/yaku/riichi"], name: "Cancellable Riichi", desc: "Riichi declarations happen only after you confirm by discarding a tile."
 define_mod ten, order: 3, name: "Ten", desc: "Adds 10m, 10p, and 10s. Changes dora accordingly (if dora is enabled). Tanyao now allows nines, and chanta/junchan/honroutou require tens instead. 13 Orphans now requires the ten instead of the nine of each suit. Ittsuu allows 23456789T."
@@ -427,6 +450,7 @@ define_mod nobekan, order: -2, name: "Nobekan", desc: "You may kan a sequence of
 define_mod "lib/charleston", order: 5, name: "Charleston", desc: "At the beginning of each hand, each player chooses three tiles to swap with other players."
 config_mod "lib/charleston", name: "same_suit", values: [false, true], default: false
 config_mod "lib/charleston", name: "dice", values: [false], default: false
+define_mod "touhou/scarlet_devil_mansion", name: "Scarlet Devil Mansion", desc: "Tsumo scores are doubled."
 define_mod calls_are_forced, conflicts: ["chombo"], name: "Calls Are Forced", desc: "Forces you to make all available calls, including riichi (if enabled). You still get to choose if multiple calls are available."
 define_mod chombo, conflicts: ["calls_are_forced"], name: "Chombo", desc: "The tsumo and ron buttons are enabled on every draw and discard. If you make an incorrect win call, your hand is dead and you cannot make a win call for the remainder of the round."
 define_mod riichi_en, name: "English Yaku Names", desc: "Display English yaku names. (e.g. Tanyao -> All Simples)"
