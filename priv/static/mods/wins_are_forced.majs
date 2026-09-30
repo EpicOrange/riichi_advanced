@@ -1,0 +1,7 @@
+on after_initialization do
+  add_rule("Rules", "Wins Are Forced", "All wins are forced.")
+end
+
+apply initialize, "buttons.ron.unskippable", true
+apply initialize, "buttons.chankan.unskippable", true
+apply initialize, "buttons.tsumo.unskippable", true

@@ -1,0 +1,5 @@
+on after_initialization do
+  add_rule("Rules", "Palace of Earth Spirits", "If the dealer is in first place, their hand is revealed.")
+end
+
+on after_start do as east do if placement(1) do reveal_hand end end end

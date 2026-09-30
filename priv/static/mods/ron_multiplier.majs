@@ -1,0 +1,11 @@
+default mult, 2
+
+on after_initialization do
+  add_rule("Rules", "Ron", "Ron points are multiplied by %{mult}x.", %{mult: !mult})
+end
+
+def finalize_score, prepend: true do
+  if not_won_by_draw do
+    total *= !mult :: "Ron multiplier"
+  end
+end

@@ -1,0 +1,24 @@
+on after_initialization do
+  add_rule("Rules", "Kourindou", "Any win for less than 8000 points is nullified.")
+  update_rule("1 Han", "Riichi", "(Kourindou) Riichi is actually 2 Han.")
+  update_rule("1 Han", "Yakuhai", "(Kourindou) Yakuhai is actually 2 Han each.")
+  update_rule("2 Han", "Double Riichi", "(Kourindou) Double riichi is actually 4 Han.")
+end
+
+on after_win do
+  if total < 8000 do # including honba and riichi sticks
+    display_total = 0
+    as everyone do
+      total = 0 :: "Kourindou"
+    end
+    add_to_pot("riichi_stick_payment") # put back riichi sticks
+  end
+end
+
+replace_yaku yaku, "Riichi", [2, "Han"]
+replace_yaku yaku, "Double Riichi", [4, "Han"]
+replace_yaku yaku, "White Dragon", [2, "Han"]
+replace_yaku yaku, "Green Dragon", [2, "Han"]
+replace_yaku yaku, "Red Dragon", [2, "Han"]
+replace_yaku yaku, "Round Wind", [2, "Han"]
+replace_yaku yaku, "Seat Wind", [2, "Han"]

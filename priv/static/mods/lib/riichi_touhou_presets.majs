@@ -1,6 +1,7 @@
-
+# no aka
 define_const touhou_mods, [
   %{name: "lib/yaku/riichi_renhou", config: %{is: "Baiman"}},
+  %{name: "honba", config: %{value: 100}},
   %{name: "nagashi", config: %{is: "Mangan", counts_as: "draw"}},
   %{name: "lib/tobi", config: %{below: 0}},
   "lib/agarirenchan",
@@ -25,6 +26,59 @@ define_const touhou_mods, [
   %{name: "lib/tenpairenchan", config: %{round: "South only"}},
 ]
 
+# no ippatsu, aka, ura, kandora, tobi, ankan, kazoe, renhou, nagashi, agariyame/tenpaiyame
+define_const eientei_yaku, [
+  "lib/yaku/menzentsumo",
+  %{name: "lib/yaku/riichi", config: %{bet: 1000, double_value: 2, drawless: true}},
+  "lib/yaku/chankan",
+  %{name: "lib/yaku/rinshan", config: %{value: 1}},
+  %{name: "lib/yaku/haitei", config: %{haitei_value: 1, houtei_value: 1}},
+  %{name: "lib/yaku/pinfu", config: %{value: 1}},
+  %{name: "lib/yaku/tanyao", config: %{closed_only: false}},
+  %{name: "lib/yaku/iipeikou", config: %{ii_value: 1, ryan_value: 3}},
+  %{name: "lib/yaku/yakuhai", config: %{green_name: "Hatsu", red_name: "Chun", white_name: "Haku"}},
+  %{name: "lib/yaku/chiitoitsu", config: %{kansai: false, name: "Chiitoitsu", value: 2}},
+  %{name: "lib/yaku/chanta", config: %{chanta_value: 1, closed_bonus: 1, junchan_value: 2}},
+  %{name: "lib/yaku/ittsuu", config: %{closed_bonus: 1}},
+  %{name: "lib/yaku/sanshoku_doujun", config: %{closed_bonus: 1, value: 1}},
+  %{name: "lib/yaku/sanshoku_doukou", config: %{value: 2}},
+  %{name: "lib/yaku/sankantsu", config: %{value: 2}},
+  %{name: "lib/yaku/toitoi", config: %{value: 2}},
+  %{name: "lib/yaku/sanankou", config: %{san_value: 2, suu_han: "★", suu_list: "yakuman", suu_tanki_value: 2, suu_tanki_han: "★", suu_value: 1}},
+  %{name: "lib/yaku/shousangen", config: %{dai_han: "★", dai_list: "yakuman", dai_value: 1, shou_value: 2}},
+  %{name: "lib/yaku/honroutou", config: %{chin_han: "★", chin_list: "yakuman", chin_value: 1, hon_value: 2}},
+  %{name: "lib/yaku/honitsu", config: %{chin_value: 5, closed_bonus: 1, hon_value: 2}},
+  %{name: "lib/yaku/tenhou", config: %{chiihou_han: "★", chiihou_is_tsumo: true, chiihou_list: "yakuman", chiihou_value: 1, tenhou_han: "★", tenhou_list: "yakuman", tenhou_value: 1}},
+  %{name: "lib/yaku/tsuuiisou", config: %{list: "yakuman", han: "★"}},
+  %{name: "lib/yaku/ryuuiisou", config: %{list: "yakuman", han: "★"}},
+  %{name: "lib/yaku/chuurenpoutou", config: %{han: "★", junsei_han: "★", junsei_list: "yakuman", junsei_value: 2, list: "yakuman", value: 1}},
+  %{name: "lib/yaku/kokushi", config: %{han: "★", juusan_han: "★", juusan_list: "yakuman", juusan_value: 2, list: "yakuman", value: 1}},
+  %{name: "lib/yaku/shousuushii", config: %{dai_han: "★", dai_list: "yakuman", dai_value: 2, shou_han: "★", shou_list: "yakuman", shou_value: 1}},
+  %{name: "lib/yaku/suukantsu", config: %{list: "yakuman", han: "★", value: 1}},
+]
+define_const eientei_mods, [
+  %{name: "honba", config: %{value: 100}},
+  %{name: "lib/tobi", config: %{below: -50000}},
+  "lib/agarirenchan",
+  "lib/kuikae_nashi",
+  "double_wind_4_fu",
+  "lib/riichi_furiten",
+  "kokushi_ankan_chankan",
+  %{name: "suufon_renda", config: %{name: "Suufon Renda"}},
+  "suucha_riichi",
+  "lib/suukaikan",
+  %{name: "kyuushu_kyuuhai", config: %{name: "Kyuushu Kyuuhai"}},
+  %{name: "dora", config: %{start_indicators: 1}},
+  "show_waits",
+  %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
+  "cancellable_riichi",
+  "shiny_dora",
+  "first_gets_riichi_sticks",
+  "no_kazoe_yakuman",
+  "no_ankan",
+  "lib/head_bump",
+]
+
 define_preset "Touhou Gensou", "Default", [
   +@standard_riichi_yaku,
   +@touhou_mods,
@@ -43,26 +97,27 @@ define_preset "Touhou Gensou", "Hakurei Shrine", [
   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
 ]
 
-define_preset "Touhou Gensou", "Hakurei Shrine Backyard", [
-  # all pinzu tiles have 1 aka
-  +@standard_riichi_yaku,
-  +@touhou_mods,
-  %{name: "aka1", config: %{man: 0, pin: 1, sou: 0}},
-  %{name: "aka2", config: %{man: 0, pin: 1, sou: 0}},
-  %{name: "aka3", config: %{man: 0, pin: 1, sou: 0}},
-  %{name: "aka4", config: %{man: 0, pin: 1, sou: 0}},
-  %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
-  %{name: "aka6", config: %{man: 0, pin: 1, sou: 0}},
-  %{name: "aka7", config: %{man: 0, pin: 1, sou: 0}},
-  %{name: "aka8", config: %{man: 0, pin: 1, sou: 0}},
-  %{name: "aka9", config: %{man: 0, pin: 1, sou: 0}},
-  %{name: "starting_score", config: %{points: 35000}},
-  %{name: "oka", config: %{ante: 5}},
-]
+# define_preset "Touhou Gensou", "Hakurei Shrine Backyard", [
+#   # all pinzu tiles have 1 aka
+#   # TODO every round increases the number of pinzu aka
+#   +@standard_riichi_yaku,
+#   +@touhou_mods,
+#   %{name: "aka1", config: %{man: 0, pin: 1, sou: 0}},
+#   %{name: "aka2", config: %{man: 0, pin: 1, sou: 0}},
+#   %{name: "aka3", config: %{man: 0, pin: 1, sou: 0}},
+#   %{name: "aka4", config: %{man: 0, pin: 1, sou: 0}},
+#   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
+#   %{name: "aka6", config: %{man: 0, pin: 1, sou: 0}},
+#   %{name: "aka7", config: %{man: 0, pin: 1, sou: 0}},
+#   %{name: "aka8", config: %{man: 0, pin: 1, sou: 0}},
+#   %{name: "aka9", config: %{man: 0, pin: 1, sou: 0}},
+#   %{name: "starting_score", config: %{points: 35000}},
+#   %{name: "oka", config: %{ante: 5}},
+# ]
 
 define_preset "Touhou Gensou", "Kirisame Magic Shop", [
   # all number tiles have 1 aka
-  # no open tanyao
+  # no open tanyao (kuitan nashi)
   "lib/yaku/menzentsumo",
   %{name: "lib/yaku/riichi", config: %{bet: 1000, double_value: 2, drawless: true}},
   "lib/yaku/ippatsu",
@@ -110,6 +165,7 @@ define_preset "Touhou Gensou", "Great Library", [
   # no aka dora
   +@standard_riichi_yaku,
   %{name: "lib/yaku/riichi_renhou", config: %{is: "Baiman"}},
+  %{name: "honba", config: %{value: 100}},
   %{name: "nagashi", config: %{is: "Mangan", counts_as: "draw"}},
   %{name: "lib/tobi", config: %{below: 0}},
   "lib/agarirenchan",
@@ -140,19 +196,20 @@ define_preset "Touhou Gensou", "Scarlet Devil Mansion", [
   # tsumo score is doubled
   +@standard_riichi_yaku,
   +@touhou_mods,
-  "touhou/scarlet_devil_mansion",
+  %{name: "tsumo_multiplier", config: %{mult: 2}},
   %{name: "starting_score", config: %{points: 50000}},
   %{name: "oka", config: %{ante: 10}},
   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
 ]
 
 define_preset "Touhou Gensou", "Scarlet Devil Mansion Basement", [
-  # TODO doukasen rule: wareme for player whose wall is next to be drawn from
+  # wareme for player whose wall is next to be drawn from
   +@standard_riichi_yaku,
   +@touhou_mods,
   %{name: "starting_score", config: %{points: 35000}},
   %{name: "oka", config: %{ante: 5}},
   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
+  "touhou/scarlet_devil_mansion_basement"
 ]
 
 define_preset "Touhou Gensou", "Hakugyokorou", [
@@ -164,54 +221,14 @@ define_preset "Touhou Gensou", "Hakugyokorou", [
 ]
 
 define_preset "Touhou Gensou", "Eientei", [
-  # no aka, ippatsu, ura, kandora, tobi, ankan, kazoe, renhou, nagashi, agariyame/tenpaiyame
-  "lib/yaku/menzentsumo",
-  %{name: "lib/yaku/riichi", config: %{bet: 1000, double_value: 2, drawless: true}},
-  "lib/yaku/chankan",
-  %{name: "lib/yaku/rinshan", config: %{value: 1}},
-  %{name: "lib/yaku/haitei", config: %{haitei_value: 1, houtei_value: 1}},
-  %{name: "lib/yaku/pinfu", config: %{value: 1}},
-  %{name: "lib/yaku/tanyao", config: %{closed_only: false}},
-  %{name: "lib/yaku/iipeikou", config: %{ii_value: 1, ryan_value: 3}},
-  %{name: "lib/yaku/yakuhai", config: %{green_name: "Hatsu", red_name: "Chun", white_name: "Haku"}},
-  %{name: "lib/yaku/chiitoitsu", config: %{kansai: false, name: "Chiitoitsu", value: 2}},
-  %{name: "lib/yaku/chanta", config: %{chanta_value: 1, closed_bonus: 1, junchan_value: 2}},
-  %{name: "lib/yaku/ittsuu", config: %{closed_bonus: 1}},
-  %{name: "lib/yaku/sanshoku_doujun", config: %{closed_bonus: 1, value: 1}},
-  %{name: "lib/yaku/sanshoku_doukou", config: %{value: 2}},
-  %{name: "lib/yaku/sankantsu", config: %{value: 2}},
-  %{name: "lib/yaku/toitoi", config: %{value: 2}},
-  %{name: "lib/yaku/sanankou", config: %{san_value: 2, suu_han: "★", suu_list: "yakuman", suu_tanki_value: 2, suu_tanki_han: "★", suu_value: 1}},
-  %{name: "lib/yaku/shousangen", config: %{dai_han: "★", dai_list: "yakuman", dai_value: 1, shou_value: 2}},
-  %{name: "lib/yaku/honroutou", config: %{chin_han: "★", chin_list: "yakuman", chin_value: 1, hon_value: 2}},
-  %{name: "lib/yaku/honitsu", config: %{chin_value: 5, closed_bonus: 1, hon_value: 2}},
-  %{name: "lib/yaku/tenhou", config: %{chiihou_han: "★", chiihou_is_tsumo: true, chiihou_list: "yakuman", chiihou_value: 1, tenhou_han: "★", tenhou_list: "yakuman", tenhou_value: 1}},
-  %{name: "lib/yaku/tsuuiisou", config: %{list: "yakuman", han: "★"}},
-  %{name: "lib/yaku/ryuuiisou", config: %{list: "yakuman", han: "★"}},
-  %{name: "lib/yaku/chuurenpoutou", config: %{han: "★", junsei_han: "★", junsei_list: "yakuman", junsei_value: 2, list: "yakuman", value: 1}},
-  %{name: "lib/yaku/kokushi", config: %{han: "★", juusan_han: "★", juusan_list: "yakuman", juusan_value: 2, list: "yakuman", value: 1}},
-  %{name: "lib/yaku/shousuushii", config: %{dai_han: "★", dai_list: "yakuman", dai_value: 2, shou_han: "★", shou_list: "yakuman", shou_value: 1}},
-  %{name: "lib/yaku/suukantsu", config: %{list: "yakuman", han: "★", value: 1}},
-  "lib/agarirenchan",
-  "lib/kuikae_nashi",
-  "double_wind_4_fu",
-  "lib/riichi_furiten",
-  "kokushi_ankan_chankan",
-  %{name: "suufon_renda", config: %{name: "Suufon Renda"}},
-  "suucha_riichi",
-  "lib/suukaikan",
-  %{name: "kyuushu_kyuuhai", config: %{name: "Kyuushu Kyuuhai"}},
-  %{name: "dora", config: %{start_indicators: 1}},
-  "show_waits",
-  %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
-  "cancellable_riichi",
-  "shiny_dora",
-  "first_gets_riichi_sticks",
-  "no_kazoe_yakuman",
-  "no_ankan",
-  %{name: "lib/tenpairenchan", config: %{round: "South only"}},
-  %{name: "starting_score", config: %{points: 25000}},
-  %{name: "oka", config: %{ante: 5}},
+  # no ippatsu, aka, ura, kandora, tobi, ankan, kazoe, renhou, nagashi, agariyame/tenpaiyame/tenpairenchan
+  # head bump, forced win
+  +@eientei_yaku,
+  +@eientei_mods,
+  %{name: "starting_score", config: %{points: 30000}},
+  %{name: "lib/tobi", config: %{below: -50000}},
+  %{name: "uma", config: %{_1st: 12, _2nd: 4, _3rd: -4, _4th: -12}},
+  "wins_are_forced",
 ]
 
 define_preset "Touhou Gensou", "Stone Stage in Heaven", [
@@ -238,6 +255,7 @@ define_preset "Touhou Gensou", "Youkai Mountain", [
   # min 2 han
   +@standard_riichi_yaku,
   %{name: "lib/yaku/riichi_renhou", config: %{is: "Baiman"}},
+  %{name: "honba", config: %{value: 100}},
   %{name: "nagashi", config: %{is: "Mangan", counts_as: "draw"}},
   %{name: "lib/tobi", config: %{below: 0}},
   "lib/agarirenchan",
@@ -274,31 +292,67 @@ define_preset "Touhou Gensou", "Moriya Shrine", [
   "touhou/moriya_shrine",
 ]
 
-# define_preset "Touhou Gensou", "Palace of Earth Spirits", [
-#   +@standard_riichi_yaku,
-#   +@touhou_mods,
-#   %{name: "starting_score", config: %{points: 25000}},
-#   %{name: "oka", config: %{ante: 5}},
-#   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
-# ]
+define_preset "Touhou Gensou", "Palace of Earth Spirits", [
+  # dealer hand is visible if in first place
+  # ron score is doubled
+  +@standard_riichi_yaku,
+  +@touhou_mods,
+  %{name: "ron_multiplier", config: %{mult: 2}},
+  %{name: "starting_score", config: %{points: 40000}},
+  %{name: "oka", config: %{ante: 10}},
+  "touhou/palace_of_earth_spirits",
+]
 
-# define_preset "Touhou Gensou", "Myouren Temple", [
-#   +@standard_riichi_yaku,
-#   +@touhou_mods,
-#   %{name: "starting_score", config: %{points: 25000}},
-#   %{name: "oka", config: %{ante: 5}},
-#   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
-# ]
+define_preset "Touhou Gensou", "Myouren Temple", [
+  # fu is doubled, except for the 20 base points (fu => fu * 2 - 20)
+  # last place player wins double
+  +@standard_riichi_yaku,
+  +@touhou_mods,
+  %{name: "starting_score", config: %{points: 25000}},
+  %{name: "oka", config: %{ante: 5}},
+  "touhou/myouren_temple",
+]
 
-# define_preset "Touhou Gensou", "Muenzuka", [
-#   +@standard_riichi_yaku,
-#   +@touhou_mods,
-#   %{name: "starting_score", config: %{points: 25000}},
-#   %{name: "oka", config: %{ante: 5}},
-#   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
-# ]
+define_preset "Touhou Gensou", "Muenzuka", [
+  # no open tanyao (kuitan nashi)
+  # riichi bet is 0
+  # points are only lost, not gained
+  "lib/yaku/menzentsumo",
+  %{name: "lib/yaku/riichi", config: %{bet: 0, double_value: 2, drawless: true}},
+  "lib/yaku/ippatsu",
+  "lib/yaku/chankan",
+  %{name: "lib/yaku/rinshan", config: %{value: 1}},
+  %{name: "lib/yaku/haitei", config: %{haitei_value: 1, houtei_value: 1}},
+  %{name: "lib/yaku/pinfu", config: %{value: 1}},
+  %{name: "lib/yaku/tanyao", config: %{closed_only: true}},
+  %{name: "lib/yaku/iipeikou", config: %{ii_value: 1, ryan_value: 3}},
+  %{name: "lib/yaku/yakuhai", config: %{green_name: "Hatsu", red_name: "Chun", white_name: "Haku"}},
+  %{name: "lib/yaku/chiitoitsu", config: %{kansai: false, name: "Chiitoitsu", value: 2}},
+  %{name: "lib/yaku/chanta", config: %{chanta_value: 1, closed_bonus: 1, junchan_value: 2}},
+  %{name: "lib/yaku/ittsuu", config: %{closed_bonus: 1}},
+  %{name: "lib/yaku/sanshoku_doujun", config: %{closed_bonus: 1, value: 1}},
+  %{name: "lib/yaku/sanshoku_doukou", config: %{value: 2}},
+  %{name: "lib/yaku/sankantsu", config: %{value: 2}},
+  %{name: "lib/yaku/toitoi", config: %{value: 2}},
+  %{name: "lib/yaku/sanankou", config: %{san_value: 2, suu_han: "★", suu_list: "yakuman", suu_tanki_value: 2, suu_tanki_han: "★", suu_value: 1}},
+  %{name: "lib/yaku/shousangen", config: %{dai_han: "★", dai_list: "yakuman", dai_value: 1, shou_value: 2}},
+  %{name: "lib/yaku/honroutou", config: %{chin_han: "★", chin_list: "yakuman", chin_value: 1, hon_value: 2}},
+  %{name: "lib/yaku/honitsu", config: %{chin_value: 5, closed_bonus: 1, hon_value: 2}},
+  %{name: "lib/yaku/tenhou", config: %{chiihou_han: "★", chiihou_is_tsumo: true, chiihou_list: "yakuman", chiihou_value: 1, tenhou_han: "★", tenhou_list: "yakuman", tenhou_value: 1}},
+  %{name: "lib/yaku/tsuuiisou", config: %{list: "yakuman", han: "★"}},
+  %{name: "lib/yaku/ryuuiisou", config: %{list: "yakuman", han: "★"}},
+  %{name: "lib/yaku/chuurenpoutou", config: %{han: "★", junsei_han: "★", junsei_list: "yakuman", junsei_value: 2, list: "yakuman", value: 1}},
+  %{name: "lib/yaku/kokushi", config: %{han: "★", juusan_han: "★", juusan_list: "yakuman", juusan_value: 2, list: "yakuman", value: 1}},
+  %{name: "lib/yaku/shousuushii", config: %{dai_han: "★", dai_list: "yakuman", dai_value: 2, shou_han: "★", shou_list: "yakuman", shou_value: 1}},
+  %{name: "lib/yaku/suukantsu", config: %{list: "yakuman", han: "★", value: 1}},
+  +@standard_riichi_yaku,
+  +@touhou_mods,
+  %{name: "starting_score", config: %{points: 30000}},
+  "touhou/muenzuka",
+]
 
 # define_preset "Touhou Gensou", "Dream World", [
+#   # TODO if the diff between 1st and 2nd is 5000+, everyone except 1st place gets 2 wind tiles in haipai
 #   +@standard_riichi_yaku,
 #   +@touhou_mods,
 #   %{name: "starting_score", config: %{points: 25000}},
@@ -306,31 +360,44 @@ define_preset "Touhou Gensou", "Moriya Shrine", [
 #   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
 # ]
 
-# define_preset "Touhou Gensou", "Noh Stage", [
-#   +@standard_riichi_yaku,
-#   +@touhou_mods,
-#   %{name: "starting_score", config: %{points: 25000}},
-#   %{name: "oka", config: %{ante: 5}},
-#   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
-# ]
+define_preset "Touhou Gensou", "Noh Stage", [
+  # head bump
+  # no ankan, kazoe, renhou, nagashi, agariyame/tenpaiyame
+  +@standard_riichi_yaku,
+  +@eientei_mods,
+  %{name: "starting_score", config: %{points: 25000}},
+  %{name: "uma", config: %{_1st: 30, _2nd: 10, _3rd: -10, _4th: -30}},
+  "lib/head_bump",
+  "kiriage_mangan",
+  %{name: "oka", config: %{ante: 5}},
+  %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
+  "ura",
+  "kandora",
+]
 
-# define_preset "Touhou Gensou", "Makai", [
-#   +@standard_riichi_yaku,
-#   +@touhou_mods,
-#   %{name: "starting_score", config: %{points: 25000}},
-#   %{name: "oka", config: %{ante: 5}},
-#   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
-# ]
+define_preset "Touhou Gensou", "Makai", [
+  # no aka
+  # uninteresting game mode since we don't have abilities
+  +@standard_riichi_yaku,
+  +@touhou_mods,
+  %{name: "starting_score", config: %{points: 30000}},
+]
 
-# define_preset "Touhou Gensou", "Kourindou", [
-#   +@standard_riichi_yaku,
-#   +@touhou_mods,
-#   %{name: "starting_score", config: %{points: 25000}},
-#   %{name: "oka", config: %{ante: 5}},
-#   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
-# ]
+define_preset "Touhou Gensou", "Kourindou", [
+  # any score below 8000 after honba and dealer bonus is zeroed
+  # riichi is 2 han, double riichi is 4 han
+  # yakuhai is 2 han
+  +@standard_riichi_yaku,
+  +@touhou_mods,
+  %{name: "starting_score", config: %{points: 25000}},
+  %{name: "oka", config: %{ante: 5}},
+  %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
+  "touhou/kourindou",
+]
 
 # define_preset "Touhou Gensou", "Human Village", [
+#   # TODO this is a sanma preset only
+#   # TODO can chii
 #   +@standard_riichi_yaku,
 #   +@touhou_mods,
 #   %{name: "starting_score", config: %{points: 25000}},
@@ -338,50 +405,150 @@ define_preset "Touhou Gensou", "Moriya Shrine", [
 #   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
 # ]
 
-# define_preset "Touhou Gensou", "Beyond the Gap", [
-#   +@standard_riichi_yaku,
-#   +@touhou_mods,
-#   %{name: "starting_score", config: %{points: 25000}},
-#   %{name: "oka", config: %{ante: 5}},
-#   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
-# ]
+define_preset "Touhou Gensou", "Beyond the Gap", [
+  # wareme
+  # two dora indicators
+  # head bump
+  +@standard_riichi_yaku,
+  %{name: "lib/yaku/riichi_renhou", config: %{is: "Baiman"}},
+  %{name: "honba", config: %{value: 100}},
+  %{name: "nagashi", config: %{is: "Mangan", counts_as: "draw"}},
+  %{name: "lib/tobi", config: %{below: 0}},
+  "lib/agarirenchan",
+  %{name: "agariyame", config: %{first_place_only: true, may_choose: false, round: "all_last"}},
+  %{name: "tenpaiyame", config: %{first_place_only: true, may_choose: false, round: "all_last"}},
+  "lib/kuikae_nashi",
+  "double_wind_4_fu",
+  "lib/riichi_furiten",
+  "kokushi_ankan_chankan",
+  %{name: "suufon_renda", config: %{name: "Suufon Renda"}},
+  "suucha_riichi",
+  "lib/suukaikan",
+  %{name: "kyuushu_kyuuhai", config: %{name: "Kyuushu Kyuuhai"}},
+  %{name: "dora", config: %{start_indicators: 2}},
+  "ura",
+  "kandora",
+  "show_waits",
+  %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
+  "cancellable_riichi",
+  "shiny_dora",
+  "first_gets_riichi_sticks",
+  %{name: "starting_score", config: %{points: 25000}},
+  %{name: "oka", config: %{ante: 5}},
+  %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
+  "wareme",
+  "lib/head_bump",
+]
 
-# define_preset "Touhou Gensou", "Animal Realm", [
-#   +@standard_riichi_yaku,
-#   +@touhou_mods,
-#   %{name: "starting_score", config: %{points: 25000}},
-#   %{name: "oka", config: %{ante: 5}},
-#   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
-# ]
+define_preset "Touhou Gensou", "Animal Realm", [
+  # 4 flower tiles that are mandatory nukidora
+  +@standard_riichi_yaku,
+  +@touhou_mods,
+  %{name: "starting_score", config: %{points: 30000}},
+  %{name: "oka", config: %{ante: 5}},
+  "touhou/animal_realm",
+]
 
-# define_preset "Touhou Gensou", "Rainbow Dragon Cave", [
-#   +@standard_riichi_yaku,
-#   +@touhou_mods,
-#   %{name: "starting_score", config: %{points: 25000}},
-#   %{name: "oka", config: %{ante: 5}},
-#   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
-# ]
+define_preset "Touhou Gensou", "Rainbow Dragon Cave", [
+  # no renchan, no tobi, big honba (1500)
+  # 2 aka fives per suit
+  +@standard_riichi_yaku,
+  %{name: "lib/yaku/riichi_renhou", config: %{is: "Baiman"}},
+  %{name: "honba", config: %{value: 500}},
+  %{name: "nagashi", config: %{is: "Mangan", counts_as: "draw"}},
+  %{name: "agariyame", config: %{first_place_only: true, may_choose: false, round: "all_last"}},
+  %{name: "tenpaiyame", config: %{first_place_only: true, may_choose: false, round: "all_last"}},
+  "lib/kuikae_nashi",
+  "double_wind_4_fu",
+  "lib/riichi_furiten",
+  "kokushi_ankan_chankan",
+  %{name: "suufon_renda", config: %{name: "Suufon Renda"}},
+  "suucha_riichi",
+  "lib/suukaikan",
+  %{name: "kyuushu_kyuuhai", config: %{name: "Kyuushu Kyuuhai"}},
+  %{name: "dora", config: %{start_indicators: 1}},
+  "ura",
+  "kandora",
+  "show_waits",
+  %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
+  "cancellable_riichi",
+  "shiny_dora",
+  "first_gets_riichi_sticks",
+  %{name: "starting_score", config: %{points: 25000}},
+  %{name: "oka", config: %{ante: 5}},
+  %{name: "aka", config: %{man: 2, pin: 2, sou: 2}},
+]
 
 # define_preset "Touhou Gensou", "Lunar Rainbow Market", [
+#   # no renchan, no tobi
+#   # aotenjou
+#   # TODO aka is conditional, it only appears if the first place won last round
 #   +@standard_riichi_yaku,
-#   +@touhou_mods,
-#   %{name: "starting_score", config: %{points: 25000}},
-#   %{name: "oka", config: %{ante: 5}},
+#   %{name: "lib/yaku/riichi_renhou", config: %{is: "Baiman"}},
+#   %{name: "honba", config: %{value: 100}},
+#   %{name: "nagashi", config: %{is: "Mangan", counts_as: "draw"}},
+#   %{name: "agariyame", config: %{first_place_only: true, may_choose: false, round: "all_last"}},
+#   %{name: "tenpaiyame", config: %{first_place_only: true, may_choose: false, round: "all_last"}},
+#   "lib/kuikae_nashi",
+#   "double_wind_4_fu",
+#   "lib/riichi_furiten",
+#   "kokushi_ankan_chankan",
+#   %{name: "suufon_renda", config: %{name: "Suufon Renda"}},
+#   "suucha_riichi",
+#   "lib/suukaikan",
+#   %{name: "kyuushu_kyuuhai", config: %{name: "Kyuushu Kyuuhai"}},
+#   %{name: "dora", config: %{start_indicators: 1}},
+#   "ura",
+#   "kandora",
+#   "show_waits",
+#   %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
+#   "cancellable_riichi",
+#   "shiny_dora",
+#   "first_gets_riichi_sticks",
+#   %{name: "starting_score", config: %{points: 10000000}},
 #   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
+#   "aotenjou",
 # ]
 
 # define_preset "Touhou Gensou", "Shining Needle Castle", [
+#   # two aka in each suit
+#   # big honba (1500)
+#   # TODO dealing in makes you wareme next hand
 #   +@standard_riichi_yaku,
-#   +@touhou_mods,
-#   %{name: "starting_score", config: %{points: 25000}},
+#   %{name: "lib/yaku/riichi_renhou", config: %{is: "Baiman"}},
+#   %{name: "honba", config: %{value: 500}},
+#   %{name: "nagashi", config: %{is: "Mangan", counts_as: "draw"}},
+#   %{name: "lib/tobi", config: %{below: 0}},
+#   "lib/agarirenchan",
+#   %{name: "agariyame", config: %{first_place_only: true, may_choose: false, round: "all_last"}},
+#   %{name: "tenpaiyame", config: %{first_place_only: true, may_choose: false, round: "all_last"}},
+#   "lib/kuikae_nashi",
+#   "double_wind_4_fu",
+#   "lib/riichi_furiten",
+#   "kokushi_ankan_chankan",
+#   %{name: "suufon_renda", config: %{name: "Suufon Renda"}},
+#   "suucha_riichi",
+#   "lib/suukaikan",
+#   %{name: "kyuushu_kyuuhai", config: %{name: "Kyuushu Kyuuhai"}},
+#   %{name: "dora", config: %{start_indicators: 1}},
+#   "ura",
+#   "kandora",
+#   "show_waits",
+#   %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
+#   "cancellable_riichi",
+#   "shiny_dora",
+#   "first_gets_riichi_sticks",
+#   %{name: "lib/tenpairenchan", config: %{round: "South only"}},
+#   %{name: "starting_score", config: %{points: 40000}},
 #   %{name: "oka", config: %{ante: 5}},
-#   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
+#   %{name: "aka", config: %{man: 2, pin: 2, sou: 2}},
 # ]
 
 # define_preset "Touhou Gensou", "Earth Spirits Hot Springs", [
+#   # TODO ippatsu lasts 3 turns (calls still cancel)
 #   +@standard_riichi_yaku,
 #   +@touhou_mods,
-#   %{name: "starting_score", config: %{points: 25000}},
+#   %{name: "starting_score", config: %{points: 40000}},
 #   %{name: "oka", config: %{ante: 5}},
 #   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
 # ]

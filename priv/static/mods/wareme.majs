@@ -1,0 +1,39 @@
+on after_initialization do
+  add_rule("Rules", "Wareme", "The player whose wall is broken is wareme: if they win, they win 2x points, but if they pay, they pay 2x points.")
+end
+
+cond do
+  num_players == 2 ->
+    on after_start do
+      cond do
+        dice_equals(3, 5, 7, 9, 11) -> as east do set_status("wareme") end
+        dice_equals(2, 4, 6, 8, 10, 12) -> as west do set_status("wareme") end
+      end
+    end
+  num_players == 3 ->
+    on after_start do
+      cond do
+        dice_equals(4, 7, 10) -> as east do set_status("wareme") end
+        dice_equals(2, 5, 8, 11) -> as south do set_status("wareme") end
+        dice_equals(3, 6, 9, 12) -> as west do set_status("wareme") end
+      end
+    end
+  num_players == 4 ->
+    on after_start do
+      cond do
+        dice_equals(5, 9) -> as east do set_status("wareme") end
+        dice_equals(2, 6, 10) -> as south do set_status("wareme") end
+        dice_equals(3, 7, 11) -> as west do set_status("wareme") end
+        dice_equals(4, 8, 12) -> as north do set_status("wareme") end
+      end
+    end
+end
+apply set_append, "shown_statuses_public", ["wareme"]
+
+def wareme do
+  if status("wareme") or status("wareme", as: "winner") do
+    total *= 2 :: "Wareme"
+  end
+end
+define_scoring ron, append: true do wareme end
+define_scoring tsumo, append: true do wareme end

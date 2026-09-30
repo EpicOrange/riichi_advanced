@@ -1,0 +1,15 @@
+on after_initialization do
+  add_rule("Rules", "Fu", "(Myouren Temple) Fu from all sources are doubled (except the 20 base fu).")
+  add_rule("Rules", "Myouren Temple", "Fu from all sources are doubled (except the 20 base fu).")
+  add_rule("Rules", "Myouren Temple", "The last place player wins double points.")
+end
+
+def calculate_fu, append: true do fu = (fu * 2) - 20 end
+
+def myouren_temple do
+  if placement(4, as: "winner") do
+    total *= 2 :: "Myouren Temple"
+  end
+end
+define_scoring ron, append: true do myouren_temple end
+define_scoring tsumo, append: true do myouren_temple end

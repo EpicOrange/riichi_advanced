@@ -1,0 +1,9 @@
+on after_initialization do
+  add_rule("Rules", "Muenzuka", "Points can only be lost, not gained.")
+end
+
+on after_win do
+  as winners do
+    subtract_from_pot("total")
+  end
+end

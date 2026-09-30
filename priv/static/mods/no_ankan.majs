@@ -1,1 +1,5 @@
+on before_initialization do
+  add_rule("Rules", "Kan", "(No Ankan) Ankan (concealed kan) is disabled.")
+end
+
 apply delete_key, "buttons", "ankan"

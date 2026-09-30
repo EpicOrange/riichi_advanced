@@ -1,0 +1,16 @@
+on after_initialization do
+  add_rule("Rules", "Scarlet Devil Mansion Basement", "On a win, the player whose wall contains the next draw doubles their points: if they win, they win 2x points, but if they pay, they pay 2x points.")
+end
+
+def scarlet_devil_mansion_basement do
+  if wall_is_here or wall_is_here(as: "winner") do
+    if status("wareme") or status("wareme", as: "winner") do
+      total *= 1.5 :: "Scarlet Devil Mansion Basement"
+    else
+      total *= 2 :: "Scarlet Devil Mansion Basement"
+    end
+  end
+end
+
+define_scoring ron, append: true do scarlet_devil_mansion_basement end
+define_scoring tsumo, append: true do scarlet_devil_mansion_basement end

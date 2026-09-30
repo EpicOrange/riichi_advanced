@@ -1,0 +1,18 @@
+on after_initialization do
+  add_rule("Rules", "Calls Are Forced", "All calls are forced. If you have multiple call choices, you can still choose between them.")
+end
+
+apply initialize, "buttons.chii.unskippable", true
+apply initialize, "buttons.pon.unskippable", true
+apply initialize, "buttons.daiminkan.unskippable", true
+apply initialize, "buttons.kakan.unskippable", true
+apply initialize, "buttons.ankan.unskippable", true
+apply initialize, "buttons.daiminnobekan.unskippable", true
+apply initialize, "buttons.kanobekan.unskippable", true
+apply initialize, "buttons.annobekan.unskippable", true
+apply initialize, "buttons.grand_cross.unskippable", true
+apply initialize, "buttons.ron.unskippable", true
+apply initialize, "buttons.chankan.unskippable", true
+apply initialize, "buttons.tsumo.unskippable", true
+apply initialize, "buttons.riichi.unskippable", true
+apply initialize, "buttons.open_riichi.unskippable", true
