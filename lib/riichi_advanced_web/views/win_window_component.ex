@@ -58,7 +58,8 @@ defmodule RiichiAdvancedWeb.WinWindowComponent do
           <div class="yakus">
             <%= for {name, points} <- @winner.yaku do %>
               <div class="yaku">
-                <div class={["yaku-text", String.length(name) >= 12 && "small", String.length(name) >= 20 && "tiny"]}><%= dt(@lang, name) %></div>
+                <% name = dt(@lang, name) %>
+                <div class={["yaku-text", String.length(name) >= 12 && "small", String.length(name) >= 20 && "tiny"]}><%= name %></div>
                 <div class="han-counter"><%= display_points(@lang, points) %></div>
               </div>
             <% end %>
