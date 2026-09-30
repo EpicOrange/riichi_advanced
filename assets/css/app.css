@@ -673,6 +673,16 @@ div.pond.kamicha {
       &.drag-item { top: 0 !important; }
     }
   }
+  /* hover-zoom view of call buttons */
+  input.mobile-zoom-checkbox:not(:checked) ~ div.call-buttons-container {
+    & button {
+      padding: 0 calc(0.25 * var(--tile-size));
+      padding-top: calc(0.125 * var(--tile-size));
+    }
+    & div.tile {
+      --tile-scale-factor: var(--mobile-scale-factor);
+    }
+  }
   input.mobile-zoom-checkbox:not(:checked) ~ div.hand.self > div.tiles {
     margin-left: 0;
     max-width: calc(15 * 0.75 * var(--tile-size) * var(--mobile-scale-factor));
@@ -1992,7 +2002,7 @@ div.buttons > button {
   transform: skew(-15deg);
 }
 div.call-buttons > button {
-  padding-top: calc(0.25 * var(--tile-size));
+  padding-top: calc(0.125 * var(--tile-size));
 }
 
 /* hand piano keys for mobile */
