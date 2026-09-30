@@ -1855,7 +1855,6 @@ defmodule RiichiAdvanced.GameState do
     auto_buttons = Rules.get(state.rules_ref, "auto_buttons", %{})
     if Map.has_key?(auto_buttons, auto_button_name) do
       state = Actions.run_actions(state, auto_buttons[auto_button_name]["actions"], %{seat: seat, auto: true})
-      state = broadcast_state_change(state)
       {:noreply, state}
     else
       {:noreply, state}
@@ -1867,9 +1866,12 @@ defmodule RiichiAdvanced.GameState do
     state = update_player(state, seat, fn player -> %{ player | auto_buttons: Enum.map(player.auto_buttons, fn {name, desc, on, default} ->
       if auto_button_name == name do {name, desc, enabled, default} else {name, desc, on, default} end
     end) } end)
-    # schedule a :trigger_auto_button message
-    state = Buttons.trigger_auto_button(state, seat, auto_button_name, enabled)
     state = broadcast_state_change(state)
+    
+    # schedule a :trigger_auto_button message
+    state = if enabled do
+      Buttons.trigger_auto_button(state, seat, auto_button_name)
+    else state end
     {:noreply, state}
   end
 

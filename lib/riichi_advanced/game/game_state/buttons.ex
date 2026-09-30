@@ -257,24 +257,23 @@ defmodule RiichiAdvanced.GameState.Buttons do
     else true end
   end
 
-  def trigger_auto_button(state, seat, auto_button_name, enabled) do
+  def trigger_auto_button(state, seat, auto_button_name) do
     # we must apply this after _some_ delay
     # this is because it's possible to call this during Actions.run_actions
     # which is called by adjudicate_actions
     # and submitting actions during adjudicate_actions will reenter adjudicate_actions
     # which causes deadlock due to its mutex
-    if enabled do
-      :timer.apply_after(100, GenServer, :cast, [self(), {:trigger_auto_button, seat, auto_button_name}])
-      state
-    else state end
+    :timer.apply_after(100, GenServer, :cast, [self(), {:trigger_auto_button, seat, auto_button_name}])
+    state
   end
 
   # trigger auto buttons actions for players
-  def trigger_auto_buttons(state, seats \\ nil) do
-    for seat <- (if seats == nil do state.available_seats else seats end),
+  def trigger_auto_buttons(state) do
+    for seat <- state.available_seats,
         {auto_button_name, _desc, enabled, _default} <- state.players[seat].auto_buttons,
+        enabled,
         reduce: state do
-      state -> trigger_auto_button(state, seat, auto_button_name, enabled)
+      state -> trigger_auto_button(state, seat, auto_button_name)
     end
   end
 
