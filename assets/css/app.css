@@ -3761,11 +3761,12 @@ div#container > div.index-version a {
 }
 div#container > div.index-bottom-buttons {
   position: absolute;
+  white-space: nowrap;
   right: 0;
   bottom: 0;
 }
 div#container > div.index-bottom-buttons > button {
-  font-size: calc(0.67 * var(--tile-size));
+  font-size: calc(0.6 * var(--tile-size));
 }
 div#container > form {
   position: absolute;
