@@ -16,6 +16,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
   alias RiichiAdvanced.Utils
   use RiichiAdvancedWeb, :live_view
   import RiichiAdvancedWeb.GameComponents
+  import RiichiAdvancedWeb.GameModalComponents
   import RiichiAdvancedWeb.Translations
   require Logger
 
@@ -181,31 +182,32 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
             <button name="tsumo" type="submit"><%= t(@lang, "Tsumo") %></button>
           <% end %>
         </form>
-        <.live_component module={RiichiAdvancedWeb.WinWindowComponent}
-          id="win-window"
-          game_state={@state}
-          seat={@seat}
-          lang={@lang}
-          winner={Map.get(@state.winners, Enum.at(@state.winner_seats, @state.winner_index), nil)}
-          timer={@state.timer}
-          visible_screen={@state.visible_screen}
-          />
-        <.live_component module={RiichiAdvancedWeb.ScoreWindowComponent}
-          id="score-window"
-          seat={@seat}
-          lang={@lang}
-          players={@state.players}
-          winners={@state.winners}
-          delta_scores={@state.delta_scores}
-          delta_scores_reason={@state.delta_scores_reason}
-          timer={@state.timer}
-          visible_screen={@state.visible_screen}
-          available_seats={@state.available_seats}
-          txns={@state.txns}
-          kyoku={@state.kyoku}
-          next_dealer={@state.next_dealer}
-          rules_ref={@rules_ref}
-          />
+        <%= if @state.visible_screen != nil do %>
+          <.win_window
+            lang={@lang}
+            client_settings={@client_settings}
+            timer={@state.timer}
+            waiting_on_timer={@waiting_on_timer}
+            visible_screen={@state.visible_screen}
+            winner={Map.get(@state.winners, Enum.at(@state.winner_seats, @state.winner_index), nil)} />
+          <.score_window
+            lang={@lang}
+            client_settings={@client_settings}
+            seat={@seat}
+            players={@state.players}
+            winners={@state.winners}
+            delta_scores={@state.delta_scores}
+            delta_scores_reason={@state.delta_scores_reason}
+            timer={@state.timer}
+            arrow_hovered={@arrow_hovered}
+            waiting_on_timer={@waiting_on_timer}
+            visible_screen={@state.visible_screen}
+            available_seats={@state.available_seats}
+            txns={@state.txns}
+            kyoku={@state.kyoku}
+            next_dealer={@state.next_dealer}
+            rules_ref={@state.rules_ref} />
+        <% end %>
         <.live_component module={RiichiAdvancedWeb.RulesPopoverComponent} id="rules-popover" rules_text={@state.rules_text} rules_text_order={@state.rules_text_order} lang={@lang} />
       </div>
       <div class="top-right-container">
@@ -780,15 +782,6 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
       {minipoints, _rest} -> {:noreply, assign(socket, :minipoints, minipoints)}
       :error -> {:noreply, socket}
     end
-  end
-
-  def handle_event("ready_for_next_round", _assigns, socket) do
-    socket = if socket.assigns.state.visible_screen == :winner do
-      assign(socket, :state, %{socket.assigns.state | visible_screen: :scores})
-    else
-      assign(socket, :state, %{socket.assigns.state | visible_screen: nil})
-    end
-    {:noreply, socket}
   end
 
   def handle_event("submit_hand", assigns, socket) do

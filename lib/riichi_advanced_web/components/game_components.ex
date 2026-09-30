@@ -145,7 +145,13 @@ defmodule RiichiAdvancedWeb.GameComponents do
         available_seats={@state.available_seats}
         is_bot={Map.new([:east, :south, :west, :north], fn seat -> {seat, is_pid(Map.get(@state, seat))} end)} />
       <%= if @state.visible_screen != nil do %>
-        <.live_component module={RiichiAdvancedWeb.WinWindowComponent} id="win-window" game_state={@game_state} seat={@seat} lang={@lang} winner={Map.get(@state.winners, Enum.at(@state.winner_seats, @state.winner_index), nil)} timer={@state.timer} waiting_on_timer={@waiting_on_timer} visible_screen={@state.visible_screen}/>
+        <.win_window
+          lang={@lang}
+          client_settings={@client_settings}
+          timer={@state.timer}
+          waiting_on_timer={@waiting_on_timer}
+          visible_screen={@state.visible_screen}
+          winner={Map.get(@state.winners, Enum.at(@state.winner_seats, @state.winner_index), nil)} />
         <.score_window
           lang={@lang}
           client_settings={@client_settings}
@@ -162,8 +168,12 @@ defmodule RiichiAdvancedWeb.GameComponents do
           txns={@state.txns}
           kyoku={@state.kyoku}
           next_dealer={@state.next_dealer}
-          rules_ref={@state.rules_ref}/>
-        <.live_component module={RiichiAdvancedWeb.EndWindowComponent} id="end-window" game_state={@game_state} seat={@seat} lang={@lang} players={@state.players} visible_screen={@state.visible_screen}/>
+          rules_ref={@state.rules_ref} />
+        <.end_window
+          lang={@lang}
+          client_settings={@client_settings}
+          players={@state.players}
+          visible_screen={@state.visible_screen} />
       <% end %>
       <%= if @state.error != nil do %>
         <.live_component module={RiichiAdvancedWeb.ErrorWindowComponent} id="error-window" game_state={@game_state} seat={@seat} lang={@lang} players={@state.players} error={@state.error}/>

@@ -6,6 +6,119 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
   use Gettext, backend: RiichiAdvancedWeb.Gettext
   import RiichiAdvancedWeb.Translations
 
+  # TODO is it possible to not push diffs when a window is inactive?
+  # can't just use :if because we want to have an opacity transition in (but not out)
+  # or maybe we can have that transition when it instantiates?
+
+  attr :lang, :any, required: true
+  attr :client_settings, :any, required: true
+  attr :timer, :any, required: true
+  attr :waiting_on_timer, :any, required: true
+  attr :visible_screen, :any, required: true
+  attr :winner, :any, required: true
+  def win_window(assigns) do
+    ~H"""
+    <div class={["game-modal-container", @visible_screen != :winner && "inactive"]}>
+      <div class="game-modal game-modal-hide">
+        <%= if @winner != nil and Map.has_key?(@winner, :yaku) and @winner.yaku != nil do %>
+          <div class="winning-hand-container">
+            <div class="hand winning-hand">
+              <div class={Utils.get_tile_class(tile, i, assigns)} :for={{tile, i} <- Enum.with_index(@winner.arranged_hand)}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
+              <%= for {{name, call}, i} <- Enum.with_index(process_calls(@winner.arranged_calls)) do %>
+                <div class={["call", (name == "_flowers" and length(call) > 3) && "winning-flowers"]}>
+                  <div class="flower-count" :if={name == "_flowers" and length(call) > 3}>&#215;<%= length(call) %></div>
+                  <div class={Utils.get_tile_class(tile, i, assigns)} :for={tile <- call}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
+                </div>
+              <% end %>
+              <div class="winning-tile-container call">
+                <div class={Utils.get_tile_class(@winner.winning_tile, nil, assigns, ["winning-tile"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(@winner.winning_tile) %></div>
+                <div class="winning-tile-text"><%= dt(@lang, @winner.winning_tile_text) %></div>
+              </div>
+            </div>
+            <div class="hand winning-hand separated-hand">
+              <%= for {tile, i} <- Enum.with_index(@winner.separated_hand) do %>
+                <%= if Utils.has_attr?(tile, ["winning_tile"]) do %>
+                  <div class="winning-tile-container">
+                    <div class={Utils.get_tile_class(tile, i, assigns)}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
+                    <div class="winning-tile-text"><%= dt(@lang, @winner.winning_tile_text) %></div>
+                  </div>
+                <% else %>
+                  <div class={Utils.get_tile_class(tile, i, assigns)}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
+                <% end %>
+              <% end %>
+              <%= for {{name, call}, i} <- Enum.with_index(process_calls(@winner.separated_calls)) do %>
+                <div class={["call", (name == "_flowers" and length(call) > 3) && "winning-flowers"]}>
+                  <div class="flower-count" :if={name == "_flowers" and length(call) > 3}>&#215;<%= length(call) %></div>
+                  <div class={Utils.get_tile_class(tile, i, assigns)} :for={tile <- call}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
+                </div>
+              <% end %>
+              <%= if not Enum.any?(@winner.separated_hand, &Utils.has_attr?(&1, ["winning_tile"])) do %>
+                <div class="winning-tile-container call">
+                  <div class={Utils.get_tile_class(@winner.winning_tile, nil, assigns, ["winning-tile"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(@winner.winning_tile) %></div>
+                  <div class="winning-tile-text"><%= dt(@lang, @winner.winning_tile_text) %></div>
+                </div>
+              <% end %>
+            </div>
+          </div>
+          <div class="yakus">
+            <%= for {name, points} <- @winner.yaku do %>
+              <div class="yaku">
+                <% name = dt(@lang, name) %>
+                <div class={["yaku-text", String.length(name) >= 12 && "small", String.length(name) >= 20 && "tiny"]}><%= name %></div>
+                <div class="han-counter"><%= display_points(@lang, points) %></div>
+              </div>
+            <% end %>
+          </div>
+          <div class="score-display">
+            <%= if Map.has_key?(@winner, :total_points) do %>
+              <%= for [amt, type] <- Enum.chunk_every(Enum.take(@winner.total_points, 4), 2) do %>
+                <div class="total-points-display"><%= Utils.try_integer(amt) %> <%= dt(@lang, type) %></div>
+              <% end %>
+            <% else %>
+              <div class="total-points-display"><%= Utils.try_integer(@winner.points) %> <%= dt(@lang, @winner.point_name) %></div>
+            <% end %>
+            <div class="total-points-display" :if={@winner.right_display != nil}><%= @winner.right_display %> <%= dt(@lang, @winner.right_display_name) %></div>
+            <div class={["total-score-display", String.length("#{@winner.score} #{@winner.score_denomination}") >= 12 && "small"]}><%= @winner.displayed_score %> <%= dt(@lang, @winner.score_denomination) %></div>
+            <div class={["total-score-name-display", String.length("#{@winner.score_name}") >= 12 && "small"]} :if={Map.has_key?(@winner, :score_name) and @winner.score_name != nil}><%= dt(@lang, @winner.score_name) %></div>
+          </div>
+        <% end %>
+      </div>
+      <div class="timer" phx-cancellable-click="ready_for_next_round">
+        <%= cond do %>
+          <% @timer == -1 -> %> <%= dt(@lang, "Dismiss") %>
+          <% @waiting_on_timer -> %> <%= dt(@lang, "Waiting... ") %> (<%= @timer %>)
+          <% true -> %> <%= dt(@lang, "Skip") %> (<%= @timer %>)
+        <% end %>
+      </div>
+    </div>
+    """
+  end
+
+  def display_points(lang, points) do
+    if is_list(points) do
+      Enum.map_join(points, " ", &"#{if is_number(&1) do &1 else dt(lang, &1) end}")
+    else
+      Utils.try_integer(round(points * 100) / 100)
+    end
+  end
+
+  def process_calls(calls) do
+    # combine all flower calls into one call
+    # the UI will display this specially if there are too many flowers
+    {flowers, calls} = Enum.split_with(calls, fn {call_name, _call} -> call_name in Riichi.flower_names() end)
+    Enum.reverse(calls) ++ [{"_flowers", Enum.flat_map(flowers, &Utils.call_to_tiles/1)}]
+  end
+
+
+
+
+
+
+
+
+
+
+
   attr :lang, :any, required: true
   attr :client_settings, :any, required: true
   attr :seat, :any, required: true
@@ -84,7 +197,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
         </div>
       </div>
       <div class="renchan-choice-container" :if={@seat == Riichi.get_east_player_seat(@kyoku, @available_seats) and "renchan_choice" in @players[@seat].status}>
-        <input id="renchan-choice" type="checkbox" phx-click="toggle_next_dealer" checked={@renchan}>
+        <input id="renchan-choice" type="checkbox" phx-cancellable-click="toggle_next_dealer" checked={@renchan}>
         <label for="renchan-choice" class="renchan-choice">
           <%= if "renchan" in @players[@seat].status do %>
             <%= t(@lang, "Keeping dealership") %>
@@ -314,13 +427,70 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
     |> Map.new(fn {{seat, _score}, place} -> {seat, place} end)
   end
 
+
+
+
+
+
+
+
+
+
+  attr :lang, :any, required: true
+  attr :client_settings, :any, required: true
+  attr :players, :any, required: true
+  attr :visible_screen, :any, required: true
+  def end_window(assigns) do
+    ~H"""
+    <div class={["game-modal-container", @visible_screen != :game_end && "inactive"]}>
+      <div class="game-modal game-modal-hide">
+        <div class="scoreboard">
+          <%= for {{name, score}, place} <- calculate_end_placements(@players) do %>
+            <div class="placement">
+              <div class="placement-place"><%= dt(@lang, place) %></div>
+              <div class="placement-name"><%= name %>: <span class="placement-score"><%= score %></span></div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+      <button class="end-back-button" phx-cancellable-click="back">Return to room config</button>
+    </div>
+    """
+  end
+
+  def calculate_end_placements(players) do
+    players
+    |> Enum.map(fn {seat, player} -> {if player.nickname == nil do Atom.to_string(seat) else player.nickname end, player.score} end)
+    |> Enum.sort_by(fn {_name, score} -> -score end)
+    |> Enum.zip(["1st", "2nd", "3rd", "4th"])
+  end
+
+
+
+
+
+
+
+
+
+
+
   def handle_modal_event("ready_for_next_round", _assigns, socket) do
-    if socket.assigns.seat != :spectator do
-      GenServer.cast(socket.assigns.game_state, {:ready_for_next_round, socket.assigns.seat})
+    if is_pid(Map.get(socket.assigns, :game_state)) do
+      if socket.assigns.seat != :spectator do
+        GenServer.cast(socket.assigns.game_state, {:ready_for_next_round, socket.assigns.seat})
+      end
+      socket = assign(socket, :waiting_on_timer, true)
+      socket = assign(socket, :prev_timer, socket.assigns.state.timer)
+      {:halt, socket}
+    else
+      socket = if socket.assigns.state.visible_screen == :winner do
+        assign(socket, :state, %{socket.assigns.state | visible_screen: :scores})
+      else
+        assign(socket, :state, %{socket.assigns.state | visible_screen: nil})
+      end
+      {:halt, socket}
     end
-    socket = assign(socket, :waiting_on_timer, true)
-    socket = assign(socket, :prev_timer, socket.assigns.state.timer)
-    {:halt, socket}
   end
 
   def handle_modal_event("toggle_next_dealer", _assigns, socket) do
