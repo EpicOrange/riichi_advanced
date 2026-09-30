@@ -256,6 +256,7 @@ on after_start do
   set_status("heavenly_available", as: "east")
   set_tile_alias_all(["1j"], [["1j", "_unpassable"], "any"])
   set_tile_alias_all(["2f", "3f", "4f", "1g", "2g", "3g", "4g"], ["1f"])
+  set_tile_alias_all(["1f"], ["2f", "3f", "4f", "1g", "2g", "3g", "4g"])
   as everyone do recalculate_playables(true) end
   count_passables
 end

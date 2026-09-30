@@ -246,7 +246,7 @@ pub fn apply_offsets_early_exit(
 }
 
 // returns true if the given tile could possibly have been obtained from the given offset
-pub fn is_offset_dest(tile: Tile, offset: MatchOffset, match_info: &MatchInfo) -> bool {
+pub fn is_offset_dest(tile: Tile, offset: MatchOffset, match_info: &MatchInfo, nojoker: bool) -> bool {
   match offset {
     MatchOffset::Offset(o) => {
       let offset = vec!(MatchOffset::Offset(-o));
@@ -261,11 +261,15 @@ pub fn is_offset_dest(tile: Tile, offset: MatchOffset, match_info: &MatchInfo) -
     MatchOffset::AttrsTile(mut map) => {
       let Some(p2) = TILE_TABLE.get(&map.tile) else { return false; };
       let tile2 = (*p2, encode_attrs(&mut map.attrs, &match_info.all_attrs));
-      _check_equivalence(&tile, &tile2, &match_info.aliases)
+      let aliases = if nojoker { &HashMap::new() } else { &match_info.aliases };
+      _check_equivalence(&tile, &tile2, aliases)
     }
     MatchOffset::TileOrKeyword(s) => {
       match TILE_TABLE.get(&s) {
-        Some(p2) => _check_equivalence(&tile, &(*p2, 0), &match_info.aliases),
+        Some(p2) => {
+          let aliases = if nojoker { &HashMap::new() } else { &match_info.aliases };
+          _check_equivalence(&tile, &(*p2, 0), aliases)
+        },
         None => false,
       }
     }

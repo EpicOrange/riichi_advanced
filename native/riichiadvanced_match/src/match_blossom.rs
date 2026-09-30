@@ -30,7 +30,7 @@ pub fn perform_blossom_match<'a>(
     }
     if debug {
       let mapping = if nojoker { &HashMap::new() } else { &match_info.mapping };
-      println!("Running blossom with hands = {:?}, groups = {groups:?}, actual_num = {actual_num}, mapping = {:?}",
+      println!("Running blossom with hands = {:?}, groups = {groups:?}, actual_num = {actual_num}, mapping = {:?}, nojoker = {nojoker:?}",
         hands.iter().map(|h| decode_tiles(&h.attrs, &match_info.all_attrs)).collect::<Vec<_>>(),
         decode_mapping(mapping, &match_info.all_attrs)
       );
@@ -117,13 +117,13 @@ fn check_pair_match(hand: &TileSet, groups: &[MatchGroup], match_info: &MatchInf
         // if offsets are not both numeric,
         // then we just look for two indices that match the offsets
         // first collect all tiles that could match os[0]
-        let matched_tiles: Vec<(usize, &Tile)> = hand.attrs.iter().enumerate().filter(|&(_i, &t)| is_offset_dest(t, os[0].clone(), match_info)).collect();
+        let matched_tiles: Vec<(usize, &Tile)> = hand.attrs.iter().enumerate().filter(|&(_i, &t)| is_offset_dest(t, os[0].clone(), match_info, nojoker)).collect();
         if matched_tiles.is_empty() { continue; }
         // then find all tiles that could match os[1]
         // this only works since it's not the case that both offsets are numeric
         for (i, &t) in hand.attrs.iter().enumerate() {
           let Some(&(j, _t2)) = matched_tiles.iter().find(|(j, _)| i != *j) else { continue; };
-          if is_offset_dest(t, os[1].clone(), match_info) {
+          if is_offset_dest(t, os[1].clone(), match_info, nojoker) {
             ret.entry(i)
               .and_modify(|ixs| ixs.push(j))
               .or_insert_with(|| vec!(j));
