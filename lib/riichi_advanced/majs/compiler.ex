@@ -974,14 +974,14 @@ defmodule RiichiAdvanced.Compiler do
     with {:ok, names} <- names,
          {:ok, names} <- Validator.validate_json(names),
          {:ok, names} <- Enum.map(names, &Jason.encode/1) |> Utils.sequence() do
-      arr = "[#{Enum.join(names, ",")}]"
+      to_remove = "IN(#{Enum.join(names, ",")}) | not"
       {:ok, ~s"""
-      .available_mods |= ((. // []) | map(select(if type == "object" then .name else . end | IN(#{arr}) | not)))
+      .available_mods |= ((. // []) | map(select(if type == "object" then (.id | #{to_remove}) else true end)))
       |
-      .default_mods |= ((. // []) | map(select(if type == "object" then .name else . end | IN([#{arr}]) | not)))
+      .default_mods |= ((. // []) | map(select(if type == "object" then .name else . end | #{to_remove})))
       |
       if has("available_presets") then
-        .available_presets[].enabled_mods |= ((. // []) | map(select(if type == "object" then .name else . end | IN(#{arr}) | not)))
+        .available_presets[].enabled_mods |= ((. // []) | map(select(if type == "object" then .name else . end | #{to_remove})))
       else . end
       """}
     end
