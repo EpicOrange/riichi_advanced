@@ -5,13 +5,17 @@ replace all, "yaku", [8, "Faan"], [0, "Faan"]
 replace all, "yaku", [10, "Faan"], [0, "Faan"]
 replace all, "yaku", [15, "Faan"], [0, "Faan"]
 replace all, "yaku", [20, "Faan"], [0, "Faan"]
+replace all, "yaku", [25, "Faan"], [0, "Faan"]
 replace all, "yaku", [30, "Faan"], [0, "Faan"]
+replace all, "yaku", [40, "Faan"], [0, "Faan"]
 replace all, "meta_yaku", [2, "Faan"], [0, "Faan"]
 replace all, "meta_yaku", [5, "Faan"], [0, "Faan"]
 replace all, "meta_yaku", [8, "Faan"], [0, "Faan"]
 replace all, "meta_yaku", [10, "Faan"], [0, "Faan"]
 replace all, "meta_yaku", [20, "Faan"], [0, "Faan"]
+replace all, "meta_yaku", [25, "Faan"], [0, "Faan"]
 replace all, "meta_yaku", [30, "Faan"], [0, "Faan"]
+replace all, "meta_yaku", [40, "Faan"], [0, "Faan"]
 # chicken hand is the only meta_yaku worth 15, so it is untouched
 
 on after_initialization do
@@ -19,15 +23,14 @@ on after_initialization do
   add_rule("1 Faan", "Chicken Hand Challenge", "Everything here is actually worth 0 Faan (excluding flowers.)", -1)
   add_rule("2 Faan", "Chicken Hand Challenge", "Everything here is actually worth 0 Faan (excluding flowers.)", -1)
   add_rule("5 Faan", "Chicken Hand Challenge", "Everything here is actually worth 0 Faan (excluding flowers.)", -1)
-  add_rule("8 Faan", "Chicken Hand Challenge", "Everything here is actually worth 0 Faan (excluding flowers.)", -1)
-  add_rule("10", "Chicken Hand Challenge", "Everything here is actually worth 0 Faan (excluding flowers.)", -1)
-  add_rule("15", "Chicken Hand Challenge", "Everything here is actually worth 0 Faan (excluding flowers.)", -1)
-  add_rule("20", "Chicken Hand Challenge", "Everything here is actually worth 0 Faan (excluding flowers.)", -1)
-  add_rule("30", "Chicken Hand Challenge", "Everything here is actually worth 0 Faan (excluding flowers.)", -1)
+  add_rule("8", "Chicken Hand Challenge", "Everything here is actually worth 0 Faan (excluding flowers.)", -1)
   rename_rule_tab("10", "10+")
   rename_rule_tab("15", "10+")
   rename_rule_tab("20", "10+")
   rename_rule_tab("30", "10+")
+  rename_rule_tab("20+", "10+")
+  rename_rule_tab("30+", "10+")
+  add_rule("10+", "Chicken Hand Challenge", "Everything here is actually worth 0 Faan (excluding flowers.)", -1)
 end
 
 define_const min_han_check_discard, has_yaku_with_discard(1, "Faan")
