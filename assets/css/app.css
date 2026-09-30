@@ -2159,8 +2159,11 @@ div.hand-piano-container > div.hand-piano-key {
 @media (max-aspect-ratio: 6/5) {
   /* make space for piano keys */
   div#container input.mobile-zoom-checkbox:not(:checked) {
-    & ~ .game-bottom-element {
-      transform: translateY(calc(4 * var(--tile-size)));
+    & ~ .game-bottom-element:not(.ruleset) {
+      top: calc(20.5 * var(--tile-size));
+    }
+    & ~ .ruleset {
+      margin-top: calc(8 * var(--tile-size));
     }
     & ~ .messages-outer-container {
       margin-top: calc(4 * var(--tile-size));
@@ -2608,7 +2611,7 @@ div.display-wall-hover {
   padding: 0 calc(0.125 * var(--tile-size));
   border-radius: calc(0.125 * var(--tile-size));
   font-size: calc(0.7 * var(--tile-size));
-  bottom: calc(-1.5 * var(--tile-size));
+  top: calc(16.5 * var(--tile-size));
   right: calc(0.75 * var(--tile-size));
 }
 div.display-wall-container {
@@ -3405,7 +3408,7 @@ div.placement span.placement-score {
 /* ruleset textbox */
 div.ruleset {
   position: absolute;
-  top: calc(100svh + (2 * var(--tile-size)) + 1.2em);
+  top: calc(100svh - (2 * var(--tile-size)) + 1.2em);
   left: calc(50% - min(90vw, 80svh) / 2);
   width: min(90vw, 80svh);
   height: calc(20 * var(--tile-size));
