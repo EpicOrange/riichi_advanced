@@ -96,7 +96,7 @@ defmodule RiichiAdvanced.GameState.Actions do
   def play_tile(state, seat, tile, index, quiet \\ false) do
     if can_discard(state, seat) and is_playable?(state, seat, tile) do
       # IO.puts("#{seat} played tile: #{inspect(tile)} at index #{index}")
-      
+
       facedown = "discard_facedown" in state.players[seat].status or Utils.has_attr?(tile, ["_facedown"])
       tile = if facedown do Utils.add_attr(tile, ["_facedown"]) else tile end
       tile = Utils.add_attr(tile, ["_discard"])
@@ -1979,12 +1979,14 @@ defmodule RiichiAdvanced.GameState.Actions do
           last_discarder = get_last_discard_action(state).seat
           tile = Utils.to_tile(Enum.at(opts, 0, "0m"))
           state = update_in(state.players[last_discarder].pond, fn pond -> List.replace_at(pond, -1, tile) end)
+          state = update_in(state.players[last_discarder].discards, &List.replace_at(&1, -1, tile))
           state = update_action(state, last_discarder, :discard, %{tile: tile})
           state
         "flip_last_discard_faceup" ->
           last_discarder = get_last_discard_action(state).seat
           tile = Utils.remove_attr(Enum.at(state.players[last_discarder].pond, -1), ["_facedown"])
           state = update_in(state.players[last_discarder].pond, fn pond -> List.replace_at(pond, -1, tile) end)
+          state = update_in(state.players[last_discarder].discards, &List.replace_at(&1, -1, tile))
           state = update_action(state, last_discarder, :discard, %{tile: tile})
           state
         "flip_own_calls_faceup"  ->
