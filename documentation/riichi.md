@@ -334,7 +334,7 @@ The following is a list of Riichi mods we have in Riichi Advanced. Some are on b
   + __Aka 7__: Adds aka sevens, worth 1 han each.
   + __Aka 8__: Adds aka eights, worth 1 han each.
   + __Aka 9__: Adds aka nines, worth 1 han each.
-  + __Aka 9__: Adds aka honor tiles, worth 1 han each.
+  + __Aka Honors__: Adds aka honor tiles, worth 1 han each.
   + __It's All Aka?__: Changes all standard tiles to aka.
   + __Shiny Dora__: Make dora display shiny.
 - __Jokers__
