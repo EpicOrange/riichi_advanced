@@ -216,7 +216,7 @@ define_mod aka9, order: 3, name: "Aka 9", desc: "Adds aka nines, worth 1 han eac
 config_mod aka9, name: "man", values: [0,1,2,3,4], default: 1
 config_mod aka9, name: "pin", values: [0,1,2,3,4], default: 1
 config_mod aka9, name: "sou", values: [0,1,2,3,4], default: 1
-define_mod aka_honors, order: 3, name: "Aka 9", desc: "Adds aka honor tiles, worth 1 han each."
+define_mod aka_honors, order: 3, name: "Aka Honors", desc: "Adds aka honor tiles, worth 1 han each."
 config_mod aka_honors, name: "num", values: [0,1,2,3,4], default: 1
 define_mod its_all_aka, order: 3, deps: ["aka"], conflicts: ["chinitsu", "ao", "kin"], order: 3, name: "It's All Aka?", desc: "Changes all standard tiles to aka."
 define_mod shiny_dora, order: 4, deps: ["dora"], name: "Shiny Dora", desc: "Make dora display shiny."
