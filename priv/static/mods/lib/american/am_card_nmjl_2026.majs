@@ -20,7 +20,7 @@ define_yaku yaku, "Consecutive Run #1", [25, "Pts"], @uniq and match(["hand", "c
 define_yaku yaku, "Consecutive Run #2", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"FFF XXXX0a X1a X2a X3a XXXX4a", ~a"FFF XXXX0a X1b X2b X3b XXXX4a"])
 define_yaku yaku, "Consecutive Run #3", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"XX0a XX1a XXX0b XXX1b XXXX2c")
 define_yaku yaku, "Consecutive Run #4", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"XXX0a XXX1a XXXX2a XXXX3a", ~a"XXX0a XXX1a XXXX2b XXXX3b"])
-define_yaku yaku, "Consecutive Run #5", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"FF XX0a XX1a XXX2a DDDDa", ~a"FF XX0a XX1b XXX2a DDDDb"])
+define_yaku yaku, "Consecutive Run #5", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"FFF XX0a XX1a XXX2a DDDDa", ~a"FFF XX0a XX1b XXX2a DDDDb"])
 define_yaku yaku, "Consecutive Run #6", [30, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"XXXX0a FFFFFF XXXX1a")
 define_yaku yaku, "Consecutive Run #7", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"FF XXXX0a XXXX1a XXXX2a", ~a"FF XXXX0a XXXX1b XXXX2c"])
 define_yaku yaku, "Consecutive Run #8", [30, "Pts"], @uniq and @concealed and match(["hand", "call_tiles", "winning_tile"], ~a"X0a XX1a XXX2a X0b XX1b XXX2b XX3c")
