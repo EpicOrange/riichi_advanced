@@ -1,4 +1,5 @@
 defmodule RiichiAdvancedWeb.HandComponent do
+  alias Phoenix.LiveView.JS
   alias RiichiAdvanced.GameState.Debug, as: Debug
   alias RiichiAdvanced.Riichi, as: Riichi
   alias RiichiAdvanced.Utils, as: Utils
@@ -17,7 +18,6 @@ defmodule RiichiAdvancedWeb.HandComponent do
     socket = assign(socket, :called_tile, nil)
     socket = assign(socket, :call_choice, nil)
     socket = assign(socket, :playable_indices, [])
-    socket = assign(socket, :preplayed_index, nil)
     socket = assign(socket, :status, [])
     socket = assign(socket, :calls, [])
     socket = assign(socket, :aside, [])
@@ -29,7 +29,7 @@ defmodule RiichiAdvancedWeb.HandComponent do
 
   def render(assigns) do
     ~H"""
-    <div id={@id} class={[@id, @just_called != nil && "just-called", @just_upgraded != nil && "just-upgraded", @just_called_flower != nil && "just-called-flower", @just_drew && "just-drew", not Enum.empty?(@marking) && "marking"]} phx-hook="ShowWaitsHand" data-seat={@seat} data-viewer={@viewer} data-turn={@turn}>
+    <div id={@id} class={[@id, @just_called != nil && "just-called", @just_upgraded != nil && "just-upgraded", @just_called_flower != nil && "just-called-flower", @just_drew && "just-drew", not Enum.empty?(@marking) && "marking"]} phx-hook="Hand" data-seat={@seat} data-viewer={@viewer} data-turn={@turn}>
       <%= if @your_hand? do %>
         <%= if not Enum.empty?(@marking) and @viewer != :spectator do %>
           <div class="tiles" phx-hook="SortableHand" id={@id <> " tiles"}>
@@ -63,16 +63,16 @@ defmodule RiichiAdvancedWeb.HandComponent do
                 <% removed -> %>
                   <div class={["tile", Utils.strip_attrs(tile), "removed"]} data-id={i}><%= raw debug_tile(tile) %></div>
                 <% not (@your_turn? and not @awaiting_discard?) or i in @playable_indices -> %>
-                  <div phx-cancellable-click="play_tile" phx-target={@myself} phx-value-index={i} class={Utils.get_tile_class(tile, i, assigns, [highlight && "highlight"], true)} data-id={i}><%= raw debug_tile(tile) %></div>
+                  <div class={Utils.get_tile_class(tile, i, assigns, [highlight && "highlight"])} phx-mounted={JS.ignore_attributes(["selected"])} data-id={i}><%= raw debug_tile(tile) %></div>
                 <% true -> %>
-                  <div class={Utils.get_tile_class(tile, i, assigns, ["inactive", highlight && "highlight"], true)} data-id={i}><%= raw debug_tile(tile) %></div>
+                  <div class={Utils.get_tile_class(tile, i, assigns, ["inactive", highlight && "highlight"])} data-id={i}><%= raw debug_tile(tile) %></div>
               <% end %>
             <% end %>
             <%= for {tile, i} <- prepare_draw(assigns) do %>
               <%= if not (@your_turn? and not @awaiting_discard?) or i in @playable_indices do %>
-                <div phx-cancellable-click="play_tile" phx-target={@myself} phx-value-index={i} class={Utils.get_tile_class(tile, i, assigns, ["draw"], true)} data-id={i}><%= raw debug_tile(tile) %></div>
+                <div class={Utils.get_tile_class(tile, i, assigns, ["draw"])} phx-mounted={JS.ignore_attributes(["selected"])} data-id={i}><%= raw debug_tile(tile) %></div>
               <% else %>
-                <div class={Utils.get_tile_class(tile, i, assigns, ["draw", "inactive"], true)} data-id={i}><%= raw debug_tile(tile) %></div>
+                <div class={Utils.get_tile_class(tile, i, assigns, ["draw", "inactive"])} data-id={i}><%= raw debug_tile(tile) %></div>
               <% end %>
             <% end %>
           </div>
@@ -81,19 +81,19 @@ defmodule RiichiAdvancedWeb.HandComponent do
         <%= if @revealed? do %>
           <div class="tiles">
             <%= for {i, tile, removed, highlight} <- prepare_hand(assigns) do %>
-              <div class={Utils.get_tile_class(tile, i, assigns, [removed && "removed", highlight && "highlight"], true)} data-id={i}><%= raw debug_tile(tile) %></div>
+              <div class={Utils.get_tile_class(tile, i, assigns, [removed && "removed", highlight && "highlight"])} data-id={i}><%= raw debug_tile(tile) %></div>
             <% end %>
             <%= for {tile, i} <- prepare_draw(assigns) do %>
-              <div class={Utils.get_tile_class(tile, i, assigns, ["draw"], true)} data-id={i}><%= raw debug_tile(tile) %></div>
+              <div class={Utils.get_tile_class(tile, i, assigns, ["draw"])} data-id={i}><%= raw debug_tile(tile) %></div>
             <% end %>
           </div>
         <% else %>
           <div class="tiles" id={@id <> " tiles inactive"}>
             <%= for {i, tile, removed, highlight} <- prepare_hand(assigns) do %>
-              <div class={Utils.get_tile_class(tile, i, assigns, [removed && "removed", highlight && "highlight"], true)} data-id={i}><%= raw debug_tile(tile) %></div>
+              <div class={Utils.get_tile_class(tile, i, assigns, [removed && "removed", highlight && "highlight"])} data-id={i}><%= raw debug_tile(tile) %></div>
             <% end %>
             <%= for {tile, i} <- prepare_draw(assigns) do %>
-              <div class={Utils.get_tile_class(tile, i, assigns, ["draw"], true)} data-id={i}><%= raw debug_tile(tile) %></div>
+              <div class={Utils.get_tile_class(tile, i, assigns, ["draw"])} data-id={i}><%= raw debug_tile(tile) %></div>
             <% end %>
           </div>
         <% end %>
@@ -149,20 +149,6 @@ defmodule RiichiAdvancedWeb.HandComponent do
       </div>
     </div>
     """
-  end
-
-
-  def handle_event("play_tile", %{"index" => index}, socket) do
-    {ix, _} = Integer.parse(index)
-    socket.assigns.play_tile.(ix)
-    socket = assign(socket, :selected_index, nil)
-    {:noreply, socket}
-  end
-
-  def handle_event("play_dragged_tile", %{"index" => ix}, socket) do
-    socket.assigns.force_play_tile.(ix)
-    socket = assign(socket, :selected_index, nil)
-    {:noreply, socket}
   end
 
   def handle_event("reposition", %{"new" => to, "old" => from}, socket) do

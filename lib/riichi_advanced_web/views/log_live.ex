@@ -407,7 +407,7 @@ defmodule RiichiAdvancedWeb.LogLive do
     {:noreply, socket}
   end
 
-  def handle_info({:play_tile, _index, _force?}, socket), do: {:noreply, socket}
+  def handle_info({:play_tile, _index}, socket), do: {:noreply, socket}
   def handle_info({:mark_tile, _seat, _index, _source}, socket), do: {:noreply, socket}
   def handle_info({:unmark_tile, _seat, _index, _source}, socket), do: {:noreply, socket}
   def handle_info({:reindex_hand, _from, _to}, socket), do: {:noreply, socket}

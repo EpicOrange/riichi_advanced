@@ -314,7 +314,7 @@ defmodule RiichiAdvanced.Utils do
     "brown", "pink", "black", "white", "rainbow", "transrights"
   ]
 
-  def get_tile_class(tile, i \\ -1, assigns \\ %{}, extra_classes \\ [], animate_played \\ false) do
+  def get_tile_class(tile, i \\ -1, assigns \\ %{}, extra_classes \\ []) do
     id = strip_attrs(tile)
     transparent = has_attr?(tile, ["transparent"])
     inactive = has_attr?(tile, ["inactive"])
@@ -328,11 +328,9 @@ defmodule RiichiAdvanced.Utils do
     concealed = has_attr?(tile, ["concealed"])
     not_visible = (facedown or concealed) and not Map.get(assigns, :your_hand?, true) # i.e. send 1x to other players
     anim = has_attr?(tile, ["anim"])
-    played = animate_played and Map.get(assigns, :your_hand?, true) and i != nil and Map.get(assigns, :preplayed_index, nil) == i
     sideways = i != nil and i == Map.get(assigns, :riichi_index, nil) or has_attr?(tile, ["sideways"])
     just_played = Map.get(assigns, :just_discarded?, false) and Map.has_key?(assigns, :pond) and i != nil and i == length(assigns.pond) - 1
     riichi = Map.has_key?(assigns, :riichi_index) and i != nil and i == assigns.riichi_index
-    selected = Map.has_key?(assigns, :selected_index) and i != nil and i == assigns.selected_index
     number_class = case Riichi.to_num(tile) do
       1 -> ["one"]
       2 -> ["two"]
@@ -366,11 +364,9 @@ defmodule RiichiAdvanced.Utils do
       highlight && "highlight",
       reversed && "reversed",
       anim && "anim",
-      played && "played",
       sideways && "sideways",
       just_played && "just-played",
       riichi && "sideways",
-      selected && "selected",
     ] ++ extra_classes ++ number_class ++ color_classes
     |> Enum.reject(& &1 == false)
   end

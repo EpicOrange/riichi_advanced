@@ -43,7 +43,10 @@ Hooks.SortableHand = {
           let params = {old: e.oldIndex, new: e.newIndex, ...e.item.dataset}
           this.pushEventTo(this.el, "reposition", params)
         } else {
-          this.pushEventTo(this.el, "play_dragged_tile", {index: e.oldDraggableIndex})
+          this.pushEvent("play_tile", {index: e.oldDraggableIndex})
+          this.el.removeAttribute("selected");
+          this.el.setAttribute("played", "");
+          window.selectedTile = null;
         }
         window.dragging = false;
       },
@@ -58,8 +61,38 @@ function getHoveredTileElement(elem) {
   if ((isTile || isCall) && elem.attributes.hasOwnProperty("data-id")) return elem;
   return getHoverTarget(elem.parentElement);
 }
-Hooks.ShowWaitsHand = {
+window.selectedTile = null;
+Hooks.Hand = {
   mounted() {
+    // play and discard tiles
+    this.el.addEventListener('mousedown', e => {
+      let target = getHoveredTileElement(e.target);
+      // if we're a piano key, find the corresponding tile
+      if (target !== null && !target.classList.contains("tile")) {
+        const hand = document.getElementById("hand self tiles");
+        const ix = [...target.parentElement.children].indexOf(target);
+        target = hand.children[ix] || null;
+      }
+      console.log(target);
+      if (target === null) return;
+      window.ignoreDoubleClick = true;
+      e.stopPropagation();
+      if (window.selectedTile !== target) {
+        if (window.selectedTile !== null) window.selectedTile.removeAttribute("selected");
+        target.setAttribute("selected", "");
+        window.selectedTile = target;
+      } else {
+        this.pushEvent("play_tile", {index: +target.attributes.getNamedItem("data-id").value});
+        window.selectedTile.removeAttribute("selected");
+        window.selectedTile.setAttribute("played", "");
+        window.selectedTile = null;
+      }
+    });
+    window.addEventListener("phx:clear-selection", e => {
+      if (window.selectedTile !== null) window.selectedTile.removeAttribute("selected");
+      window.selectedTile = null;
+    });
+
     // need to not let the liveview send hover diffs while dragging
     // so we manually orchestrate the firing of hover events, instead of using phx-hover
     this.el.addEventListener("mouseenter", e => {

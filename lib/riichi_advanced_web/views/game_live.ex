@@ -1,12 +1,10 @@
 # all interactive bits that won't matter in log view
 defmodule RiichiAdvancedWeb.GameLive.InteractionState do
   defstruct [
-    selected_index: nil,
     hovered_called_tile: nil,
     hovered_call_choice: nil,
     hovered_hand: nil,
     playable_indices: [],
-    preplayed_index: nil,
     hide_buttons: false, # used to hide buttons on the client side after clicking one
   ]
 end
@@ -263,24 +261,17 @@ defmodule RiichiAdvancedWeb.GameLive do
   end
 
   def skip_or_discard_draw(socket) do
-    if socket.assigns.interaction_state.selected_index == nil do
-      # do a clientside can_discard check here
-      if RiichiAdvanced.GameState.Actions.can_discard(socket.assigns.state, socket.assigns.seat, true) do
-        # if draw, discard it
-        # otherwise, if buttons, skip
-        player = socket.assigns.state.players[socket.assigns.seat]
-        if socket.assigns.seat == socket.assigns.state.turn and not Enum.empty?(player.draw) do
-          send(self(), {:play_tile, length(player.hand), true})
-          update_interaction_state(socket, &%{&1 | selected_index: :any})
-        else
-          if "skip" in player.buttons do
-            GenServer.cast(socket.assigns.game_state, {:press_button, socket.assigns.seat, "skip"})
-          end
-          socket
+    if RiichiAdvanced.GameState.Actions.can_discard(socket.assigns.state, socket.assigns.seat, true) do
+      # if draw, discard it
+      # otherwise, if buttons, skip
+      player = socket.assigns.state.players[socket.assigns.seat]
+      if socket.assigns.seat == socket.assigns.state.turn and not Enum.empty?(player.draw) do
+        send(self(), {:play_tile, length(player.hand)})
+      else
+        if "skip" in player.buttons do
+          GenServer.cast(socket.assigns.game_state, {:press_button, socket.assigns.seat, "skip"})
         end
-      else socket end
-    else
-      update_interaction_state(socket, &%{&1 | selected_index: nil})
+      end
     end
   end
 
@@ -301,21 +292,26 @@ defmodule RiichiAdvancedWeb.GameLive do
     {:noreply, socket}
   end
 
+  def handle_event("play_tile", %{"index" => ix}, socket) do
+    send(self(), {:play_tile, ix})
+    {:noreply, socket}
+  end
+
   def handle_event("double_clicked", %{"classes" => classes}, socket) do
     ignore_click = "tile" in classes
     # don't discard/skip if it's a tutorial, since tutorials need a lot of clicking and we don't want to skip things
-    socket = if not ignore_click and socket.assigns.tutorial_state == nil do
+    if not ignore_click and socket.assigns.tutorial_state == nil do
       skip_or_discard_draw(socket)
-    else socket end
+    end
     {:noreply, socket}
   end
 
   def handle_event("right_clicked", %{"classes" => classes}, socket) do
     ignore_click = "tile" in classes
     # don't discard/skip if it's a tutorial, since they might long press and we don't want to skip things
-    socket = if not ignore_click and socket.assigns.tutorial_state == nil do
+    if not ignore_click and socket.assigns.tutorial_state == nil do
       skip_or_discard_draw(socket)
-    else socket end
+    end
     {:noreply, socket}
   end
 
@@ -475,30 +471,24 @@ defmodule RiichiAdvancedWeb.GameLive do
     {:noreply, navigate_back(socket)}
   end
 
-  def handle_info({:play_tile, index, force?}, socket) do
-    if socket.assigns.seat == socket.assigns.state.turn and (force? or socket.assigns.interaction_state.selected_index in [index, :any]) do
+  def handle_info({:play_tile, index}, socket) do
+    if socket.assigns.seat == socket.assigns.state.turn do
+      socket = push_event(socket, "clear-selection", %{})
       socket = push_event(socket, "clear-waits", %{})
-      socket = if socket.assigns.tutorial_state == nil do
-        update_interaction_state(socket, &%{&1 | preplayed_index: index})
-      else socket end
       GenServer.cast(socket.assigns.game_state, {:play_tile, socket.assigns.seat, index})
-      socket = update_interaction_state(socket, &%{&1 | selected_index: nil})
       {:noreply, socket}
     else
-      socket = update_interaction_state(socket, &%{&1 | selected_index: index})
       {:noreply, socket}
     end
   end
 
   def handle_info({:mark_tile, seat, index, source}, socket) do
     GenServer.cast(socket.assigns.game_state, {:mark_tile, socket.assigns.viewer, seat, index, source})
-    socket = update_interaction_state(socket, &%{&1 | selected_index: nil})
     {:noreply, socket}
   end
 
   def handle_info({:unmark_tile, seat, index, source}, socket) do
     GenServer.cast(socket.assigns.game_state, {:unmark_tile, socket.assigns.viewer, seat, index, source})
-    socket = update_interaction_state(socket, &%{&1 | selected_index: nil})
     {:noreply, socket}
   end
 
@@ -627,7 +617,7 @@ defmodule RiichiAdvancedWeb.GameLive do
 
       socket = socket
       |> assign(:state, state)
-      |> update_interaction_state(&%{&1 | playable_indices: state.players[socket.assigns.seat].cache.playable_indices, preplayed_index: nil, hide_buttons: false})
+      |> update_interaction_state(&%{&1 | playable_indices: state.players[socket.assigns.seat].cache.playable_indices, hide_buttons: false})
       |> assign(:revealed_tiles, RiichiAdvanced.GameState.get_revealed_tiles(state))
       |> assign(:marking, RiichiAdvanced.GameState.Marking.needs_marking?(state, socket.assigns.seat))
       {:noreply, socket}

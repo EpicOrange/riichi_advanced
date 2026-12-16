@@ -82,12 +82,8 @@ defmodule RiichiAdvancedWeb.GameComponents do
         called_tile={@interaction_state.hovered_called_tile}
         call_choice={@interaction_state.hovered_call_choice}
         playable_indices={@interaction_state.playable_indices}
-        selected_index={@interaction_state.selected_index}
-        preplayed_index={@interaction_state.preplayed_index}
         dead_hand_buttons={Rules.get(@state.rules_ref, "dead_hand_buttons", false)}
         dead_hand?={"dead_hand" in @state.players[seat].status}
-        play_tile={&send(self(), {:play_tile, &1, false})}
-        force_play_tile={&send(self(), {:play_tile, &1, true})}
         mark_tile={&send(self(), {:mark_tile, seat, &1, &2})}
         unmark_tile={&send(self(), {:unmark_tile, seat, &1, &2})}
         reindex_hand={&send(self(), {:reindex_hand, &1, &2})}

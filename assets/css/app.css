@@ -1112,29 +1112,29 @@ div.tile.flat {
   0% { transform: translate(-100%, -100%) rotate(135deg); }
   100% { transform: translate(0%, 0%) rotate(135deg); }
 }
-div.tile.dora:not(.\31 x):not(.selected) {
+div.tile.dora:not(.\31 x):not([selected]) {
   position: relative;
   --border-radius: calc(0.10 * var(--tile-size) * var(--tile-scale-factor));
   overflow: hidden;
 }
-div.hand.self div.tile.dora:not(.\31 x):not(.selected),
-div.revealed-tiles div.tile.dora:not(.\31 x):not(.selected) {
+div.hand.self div.tile.dora:not(.\31 x):not([selected]),
+div.revealed-tiles div.tile.dora:not(.\31 x):not([selected]) {
   clip-path: rect(calc(var(--tile-height) / -4) 100% 100% 0 round var(--border-radius));
   overflow: visible;
 }
-div.hand.kamicha div.tile.dora:not(.\31 x):not(.selected) {
+div.hand.kamicha div.tile.dora:not(.\31 x):not([selected]) {
   clip-path: rect(0 calc(var(--tile-width) / 0.75) 100% 0 round var(--border-radius));
   overflow: visible;
 }
-div.hand.toimen div.tile.dora:not(.\31 x):not(.selected) {
+div.hand.toimen div.tile.dora:not(.\31 x):not([selected]) {
   clip-path: rect(calc(var(--tile-height) / -4) 100% 100% 0 round var(--border-radius));
   overflow: visible;
 }
-div.hand.shimocha div.tile.dora:not(.\31 x):not(.selected) {
+div.hand.shimocha div.tile.dora:not(.\31 x):not([selected]) {
   clip-path: rect(0 100% 100% calc(var(--tile-width) / -4) round var(--border-radius));
   overflow: visible;
 }
-div.tile.dora:not(.\31 x):not(.selected) {
+div.tile.dora:not(.\31 x):not([selected]) {
   &::before {
     content: "";
     position: absolute;
@@ -1154,7 +1154,7 @@ div.tile.dora:not(.\31 x):not(.selected) {
       linear-gradient(0deg, transparent 45%, #2f2f2f3f 65%, transparent 95%);
   }
 }
-div.revealed-tiles > div.tile.dora:not(.\31 x):not(.selected)::before {
+div.revealed-tiles > div.tile.dora:not(.\31 x):not([selected])::before {
   animation: none;
 }
 div.tile.sideways + div.tile.sideways {
@@ -1722,12 +1722,12 @@ div.tile:not(.flat) {
   box-shadow: 0 calc(var(--tile-height) / -8) 0 0 var(--tile-front-side),
               0 calc(var(--tile-height) / -4) 0 0 var(--tile-back-side);
 }
-div.hand.self div.tiles > div.tile.selected {
+div.hand.self div.tiles > div.tile[selected] {
   /* this is here to override the translateZ(0) */
   transform: translateY(calc(-0.25 * var(--tile-size)));
   position: relative;
 }
-div.hand.self div.tiles > div.tile.selected::before {
+div.hand.self div.tiles > div.tile[selected]::before {
   /* add a clickable area under the tile */
   content: "";
   position: absolute;
@@ -1902,7 +1902,7 @@ div.pond > div.tile.just-played:last-child {
     opacity: 0;
   }
 }
-div.tile.played {
+div.tile[played] {
   animation: slideUp2 0.2s ease forwards;
 }
 
@@ -2112,11 +2112,11 @@ div.hand-piano-container > div.hand-piano-key {
   }
   /* pressed */
   &:not(.inactive) {
-    &:active, &.selected {
+    &:active, &[selected] {
       &::before { background: var(--odd-color-pressed); }
       &::after { background: linear-gradient(to bottom, transparent calc(0 * var(--tile-size)), var(--odd-color-pressed) calc(0.125 * var(--tile-size))); }
     }
-    &:nth-child(2n):active, &:nth-child(2n).selected {
+    &:nth-child(2n):active, &:nth-child(2n)[selected] {
       &::before { background: var(--even-color-pressed); }
       &::after { background: linear-gradient(to bottom, transparent calc(0 * var(--tile-size)), var(--even-color-pressed) calc(0.125 * var(--tile-size))); }
     }
