@@ -701,6 +701,8 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
       if socket.assigns.seat != :spectator do
         GenServer.cast(socket.assigns.game_state, {:ready_for_next_round, socket.assigns.seat})
       end
+      socket = push_event(socket, "clear-selection", %{})
+      socket = push_event(socket, "clear-waits", %{})
       socket = assign(socket, :waiting_on_timer, true)
       socket = assign(socket, :prev_timer, socket.assigns.state.timer)
       {:halt, socket}
