@@ -1713,6 +1713,7 @@ defmodule RiichiAdvanced.GameState do
       "seat" => seat,
       "spectator" => spectator
     })
+    :timer.apply_after(100, GenServer, :cast, [self(), {:fill_empty_seats_with_ai, false}])
     {:noreply, state}
   end
   
