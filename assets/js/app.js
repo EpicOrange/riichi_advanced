@@ -162,6 +162,7 @@ Hooks.ShowWaits = {
               }
               const tileElement = document.createElement("div");
               tileElement.className = tile;
+              if (num === 0) tileElement.classList.add("inactive");
               waitElement.appendChild(tileElement);
               total += num;
               this.el.appendChild(waitElement);
