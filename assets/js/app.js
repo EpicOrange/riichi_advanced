@@ -86,8 +86,10 @@ Hooks.Hand = {
         window.selectedTile.removeAttribute("selected");
         window.selectedTile.setAttribute("played", "");
         this.pushEvent("play_tile", {index: +target.attributes.getNamedItem("data-id").value}, () => {
-          if (window.selectedTile !== null) window.selectedTile.removeAttribute("played");
-          window.selectedTile = null;
+          if (window.selectedTile !== null) {
+            window.selectedTile.removeAttribute("played");
+            window.dispatchEvent(new CustomEvent("phx:clear-waits", {}));
+          }
         });
       }
     });
