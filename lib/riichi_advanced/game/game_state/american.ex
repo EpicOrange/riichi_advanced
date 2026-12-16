@@ -591,6 +591,7 @@ defmodule RiichiAdvanced.GameState.American do
   end
 
   def score_hand_difficulty(_am_match_definition, matched_tiles, _missing_tiles, calls, groups, tile_behavior, concealed?, scaling) do
+
     scaling = if scaling == nil do %{} else scaling end
     {_joker_matched_tiles, hand_matched_tiles} = Keyword.split(matched_tiles, [:"1j"])
     tile_freqs = hand_matched_tiles
@@ -603,7 +604,7 @@ defmodule RiichiAdvanced.GameState.American do
       groups ->
         call_as_group = Utils.replace_jokers(call, [:"1j"], tile_behavior) |> Utils.strip_attrs()
         case Enum.find_index(groups, &Match.try_remove_all_tiles(&1, call_as_group, tile_behavior.aliases, tile_behavior.attrs) == [[]]) do
-          nil -> [] # this instance does not use one of our calls, discard it
+          nil -> groups # this instance does not use one of our calls, discard it
           i   -> List.delete_at(groups, i)
         end
     end
