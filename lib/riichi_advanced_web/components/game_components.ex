@@ -397,7 +397,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
   attr :ruleset, :any, required: true
   attr :mods, :any, required: true
   attr :categories, :any, required: true
-  attr :disabled, :any, required: true
+  attr :disabled, :any, default: false
   def mod_selection(assigns) do
     ~H"""
     <div class={["mods", "mods-#{@ruleset}"]}>
