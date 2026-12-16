@@ -1647,7 +1647,11 @@ defmodule RiichiAdvanced.GameState do
 
   def handle_cast({:fill_empty_seats_with_ai, disconnected?}, state) do
     tsumogiri_bot = Rules.get(state.rules_ref, "tsumogiri_bots", Debug.debug_tsumogiri_bots())
-    state = if not state.log_seeking_mode or state.forced_events != nil do
+    simulation? = state.log_seeking_mode or state.forced_events != nil
+    only_bots? = state.available_seats
+    |> Enum.map(&Map.get(state, &1))
+    |> Enum.all?(& &1 == nil or is_pid(&1))
+    state = if not simulation? and not only_bots? do
       state = for dir <- state.available_seats, Map.get(state, dir) == nil, disconnected? or not Map.has_key?(state.reserved_seats, dir), reduce: state do
         state ->
           {:ok, ai_pid} = DynamicSupervisor.start_child(state.ai_supervisor, %{
