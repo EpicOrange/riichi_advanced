@@ -477,7 +477,7 @@ Hooks.SaveModsButton = {
         this.el.disabled = false;
         this.el.textContent = this.el.dataset.savedText;
         restoreTimeoutId = window.setTimeout(() => {this.el.textContent = origText;}, 1000);
-      })
+      });
     });
   }
 };
@@ -559,6 +559,24 @@ window.addEventListener("phx:set-style", e => {
   let css = e.detail.css.trim();
   if (css != "") document.getElementById("custom-style-head").innerHTML += css;
 });
+
+
+Hooks.CopyRoomLinkButton = {
+  mounted() {
+    let restoreTimeoutId;
+    let origText = this.el.textContent;
+    this.el.addEventListener("click", () => {
+      clearTimeout(restoreTimeoutId);
+      this.el.disabled = true;
+      this.el.textContent = this.el.dataset.copiedText;
+      navigator.clipboard.writeText(this.el.dataset.url);
+      restoreTimeoutId = window.setTimeout(() => {
+        this.el.disabled = false;
+        this.el.textContent = origText;
+      }, 1000);
+    });
+  }
+};
 
 Hooks.LoadHand = {
   mounted() {

@@ -96,28 +96,17 @@ defmodule RiichiAdvancedWeb.RoomLive do
       <header>
         <div class="room-header-title"><%= dt(@lang, @state.display_name) %></div>
         <div class="room-header-bottom">
-          <div class="session">
+          <div class="room-code-container">
             <%= for tile <- String.split(@room_code, ",") do %>
               <div class={["tile", tile]}></div>
             <% end %>
             <div class="room-code-text"><%= dt(@lang, "Room code") %></div>
           </div>
-          <input id="private-toggle" type="checkbox" phx-click="private_toggled" phx-value-enabled={if @state.private do "true" else "false" end} checked={not @state.private}>
-          <label for="private-toggle" class="private-toggle-label">
-            <%= if @state.private do %>
-              <%= t(@lang, "Private") %>
-              <br/>
-              <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24">
-                <path stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14v3m-3-6V7a3 3 0 1 1 6 0v4m-8 0h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/>
-              </svg>
-            <% else %>
-              <%= t(@lang, "Public") %>
-              <br/>
-              <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24">
-                <path stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14v3m4-6V7a3 3 0 1 1 6 0v4M5 11h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/>
-              </svg>
-            <% end %>
-          </label>
+          <div class="room-link-container">
+            <% link = url(~p"/room/#{@ruleset}/#{@room_code}") %>
+            <button id="copy-room-link" phx-hook="CopyRoomLinkButton" data-url={link} data-ruleset={@ruleset} data-copied-text={t(@lang, "Copied!")}><%= dt(@lang, "Copy link") %></button>
+            <span class="room-link"><%= link %></span>
+          </div>
           <div class={["room-header-right", @lang]}>
             <div class="tutorial-container">
               <a class="rules-link" href={@state.tutorial_link} target="_blank" :if={@state.tutorial_link != nil}>
@@ -218,8 +207,26 @@ defmodule RiichiAdvancedWeb.RoomLive do
           <% end %>
           </div>
         <% end %>
-        <input id="shuffle-seats" type="checkbox" phx-click="shuffle_seats_toggled" phx-value-enabled={if @state.shuffle do "true" else "false" end} checked={@state.shuffle}>
-        <label for="shuffle-seats" class="shuffle-seats"><%= t(@lang, "Shuffle seats on start?") %></label>
+        <div class="room-toggles">
+          <input id="shuffle-seats" type="checkbox" phx-click="shuffle_seats_toggled" phx-value-enabled={if @state.shuffle do "true" else "false" end} checked={@state.shuffle}>
+          <label for="shuffle-seats" class="shuffle-seats"><%= t(@lang, "Shuffle seats on start?") %></label>
+          <input id="private-toggle" type="checkbox" phx-click="private_toggled" phx-value-enabled={if @state.private do "true" else "false" end} checked={not @state.private}>
+          <label for="private-toggle" class="private-toggle-label">
+            <%= if @state.private do %>
+              <%= t(@lang, "Private") %>
+              &nbsp;
+              <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24">
+                <path stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14v3m-3-6V7a3 3 0 1 1 6 0v4m-8 0h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/>
+              </svg>
+            <% else %>
+              <%= t(@lang, "Public") %>
+              &nbsp;
+              <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24">
+                <path stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14v3m4-6V7a3 3 0 1 1 6 0v4M5 11h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/>
+              </svg>
+            <% end %>
+          </label>
+        </div>
         <%= if not Enum.all?(@state.seats, fn {_seat, player} -> player == nil end) do %>
           <%= cond do %>
             <% @state.starting -> %>
