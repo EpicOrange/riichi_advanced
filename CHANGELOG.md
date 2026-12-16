@@ -1,5 +1,48 @@
 
 # Changelog
+- __16 Dec 2026__: v1.6.0:
+  + Added ability to import/export mod settings
+  + Added ability to press/hover over yaku to see a description and highlight the tiles involved
+  + Added ability to see waits and closest hands by hovering over other players' open hands
+  + Added Amerijong yaku names to nearest hands display
+  + Added confirm button to charlestons
+  + Added copy room link button to room screen
+  + Added drag-to-discard
+  + Added hand generator, seat selection, round wind selection, and pot/honba inputs to scorer
+  + Added Hong Kong Old Style tutorial
+  + Added Mini Mahjong riichi variant
+  + Added Shadow Dora mod
+  + Added more mods to Modded Minecraft preset
+  + Added most of Touhou Gensou Mahjong modes as presets
+  + Added optional blood mechanic to Washizu mod
+  + Added optional jokers to Filipino mahjong
+  + Added persistence for mods (when creating a new room, automatically load previous mods)
+  + Added play button functionality to log viewer
+  + Added shuugi to galaxy mahjong
+  + Added some Majsoul presets: Battle of Asura, Bloodshed Skirmish, Battle of Darkness, Limitless Asura, Dora Eclipse
+  + Added theme picker to top right
+  + Added turn counter to most variants
+  + Added updated yaku to Bloody 30 Faan Jokers
+  + Fixed "Join Private Room" being dependent on ruleset
+  + Fixed AI players never calling chankan
+  + Fixed all charleston softlocks, hopefully
+  + Fixed all tutorials not working
+  + Fixed Amerijong being unable to score heavenly hand
+  + Fixed Amerijong call override order (next in turn order wins)
+  + Fixed categorization of mods in various variants (Thanks Sophie!)
+  + Fixed chanta/junchan not being awarded in Super Bingo sanma
+  + Fixed galaxy mahjong not highlighting galaxy dora
+  + Fixed HKOS yaku not being correct
+  + Fixed manual hand sorting not working (except on mobile)
+  + Fixed not being able to win on suucha riichi discard
+  + Fixed ryanpeikou hands sometimes getting chiitoitsu 25 fu
+  + Fixed shuugi being paid for chombos
+  + Fixed Sichuan scoring
+  + Fixed ukeire calculation not counting dora indicators (Thanks Sesame7!)
+  + Fixed Vietnamese bouncing joker softlock
+  + Fixed Vietnamese losing NFNL status when your joker is called
+  + Fixed Vietnamese robbing a quad scoring
+  + Fixed weird unnecessary network delays for many actions (selecting a tile, pressing a button, etc)
 - __14 Nov 2026__: v1.5.4:
   + Added `m`,`p`,`s` suffixes to Amerijong spec
   + Added end-of-game score printout in message box
