@@ -80,7 +80,7 @@ defmodule RiichiAdvancedWeb.RoomLive do
         starting_seat = Map.get(socket.assigns, :starting_seat)
         starting_seat = if starting_seat == nil do Enum.find(state.available_seats, fn seat -> state.seats[seat] == nil end) else starting_seat end
         if starting_seat in state.available_seats and state.seats[starting_seat] == nil do
-          GenServer.cast(socket.assigns.room_state, {:sit, socket.assigns.session_id, socket.assigns.session_id, starting_seat})
+          GenServer.cast(socket.assigns.room_state, {:sit, socket.assigns.session_id, starting_seat})
         end
       end
 
@@ -192,7 +192,7 @@ defmodule RiichiAdvancedWeb.RoomLive do
               </label>
             <% end %>
           </div>
-          <.mod_selection lang={@lang} ruleset={@ruleset} mods={@state.mods} categories={@state.categories} />
+          <.mod_selection lang={@lang} ruleset={@ruleset} mods={@state.mods} categories={@state.categories} disabled={@state.disabled} />
           <div class="config">
             <.live_component module={RiichiAdvancedWeb.CollaborativeTextareaComponent} id="config-textarea" ruleset={@ruleset} room_code={@room_code} room_state={@room_state} />
           </div>
@@ -221,17 +221,26 @@ defmodule RiichiAdvancedWeb.RoomLive do
         <input id="shuffle-seats" type="checkbox" phx-click="shuffle_seats_toggled" phx-value-enabled={if @state.shuffle do "true" else "false" end} checked={@state.shuffle}>
         <label for="shuffle-seats" class="shuffle-seats"><%= t(@lang, "Shuffle seats on start?") %></label>
         <%= if not Enum.all?(@state.seats, fn {_seat, player} -> player == nil end) do %>
-          <%= if @state.starting do %>
-            <button class="start-game-button">
-              <%= t(@lang, "Starting game...") %>
-            </button>
-          <% else %>
-            <button class="start-game-button" phx-cancellable-click="start_game">
-              <%= t(@lang, "Start game") %>
-              <%= if nil in Map.values(@state.seats) do %>
-              <%= t(@lang, "(with AI)") %>
-              <% end %>
-            </button>
+          <%= cond do %>
+            <% @state.starting -> %>
+              <button class="start-game-button">
+                <%= t(@lang, "Starting game...") %>
+              </button>
+            <% @state.disabled and Enum.any?(@state.available_seats, fn seat -> get_in(@state.seats[seat].session_id) == @session_id end) -> %>
+              <button class="start-game-button" phx-cancellable-click="start_game">
+                <%= t(@lang, "Join game in progress") %>
+              </button>
+            <% @state.disabled -> %>
+              <button class="start-game-button" phx-cancellable-click="start_game">
+                <%= t(@lang, "View game in progress") %>
+              </button>
+            <% true -> %>
+              <button class="start-game-button" phx-cancellable-click="start_game">
+                <%= t(@lang, "Start game") %>
+                <%= if nil in Map.values(@state.seats) do %>
+                <%= t(@lang, "(with AI)") %>
+                <% end %>
+              </button>
           <% end %>
         <% end %>
       </div>
@@ -284,7 +293,7 @@ defmodule RiichiAdvancedWeb.RoomLive do
       "north" -> :north
       _       -> :east
     end
-    GenServer.cast(socket.assigns.room_state, {:sit, socket.assigns.session_id, socket.assigns.session_id, seat})
+    GenServer.cast(socket.assigns.room_state, {:sit, socket.assigns.session_id, seat})
     {:noreply, socket}
   end
 

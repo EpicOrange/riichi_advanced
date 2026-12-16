@@ -397,6 +397,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
   attr :ruleset, :any, required: true
   attr :mods, :any, required: true
   attr :categories, :any, required: true
+  attr :disabled, :any, required: true
   def mod_selection(assigns) do
     ~H"""
     <div class={["mods", "mods-#{@ruleset}"]}>
@@ -556,99 +557,113 @@ defmodule RiichiAdvancedWeb.GameComponents do
   end
 
   defp handle_event("toggle_mod", %{"mod" => mod, "enabled" => enabled}, socket) do
-    enabled = enabled == "true"
-    if is_pid(socket.assigns.room_state) do
-      GenServer.cast(socket.assigns.room_state, {:toggle_mod, mod, not enabled})
-      {:halt, socket}
-    else
-      room_state = socket.assigns.room_state
-      |> RoomState.toggle_mod(mod, not enabled)
-      |> RoomState.start_update_rules_task()
-      socket = assign(socket, :room_state, room_state)
-      {:halt, socket}
-    end
+    if not socket.assigns.state.disabled do
+      enabled = enabled == "true"
+      if is_pid(socket.assigns.room_state) do
+        GenServer.cast(socket.assigns.room_state, {:toggle_mod, mod, not enabled})
+        {:halt, socket}
+      else
+        room_state = socket.assigns.room_state
+        |> RoomState.toggle_mod(mod, not enabled)
+        |> RoomState.start_update_rules_task()
+        socket = assign(socket, :room_state, room_state)
+        {:halt, socket}
+      end
+    else {:halt, socket} end
   end
 
   defp handle_event("change_mod_config", assigns, socket) do
-    %{"mod" => mod, "name" => name} = assigns
-    ix = String.to_integer(assigns[name])
-    if is_pid(socket.assigns.room_state) do
-      GenServer.cast(socket.assigns.room_state, {:change_mod_config, mod, name, ix})
-      {:halt, socket}
-    else
-      room_state = socket.assigns.room_state
-      |> RoomState.change_mod_config(mod, name, ix)
-      |> RoomState.start_update_rules_task()
-      socket = assign(socket, :room_state, room_state)
-      {:halt, socket}
-    end
+    if not socket.assigns.state.disabled do
+      %{"mod" => mod, "name" => name} = assigns
+      ix = String.to_integer(assigns[name])
+      if is_pid(socket.assigns.room_state) do
+        GenServer.cast(socket.assigns.room_state, {:change_mod_config, mod, name, ix})
+        {:halt, socket}
+      else
+        room_state = socket.assigns.room_state
+        |> RoomState.change_mod_config(mod, name, ix)
+        |> RoomState.start_update_rules_task()
+        socket = assign(socket, :room_state, room_state)
+        {:halt, socket}
+      end
+    else {:halt, socket} end
   end
 
   defp handle_event("toggle_category", %{"category" => category}, socket) do
-    if is_pid(socket.assigns.room_state) do
-      GenServer.cast(socket.assigns.room_state, {:toggle_category, category})
-      {:halt, socket}
-    else
-      room_state = socket.assigns.room_state
-      |> RoomState.toggle_category(category)
-      |> RoomState.start_update_rules_task()
-      socket = assign(socket, :room_state, room_state)
-      {:halt, socket}
-    end
+    if not socket.assigns.state.disabled do
+      if is_pid(socket.assigns.room_state) do
+        GenServer.cast(socket.assigns.room_state, {:toggle_category, category})
+        {:halt, socket}
+      else
+        room_state = socket.assigns.room_state
+        |> RoomState.toggle_category(category)
+        |> RoomState.start_update_rules_task()
+        socket = assign(socket, :room_state, room_state)
+        {:halt, socket}
+      end
+    else {:halt, socket} end
   end
 
   defp handle_event("reset_mods_to_default", _assigns, socket) do # 
-    if is_pid(socket.assigns.room_state) do
-      GenServer.cast(socket.assigns.room_state, :reset_mods_to_default)
-      {:halt, socket}
-    else
-      room_state = socket.assigns.room_state
-      |> RoomState.reset_mods_to_default()
-      |> RoomState.start_update_rules_task()
-      socket = assign(socket, :room_state, room_state)
-      {:halt, socket}
-    end
+    if not socket.assigns.state.disabled do
+      if is_pid(socket.assigns.room_state) do
+        GenServer.cast(socket.assigns.room_state, :reset_mods_to_default)
+        {:halt, socket}
+      else
+        room_state = socket.assigns.room_state
+        |> RoomState.reset_mods_to_default()
+        |> RoomState.start_update_rules_task()
+        socket = assign(socket, :room_state, room_state)
+        {:halt, socket}
+      end
+    else {:halt, socket} end
   end
 
   defp handle_event("randomize_mods", _assigns, socket) do
-    if is_pid(socket.assigns.room_state) do
-      GenServer.cast(socket.assigns.room_state, :randomize_mods)
-      {:halt, socket}
-    else
-      room_state = socket.assigns.room_state
-      |> RoomState.randomize_mods()
-      |> RoomState.start_update_rules_task()
-      socket = assign(socket, :room_state, room_state)
-      {:halt, socket}
-    end
+    if not socket.assigns.state.disabled do
+      if is_pid(socket.assigns.room_state) do
+        GenServer.cast(socket.assigns.room_state, :randomize_mods)
+        {:halt, socket}
+      else
+        room_state = socket.assigns.room_state
+        |> RoomState.randomize_mods()
+        |> RoomState.start_update_rules_task()
+        socket = assign(socket, :room_state, room_state)
+        {:halt, socket}
+      end
+    else {:halt, socket} end
   end
 
   defp handle_event("save_mods", _assigns, socket) do
-    mods = if is_pid(socket.assigns.room_state) do
-      GenServer.call(socket.assigns.room_state, :export_mods)
-    else
-      RoomState.get_enabled_mods(socket.assigns.room_state)
-    end
-    {:halt, %{key: "manual", ruleset: socket.assigns.ruleset, mods: mods}, socket}
+    if not socket.assigns.state.disabled do
+      mods = if is_pid(socket.assigns.room_state) do
+        GenServer.call(socket.assigns.room_state, :export_mods)
+      else
+        RoomState.get_enabled_mods(socket.assigns.room_state)
+      end
+      {:halt, %{key: "manual", ruleset: socket.assigns.ruleset, mods: mods}, socket}
+    else {:halt, socket} end
   end
 
   defp handle_event("import_mods", %{"mods" => mods_json}, socket) do
-    # silent 200kB limit
-    if mods_json != nil and byte_size(mods_json) <= 200 * 1024 do
-      case Jason.decode(mods_json) do
-        {:ok, mods} ->
-          if is_pid(socket.assigns.room_state) do
-            GenServer.cast(socket.assigns.room_state, {:import_mods, mods})
-            {:halt, socket}
-          else
-            room_state = socket.assigns.room_state
-            |> RoomState.import_mods(mods)
-            |> RoomState.start_update_rules_task()
-            socket = assign(socket, :room_state, room_state)
-            {:halt, socket}
-          end
-        _ -> {:halt, socket}
-      end
+    if not socket.assigns.state.disabled do
+      # silent 200kB limit
+      if mods_json != nil and byte_size(mods_json) <= 200 * 1024 do
+        case Jason.decode(mods_json) do
+          {:ok, mods} ->
+            if is_pid(socket.assigns.room_state) do
+              GenServer.cast(socket.assigns.room_state, {:import_mods, mods})
+              {:halt, socket}
+            else
+              room_state = socket.assigns.room_state
+              |> RoomState.import_mods(mods)
+              |> RoomState.start_update_rules_task()
+              socket = assign(socket, :room_state, room_state)
+              {:halt, socket}
+            end
+          _ -> {:halt, socket}
+        end
+      else {:halt, socket} end
     else {:halt, socket} end
   end
 

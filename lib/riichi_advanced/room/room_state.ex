@@ -74,6 +74,7 @@ defmodule RiichiAdvanced.RoomState do
       private: true,
       starting: false,
       started: false,
+      disabled: false,
       display_name: "",
       mods: %{},
       presets: [],
@@ -174,21 +175,26 @@ defmodule RiichiAdvanced.RoomState do
       end,
     })
 
-    # if a game is running, remove the occupied seats from the menu
-    existing_room_players = case Utils.registry_lookup("game_state", state.ruleset, state.room_code) do
-      [{game_state, _}] -> GenServer.call(game_state, :get_room_players)
-      _ -> %{}
+    # initialize rules tabs
+    state = start_update_rules_task(state)
+
+    # change behavior if a game is running
+    state = case Utils.registry_lookup("game_state", state.ruleset, state.room_code) do
+      [{game_state, _}] ->
+        # remove the occupied seats from the menu
+        existing_room_players = GenServer.call(game_state, :get_room_players)
+        state = Map.update!(state, :seats, &Map.merge(&1, existing_room_players))
+        # disable room settings
+        state = Map.put(state, :disabled, true)
+        state
+      _ -> state
     end
-    state = Map.update!(state, :seats, &Map.merge(&1, existing_room_players))
 
     # check if a lobby exists. if so, notify the lobby that this room now exists
     case Utils.registry_lookup("lobby_state", state.ruleset, "") do
       [{lobby_state, _}] -> GenServer.cast(lobby_state, {:update_room_state, state.room_code, state})
       _                  -> nil
     end
-
-    # initialize rules tabs
-    state = start_update_rules_task(state)
 
     {:ok, state}
   end
@@ -520,7 +526,7 @@ defmodule RiichiAdvanced.RoomState do
     {:noreply, state}
   end
 
-  def handle_cast({:sit, session_id, session_id, seat}, state) do
+  def handle_cast({:sit, session_id, seat}, state) do
     state = if state.seats[seat] == nil or state.seats[seat].session_id == session_id do
       # first, get up
       state = update_seats(state, fn player -> if player == nil or player.id == session_id do nil else player end end)
