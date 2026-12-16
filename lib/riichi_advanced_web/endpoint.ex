@@ -69,9 +69,13 @@ defmodule RiichiAdvancedWeb.Endpoint do
 
   #   conn
   # end
+  # 
 
   def clear_mod_cache(conn, _opts) do
     :ets.delete_all_objects(:cache_mods)
     conn
   end
+
+  def is_acme_challenge?(conn), do: match?(%{path_info: [".well-known", "acme-challenge", _]}, conn)
+
 end

@@ -22,8 +22,14 @@ config :riichi_advanced, RiichiAdvancedWeb.Endpoint,
   ],
   pubsub_server: RiichiAdvanced.PubSub,
   # riichiadvanced.com uses a different salt
-  live_view: [signing_salt: "WXi0HtMH"]
-
+  live_view: [signing_salt: "WXi0HtMH"],
+  force_ssl: [
+    hsts: false,
+    exclude: [
+      hosts: ["localhost", "127.0.0.1"],
+      conn: {RiichiAdvancedWeb.Endpoint, :is_acme_challenge?, []}
+    ]
+  ]
 # # Configures the mailer
 # #
 # # By default it uses the "Local" adapter which stores the emails
