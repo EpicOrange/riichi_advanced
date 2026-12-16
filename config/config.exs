@@ -24,6 +24,7 @@ config :riichi_advanced, RiichiAdvancedWeb.Endpoint,
   # riichiadvanced.com uses a different salt
   live_view: [signing_salt: "WXi0HtMH"],
   force_ssl: [
+    host: nil,
     hsts: false,
     exclude: [
       hosts: ["localhost", "127.0.0.1"],
