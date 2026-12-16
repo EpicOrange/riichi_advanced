@@ -294,7 +294,7 @@ defmodule RiichiAdvancedWeb.GameLive do
 
   def handle_event("play_tile", %{"index" => ix}, socket) do
     send(self(), {:play_tile, ix})
-    {:noreply, socket}
+    {:reply, %{}, socket}
   end
 
   def handle_event("double_clicked", %{"classes" => classes}, socket) do

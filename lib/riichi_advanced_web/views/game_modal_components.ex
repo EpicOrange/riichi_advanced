@@ -5,6 +5,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
   alias RiichiAdvanced.Match
   alias RiichiAdvanced.Riichi
   alias RiichiAdvanced.Utils
+  import Phoenix.LiveView
   import RiichiAdvancedWeb.Translations
   use Phoenix.Component
   use Gettext, backend: RiichiAdvancedWeb.Gettext

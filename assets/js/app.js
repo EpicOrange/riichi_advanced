@@ -75,17 +75,20 @@ Hooks.Hand = {
       }
       console.log(target);
       if (target === null) return;
+      if (target.classList.contains("markable")) return; // mark instead
       window.ignoreDoubleClick = true;
       e.stopPropagation();
       if (window.selectedTile !== target) {
         if (window.selectedTile !== null) window.selectedTile.removeAttribute("selected");
         target.setAttribute("selected", "");
         window.selectedTile = target;
-      } else {
-        this.pushEvent("play_tile", {index: +target.attributes.getNamedItem("data-id").value});
+      } else if (this.el.classList.contains("your-turn")) {
         window.selectedTile.removeAttribute("selected");
         window.selectedTile.setAttribute("played", "");
-        window.selectedTile = null;
+        this.pushEvent("play_tile", {index: +target.attributes.getNamedItem("data-id").value}, () => {
+          if (window.selectedTile !== null) window.selectedTile.removeAttribute("played");
+          window.selectedTile = null;
+        });
       }
     });
     window.addEventListener("phx:clear-selection", e => {

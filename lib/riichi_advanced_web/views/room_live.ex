@@ -181,7 +181,7 @@ defmodule RiichiAdvancedWeb.RoomLive do
               </label>
             <% end %>
           </div>
-          <.mod_selection lang={@lang} ruleset={@ruleset} mods={@state.mods} categories={@state.categories} disabled={@state.disabled} />
+          <.mod_selection lang={@lang} ruleset={@ruleset} mods={@state.mods} categories={@state.categories} />
           <div class="config">
             <.live_component module={RiichiAdvancedWeb.CollaborativeTextareaComponent} id="config-textarea" ruleset={@ruleset} room_code={@room_code} room_state={@room_state} />
           </div>
