@@ -40,6 +40,7 @@ npm-debug.log
 # my stuff
 
 /priv/cert
+/priv/logs
 *.sh
 
 # Rust binary artifacts
