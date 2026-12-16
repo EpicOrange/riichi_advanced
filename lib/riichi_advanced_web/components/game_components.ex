@@ -397,7 +397,6 @@ defmodule RiichiAdvancedWeb.GameComponents do
   attr :ruleset, :any, required: true
   attr :mods, :any, required: true
   attr :categories, :any, required: true
-  attr :disabled, :any, default: false
   def mod_selection(assigns) do
     ~H"""
     <div class={["mods", "mods-#{@ruleset}"]}>
@@ -557,7 +556,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
   end
 
   defp handle_event("toggle_mod", %{"mod" => mod, "enabled" => enabled}, socket) do
-    if not socket.assigns.state.disabled do
+    if not Map.get(socket.assigns.state, :disabled, false) do
       enabled = enabled == "true"
       if is_pid(socket.assigns.room_state) do
         GenServer.cast(socket.assigns.room_state, {:toggle_mod, mod, not enabled})
@@ -573,7 +572,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
   end
 
   defp handle_event("change_mod_config", assigns, socket) do
-    if not socket.assigns.state.disabled do
+    if not Map.get(socket.assigns.state, :disabled, false) do
       %{"mod" => mod, "name" => name} = assigns
       ix = String.to_integer(assigns[name])
       if is_pid(socket.assigns.room_state) do
@@ -590,7 +589,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
   end
 
   defp handle_event("toggle_category", %{"category" => category}, socket) do
-    if not socket.assigns.state.disabled do
+    if not Map.get(socket.assigns.state, :disabled, false) do
       if is_pid(socket.assigns.room_state) do
         GenServer.cast(socket.assigns.room_state, {:toggle_category, category})
         {:halt, socket}
@@ -605,7 +604,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
   end
 
   defp handle_event("reset_mods_to_default", _assigns, socket) do # 
-    if not socket.assigns.state.disabled do
+    if not Map.get(socket.assigns.state, :disabled, false) do
       if is_pid(socket.assigns.room_state) do
         GenServer.cast(socket.assigns.room_state, :reset_mods_to_default)
         {:halt, socket}
@@ -620,7 +619,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
   end
 
   defp handle_event("randomize_mods", _assigns, socket) do
-    if not socket.assigns.state.disabled do
+    if not Map.get(socket.assigns.state, :disabled, false) do
       if is_pid(socket.assigns.room_state) do
         GenServer.cast(socket.assigns.room_state, :randomize_mods)
         {:halt, socket}
@@ -635,7 +634,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
   end
 
   defp handle_event("save_mods", _assigns, socket) do
-    if not socket.assigns.state.disabled do
+    if not Map.get(socket.assigns.state, :disabled, false) do
       mods = if is_pid(socket.assigns.room_state) do
         GenServer.call(socket.assigns.room_state, :export_mods)
       else
@@ -646,7 +645,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
   end
 
   defp handle_event("import_mods", %{"mods" => mods_json}, socket) do
-    if not socket.assigns.state.disabled do
+    if not Map.get(socket.assigns.state, :disabled, false) do
       # silent 200kB limit
       if mods_json != nil and byte_size(mods_json) <= 200 * 1024 do
         case Jason.decode(mods_json) do
