@@ -1108,52 +1108,79 @@ div.tile.flat {
     conic-gradient(var(--tile-color) 0 0);
 }
 /* dora shine */
+@property --progress {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0;
+}
 @keyframes doraShine {
-  0% { transform: translate(-100%, -100%) rotate(135deg); }
-  100% { transform: translate(0%, 0%) rotate(135deg); }
+  0% { --progress: 0%; opacity: 1; }
+  50% { opacity: 0.8; }
+  100% { --progress: 100%; opacity: 1; }
 }
-div.tile.dora:not(.\31 x):not([selected]) {
-  position: relative;
-  --border-radius: calc(0.10 * var(--tile-size) * var(--tile-scale-factor));
-  overflow: hidden;
-}
-div.hand.self div.tile.dora:not(.\31 x):not([selected]),
-div.revealed-tiles div.tile.dora:not(.\31 x):not([selected]) {
-  clip-path: rect(calc(var(--tile-height) / -4) 100% 100% 0 round var(--border-radius));
-  overflow: visible;
-}
-div.hand.kamicha div.tile.dora:not(.\31 x):not([selected]) {
-  clip-path: rect(0 calc(var(--tile-width) / 0.75) 100% 0 round var(--border-radius));
-  overflow: visible;
-}
-div.hand.toimen div.tile.dora:not(.\31 x):not([selected]) {
-  clip-path: rect(calc(var(--tile-height) / -4) 100% 100% 0 round var(--border-radius));
-  overflow: visible;
-}
-div.hand.shimocha div.tile.dora:not(.\31 x):not([selected]) {
-  clip-path: rect(0 100% 100% calc(var(--tile-width) / -4) round var(--border-radius));
-  overflow: visible;
-}
-div.tile.dora:not(.\31 x):not([selected]) {
+div.tile.dora {
   &::before {
+    --progress: 0%;
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    animation: doraShine 3s infinite;
+    animation: doraShine 3s infinite ease-in-out;
     animation-delay: 0s;
-    width: 400%;
-    height: 400%;
-    background:
-      linear-gradient(0deg, transparent 25%, #ffffff7f 35%, transparent 45%),
-      linear-gradient(0deg, transparent 45%, #ffffff7f 65%, transparent 85%);
+    background: linear-gradient(135deg,
+      transparent calc(4 * (var(--progress) - 75%)),
+      #ffffff7f   calc(4 * (var(--progress) - 65%)),
+      #ffffff1f   calc(4 * (var(--progress) - 55%)),
+      #ffffff7f   calc(4 * (var(--progress) - 45%)),
+      transparent calc(4 * (var(--progress) - 35%)));
+    background-clip: content-box;
+    pointer-events: none;
+
+    --pad-top: 0;
+    --pad-bottom: 0;
+    --pad-left: 0;
+    --pad-right: 0;
+    --radius: 0;
+    padding: calc(var(--radius) * var(--tile-size));
+    border-radius: calc((0.125 + var(--radius)) * var(--tile-size));
+    top: calc(-1 * var(--radius) * var(--tile-size) - 0.25 * var(--tile-size) * var(--pad-top));
+    left: calc(-1 * var(--radius) * var(--tile-size) - 0.25 * var(--tile-size) * var(--pad-left));
+    width: calc(var(--tile-width) + 0.25 * var(--tile-size) * (var(--pad-left) + var(--pad-right)));
+    height: calc(var(--tile-height) + 0.25 * var(--tile-size) * (var(--pad-top) + var(--pad-bottom)));
   }
+  &:is(.dora2, .dora3, .dora4, .dora5) { z-index: 1; }
+  &:is(.dora2, .dora3, .dora4, .dora5)::before {
+    --radius: 0.4;
+    background:
+      radial-gradient(circle closest-side, #ffffffbf 0%, #ffffff7f 10%, #ffffff3f 20%, transparent 100%),
+      radial-gradient(50% 8%, #ffffffbf 0%, #ffffff7f 50%, transparent 100%),
+      radial-gradient(closest-side, #ffffff3f 0%, #ffffff1f 25%, transparent 100%),
+      linear-gradient(135deg,
+        transparent calc(4 * (var(--progress) - 75%)),
+        #ffffff7f   calc(4 * (var(--progress) - 65%)),
+        #ffffff1f   calc(4 * (var(--progress) - 55%)),
+        #ffffff7f   calc(4 * (var(--progress) - 45%)),
+        transparent calc(4 * (var(--progress) - 35%)));
+    background-clip: border-box, border-box, border-box, content-box;
+    mix-blend-mode: screen;
+  }
+  &.dora3::before { --radius: 0.8; }
+  &.dora4::before { --radius: 1.2; }
+  &.dora5::before { --radius: 2; }
   &.shadow::before {
     background:
       linear-gradient(0deg, transparent 15%, #2f2f2f3f 35%, transparent 45%),
       linear-gradient(0deg, transparent 45%, #2f2f2f3f 65%, transparent 95%);
   }
 }
+
+div.hand.self div.tile.dora::before,
+div.revealed-tiles div.tile.dora::before { --pad-top: 1; }
+div.hand.kamicha div.tile.dora::before { --pad-right: 1; }
+div.hand.toimen div.tile.dora::before { --pad-top: 1; }
+div.hand.shimocha div.tile.dora::before { --pad-left: 1; }
+div.hand.kamicha div.tile.dora:is(.dora2, .dora3, .dora4, .dora5):not(:has(+ .draw)):not(:last-child) {
+  box-shadow: calc(var(--tile-width) / 16) 0 0 0 var(--tile-front-side);
+}
+
 div.revealed-tiles > div.tile.dora:not(.\31 x):not([selected])::before {
   animation: none;
 }
@@ -1797,37 +1824,6 @@ div.shimocha div.tile:nth-child(27) { z-index: -26; }
 div.shimocha div.tile:nth-child(28) { z-index: -27; }
 div.shimocha div.tile:nth-child(29) { z-index: -28; }
 div.shimocha div.tile:nth-child(30) { z-index: -29; }
-/* self's tiles need to overlap in the forward order */
-div.self div.tile:nth-child(1) { z-index: 0; }
-div.self div.tile:nth-child(2) { z-index: 1; }
-div.self div.tile:nth-child(3) { z-index: 2; }
-div.self div.tile:nth-child(4) { z-index: 3; }
-div.self div.tile:nth-child(5) { z-index: 4; }
-div.self div.tile:nth-child(6) { z-index: 5; }
-div.self div.tile:nth-child(7) { z-index: 6; }
-div.self div.tile:nth-child(8) { z-index: 7; }
-div.self div.tile:nth-child(9) { z-index: 8; }
-div.self div.tile:nth-child(10) { z-index: 9; }
-div.self div.tile:nth-child(11) { z-index: 10; }
-div.self div.tile:nth-child(12) { z-index: 11; }
-div.self div.tile:nth-child(13) { z-index: 12; }
-div.self div.tile:nth-child(14) { z-index: 13; }
-div.self div.tile:nth-child(15) { z-index: 14; }
-div.self div.tile:nth-child(16) { z-index: 15; }
-div.self div.tile:nth-child(17) { z-index: 16; }
-div.self div.tile:nth-child(18) { z-index: 17; }
-div.self div.tile:nth-child(19) { z-index: 18; }
-div.self div.tile:nth-child(20) { z-index: 19; }
-div.self div.tile:nth-child(21) { z-index: 20; }
-div.self div.tile:nth-child(22) { z-index: 21; }
-div.self div.tile:nth-child(23) { z-index: 22; }
-div.self div.tile:nth-child(24) { z-index: 23; }
-div.self div.tile:nth-child(25) { z-index: 24; }
-div.self div.tile:nth-child(26) { z-index: 25; }
-div.self div.tile:nth-child(27) { z-index: 26; }
-div.self div.tile:nth-child(28) { z-index: 27; }
-div.self div.tile:nth-child(29) { z-index: 28; }
-div.self div.tile:nth-child(30) { z-index: 29; }
 
 /* all 3d effects should have reversed color for upside down tiles */
 div.tile.\31 x:not(.flat) {

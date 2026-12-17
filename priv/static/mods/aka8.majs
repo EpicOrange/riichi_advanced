@@ -15,7 +15,10 @@ on after_start do
   set_tile_alias_all(["08p"], ["8p"])
   set_tile_alias_all(["08s"], ["8s"])
   set_tile_alias_all(["08t"], ["8t"])
-  tag_tiles("dora", ["08m", "08p", "08s", "08t"])
+  do_tag_aka(%{tile: "08m"})
+  do_tag_aka(%{tile: "08p"})
+  do_tag_aka(%{tile: "08s"})
+  do_tag_aka(%{tile: "08t"})
 end
 
 apply set_merge, "dora_indicators", %{
@@ -25,7 +28,6 @@ apply set_merge, "dora_indicators", %{
   "08t": ["9t"]
 }
 
-# add tile indices for stars, tens, and so on
 apply set_merge, "custom_style.tile_indices", %{
   "08t": "8"
 }

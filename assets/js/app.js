@@ -67,13 +67,13 @@ Hooks.Hand = {
     // play and discard tiles
     this.el.addEventListener('mousedown', e => {
       let target = getHoveredTileElement(e.target);
+      if (!target.parentElement.id.includes("self")) return;
       // if we're a piano key, find the corresponding tile
       if (target !== null && !target.classList.contains("tile")) {
         const hand = document.getElementById("hand self tiles");
         const ix = [...target.parentElement.children].indexOf(target);
         target = hand.children[ix] || null;
       }
-      console.log(target);
       if (target === null) return;
       if (target.classList.contains("markable")) return; // mark instead
       window.ignoreDoubleClick = true;
@@ -306,7 +306,7 @@ Hooks.ClickListener = {
   updated() {
     document.querySelectorAll("div.tile.dora").forEach(tile => {
       for (const anim of tile.getAnimations({subtree: true}))
-        if (anim.animationName === "doraShine")
+        if (anim.animationName.startsWith("dora"))
           anim.startTime = 0;
     });
   }
@@ -616,3 +616,5 @@ liveSocket.connect();
 // >> liveSocket.disableLatencySim()
 // window.liveSocket = liveSocket
 
+// liveSocket.enableLatencySim(1000)
+// liveSocket.disableLatencySim()

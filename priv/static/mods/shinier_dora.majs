@@ -1,0 +1,38 @@
+on after_start do
+  add_attr_tagged("dora2", "_dora2")
+  add_attr_tagged("dora3", "_dora3")
+  add_attr_tagged("dora4", "_dora4")
+  add_attr_tagged("dora5", "_dora5")
+end
+
+def flip_dora, append: true do
+  add_attr_tagged("dora2", "_dora2")
+  add_attr_tagged("dora3", "_dora3")
+  add_attr_tagged("dora4", "_dora4")
+  add_attr_tagged("dora5", "_dora5")
+end
+
+on before_win do
+  add_attr_tagged("dora2", "_dora2")
+  add_attr_tagged("dora3", "_dora3")
+  add_attr_tagged("dora4", "_dora4")
+  add_attr_tagged("dora5", "_dora5")
+end
+
+def do_tag_dora do
+  if tile_revealed("$tile") do
+    if dora_tagged("dora4", "$tile") do tag_dora("dora5", "$tile") end
+    if dora_tagged("dora3", "$tile") do tag_dora("dora4", "$tile") end
+    if dora_tagged("dora2", "$tile") do tag_dora("dora3", "$tile") end
+    if dora_tagged("$tag", "$tile") do tag_dora("dora2", "$tile") end
+    tag_dora("$tag", "$tile")
+  end
+end
+
+def do_tag_aka do
+  if tagged("dora4", "$tile") do tag_tiles("dora5", "$tile") end
+  if tagged("dora3", "$tile") do tag_tiles("dora4", "$tile") end
+  if tagged("dora2", "$tile") do tag_tiles("dora3", "$tile") end
+  if tagged("dora", "$tile") do tag_tiles("dora2", "$tile") end
+  tag_tiles("dora", "$tile")
+end

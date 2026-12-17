@@ -1,3 +1,5 @@
+require "aka_base"
+
 default man, 1
 default pin, 1
 default sou, 1
@@ -17,7 +19,10 @@ on after_start do
   set_tile_alias_all(["0p"], ["5p"])
   set_tile_alias_all(["0s"], ["5s"])
   set_tile_alias_all(["0t"], ["5t"])
-  tag_tiles("dora", ["0m", "0p", "0s", "0t"])
+  do_tag_aka(%{tile: "0m"})
+  do_tag_aka(%{tile: "0p"})
+  do_tag_aka(%{tile: "0s"})
+  do_tag_aka(%{tile: "0t"})
 end
 
 # count aka

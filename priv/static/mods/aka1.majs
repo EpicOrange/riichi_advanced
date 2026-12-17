@@ -15,7 +15,10 @@ on after_start do
   set_tile_alias_all(["01p"], ["1p"])
   set_tile_alias_all(["01s"], ["1s"])
   set_tile_alias_all(["01t"], ["1t"])
-  tag_tiles("dora", ["01m", "01p", "01s", "01t"])
+  do_tag_aka(%{tile: "01m"})
+  do_tag_aka(%{tile: "01p"})
+  do_tag_aka(%{tile: "01s"})
+  do_tag_aka(%{tile: "01t"})
 end
 
 if defined("sanma") do
@@ -43,7 +46,6 @@ else
   }
 end
 
-# add tile indices for stars, tens, and so on
 apply set_merge, "custom_style.tile_indices", %{
   "01t": "1"
 }

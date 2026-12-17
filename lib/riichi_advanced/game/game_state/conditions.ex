@@ -582,6 +582,24 @@ defmodule RiichiAdvanced.GameState.Conditions do
             tile_behavior = state.players[context.seat].tile_behavior
             Enum.any?(targets, fn target -> Utils.has_matching_tile?([target], tagged_tiles, tile_behavior) end)
         end
+      "dora_tagged"         ->
+        tag = Enum.at(opts, 0, "missing_tag")
+        case state.tags[tag] do
+          nil -> false
+          tagged_tiles ->
+            indicator_map = Rules.get(state.rules_ref, :dora_indicators, %{})
+            targets = List.wrap(Enum.at(opts, 1, ["tile"]))
+            |> Enum.flat_map(&case &1 do
+              "last_discard" -> if last_discard_action != nil do [last_discard_action.tile] else [] end
+              "last_called_tile" -> if last_call_action != nil do [last_call_action.called_tile] else [] end
+              "draw" -> state.players[context.seat].draw
+              "tile" -> [context.tile]
+              _ -> [from_named_tile(state, context, &1)]
+            end)
+            |> Enum.flat_map(&Map.get(indicator_map, Utils.strip_attrs(&1), []))
+            tile_behavior = state.players[context.seat].tile_behavior
+            Enum.any?(targets, fn target -> Utils.has_matching_tile?([target], tagged_tiles, tile_behavior) end)
+        end
       "has_attr"              ->
         targets = get_hand_calls_spec(state, context, [Enum.at(opts, 0, "tile")])
         |> Enum.map(fn {hand, _calls} -> hand end)

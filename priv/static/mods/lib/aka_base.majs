@@ -10,3 +10,7 @@ end
 # remove extra_yaku "Aka" if it already exists beforehand, so there should only ever be one copy of "Aka"
 remove_yaku extra_yaku, "Aka"
 define_yaku extra_yaku, "Aka", "aka", counter_at_least("aka", 1)
+
+def do_tag_aka do
+  tag_tiles("dora", "$tile")
+end

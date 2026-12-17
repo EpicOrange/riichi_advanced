@@ -320,6 +320,10 @@ defmodule RiichiAdvanced.Utils do
     inactive = has_attr?(tile, ["inactive"])
     hidden = has_attr?(tile, ["hidden"]) and not Map.get(assigns, :reveal_hidden_tiles, false)
     dora = has_attr?(tile, ["dora"])
+    dora2 = has_attr?(tile, ["dora2"])
+    dora3 = has_attr?(tile, ["dora3"])
+    dora4 = has_attr?(tile, ["dora4"])
+    dora5 = has_attr?(tile, ["dora5"])
     shadow = has_attr?(tile, ["shadow"])
     highlight = has_attr?(tile, ["highlight"])
     reversed = transparent and id == :"1x"
@@ -360,6 +364,10 @@ defmodule RiichiAdvanced.Utils do
       inactive && "inactive",
       hidden && "hidden",
       dora && "dora",
+      (dora2 and not shadow) && "dora dora2",
+      (dora3 and not shadow) && "dora dora3",
+      (dora4 and not shadow) && "dora dora4",
+      (dora5 and not shadow) && "dora dora5",
       (shadow and not dora) && "dora shadow",
       highlight && "highlight",
       reversed && "reversed",

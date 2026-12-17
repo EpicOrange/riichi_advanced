@@ -1,0 +1,34 @@
+require "aka_base"
+apply set_append, "set_definitions.aka", ~s"010m|010p|010s|010t"
+
+on after_initialization do
+  add_rule("Tiles", "Aka", "%{man}x %{10m}, %{pin}x %{10p}, and %{sou}x %{10s} are replaced with red \"aka dora\" tens %{akadora_tens} that are worth one extra han each.", %{man: !man, pin: !pin, sou: !sou, "10m": ["10m"], "10p": ["10p"], "10s": ["10s"], akadora_tens: ["010m", "010p", "010s"]}, -99)
+end
+
+replace !man, "wall", "10m", "010m"
+replace !pin, "wall", "10p", "010p"
+replace !sou, "wall", "10s", "010s"
+replace !man, "wall", "10t", "010t" # just reuse !man, keep it simple
+
+on after_start do
+  set_tile_alias_all(["010m"], ["10m"])
+  set_tile_alias_all(["010p"], ["10p"])
+  set_tile_alias_all(["010s"], ["10s"])
+  set_tile_alias_all(["010t"], ["10t"])
+  do_tag_aka(%{tile: "010m"})
+  do_tag_aka(%{tile: "010p"})
+  do_tag_aka(%{tile: "010s"})
+  do_tag_aka(%{tile: "010t"})
+end
+
+apply set_merge, "dora_indicators", %{
+  "010m": ["1m"],
+  "010p": ["1p"],
+  "010s": ["1s"],
+  "010t": ["1t"]
+}
+
+apply set_merge, "custom_style.tile_indices", %{
+  "010t": "10"
+}
+

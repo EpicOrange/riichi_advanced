@@ -10,21 +10,21 @@ def after_initialization do
 end
 
 def flip_dora do
-  if tile_revealed(-34) and tile_not_revealed(-36) do reveal_tile(-36); tag_dora("dora", -36) end
-  if tile_revealed(-32) and tile_not_revealed(-34) do reveal_tile(-34); tag_dora("dora", -34) end
-  if tile_revealed(-30) and tile_not_revealed(-32) do reveal_tile(-32); tag_dora("dora", -32) end
-  if tile_revealed(-28) and tile_not_revealed(-30) do reveal_tile(-30); tag_dora("dora", -30) end
-  if tile_revealed(-26) and tile_not_revealed(-28) do reveal_tile(-28); tag_dora("dora", -28) end
-  if tile_revealed(-24) and tile_not_revealed(-26) do reveal_tile(-26); tag_dora("dora", -26) end
-  if tile_revealed(-22) and tile_not_revealed(-24) do reveal_tile(-24); tag_dora("dora", -24) end
-  if tile_revealed(-20) and tile_not_revealed(-22) do reveal_tile(-22); tag_dora("dora", -22) end
-  if tile_revealed(-18) and tile_not_revealed(-20) do reveal_tile(-20); tag_dora("dora", -20) end
-  if tile_revealed(-16) and tile_not_revealed(-18) do reveal_tile(-18); tag_dora("dora", -18) end
-  if tile_revealed(-14) and tile_not_revealed(-16) do reveal_tile(-16); tag_dora("dora", -16) end
-  if tile_revealed(-12) and tile_not_revealed(-14) do reveal_tile(-14); tag_dora("dora", -14) end
-  if tile_revealed(-10) and tile_not_revealed(-12) do reveal_tile(-12); tag_dora("dora", -12) end
-  if tile_revealed(-8) and tile_not_revealed(-10) do reveal_tile(-10); tag_dora("dora", -10) end
-  if tile_revealed(-6) and tile_not_revealed(-8) do reveal_tile(-8); tag_dora("dora", -8) end
+  if tile_revealed(-34) and tile_not_revealed(-36) do reveal_tile(-36); do_tag_dora(%{tile: -36, tag: "dora"}) end
+  if tile_revealed(-32) and tile_not_revealed(-34) do reveal_tile(-34); do_tag_dora(%{tile: -34, tag: "dora"}) end
+  if tile_revealed(-30) and tile_not_revealed(-32) do reveal_tile(-32); do_tag_dora(%{tile: -32, tag: "dora"}) end
+  if tile_revealed(-28) and tile_not_revealed(-30) do reveal_tile(-30); do_tag_dora(%{tile: -30, tag: "dora"}) end
+  if tile_revealed(-26) and tile_not_revealed(-28) do reveal_tile(-28); do_tag_dora(%{tile: -28, tag: "dora"}) end
+  if tile_revealed(-24) and tile_not_revealed(-26) do reveal_tile(-26); do_tag_dora(%{tile: -26, tag: "dora"}) end
+  if tile_revealed(-22) and tile_not_revealed(-24) do reveal_tile(-24); do_tag_dora(%{tile: -24, tag: "dora"}) end
+  if tile_revealed(-20) and tile_not_revealed(-22) do reveal_tile(-22); do_tag_dora(%{tile: -22, tag: "dora"}) end
+  if tile_revealed(-18) and tile_not_revealed(-20) do reveal_tile(-20); do_tag_dora(%{tile: -20, tag: "dora"}) end
+  if tile_revealed(-16) and tile_not_revealed(-18) do reveal_tile(-18); do_tag_dora(%{tile: -18, tag: "dora"}) end
+  if tile_revealed(-14) and tile_not_revealed(-16) do reveal_tile(-16); do_tag_dora(%{tile: -16, tag: "dora"}) end
+  if tile_revealed(-12) and tile_not_revealed(-14) do reveal_tile(-14); do_tag_dora(%{tile: -14, tag: "dora"}) end
+  if tile_revealed(-10) and tile_not_revealed(-12) do reveal_tile(-12); do_tag_dora(%{tile: -12, tag: "dora"}) end
+  if tile_revealed(-8) and tile_not_revealed(-10) do reveal_tile(-10); do_tag_dora(%{tile: -10, tag: "dora"}) end
+  if tile_revealed(-6) and tile_not_revealed(-8) do reveal_tile(-8); do_tag_dora(%{tile: -8, tag: "dora"}) end
 end
 
 def flip_after_kan do

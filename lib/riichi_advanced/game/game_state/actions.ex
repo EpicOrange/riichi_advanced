@@ -1900,8 +1900,9 @@ defmodule RiichiAdvanced.GameState.Actions do
               update_player(state, context.seat, &%{ &1 | draw: List.update_at(&1.draw, ix - hand_len, fn t -> Utils.add_attr(t, attrs) end) })
           end
         "add_attr_tagged"   ->
-          tag = Enum.at(opts, 0, "missing_tag")
-          tagged = Map.get(state.tags, tag, MapSet.new())
+          tags = List.wrap(Enum.at(opts, 0, []))
+          tagged = Enum.map(tags, &Map.get(state.tags, &1, MapSet.new()))
+          tagged = if Enum.empty?(tagged) do [] else Enum.reduce(tagged, &MapSet.intersection/2) end
           attrs = List.wrap(Enum.at(opts, 1, []))
           # update every zone i guess
           state = update_in(state.wall, &add_attr_tagged(&1, attrs, tagged))
@@ -1918,8 +1919,9 @@ defmodule RiichiAdvanced.GameState.Actions do
           end
           state
         "remove_attr_tagged"   ->
-          tag = Enum.at(opts, 0, "missing_tag")
-          tagged = Map.get(state.tags, tag, MapSet.new())
+          tags = List.wrap(Enum.at(opts, 0, []))
+          tagged = Enum.map(tags, &Map.get(state.tags, &1, MapSet.new()))
+          tagged = if Enum.empty?(tagged) do [] else Enum.reduce(tagged, &MapSet.intersection/2) end
           attrs = List.wrap(Enum.at(opts, 1, []))
           # update every zone i guess
           state = update_in(state.wall, &remove_attr_tagged(&1, attrs, tagged))

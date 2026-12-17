@@ -8,22 +8,22 @@ end
 
 # reveal ura after riichi win
 on before_win do
-  if tile_revealed(-5) do tag_dora("ura", -5) end
-  if tile_revealed(-7) do tag_dora("ura", -7) end
-  if tile_revealed(-9) do tag_dora("ura", -9) end
-  if tile_revealed(-11) do tag_dora("ura", -11) end
-  if tile_revealed(-13) do tag_dora("ura", -13) end
-  if tile_revealed(-15) do tag_dora("ura", -15) end
-  if tile_revealed(-17) do tag_dora("ura", -17) end
-  if tile_revealed(-19) do tag_dora("ura", -19) end
-  if tile_revealed(-21) do tag_dora("ura", -21) end
-  if tile_revealed(-23) do tag_dora("ura", -23) end
-  if tile_revealed(-25) do tag_dora("ura", -25) end
-  if tile_revealed(-27) do tag_dora("ura", -27) end
-  if tile_revealed(-29) do tag_dora("ura", -29) end
-  if tile_revealed(-31) do tag_dora("ura", -31) end
-  if tile_revealed(-33) do tag_dora("ura", -33) end
-  if tile_revealed(-35) do tag_dora("ura", -35) end
+  do_tag_dora(%{tile: -5, tag: "ura"})
+  do_tag_dora(%{tile: -7, tag: "ura"})
+  do_tag_dora(%{tile: -9, tag: "ura"})
+  do_tag_dora(%{tile: -11, tag: "ura"})
+  do_tag_dora(%{tile: -13, tag: "ura"})
+  do_tag_dora(%{tile: -15, tag: "ura"})
+  do_tag_dora(%{tile: -17, tag: "ura"})
+  do_tag_dora(%{tile: -19, tag: "ura"})
+  do_tag_dora(%{tile: -21, tag: "ura"})
+  do_tag_dora(%{tile: -23, tag: "ura"})
+  do_tag_dora(%{tile: -25, tag: "ura"})
+  do_tag_dora(%{tile: -27, tag: "ura"})
+  do_tag_dora(%{tile: -29, tag: "ura"})
+  do_tag_dora(%{tile: -31, tag: "ura"})
+  do_tag_dora(%{tile: -33, tag: "ura"})
+  do_tag_dora(%{tile: -35, tag: "ura"})
   add_attr_tagged("ura", "_dora")
 end
 
