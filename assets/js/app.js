@@ -94,7 +94,7 @@ Hooks.Hand = {
       }
     });
     window.addEventListener("phx:clear-selection", e => {
-      if (window.selectedTile !== null) window.selectedTile.removeAttribute("selected");
+      for (const tile of this.el.children) tile.removeAttribute("selected");
       window.selectedTile = null;
     });
 
@@ -113,9 +113,6 @@ Hooks.Hand = {
       showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {seat, viewer, turn, ix}}));
     }, true);
     this.el.addEventListener("mouseleave", e => {
-      if (window.dragging) return;
-      const target = getHoveredTileElement(e.target);
-      if (target === null) return;
       const showWaits = document.getElementById("show-waits");
       if (showWaits === null) return;
       const seat = this.el.attributes.getNamedItem("data-seat").value;
@@ -129,14 +126,14 @@ Hooks.Hand = {
 Hooks.ShowWaits = {
   mounted() {
     this.currentKey = null;
-    this.waitsByKey = {};
+    this.waitsByKey = {}; // null if not tenpai
     this.lastHash = null;
     this.el.addEventListener("ra:render-waits", e => {
       const key = e.detail.viewer === e.detail.seat && e.detail.seat == e.detail.turn ? e.detail.ix : e.detail.seat;
       this.currentKey = key;
       if (e.detail.ix === null) {
         this.el.replaceChildren();
-      } else {
+      } else if (this.waitsByKey !== null) {
         const waits = this.waitsByKey[key];
         if (waits === undefined || waits === "loading") {
           this.el.replaceChildren();
@@ -184,6 +181,11 @@ Hooks.ShowWaits = {
     window.addEventListener("phx:save-waits", e => {
       const ixs = e.detail.ixs;
       const waits = e.detail.waits;
+      if (waits === null) {
+        // not tenpai
+        this.waitsByKey = null;
+        return;
+      }
       if (e.detail.viewer === e.detail.seat && e.detail.seat == e.detail.turn) {
         for (const ix of ixs) this.waitsByKey[ix] = waits;
       } else {
@@ -616,5 +618,5 @@ liveSocket.connect();
 // >> liveSocket.disableLatencySim()
 // window.liveSocket = liveSocket
 
-// liveSocket.enableLatencySim(1000)
+liveSocket.enableLatencySim(1000)
 // liveSocket.disableLatencySim()

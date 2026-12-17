@@ -400,7 +400,7 @@ defmodule RiichiAdvancedWeb.GameLive do
           socket = start_async(socket, :set_visible_waits, fn -> GenServer.cast(game_state, {:get_visible_waits, self, seat, ix}) end)
           {:noreply, socket}
         else
-          send(self(), {:set_visible_waits, %{seat: seat, hand: hand, tile: tile, waits: []}})
+          send(self(), {:set_visible_waits, %{seat: seat, hand: hand, tile: tile, waits: nil}})
           {:noreply, socket}
         end
     end
@@ -691,7 +691,9 @@ defmodule RiichiAdvancedWeb.GameLive do
     |> Enum.with_index()
     |> Enum.filter(fn {t, _i} -> t == tile end)
     |> Enum.map(fn {_t, i} -> i end)
-    waits = Enum.map(waits, fn {wait, ukeire, label} -> %{tile: Utils.get_tile_class(wait) |> Enum.join(" "), num: ukeire, label: label} end)
+    waits = if waits != nil do
+      Enum.map(waits, fn {wait, ukeire, label} -> %{tile: Utils.get_tile_class(wait) |> Enum.join(" "), num: ukeire, label: label} end)
+    else nil end
     turn = socket.assigns.state.turn
     socket = push_event(socket, "save-waits", %{seat: seat, viewer: viewer, turn: turn, ixs: ixs, waits: waits})
     {:noreply, socket}
