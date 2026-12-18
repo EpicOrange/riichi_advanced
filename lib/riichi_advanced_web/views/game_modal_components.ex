@@ -181,8 +181,9 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
           |> Enum.reject(fn {tile, _i} -> Enum.any?(dora_tiles, &Utils.same_tile(tile, &1, tile_behavior)) end)
           |> Enum.map(fn {_tile, i} -> i end)
           {hand_ixs, []}
-        value == "aka" or name == "Mondeikou" ->
-          aka_tiles = Rules.get(state.rules_ref, "set_definitions", %{}) |> Map.get("aka", []) |> Enum.map(&Utils.to_tile/1)
+        value in ["aka", "ao", "kin"] or name == "Mondeikou" ->
+          value = if name == "Mondeikou" do "aka" else value end
+          aka_tiles = Rules.get(state.rules_ref, "set_definitions", %{}) |> Map.get(value, []) |> Enum.map(&Utils.to_tile/1)
           hand_ixs = Enum.with_index(Enum.drop(hand, -1) ++ Enum.flat_map(calls, &Utils.call_to_tiles/1) ++ [winning_tile])
           |> Enum.reject(fn {tile, _i} -> Enum.any?(aka_tiles, &Utils.same_tile(tile, &1)) end)
           |> Enum.map(fn {_tile, i} -> i end)

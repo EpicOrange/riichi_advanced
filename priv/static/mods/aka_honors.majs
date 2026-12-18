@@ -1,4 +1,5 @@
 require "aka_base"
+apply set_append, "set_definitions.aka", ~s"01z|02z|03z|04z|05z|06z|07z"
 
 on after_initialization do
   add_rule("Tiles", "Aka", "%{num} of each honor tile is replaced with a red \"aka dora\" honor tile %{aka_honors} that are worth one extra han each.", %{num: !num, aka_honors: ~T"01z 02z 03z 04z 05z 06z 07z"}, -99)
@@ -20,6 +21,13 @@ on after_start do
   set_tile_alias_all(["05z"], ["5z"])
   set_tile_alias_all(["06z"], ["6z"])
   set_tile_alias_all(["07z"], ["7z"])
+  do_tag_aka(%{tile: "01z"})
+  do_tag_aka(%{tile: "02z"})
+  do_tag_aka(%{tile: "03z"})
+  do_tag_aka(%{tile: "04z"})
+  do_tag_aka(%{tile: "05z"})
+  do_tag_aka(%{tile: "06z"})
+  do_tag_aka(%{tile: "07z"})
   tag_tiles("dora", ["01z", "02z", "03z", "04z", "05z", "06z", "07z"])
 end
 

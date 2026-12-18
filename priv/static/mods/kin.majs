@@ -1,3 +1,6 @@
+require "aka_base"
+apply set_append, "set_definitions.kin", ~s"35m|35p|35s|35t"
+
 default man, 1
 default pin, 1
 default sou, 1
@@ -17,7 +20,10 @@ on after_start do
   set_tile_alias_all(["35p"], ["5p"])
   set_tile_alias_all(["35s"], ["5s"])
   set_tile_alias_all(["35t"], ["5t"])
-  tag_tiles("dora", ["35m", "35p", "35s", "35t"])
+  do_tag_aka(%{tile: "35m"})
+  do_tag_aka(%{tile: "35p"})
+  do_tag_aka(%{tile: "35s"})
+  do_tag_aka(%{tile: "35t"})
 end
 
 # count kin

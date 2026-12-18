@@ -2,6 +2,8 @@ require "pao_base"
 define "blue_dragon"
 define "daisuugen_pao"
 
+default hand_size, 14
+
 on after_initialization do
   add_rule("Tiles", "Blue Dragon", "Four blue dragons %{blue_dragon} are added to the wall.", %{"blue_dragon": ~t"0z"}, -99)
   add_rule("1 Han", "Blue Dragon", "A triplet of blue dragons is yakuhai.")
@@ -23,7 +25,19 @@ apply set_append, "wall", ["0z", "0z", "0z", "0z"]
 apply merge, "custom_style.tile_indices", %{"0z": "B"}
 define_set baiban, ~s"0z 0z 0z"
 define_set baiban_pair, ~s"0z 0z"
-define_yaku yaku, "Hakuban", [1, "Han"], match(["hand", "calls", "winning_tile"], ~m"baiban:1")
+
+cond do
+  !hand_size == 5 ->
+    define_yaku yaku, "Hakuban", [1, "Han"], match(["hand", "calls", "winning_tile"], ~m"exhaustive, baiban:1, pair:1")
+  !hand_size == 8 ->
+    define_yaku yaku, "Hakuban", [1, "Han"], match(["hand", "calls", "winning_tile"], ~m"exhaustive, baiban:1, mentsu:1, pair:1")
+  !hand_size == 11 ->
+    define_yaku yaku, "Hakuban", [1, "Han"], match(["hand", "calls", "winning_tile"], ~m"exhaustive, baiban:1, mentsu:2, pair:1")
+  !hand_size == 14 ->
+    define_yaku yaku, "Hakuban", [1, "Han"], match(["hand", "calls", "winning_tile"], ~m"exhaustive, baiban:1, mentsu:3, pair:1")
+  !hand_size == 17 ->
+    define_yaku yaku, "Hakuban", [1, "Han"], match(["hand", "calls", "winning_tile"], ~m"exhaustive, baiban:1, mentsu:4, pair:1")
+end
 
 define_match shousangen, ~m"(haku hatsu chun baiban):2, (haku_pair hatsu_pair chun_pair baiban_pair):1"
 define_match daisangen, ~m"(haku hatsu chun baiban):3"
