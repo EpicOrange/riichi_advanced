@@ -9,6 +9,10 @@ else
 end
 if defined("star_suit") do
   apply set_append, "wall", ["10t", "10t", "10t", "10t"]
+  on after_start do
+    set_tile_ordering_all(["9t", "10t"])
+    set_suit_ordering_all(["10s"], ["10t"], ["10m"])
+  end
 end
 
 # reorder tiles for space mahjong
@@ -20,8 +24,7 @@ if defined("space") do
   end
   if defined("star_suit") do
     on after_start do
-      set_tile_ordering_all(["9t", "10t", "1t"])
-      set_suit_ordering_all(["10s"], ["10t"], ["10m"])
+      set_tile_ordering_all(["10t", "1t"])
     end
   end
 end
