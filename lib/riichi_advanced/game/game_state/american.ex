@@ -666,7 +666,7 @@ defmodule RiichiAdvanced.GameState.American do
     calls = state.players[seat].calls
     tile_behavior = state.players[seat].tile_behavior
     
-    hand = Utils.strip_attrs(hand ++ draw) |> Utils.sort_tiles()
+    hand = Utils.strip_attrs(Utils.sort_tiles(hand) ++ draw)
     indexed_hand = Enum.with_index(hand)
     {indexed_hand_joker, indexed_hand_nojoker} = Enum.split_with(indexed_hand, fn {tile, _j} -> tile == :"1j" end)
     joker_indices = MapSet.new(indexed_hand_joker, fn {_tile, i} -> i end)
