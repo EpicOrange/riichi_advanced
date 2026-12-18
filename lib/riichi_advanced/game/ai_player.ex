@@ -139,38 +139,39 @@ defmodule RiichiAdvanced.AIPlayer do
   def choose_american_discard(state, playables, closest_american_hands) do
     # get shanten
     hand = Utils.strip_attrs(state.player.hand ++ state.player.draw)
-    hand_length = length(hand) + length(state.player.calls |> Enum.flat_map(&Utils.call_to_tiles/1))
     joker_indices = Utils.strip_attrs(state.player.hand ++ state.player.draw)
     |> Enum.with_index()
     |> Enum.filter(fn {t, _i} -> t == :"1j" end)
     |> Enum.map(fn {_t, i} -> i end)
-    shanten = closest_american_hands
-    |> Enum.map(&hand_length - map_size(&1.pairing_r))
-    |> Enum.min(&<=/2, fn -> :infinity end)
-    # take only the best closest hands by shanten
-    closest_american_hands = closest_american_hands
-    |> Enum.filter(&shanten == (hand_length - map_size(&1.pairing_r)))
     # sort by difficulty
+    closest_american_hands = closest_american_hands
     |> Enum.sort_by(& &1.difficulty)
 
     if Debug.debug_ai() do
       closest_american_hands
       |> Map.new(&{&1.am_match_definition, &1.difficulty})
-      |> IO.inspect(label: "#{state.seat}: #{shanten}-shanten hands")
+      |> IO.inspect(label: "#{state.seat} hands:")
       IO.puts("#{state.seat}: #{inspect(state.player.hand)} #{inspect(state.player.draw)}")
     end
 
     # rank playables by how often they appear in closest hands
     # we will discard the tile that appears the least, weighting early appearences
-    # with a larger multiplier 1.5^n where the last hand is *1.5, second last is *2.25, etc
+    # with a larger multiplier 10^n where the first hand is *10, second is *100, etc
     usages = for %{pairing_r: pairing_r} <- closest_american_hands, reduce: Map.new(playables, fn {_tile, i} -> {i, 0} end) do
       usages -> usages
-        |> Map.new(fn {k, v} -> {k, v * 1.5} end)
+        |> Map.new(fn {k, v} -> {k, v * 10} end)
         |> Map.merge(Map.keys(pairing_r) |> Enum.frequencies(), fn _k, v1, v2 -> v1 + v2 end)
     end
     # jokers are weighted double so if the top move is a jokerless hand we might consider dropping jokers
     |> Map.new(fn {i, n} -> {i, if i in joker_indices do n * 2 else n end} end)
+
+    # usages
+    # |> Enum.map(fn {k, v} -> {k, Enum.at(hand, k), v} end)
     # |> IO.inspect(label: "usages for #{state.seat}")
+
+    # closest_american_hands
+    # |> Enum.map(&{&1.am_match_definition, &1.difficulty})
+    # |> IO.inspect(label: "for hands")
 
     # closest_american_hands
     # |> Enum.map(&{&1.am_match_definition, &1.pairing_r})
@@ -181,9 +182,15 @@ defmodule RiichiAdvanced.AIPlayer do
     |> Enum.reject(fn {tile, _i} -> Utils.strip_attrs(tile) == :"1x" end)
     # take least-useful tile, then last-most tile (usually drawn tile)
     |> Enum.min_by(fn {_tile, i} -> {usages[i], -i} end, &<=/2, fn -> nil end)
+
+    hand_length = length(hand) + length(state.player.calls |> Enum.flat_map(&Utils.call_to_tiles/1))
+    shanten = closest_american_hands
+    |> Enum.map(&hand_length - map_size(&1.pairing_r))
+    |> Enum.min(&<=/2, fn -> :infinity end)
     if Debug.debug_ai() and ret != nil do
       IO.puts(" >> #{state.seat}: I'm currently #{shanten}-shanten!")
     end
+
     {ret, shanten}
   end
 
