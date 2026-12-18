@@ -67,14 +67,14 @@ Hooks.Hand = {
     // play and discard tiles
     this.el.addEventListener('mousedown', e => {
       let target = getHoveredTileElement(e.target);
+      if (target === null) return;
       if (!target.parentElement.id.includes("self")) return;
       // if we're a piano key, find the corresponding tile
-      if (target !== null && !target.classList.contains("tile")) {
+      if (!target.classList.contains("tile")) {
         const hand = document.getElementById("hand self tiles");
         const ix = [...target.parentElement.children].indexOf(target);
         target = hand.children[ix] || null;
       }
-      if (target === null) return;
       if (target.classList.contains("markable")) return; // mark instead
       window.ignoreDoubleClick = true;
       e.stopPropagation();
@@ -181,7 +181,7 @@ Hooks.ShowWaits = {
     window.addEventListener("phx:save-waits", e => {
       const ixs = e.detail.ixs;
       const waits = e.detail.waits;
-      if (waits === null) {
+      if (waits === null || this.waitsByKey == null) {
         // not tenpai
         this.waitsByKey = null;
         return;
@@ -222,6 +222,21 @@ function shouldIgnoreDoubleOrRightClick(elem) {
 window.mouseDownElement = null;
 window.hoverElement = null;
 window.ignoreDoubleClick = false;
+function doDoubleOrRightClick(e, eventName) {
+  const lastTile = document.querySelector("[id=\"hand self tiles\"] > div.tile.draw");
+  if (lastTile !== null && !lastTile.hasAttribute("played")) {
+    lastTile.setAttribute("played", "");
+    this.pushEvent(eventName, {"tag_name": e.target.tagName, "classes": [...e.target.classList]});
+    window.dispatchEvent(new CustomEvent("phx:clear-selection", {}));
+  } else {
+    const button = document.querySelector("div.buttons > button[phx-value-name=\"skip\"]")
+    if (button !== null) {
+      document.querySelector("div.buttons").setAttribute("pressed", "");
+      this.pushEvent(eventName, {"tag_name": e.target.tagName, "classes": [...e.target.classList]});
+      window.dispatchEvent(new CustomEvent("phx:clear-selection", {}));
+    }
+  }
+}
 function addCancellableClickListeners() {
   this.el.addEventListener('mousedown', e => {
     var target = getCancellableClickTarget(e.target);
@@ -254,13 +269,13 @@ function addCancellableClickListeners() {
   this.el.addEventListener('dblclick', e => {
     e.preventDefault();
     if (!shouldIgnoreDoubleOrRightClick(e.target) && !window.ignoreDoubleClick) {
-      this.pushEvent("double_clicked", {"tag_name": e.target.tagName, "classes": [...e.target.classList]});
+      doDoubleOrRightClick.bind(this)(e, "double_clicked");
     }
   });
   this.el.addEventListener('contextmenu', e => {
     e.preventDefault();
     if (!shouldIgnoreDoubleOrRightClick(e.target)) {
-      this.pushEvent("right_clicked", {"tag_name": e.target.tagName, "classes": [...e.target.classList]});
+      doDoubleOrRightClick.bind(this)(e, "right_clicked");
     }
   });
   this.el.addEventListener('mousemove', e => {
@@ -618,5 +633,5 @@ liveSocket.connect();
 // >> liveSocket.disableLatencySim()
 // window.liveSocket = liveSocket
 
-liveSocket.enableLatencySim(1000)
+// liveSocket.enableLatencySim(1000)
 // liveSocket.disableLatencySim()

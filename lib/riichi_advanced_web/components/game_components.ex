@@ -1,4 +1,5 @@
 defmodule RiichiAdvancedWeb.GameComponents do
+  alias Phoenix.LiveView.JS
   alias RiichiAdvanced.Constants
   alias RiichiAdvanced.GameState
   alias RiichiAdvanced.GameState.Marking
@@ -173,7 +174,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
         visible_screen={@state.visible_screen} />
       <.error_window lang={@lang} error={@state.error} client_settings={@client_settings} :if={@state.error != nil}/>
       <%= if @viewer != :spectator do %>
-        <div class="buttons" :if={not @interaction_state.hide_buttons and @state.players[@seat].declared_yaku != []}>
+        <div class="buttons" data-waiting={t(@lang, "Waiting...")} :if={not @interaction_state.hide_buttons and @state.players[@seat].declared_yaku != []}>
           <%= if @marking and not Enum.empty?(@state.marking[@seat]) do %>
             <button phx-cancellable-click="confirm_marked_objects" :if={Keyword.has_key?(@state.marking[@seat], :needs_confirm)}><%= t(@lang, "Confirm") %></button>
             <button phx-cancellable-click="clear_marked_objects" :if={Marking.num_objects_needed(@state.marking[@seat]) > 1}><%= t(@lang, "Clear") %></button>
@@ -285,7 +286,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
           <label for={"auto-button-" <> name} title={desc} data-name={t(@lang, get_auto_button_name(@state.rules_ref, name))} tabindex={i}><%= Rules.get(@state.rules_ref, "auto_buttons", %{})[name]["display_name"] %></label>
         <% end %>
       </div>
-      <div class="display-am-hand-hover game-bottom-element" phx-hover="hover_hand" phx-hover-off="hover_off_hand" phx-value-seat={@seat} :if={Rules.get(@state.rules_ref, "show_nearest_american_hand", false)}></div>
+      <div class="display-am-hand-hover game-bottom-element" phx-hover="hover_hand" phx-hover-off="hover_off_hand" phx-value-seat={@seat} :if={Rules.get(@state.rules_ref, "show_nearest_american_hand", false)}><%= t(@lang, "(nearest hands)") %></div>
       <div class="display-am-hand-container" :if={Rules.get(@state.rules_ref, "show_nearest_american_hand", false) and @interaction_state.hovered_hand != nil}>
         <%= for %{am_match_definition: am_match_definition, arranged_hand: arranged_hand, difficulty: difficulty, yaku: yaku} <- @state.players[@interaction_state.hovered_hand].cache.closest_american_hands do %>
           <div class="display-am-hand" :if={arranged_hand}>
@@ -543,9 +544,9 @@ defmodule RiichiAdvancedWeb.GameComponents do
       </button>
       <%= if @back_button do %>
         <%= if is_binary(@back_button) do %>
-          <label for={@back_button} class={["button", @back_button]}><%= t(@lang, "Back") %></label>
+          <label for={@back_button} class={["button", @back_button]} id="back-button" class="back-button" phx-click={JS.set_attribute({"pressed", ""})} data-back-text={t(@lang, "Back")} data-pressed-text={t(@lang, "Loading")}></label>
         <% else %>
-          <button class="back" phx-cancellable-click="back"><%= t(@lang, "Back") %></button>
+          <button phx-cancellable-click="back" id="back-button" class="back-button" phx-click={JS.set_attribute({"pressed", ""})} data-back-text={t(@lang, "Back")} data-pressed-text={t(@lang, "Loading")}></button>
         <% end %>
       <% end %>
       <%= if @log_button do %>

@@ -32,7 +32,7 @@ defmodule RiichiAdvancedWeb.HandComponent do
     <div id={@id} class={[@id, @just_called != nil && "just-called", @just_upgraded != nil && "just-upgraded", @just_called_flower != nil && "just-called-flower", @just_drew && "just-drew", not Enum.empty?(@marking) && "marking", @your_turn? && "your-turn"]} phx-hook="Hand" data-seat={@seat} data-viewer={@viewer} data-turn={@turn}>
       <%= if @your_hand? do %>
         <%= if not Enum.empty?(@marking) and @viewer != :spectator do %>
-          <div class="tiles" phx-hook="SortableHand" id={@id <> " tiles"}>
+          <div class={@id <> " tiles"} phx-hook="SortableHand" id={@id <> " tiles"}>
             <%= for {i, tile, removed, _highlight} <- prepare_hand(assigns) do %>
               <%= cond do %>
                 <% removed -> %>
