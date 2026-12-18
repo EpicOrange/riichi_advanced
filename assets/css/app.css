@@ -4489,6 +4489,7 @@ div.menu-buttons > :is(button, .button, label) {
   white-space: nowrap;
   &.back-button {
     flex: 0 1 4em;
+    padding: 0;
     &::before { content: attr(data-back-text); top: 0.1em; }
     &[pressed]::before { content: attr(data-pressed-text); }
   }

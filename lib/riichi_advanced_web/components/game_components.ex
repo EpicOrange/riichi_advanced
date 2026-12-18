@@ -544,7 +544,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
       </button>
       <%= if @back_button do %>
         <%= if is_binary(@back_button) do %>
-          <label for={@back_button} class={["button", @back_button]} id="back-button" class="back-button" phx-click={JS.set_attribute({"pressed", ""})} data-back-text={t(@lang, "Back")} data-pressed-text={t(@lang, "Loading")}></label>
+          <label for={@back_button} class={["button", "back-button", @back_button]} id="back-button" class="back-button" phx-click={JS.set_attribute({"pressed", ""})} data-back-text={t(@lang, "Back")} data-pressed-text={t(@lang, "Loading")}></label>
         <% else %>
           <button phx-cancellable-click="back" id="back-button" class="back-button" phx-click={JS.set_attribute({"pressed", ""})} data-back-text={t(@lang, "Back")} data-pressed-text={t(@lang, "Loading")}></button>
         <% end %>
