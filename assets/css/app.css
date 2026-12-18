@@ -1148,6 +1148,10 @@ div.tile.dora {
     width: calc(var(--tile-width) + 0.25 * var(--tile-size) * (var(--pad-left) + var(--pad-right)));
     height: calc(var(--tile-height) + 0.25 * var(--tile-size) * (var(--pad-top) + var(--pad-bottom)));
   }
+  &.sideways::before {
+    width: calc(var(--tile-height) + 0.25 * var(--tile-size) * (var(--pad-left) + var(--pad-right)));
+    height: calc(var(--tile-width) + 0.25 * var(--tile-size) * (var(--pad-top) + var(--pad-bottom)));
+  }
   &:is(.dora2, .dora3, .dora4, .dora5) { z-index: 1; }
   &:is(.dora2, .dora3, .dora4, .dora5)::before {
     --radius: 0.4;
