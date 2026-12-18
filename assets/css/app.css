@@ -674,7 +674,7 @@ div.pond.kamicha {
   }
   /* hover-zoom view of our own hand */
   input.mobile-zoom-checkbox:not(:checked) ~ div.hand.self {
-    width: calc(100% + 0.5 * var(--tile-size));
+    width: calc(100% + 2 * var(--tile-size) * var(--mobile-scale-factor));
     left: 0;
     & div.tile {
       --tile-scale-factor: var(--mobile-scale-factor);
