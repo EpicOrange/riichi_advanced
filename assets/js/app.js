@@ -131,9 +131,9 @@ Hooks.ShowWaits = {
     this.el.addEventListener("ra:render-waits", e => {
       const key = e.detail.viewer === e.detail.seat && e.detail.seat == e.detail.turn ? e.detail.ix : e.detail.seat;
       this.currentKey = key;
-      if (e.detail.ix === null) {
+      if (e.detail.ix === null || this.waitsByKey === null) {
         this.el.replaceChildren();
-      } else if (this.waitsByKey !== null) {
+      } else {
         const waits = this.waitsByKey[key];
         if (waits === undefined || waits === "loading") {
           this.el.replaceChildren();
@@ -181,18 +181,16 @@ Hooks.ShowWaits = {
     window.addEventListener("phx:save-waits", e => {
       const ixs = e.detail.ixs;
       const waits = e.detail.waits;
+      const showWaits = document.getElementById("show-waits");
+      if (showWaits === null) return;
       if (waits === null || this.waitsByKey == null) {
         // not tenpai
         this.waitsByKey = null;
-        return;
-      }
-      if (e.detail.viewer === e.detail.seat && e.detail.seat == e.detail.turn) {
+      } else if (e.detail.viewer === e.detail.seat && e.detail.seat == e.detail.turn) {
         for (const ix of ixs) this.waitsByKey[ix] = waits;
       } else {
         this.waitsByKey[e.detail.seat] = waits;
       }
-      const showWaits = document.getElementById("show-waits");
-      if (showWaits === null) return;
       showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {...e.detail, ix: this.currentKey}}));
     });
     window.addEventListener("phx:clear-waits", e => {

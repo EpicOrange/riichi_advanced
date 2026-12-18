@@ -2325,6 +2325,7 @@ div.display-am-hand-hover {
   bottom: calc(-1.5 * var(--tile-size));
   right: calc(0.75 * var(--tile-size));
   background: gray;
+  height: calc(1 * var(--tile-size));
   padding: 0 calc(0.125 * var(--tile-size));
   border-radius: calc(0.125 * var(--tile-size));
   font-size: calc(0.7 * var(--tile-size));
