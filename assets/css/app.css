@@ -304,7 +304,6 @@ div.hand, div.tiles, div.calls, div.flowers, div.call, div.buttons, div.call-but
 div.hand {
   position: absolute;
   transform-style: preserve-3d;
-  width: calc(100% - 2 * var(--tile-size));
 }
 div.call {
   align-items: flex-end;
@@ -329,6 +328,7 @@ div.calls {
   right: 0;
   z-index: -1;
   width: 0;
+  &.kamicha { right: calc(0.25 * var(--tile-size)); }
 }
 div.call {
   /* we need this since the calls container is zero width */
@@ -404,28 +404,27 @@ div.winning-tile-text {
   left: -200%;
   color: white;
 }
-div.hand.self[phx-hook="Hand"] {
-  left: calc(2 * var(--tile-size));
-}
-div.hand.self {
-  bottom: 0;
-}
-div.hand.self > div.tiles > div.tile {
-  cursor: pointer;
-}
-div.hand.shimocha {
-  right: var(--tile-size);
-  transform: rotate(270deg);
-  transform-origin: top right;
-}
-div.hand.toimen {
-  top: 0;
-  transform: rotate(180deg);
-}
-div.hand.kamicha {
-  left: var(--tile-size);
-  transform: rotate(90deg) translateX(calc(2 * var(--tile-size)));
-  transform-origin: top left;
+div.hand[phx-hook="Hand"] {
+  width: calc(100% - 2 * var(--tile-size));
+  &.self {
+    left: calc(2 * var(--tile-size));
+    bottom: 0;
+    & > div.tile { cursor: pointer; }
+  }
+  &.shimocha {
+    right: var(--tile-size);
+    transform: rotate(270deg);
+    transform-origin: top right;
+  }
+  &.toimen {
+    top: var(--tile-size);
+    transform: rotate(180deg);
+  }
+  &.kamicha {
+    left: var(--tile-size);
+    transform: rotate(90deg) translateX(calc(2 * var(--tile-size)));
+    transform-origin: top left;
+  }
 }
 div.hand.shimocha > div.tiles,
 div.hand.kamicha > div.tiles {
@@ -674,7 +673,7 @@ div.pond.kamicha {
   }
   /* hover-zoom view of our own hand */
   input.mobile-zoom-checkbox:not(:checked) ~ div.hand.self {
-    width: calc(100% + 2 * var(--tile-size) * var(--mobile-scale-factor));
+    width: calc(100% + 0.5 * var(--tile-size));
     left: 0;
     & div.tile {
       --tile-scale-factor: var(--mobile-scale-factor);
