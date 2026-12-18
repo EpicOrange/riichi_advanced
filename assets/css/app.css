@@ -2000,6 +2000,9 @@ div.buttons[pressed]::before {
   padding: 0 calc(0.1625 * var(--tile-size));
   background: var(--tile-back);
   cursor: pointer;
+}
+div.buttons > button,
+div.buttons[pressed]::before {
   &, &:active {
     filter: none;
     background: var(--tile-back);
