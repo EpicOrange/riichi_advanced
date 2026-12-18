@@ -1,82 +1,86 @@
-on after_start do
-  add_attr_tagged("dora", "_dora")
-end
+if defined("dora") do
 
-def flip_dora, append: true do
-  add_attr_tagged("dora", "_dora")
-end
-
-# reveal ura after riichi win
-on before_win do
-  do_tag_dora(%{tile: -5, tag: "ura"})
-  do_tag_dora(%{tile: -7, tag: "ura"})
-  do_tag_dora(%{tile: -9, tag: "ura"})
-  do_tag_dora(%{tile: -11, tag: "ura"})
-  do_tag_dora(%{tile: -13, tag: "ura"})
-  do_tag_dora(%{tile: -15, tag: "ura"})
-  do_tag_dora(%{tile: -17, tag: "ura"})
-  do_tag_dora(%{tile: -19, tag: "ura"})
-  do_tag_dora(%{tile: -21, tag: "ura"})
-  do_tag_dora(%{tile: -23, tag: "ura"})
-  do_tag_dora(%{tile: -25, tag: "ura"})
-  do_tag_dora(%{tile: -27, tag: "ura"})
-  do_tag_dora(%{tile: -29, tag: "ura"})
-  do_tag_dora(%{tile: -31, tag: "ura"})
-  do_tag_dora(%{tile: -33, tag: "ura"})
-  do_tag_dora(%{tile: -35, tag: "ura"})
-  add_attr_tagged("ura", "_dora")
-end
-
-
-
-# same deal for shadow dora
-
-if defined("shadow_dora") do
   on after_start do
-    add_attr_tagged("shadow", "_shadow")
+    add_attr_tagged("dora", "_dora")
   end
 
   def flip_dora, append: true do
-    add_attr_tagged("shadow", "_shadow")
+    add_attr_tagged("dora", "_dora")
   end
 
-  on after_start do
-    if tile_revealed(-6) do tag_tiles("shadow_dora", -6) end
-    if tile_revealed(-8) do tag_tiles("shadow_dora", -8) end
-    if tile_revealed(-10) do tag_tiles("shadow_dora", -10) end
-    if tile_revealed(-12) do tag_tiles("shadow_dora", -12) end
-    if tile_revealed(-14) do tag_tiles("shadow_dora", -14) end
-    if tile_revealed(-16) do tag_tiles("shadow_dora", -16) end
-    if tile_revealed(-18) do tag_tiles("shadow_dora", -18) end
-    if tile_revealed(-20) do tag_tiles("shadow_dora", -20) end
-    if tile_revealed(-22) do tag_tiles("shadow_dora", -22) end
-    if tile_revealed(-24) do tag_tiles("shadow_dora", -24) end
-    if tile_revealed(-26) do tag_tiles("shadow_dora", -26) end
-    if tile_revealed(-28) do tag_tiles("shadow_dora", -28) end
-    if tile_revealed(-30) do tag_tiles("shadow_dora", -30) end
-    if tile_revealed(-32) do tag_tiles("shadow_dora", -32) end
-    if tile_revealed(-34) do tag_tiles("shadow_dora", -34) end
-    if tile_revealed(-36) do tag_tiles("shadow_dora", -36) end
-    add_attr_tagged("shadow_dora", "_shadow")
-  end
-
+  # reveal ura after riichi win
   on before_win do
-    if tile_revealed(-5) do tag_tiles("shadow_ura", -5) end
-    if tile_revealed(-7) do tag_tiles("shadow_ura", -7) end
-    if tile_revealed(-9) do tag_tiles("shadow_ura", -9) end
-    if tile_revealed(-11) do tag_tiles("shadow_ura", -11) end
-    if tile_revealed(-13) do tag_tiles("shadow_ura", -13) end
-    if tile_revealed(-15) do tag_tiles("shadow_ura", -15) end
-    if tile_revealed(-17) do tag_tiles("shadow_ura", -17) end
-    if tile_revealed(-19) do tag_tiles("shadow_ura", -19) end
-    if tile_revealed(-21) do tag_tiles("shadow_ura", -21) end
-    if tile_revealed(-23) do tag_tiles("shadow_ura", -23) end
-    if tile_revealed(-25) do tag_tiles("shadow_ura", -25) end
-    if tile_revealed(-27) do tag_tiles("shadow_ura", -27) end
-    if tile_revealed(-29) do tag_tiles("shadow_ura", -29) end
-    if tile_revealed(-31) do tag_tiles("shadow_ura", -31) end
-    if tile_revealed(-33) do tag_tiles("shadow_ura", -33) end
-    if tile_revealed(-35) do tag_tiles("shadow_ura", -35) end
-    add_attr_tagged("shadow_ura", "_shadow")
+    do_tag_dora(%{tile: -5, tag: "ura"})
+    do_tag_dora(%{tile: -7, tag: "ura"})
+    do_tag_dora(%{tile: -9, tag: "ura"})
+    do_tag_dora(%{tile: -11, tag: "ura"})
+    do_tag_dora(%{tile: -13, tag: "ura"})
+    do_tag_dora(%{tile: -15, tag: "ura"})
+    do_tag_dora(%{tile: -17, tag: "ura"})
+    do_tag_dora(%{tile: -19, tag: "ura"})
+    do_tag_dora(%{tile: -21, tag: "ura"})
+    do_tag_dora(%{tile: -23, tag: "ura"})
+    do_tag_dora(%{tile: -25, tag: "ura"})
+    do_tag_dora(%{tile: -27, tag: "ura"})
+    do_tag_dora(%{tile: -29, tag: "ura"})
+    do_tag_dora(%{tile: -31, tag: "ura"})
+    do_tag_dora(%{tile: -33, tag: "ura"})
+    do_tag_dora(%{tile: -35, tag: "ura"})
+    add_attr_tagged("ura", "_dora")
   end
+
+
+
+  # same deal for shadow dora
+
+  if defined("shadow_dora") do
+    on after_start do
+      add_attr_tagged("shadow", "_shadow")
+    end
+
+    def flip_dora, append: true do
+      add_attr_tagged("shadow", "_shadow")
+    end
+
+    on after_start do
+      if tile_revealed(-6) do tag_tiles("shadow_dora", -6) end
+      if tile_revealed(-8) do tag_tiles("shadow_dora", -8) end
+      if tile_revealed(-10) do tag_tiles("shadow_dora", -10) end
+      if tile_revealed(-12) do tag_tiles("shadow_dora", -12) end
+      if tile_revealed(-14) do tag_tiles("shadow_dora", -14) end
+      if tile_revealed(-16) do tag_tiles("shadow_dora", -16) end
+      if tile_revealed(-18) do tag_tiles("shadow_dora", -18) end
+      if tile_revealed(-20) do tag_tiles("shadow_dora", -20) end
+      if tile_revealed(-22) do tag_tiles("shadow_dora", -22) end
+      if tile_revealed(-24) do tag_tiles("shadow_dora", -24) end
+      if tile_revealed(-26) do tag_tiles("shadow_dora", -26) end
+      if tile_revealed(-28) do tag_tiles("shadow_dora", -28) end
+      if tile_revealed(-30) do tag_tiles("shadow_dora", -30) end
+      if tile_revealed(-32) do tag_tiles("shadow_dora", -32) end
+      if tile_revealed(-34) do tag_tiles("shadow_dora", -34) end
+      if tile_revealed(-36) do tag_tiles("shadow_dora", -36) end
+      add_attr_tagged("shadow_dora", "_shadow")
+    end
+
+    on before_win do
+      if tile_revealed(-5) do tag_tiles("shadow_ura", -5) end
+      if tile_revealed(-7) do tag_tiles("shadow_ura", -7) end
+      if tile_revealed(-9) do tag_tiles("shadow_ura", -9) end
+      if tile_revealed(-11) do tag_tiles("shadow_ura", -11) end
+      if tile_revealed(-13) do tag_tiles("shadow_ura", -13) end
+      if tile_revealed(-15) do tag_tiles("shadow_ura", -15) end
+      if tile_revealed(-17) do tag_tiles("shadow_ura", -17) end
+      if tile_revealed(-19) do tag_tiles("shadow_ura", -19) end
+      if tile_revealed(-21) do tag_tiles("shadow_ura", -21) end
+      if tile_revealed(-23) do tag_tiles("shadow_ura", -23) end
+      if tile_revealed(-25) do tag_tiles("shadow_ura", -25) end
+      if tile_revealed(-27) do tag_tiles("shadow_ura", -27) end
+      if tile_revealed(-29) do tag_tiles("shadow_ura", -29) end
+      if tile_revealed(-31) do tag_tiles("shadow_ura", -31) end
+      if tile_revealed(-33) do tag_tiles("shadow_ura", -33) end
+      if tile_revealed(-35) do tag_tiles("shadow_ura", -35) end
+      add_attr_tagged("shadow_ura", "_shadow")
+    end
+  end
+
 end

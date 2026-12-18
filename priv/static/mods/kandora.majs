@@ -1,65 +1,69 @@
 default max_indicators, 4
 default immediate, false
 
-def after_initialization do
+if defined("dora") do
+
+  def after_initialization do
+    if !immediate do
+      add_rule("Rules", "Kandora", "Every kan reveals another dora indicator immediately.")
+    else
+      add_rule("Rules", "Kandora", "Every kan reveals another dora indicator after the discard, except for concealed kan, which reveals one immediately.")
+    end
+  end
+
+  def flip_dora do
+    if tile_revealed(-34) and tile_not_revealed(-36) do reveal_tile(-36); do_tag_dora(%{tile: -36, tag: "dora"}) end
+    if tile_revealed(-32) and tile_not_revealed(-34) do reveal_tile(-34); do_tag_dora(%{tile: -34, tag: "dora"}) end
+    if tile_revealed(-30) and tile_not_revealed(-32) do reveal_tile(-32); do_tag_dora(%{tile: -32, tag: "dora"}) end
+    if tile_revealed(-28) and tile_not_revealed(-30) do reveal_tile(-30); do_tag_dora(%{tile: -30, tag: "dora"}) end
+    if tile_revealed(-26) and tile_not_revealed(-28) do reveal_tile(-28); do_tag_dora(%{tile: -28, tag: "dora"}) end
+    if tile_revealed(-24) and tile_not_revealed(-26) do reveal_tile(-26); do_tag_dora(%{tile: -26, tag: "dora"}) end
+    if tile_revealed(-22) and tile_not_revealed(-24) do reveal_tile(-24); do_tag_dora(%{tile: -24, tag: "dora"}) end
+    if tile_revealed(-20) and tile_not_revealed(-22) do reveal_tile(-22); do_tag_dora(%{tile: -22, tag: "dora"}) end
+    if tile_revealed(-18) and tile_not_revealed(-20) do reveal_tile(-20); do_tag_dora(%{tile: -20, tag: "dora"}) end
+    if tile_revealed(-16) and tile_not_revealed(-18) do reveal_tile(-18); do_tag_dora(%{tile: -18, tag: "dora"}) end
+    if tile_revealed(-14) and tile_not_revealed(-16) do reveal_tile(-16); do_tag_dora(%{tile: -16, tag: "dora"}) end
+    if tile_revealed(-12) and tile_not_revealed(-14) do reveal_tile(-14); do_tag_dora(%{tile: -14, tag: "dora"}) end
+    if tile_revealed(-10) and tile_not_revealed(-12) do reveal_tile(-12); do_tag_dora(%{tile: -12, tag: "dora"}) end
+    if tile_revealed(-8) and tile_not_revealed(-10) do reveal_tile(-10); do_tag_dora(%{tile: -10, tag: "dora"}) end
+    if tile_revealed(-6) and tile_not_revealed(-8) do reveal_tile(-8); do_tag_dora(%{tile: -8, tag: "dora"}) end
+  end
+
+  def flip_after_kan do
+    if status("kan") and status_missing("skip_kan_dora_flip") do
+      flip_dora
+    end
+  end
+
+  # dora flip on discard/call
+  on before_turn_change, prepend: true do flip_after_kan end
+  on before_call, prepend: true do flip_after_kan end
+  # dora flip on win
+  if !immediate do on before_win, prepend: true do flip_after_kan end end
+
+  apply initialize, "constants.closed_kans", ["ankan"]
+
   if !immediate do
-    add_rule("Rules", "Kandora", "Every kan reveals another dora indicator immediately.")
-  else
-    add_rule("Rules", "Kandora", "Every kan reveals another dora indicator after the discard, except for concealed kan, which reveals one immediately.")
-  end
-end
-
-def flip_dora do
-  if tile_revealed(-34) and tile_not_revealed(-36) do reveal_tile(-36); do_tag_dora(%{tile: -36, tag: "dora"}) end
-  if tile_revealed(-32) and tile_not_revealed(-34) do reveal_tile(-34); do_tag_dora(%{tile: -34, tag: "dora"}) end
-  if tile_revealed(-30) and tile_not_revealed(-32) do reveal_tile(-32); do_tag_dora(%{tile: -32, tag: "dora"}) end
-  if tile_revealed(-28) and tile_not_revealed(-30) do reveal_tile(-30); do_tag_dora(%{tile: -30, tag: "dora"}) end
-  if tile_revealed(-26) and tile_not_revealed(-28) do reveal_tile(-28); do_tag_dora(%{tile: -28, tag: "dora"}) end
-  if tile_revealed(-24) and tile_not_revealed(-26) do reveal_tile(-26); do_tag_dora(%{tile: -26, tag: "dora"}) end
-  if tile_revealed(-22) and tile_not_revealed(-24) do reveal_tile(-24); do_tag_dora(%{tile: -24, tag: "dora"}) end
-  if tile_revealed(-20) and tile_not_revealed(-22) do reveal_tile(-22); do_tag_dora(%{tile: -22, tag: "dora"}) end
-  if tile_revealed(-18) and tile_not_revealed(-20) do reveal_tile(-20); do_tag_dora(%{tile: -20, tag: "dora"}) end
-  if tile_revealed(-16) and tile_not_revealed(-18) do reveal_tile(-18); do_tag_dora(%{tile: -18, tag: "dora"}) end
-  if tile_revealed(-14) and tile_not_revealed(-16) do reveal_tile(-16); do_tag_dora(%{tile: -16, tag: "dora"}) end
-  if tile_revealed(-12) and tile_not_revealed(-14) do reveal_tile(-14); do_tag_dora(%{tile: -14, tag: "dora"}) end
-  if tile_revealed(-10) and tile_not_revealed(-12) do reveal_tile(-12); do_tag_dora(%{tile: -12, tag: "dora"}) end
-  if tile_revealed(-8) and tile_not_revealed(-10) do reveal_tile(-10); do_tag_dora(%{tile: -10, tag: "dora"}) end
-  if tile_revealed(-6) and tile_not_revealed(-8) do reveal_tile(-8); do_tag_dora(%{tile: -8, tag: "dora"}) end
-end
-
-def flip_after_kan do
-  if status("kan") and status_missing("skip_kan_dora_flip") do
-    flip_dora
-  end
-end
-
-# dora flip on discard/call
-on before_turn_change, prepend: true do flip_after_kan end
-on before_call, prepend: true do flip_after_kan end
-# dora flip on win
-if !immediate do on before_win, prepend: true do flip_after_kan end end
-
-apply initialize, "constants.closed_kans", ["ankan"]
-
-if !immediate do
-  # dora flips immediately
-  def do_kan_draw, prepend: true do
-    flip_dora
-    # set status to prevent a second dora flip after turn change
-    set_status("skip_kan_dora_flip")
-  end
-else
-  # dora flips immediately after ankan only
-  def do_kan_draw, prepend: true do
-    if last_call_is(+@closed_kans) do
+    # dora flips immediately
+    def do_kan_draw, prepend: true do
       flip_dora
       # set status to prevent a second dora flip after turn change
       set_status("skip_kan_dora_flip")
     end
+  else
+    # dora flips immediately after ankan only
+    def do_kan_draw, prepend: true do
+      if last_call_is(+@closed_kans) do
+        flip_dora
+        # set status to prevent a second dora flip after turn change
+        set_status("skip_kan_dora_flip")
+      end
+    end
   end
-end
 
-# reset that status
-on before_turn_change do
-  if not_just_called do unset_status("skip_kan_dora_flip") end
+  # reset that status
+  on before_turn_change do
+    if not_just_called do unset_status("skip_kan_dora_flip") end
+  end
+
 end
