@@ -98,7 +98,7 @@ defmodule RiichiAdvancedWeb.HandComponent do
           </div>
         <% end %>
       <% end %>
-      <div class="calls" id={@id <> " calls"}>
+      <div class="hand self calls" id={@id <> " calls"}>
         <%= if not Enum.empty?(@marking) and @viewer != :spectator do %>
           <%= for {{_name, call}, i} <- prepare_calls(assigns) do %>
             <div class="dead-hand-button inactive" :if={@dead_hand_buttons and i == 0 and @seat != @viewer and @viewer != :spectator}></div>
@@ -142,7 +142,7 @@ defmodule RiichiAdvancedWeb.HandComponent do
           <% end %>
         </div>
       </div>
-      <div class="calls flowers" id={@id <> " flowers"}>
+      <div class="hand self calls flowers" id={@id <> " flowers"}>
         <%= for {{_name, call}, i} <- prepare_flowers(assigns) do %>
           <div class={Utils.get_tile_class(tile, i, assigns)} data-id={i} :for={tile <- call}><%= raw debug_tile(tile) %></div>
         <% end %>

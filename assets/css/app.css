@@ -404,11 +404,11 @@ div.winning-tile-text {
   left: -200%;
   color: white;
 }
+div.hand.self[phx-hook="Hand"] {
+  left: calc(2 * var(--tile-size));
+}
 div.hand.self {
   bottom: 0;
-  :not(.tiles) {
-    left: calc(2 * var(--tile-size));
-  }
 }
 div.hand.self > div.tiles > div.tile {
   cursor: pointer;
@@ -430,6 +430,7 @@ div.hand.kamicha {
 div.hand.shimocha > div.tiles,
 div.hand.kamicha > div.tiles {
   flex-wrap: nowrap;
+  white-space: nowrap;
 }
 div.calls:hover { z-index: 100; }
 /* toimen's hand covers shimo's calls */
@@ -2002,13 +2003,13 @@ div.buttons[pressed]::before {
   cursor: pointer;
 }
 div.buttons > button,
-div.buttons[pressed]::before {
-  &, &:active {
-    filter: none;
-    background: var(--tile-back);
-    height: unset;
-    transform: skew(-15deg);
-  }
+div.buttons[pressed]::before,
+div.buttons > button:active,
+div.buttons[pressed]:active::before {
+  filter: none;
+  background: var(--tile-back);
+  height: unset;
+  transform: skew(-15deg);
 }
 div.buttons > button.small-text {
   font-size: calc(0.33 * var(--tile-size));
