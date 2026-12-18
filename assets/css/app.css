@@ -409,7 +409,7 @@ div.hand[phx-hook="Hand"] {
   &.self {
     left: calc(2 * var(--tile-size));
     bottom: 0;
-    & > div.tile { cursor: pointer; }
+    & div.tile { cursor: pointer; }
   }
   &.shimocha {
     right: var(--tile-size);
