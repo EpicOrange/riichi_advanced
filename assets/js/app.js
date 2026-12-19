@@ -75,7 +75,7 @@ Hooks.Hand = {
         const ix = [...target.parentElement.children].indexOf(target);
         target = hand.children[ix] || null;
       }
-      if (target.classList.contains("markable")) return; // mark instead
+      if (target.classList.contains("markable") || target.classList.contains("marked")) return; // mark instead
       window.ignoreDoubleClick = true;
       e.stopPropagation();
       if (window.selectedTile !== target) {
