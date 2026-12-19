@@ -1963,6 +1963,27 @@ defmodule RiichiAdvanced.GameState.Actions do
           end) |> Utils.strip_attrs() |> MapSet.new()
           state = Map.update!(state, :tags, fn tags -> Map.update(tags, tag, tiles, &MapSet.union(&1, tiles)) end)
           state
+        "tag_tiles_aliases"             ->
+          tile_behavior = state.players[context.seat].tile_behavior
+          tag = Enum.at(opts, 0, "missing_tag")
+          tiles = List.wrap(Enum.at(opts, 1, [:"1x"]))
+          |> Enum.flat_map(&case &1 do
+            "last_discard" -> if get_last_discard_action(state) != nil do [get_last_discard_action(state).tile] else [] end
+            "scryed_tiles" -> get_scryed_tiles(state, context.seat)
+            "last_scryed_tile" -> Enum.take(get_scryed_tiles(state, context.seat), -1)
+            "draw" -> state.players[context.seat].draw
+            "all" ->
+              visible_tiles = tile_behavior.tile_freqs |> Map.keys()
+              aliased_tiles = tile_behavior.aliases |> Map.keys()
+              visible_tiles ++ aliased_tiles
+            _ -> [from_named_tile(state, context, &1)]
+          end) |> Utils.strip_attrs() |> MapSet.new()
+          aliases = for {tile, attrs_aliases} <- tile_behavior.aliases,
+                        Utils.has_matching_tile?([tile], tiles, tile_behavior),
+                        tile2 <- Map.get(attrs_aliases, [], MapSet.new()),
+                        do: tile2
+          state = Map.update!(state, :tags, fn tags -> Map.update(tags, tag, tiles, &MapSet.union(&1, tiles)) end)
+          state
         "tag_dora"              ->
           tag = Enum.at(opts, 0, "missing_tag")
           named_tile = Enum.at(opts, 1, -1)
