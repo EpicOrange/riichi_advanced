@@ -60,11 +60,6 @@ if defined("dora") do
     apply set, "dora_indicators[\"1m\"]", ["10m"]
     apply set, "dora_indicators[\"1p\"]", ["10p"]
     apply set, "dora_indicators[\"1s\"]", ["10s"]
-    apply merge, "dora_indicators", %{
-      "1m": ["10m"],
-      "1p": ["10p"],
-      "1s": ["10s"],
-    }
   end
 
   # do the same with star suit
@@ -81,9 +76,17 @@ end
 # honitsu is already defined for ten
 
 # treat 9m etc as tanyaohai for tanyao, chanta, junchan (10m etc is already yaochuuhai)
+on before_scoring, prepend: true do
+  add_attr(["hand", "calls", "winning_tile"], ["tanyao"], ["9m"])
+  add_attr(["hand", "calls", "winning_tile"], ["tanyao"], ["9p"])
+  add_attr(["hand", "calls", "winning_tile"], ["tanyao"], ["9s"])
+  add_attr(["hand", "calls", "winning_tile"], ["tanyao"], ["9t"])
+end
 on before_scoring do
-  remove_attr_all("_tanyao")
-  add_attr(["hand", "calls", "winning_tile"], ["_tanyao"], ["1m", "1p", "1s", "1t", "9m", "9p", "9s", "9t"])
+  remove_attr(["hand", "calls", "winning_tile"], ["yaochuu", "terminal"], ["9m"])
+  remove_attr(["hand", "calls", "winning_tile"], ["yaochuu", "terminal"], ["9p"])
+  remove_attr(["hand", "calls", "winning_tile"], ["yaochuu", "terminal"], ["9s"])
+  remove_attr(["hand", "calls", "winning_tile"], ["yaochuu", "terminal"], ["9t"])
 end
 
 # redefine honroutou/chinroutou to use 10m etc
