@@ -510,8 +510,36 @@ div.pond.highlight div.tile.transparent:last-child { --tile-brightness: 48%; }
 div.tile.transparent.inactive { opacity: 0.35; --tile-brightness: 60%; --tile-saturate: 100%; }
 div.tile.hidden { display: none; }
 
+/* create a clickable area above the tile */
+div.tile::after {
+  content: "";
+  display: flex;
+  align-items: top;
+  justify-content: flex-start;
+  color: var(--number-color);
+  text-shadow:
+    0.15em 0 0 var(--tile-front),
+    -0.15em 0 0 var(--tile-front),
+    0 0.15em 0 var(--tile-front),
+    0 -0.15em 0 var(--tile-front);
+  border-radius: calc(0.25 * var(--tile-size));
+  font-size: calc(0.25 * var(--tile-size));
+  font-weight: 600;
+
+  position: absolute;
+  padding-top: calc(0.25 * var(--tile-size));
+  margin-left: calc(0.05 * var(--tile-size));
+  top: calc(-0.25 * var(--tile-size));
+  width: var(--tile-width);
+  height: calc(0.125 * var(--tile-size) + var(--tile-height));
+  z-index: 1;
+}
+div.tile.sideways::after {
+  top: unset;
+  bottom: calc(0.04 * var(--tile-size));
+  transform: rotate(-90deg);
+}
 /* tile numbers */
-div.tile::after { display: none; }
 div.tile.one::after { content: "1"; }
 div.tile.two::after { content: "2"; }
 div.tile.three::after { content: "3"; }
@@ -529,31 +557,8 @@ div.tile.N::after { content: "N"; }
 div.tile.Wh::after { content: "Wh"; }
 div.tile.G::after { content: "G"; }
 div.tile.R::after { content: "R"; }
-input.tile-numbers-checkbox:checked ~ * div.tile::after {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  color: var(--number-color);
-  text-shadow:
-    0.15em 0 0 var(--tile-front),
-    -0.15em 0 0 var(--tile-front),
-    0 0.15em 0 var(--tile-front),
-    0 -0.15em 0 var(--tile-front);
-  border-radius: 50%;
-  font-size: calc(0.25 * var(--tile-size));
-  font-weight: 600;
-  vertical-align: top;
-  position: absolute;
-  top: calc(0.04 * var(--tile-size));
-  left: calc(0.04 * var(--tile-size));
-  width: calc(0.25 * var(--tile-size));
-  height: calc(0.25 * var(--tile-size));
-  z-index: 1;
-}
-div#container > input.tile-numbers-checkbox:checked ~ * div.tile.sideways::after {
-  top: unset;
-  bottom: calc(0.04 * var(--tile-size));
-  transform: rotate(-90deg);
+div#container > input.tile-numbers-checkbox:not(:checked) ~ * div.tile::after {
+  content: "";
 }
 
 /* tile debug */
@@ -1172,9 +1177,13 @@ div.tile.dora {
   &.dora4::before { --radius: 1.2; }
   &.dora5::before { --radius: 2; }
   &.shadow::before {
-    background:
-      linear-gradient(0deg, transparent 15%, #2f2f2f3f 35%, transparent 45%),
-      linear-gradient(0deg, transparent 45%, #2f2f2f3f 65%, transparent 95%);
+    background: linear-gradient(135deg,
+      transparent calc(8 * (var(--progress) - 75%)),
+      #2f2f2f7f   calc(8 * (var(--progress) - 65%)),
+      #2f2f2f1f   calc(8 * (var(--progress) - 55%)),
+      #2f2f2f7f   calc(8 * (var(--progress) - 45%)),
+      transparent calc(8 * (var(--progress) - 35%)));
+    background-clip: content-box;
   }
 }
 
@@ -1187,7 +1196,8 @@ div.hand.kamicha div.tile.dora:is(.dora2, .dora3, .dora4, .dora5):not(:has(+ .dr
   box-shadow: calc(var(--tile-width) / 16) 0 0 0 var(--tile-front-side);
 }
 
-div.revealed-tiles > div.tile.dora:not(.\31 x):not([selected])::before {
+div.revealed-tiles > div.tile.dora::before {
+  background: none;
   animation: none;
 }
 div.tile.sideways + div.tile.sideways {
@@ -1206,8 +1216,16 @@ div.tile.markable:hover, div.tile.marked {
   --border-width: calc(0.1 * var(--tile-size));
   --border-color: var(--tile-back);
 }
-div.tile { background-position-x: calc(0 * var(--tile-size) * var(--tile-scale-factor) - var(--border-width)); background-position-y: calc(-1 * var(--tile-index) * var(--tile-size) * var(--tile-scale-factor) - var(--border-width)); }
-div.tile.sideways { width: var(--tile-height); height: var(--tile-width); background-position-x: calc(-0.75 * var(--tile-size) * var(--tile-scale-factor) - var(--border-width)); }
+div.tile {
+  background-position-x: calc(0 * var(--tile-size) * var(--tile-scale-factor) - var(--border-width));
+  --bg-y: calc(-1 * var(--tile-index) * var(--tile-size) * var(--tile-scale-factor) - var(--border-width));
+  background-position-y: var(--bg-y);
+}
+div.tile.sideways {
+  width: var(--tile-height);
+  height: var(--tile-width);
+  background-position-x: calc(-0.75 * var(--tile-size) * var(--tile-scale-factor) - var(--border-width));
+}
 div.tile.\30 m { --number-color: var(--aka-color); --tile-index: 0; }
 div.tile.\31 m { --tile-index: 1; }
 div.tile.\32 m { --tile-index: 2; }
@@ -1736,12 +1754,12 @@ div.tile.transrights {
 /* tile animations */
 @keyframes rainbowAnim {
   100% {
-    background-position-y: calc(-1 * var(--tile-index) * var(--tile-size) * var(--tile-scale-factor) - var(--border-width)), calc(2 * var(--tile-size));
+    background-position-y: var(--bg-y), calc(2 * var(--tile-size));
   }
 }
 div.tile.rainbow.anim {
   /* from https://stackoverflow.com/questions/56418763/ */
-  background-position-y: calc(-1 * var(--tile-index) * var(--tile-size) * var(--tile-scale-factor) - var(--border-width)), calc(1 * var(--tile-size));
+  background-position-y: var(--bg-y), calc(1 * var(--tile-size));
   animation: rainbowAnim 4s linear forwards infinite;
 }
 /* tile 3d */
@@ -1751,7 +1769,6 @@ div.tile {
   filter: brightness(var(--tile-brightness)) saturate(var(--tile-saturate));
 }
 div.tile:not(.flat) {
-  padding-top: calc(0.25 * var(--tile-size));
   box-shadow: 0 calc(var(--tile-height) / -8) 0 0 var(--tile-front-side),
               0 calc(var(--tile-height) / -4) 0 0 var(--tile-back-side);
 }
@@ -1760,23 +1777,17 @@ div.hand.self div.tiles > div.tile:is([selected], .marked):not(.inactive) {
   transform: translateY(calc(-0.25 * var(--tile-size)));
   position: relative;
   /* add a clickable area under the tile */
-  &::before {
-    content: "";
-    position: absolute;
-    background: transparent;
-    width: 100%;
-    height: calc(0.25 * var(--tile-size));
-    bottom: calc(-0.25 * var(--tile-size));
+  &::after {
+    height: calc(0.25 * var(--tile-size) + var(--tile-height));
   }
 }
 div.tile.sideways:not(.flat) {
   box-shadow: 0 calc(var(--tile-height) / -8) 0 0 var(--tile-front-side),
               0 calc(var(--tile-height) / -4) 0 0 var(--tile-back-side);
 }
-div.pond.self div.tile:not(.flat),
-div.self div.flowers div.tile:not(.flat) {
-  box-shadow: 0 calc(var(--tile-height) / 8) 0 0 var(--tile-front-side),
-              0 calc(var(--tile-height) / 4) 0 0 var(--tile-back-side);
+div.hand.self div.tiles > div.tile:not(.flat) {
+  box-shadow: 0 calc(var(--tile-height) / -8) 0 0 var(--tile-front-side),
+              0 calc(var(--tile-height) / -4) 0 0 var(--tile-back-side);
 }
 div.shimocha div.tile:not(.flat) {
   box-shadow: calc(var(--tile-height) / -8) 0 0 0 var(--tile-front-side),
@@ -1785,6 +1796,11 @@ div.shimocha div.tile:not(.flat) {
 div.kamicha div.tile:not(.flat) {
   box-shadow: calc(var(--tile-height) / 8) 0 0 0 var(--tile-front-side),
               calc(var(--tile-height) / 4) 0 0 0 var(--tile-back-side);
+}
+div.pond.self div.tile:not(.flat),
+div.self div.flowers div.tile:not(.flat) {
+  box-shadow: 0 calc(var(--tile-height) / 8) 0 0 var(--tile-front-side),
+              0 calc(var(--tile-height) / 4) 0 0 var(--tile-back-side);
 }
 div.tile.reversed:not(.flat) {
   transform: scaleX(-100%) translateY(calc(var(--tile-height) / -4)) translateZ(0);
@@ -1877,11 +1893,12 @@ div.tiles div.tile.facedown:not(.flat) {
 }
 div.tile.removed {
   background: transparent;
-  box-shadow: none;
+  box-shadow: none !important;
   animation: tilePlayed 0.75s ease forwards;
 }
 div.tile.removed ~ div.tile.draw {
   margin-left: 0;
+
 }
 /* tiles just discarded in pond */
 @keyframes slideUp {
@@ -4487,8 +4504,7 @@ div.menu-buttons {
   display: flex;
   flex-direction: row-reverse;
   column-gap: calc(0.25 * var(--tile-size));
-  width: var(--messages-width);
-  flex-grow: 1;
+  width: 100%;
 }
 div.menu-buttons > :is(button, .button, label) {
   height: calc(0.8 * var(--tile-size));
@@ -4548,7 +4564,8 @@ div.menu-buttons > button.language-dropdown-container form.language-dropdown + d
 /* portrait (mobile) */
 @media (max-aspect-ratio: 6/5) {
   div.top-right-container {
-    width: calc(100% + var(--tile-size));
+    /* allow for 7 revealed tiles */
+    width: calc(100% - 7 * 0.75 * var(--tile-size));
     right: calc(-0.5 * var(--tile-size));
   }
 }
@@ -4579,7 +4596,7 @@ input#show-client-settings-checkbox:checked ~ div.client-settings-container {
 /* portrait */
 @media (max-aspect-ratio: 6/5) {
   div.client-settings-container {
-    width: calc(50% - 1 * var(--tile-size));
+    width: calc(7.5 * var(--tile-size));
   }
 }
 /* centerpiece status component */
@@ -4590,17 +4607,16 @@ input#show-client-settings-checkbox:checked ~ div.client-settings-container {
   }
 }
 div.centerpiece-status-bar {
-  margin-right: calc(2 * var(--tile-size));
-  width: calc(1.5 * var(--tile-size));
+  width: calc(1.25 * var(--tile-size));
   color: white;
   transform: translateY(calc(-0.5 * var(--tile-size))) scale(2);
 }
 div.centerpiece-status-bar > div.tiles-left {
   position: absolute;
   font-size: calc(0.4 * var(--tile-size));
-  right: calc(-0.6 * var(--tile-size));
-  padding-left: calc(0.1 * var(--tile-size));
+  right: calc(-0.75 * var(--tile-size));
   bottom: 0;
+  padding-left: calc(0.03 * var(--tile-size));
   border-left: calc(0.02 * var(--tile-size)) solid white;
 }
 /* sometimes these get duplicated by network conditions, so only show the latest one */
