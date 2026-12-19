@@ -26,6 +26,18 @@ if defined("shuugi") do
     if pistols > 0 do birds -= pistols end
     if birds < 0 do birds = 0 end
   end
+  on before_continue do
+    if won_by_discard do
+      as last_discarder do
+        conceal_hand
+      end
+    end
+    if won_by_call do
+      as caller do
+        conceal_hand
+      end
+    end
+  end
 
   define_yaku shuugi, "Toriuchi", ["birds", "⛀"], birds >= 1
 

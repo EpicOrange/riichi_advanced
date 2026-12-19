@@ -1613,7 +1613,9 @@ defmodule RiichiAdvanced.GameState.Actions do
         "add_honba"             -> Map.update!(state, :honba, & &1 + interpret_amount(state, context, Enum.at(opts, 0, 1)))
         "subtract_honba"        -> Map.update!(state, :honba, & &1 - interpret_amount(state, context, Enum.at(opts, 0, 1)))
         "reveal_hand"           -> update_player(state, context.seat, fn player -> %{ player | hand_revealed: true } end)
-        "reveal_other_hands"    -> update_all_players(state, fn seat, player -> %{ player | hand_revealed: player.hand_revealed or seat != context.seat } end)
+        "conceal_hand"          -> update_player(state, context.seat, fn player -> %{ player | hand_revealed: false } end)
+        "reveal_other_hands"    -> update_all_players(state, fn seat, player -> if seat != context.seat do %{ player | hand_revealed: true } else player end end)
+        "conceal_other_hands"   -> update_all_players(state, fn seat, player -> if seat != context.seat do %{ player | hand_revealed: false } else player end end)
         "discard_draw"          ->
           if not state.log_seeking_mode and not state.log_loading_mode do
             GenServer.cast(self(), {:play_tile, context.seat, length(state.players[context.seat].hand)})
