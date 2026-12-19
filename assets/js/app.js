@@ -75,7 +75,9 @@ Hooks.Hand = {
         const ix = [...target.parentElement.children].indexOf(target);
         target = hand.children[ix] || null;
       }
-      if (target.classList.contains("markable") || target.classList.contains("marked")) return; // mark instead
+      if (target.classList.contains("markable") || target.classList.contains("marked")) {
+        return; // mark instead
+      }
       window.ignoreDoubleClick = true;
       e.stopPropagation();
       if (window.selectedTile !== target) {
@@ -94,7 +96,9 @@ Hooks.Hand = {
       }
     });
     window.addEventListener("phx:clear-selection", e => {
-      for (const tile of this.el.children) tile.removeAttribute("selected");
+      if (!this.el.id.includes("self")) return;
+      const tiles = this.el.querySelector(".tiles");
+      for (const tile of tiles.children) tile.removeAttribute("selected");
       window.selectedTile = null;
     });
 
@@ -262,6 +266,11 @@ function addCancellableClickListeners() {
         }
       }
       window.mouseDownElement = null;
+      if (window.ignoreDoubleClick) {
+        // if a button was clicked, unset ignoreDoubleClick and unselect tile
+        window.ignoreDoubleClick = false;
+        window.dispatchEvent(new CustomEvent("phx:clear-selection", {}));
+      }
     }
   });
   this.el.addEventListener('dblclick', e => {
