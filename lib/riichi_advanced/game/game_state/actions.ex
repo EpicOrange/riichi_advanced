@@ -1968,7 +1968,7 @@ defmodule RiichiAdvanced.GameState.Actions do
           named_tile = Enum.at(opts, 1, -1)
           dora_indicator = from_named_tile(state, context, named_tile)
           dora_indicators_map = Rules.get(state.rules_ref, :dora_indicators, %{})
-          doras = Map.get(dora_indicators_map, Utils.strip_attrs(dora_indicator), [])
+          doras = Map.get(dora_indicators_map, Utils.strip_attrs(dora_indicator), MapSet.new())
           state = Map.update!(state, :tags, fn tags -> Map.update(tags, tag, doras, &MapSet.union(&1, doras)) end)
           state
         "untag_tiles"           ->
