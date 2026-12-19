@@ -1977,11 +1977,12 @@ defmodule RiichiAdvanced.GameState.Actions do
               aliased_tiles = tile_behavior.aliases |> Map.keys()
               visible_tiles ++ aliased_tiles
             _ -> [from_named_tile(state, context, &1)]
-          end) |> Utils.strip_attrs() |> MapSet.new()
+          end)
           aliases = for {tile, attrs_aliases} <- tile_behavior.aliases,
                         Utils.has_matching_tile?([tile], tiles, tile_behavior),
                         tile2 <- Map.get(attrs_aliases, [], MapSet.new()),
                         do: tile2
+          tiles = MapSet.new(Utils.strip_attrs(tiles ++ aliases))
           state = Map.update!(state, :tags, fn tags -> Map.update(tags, tag, tiles, &MapSet.union(&1, tiles)) end)
           state
         "tag_dora"              ->
