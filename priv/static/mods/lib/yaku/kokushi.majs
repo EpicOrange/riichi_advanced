@@ -14,7 +14,7 @@ if !hand_size == 14 do
     unless rule_exists("Rules", "Win Condition") do
       add_rule("Rules", "Win Condition", "You may win with one of the following:", -100)
     end
-    add_rule("Rules", "Win Condition", "- (%{name}) All thirteen terminal/honor tiles plus one forming a pair.", %{name: !name}, -100)
+    add_rule("Rules", "Win Condition", "- (%{kokushi_name}) All thirteen terminal/honor tiles plus one forming a pair.", %{kokushi_name: !name}, -100)
     if !value > 0 do
       add_rule("$value $han", !name, "%{value} %{han} if you won by having 'thirteen orphans': one of each terminal and honor tile, with one of them forming a pair.", %{value: !value, han: !han})
       update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"19m99p19s1234567z 1p"})
