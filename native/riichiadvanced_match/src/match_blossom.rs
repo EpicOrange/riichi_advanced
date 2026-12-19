@@ -89,14 +89,15 @@ fn check_pair_match(hand: &TileSet, groups: &[MatchGroup], match_info: &MatchInf
               // if tile2 doesn't have the required attrs, skip it
               if !_check_equivalence(tile2, &required_attr_tile2, aliases) { continue; }
               // draw an edge between two tiles iff they share any aliases
-              let tile2_vec = vec!(*tile2);
-              let tile2_mappings = mapping.get(tile2).unwrap_or(&tile2_vec);
+              let mut tile2_mappings = vec!(*tile2);
+              tile2_mappings.append(&mut mapping.get(tile2).unwrap_or(&vec!()).clone());
+              tile2_mappings.append(&mut mapping.get(&(tile2.0, 0)).unwrap_or(&vec!()).clone());
               if debug {
                 println!("{:?} == {:?} == {:?} == {:?} == {:?}",
                   decode_tile(required_attr_tile1, &match_info.all_attrs),
                   decode_tile(*tile1, &match_info.all_attrs),
                   decode_tile(target, &match_info.all_attrs),
-                  decode_tiles(tile2_mappings, &match_info.all_attrs),
+                  decode_tiles(&tile2_mappings, &match_info.all_attrs),
                   decode_tile(required_attr_tile2, &match_info.all_attrs),
                   );
               }
