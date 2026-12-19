@@ -1,5 +1,9 @@
-# remove extra_yaku "Aka" if it already exists beforehand, so there should only ever be one copy of "Aka"
-remove_yaku extra_yaku, "Aka"
+# count aka
+on before_win do
+  # use add_counter to be compatible with other aka mods
+  add_counter("aka", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, aka:1")
+end
+
 define_yaku extra_yaku, "Aka", "aka", counter_at_least("aka", 1)
 
 def do_tag_aka do

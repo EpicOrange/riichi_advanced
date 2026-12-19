@@ -47,6 +47,7 @@ on before_win do
   if match(["hand", "calls", "winning_tile"], ~m"nojoker, 35p:1") do kin = 1 end
 end
 
+remove_yaku extra_yaku, "Aka"
 define_yaku extra_yaku, "Aka", ["aka", "Han"], aka > 0
 define_yaku extra_yaku, "Ao", ["ao", "Han"], ao > 0
 define_yaku yaku, "Kin", ["kin", "Han"], kin > 0
