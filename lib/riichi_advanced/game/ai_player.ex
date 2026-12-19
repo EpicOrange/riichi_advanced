@@ -171,11 +171,11 @@ defmodule RiichiAdvanced.AIPlayer do
 
     # closest_american_hands
     # |> Enum.map(&{&1.am_match_definition, &1.difficulty})
-    # |> IO.inspect(label: "for hands")
+    # |> IO.inspect(label: "hands for #{state.seat}")
 
     # closest_american_hands
     # |> Enum.map(&{&1.am_match_definition, &1.pairing_r})
-    # |> IO.inspect(label: "pairing_r")
+    # |> IO.inspect(label: "pairing_r for #{state.seat}")
 
     ret = playables
     # remove blind pass tiles
@@ -214,8 +214,8 @@ defmodule RiichiAdvanced.AIPlayer do
     |> Enum.reject(fn {d2, _, _} -> d2 > d + 8 end)
     |> Enum.map(fn {_, _, hand} -> hand end)
     only_one_hand = case closest_american_hands do [_] -> true; _ -> false end
-    # threshold is 20 difficulty to start calling
-    if d <= 20 or only_one_hand do
+    # threshold is 15 difficulty to start calling
+    if d <= 15 or only_one_hand do
       closest_american_hands
       # since we're calling, filter for open hands only (might be none if a concealed hand is closer)
       |> Enum.reject(& &1.yaku.concealed)
