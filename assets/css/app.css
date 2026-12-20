@@ -540,25 +540,24 @@ div.tile.sideways::after {
   transform: rotate(-90deg);
 }
 /* tile numbers */
-div.tile.one::after { content: "1"; }
-div.tile.two::after { content: "2"; }
-div.tile.three::after { content: "3"; }
-div.tile.four::after { content: "4"; }
-div.tile.five::after { content: "5"; }
-div.tile.six::after { content: "6"; }
-div.tile.seven::after { content: "7"; }
-div.tile.eight::after { content: "8"; }
-div.tile.nine::after { content: "9"; }
-div.tile.ten::after { content: "10"; }
-div.tile.E::after { content: "E"; }
-div.tile.S::after { content: "S"; }
-div.tile.W::after { content: "W"; }
-div.tile.N::after { content: "N"; }
-div.tile.Wh::after { content: "Wh"; }
-div.tile.G::after { content: "G"; }
-div.tile.R::after { content: "R"; }
-div#container > input.tile-numbers-checkbox:not(:checked) ~ * div.tile::after {
-  content: "";
+div#container > input.tile-numbers-checkbox:checked ~ * div.tile {
+  &.one::after { content: "1"; }
+  &.two::after { content: "2"; }
+  &.three::after { content: "3"; }
+  &.four::after { content: "4"; }
+  &.five::after { content: "5"; }
+  &.six::after { content: "6"; }
+  &.seven::after { content: "7"; }
+  &.eight::after { content: "8"; }
+  &.nine::after { content: "9"; }
+  &.ten::after { content: "10"; }
+  &.E::after { content: "E"; }
+  &.S::after { content: "S"; }
+  &.W::after { content: "W"; }
+  &.N::after { content: "N"; }
+  &.Wh::after { content: "Wh"; }
+  &.G::after { content: "G"; }
+  &.R::after { content: "R"; }
 }
 
 /* tile debug */
