@@ -34,6 +34,15 @@ on after_start do
   set_tile_alias_all(["8j"], ["1m","2m","3m","4m","5m","6m","7m","8m","9m"])
 end
 
+if defined("american") do
+  on after_start do
+    set_tile_alias_all(["3j"], ["1f","2f","3f","4f","1g","2g","3g","4g"])
+  end
+  on after_initialization do
+    add_rule("Tiles", "Jokers", "- (American) The %{3j} joker can also be used as a flower tile.", %{"3j": ~t"3j"}, -99)
+  end
+end
+
 if defined("ten") do
   on after_start do
     set_tile_alias_all(["2j"], ["10m", "10p", "10s"])
