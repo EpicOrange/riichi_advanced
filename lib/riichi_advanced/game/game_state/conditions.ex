@@ -113,12 +113,12 @@ defmodule RiichiAdvanced.GameState.Conditions do
             |> Enum.map(&Utils.get_joker_meld_tile(&1, tile_behavior))
             |> Enum.reject(&is_nil/1)
             |> Enum.flat_map(fn tile -> [{hand ++ [tile], calls}] end)
-          "anyone_joker_meld_tiles" ->
+          "anyone_1j_meld_tiles" ->
             # used in american, this selects one nonjoker tile from each exposed call containing a joker
             state.players
             |> Enum.flat_map(fn {_seat, player} ->
               player.calls
-              |> Enum.filter(fn {_name, call} -> Enum.any?(call, &Riichi.is_joker?/1) end)
+              |> Enum.filter(fn {_name, call} -> Enum.any?(call, & &1 == :"1j") end)
               |> Enum.map(&Utils.get_joker_meld_tile(&1, player.tile_behavior))
             end)
             |> Enum.reject(&is_nil/1)
