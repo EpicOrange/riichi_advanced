@@ -708,7 +708,6 @@ defmodule RiichiAdvanced.GameState.American do
     am_yaku = if not Enum.empty?(Debug.debug_am_match_definitions()) do
       Map.take(am_yaku, Debug.debug_am_match_definitions())
     else am_yaku end
-
     ret = for {am_match_definition, yaku} <- am_yaku do
       Task.async(fn ->
         # pairing = index map from am_match_definition to our hand
@@ -755,14 +754,15 @@ defmodule RiichiAdvanced.GameState.American do
               {best_matching_slots, best_matching_indices} = elem(acc, 0)
               |> Enum.reject(fn {_i, j} -> j in joker_indices end)
               |> Enum.unzip()
+              num_best_matching_indices = length(best_matching_indices)
               better_pairing? = cond do
-                map_size(new_pairing) == length(best_matching_indices) ->
+                map_size(new_pairing) == num_best_matching_indices ->
                   # tiebreaker is number of matched nonjoker slots
                   map_size(new_pairing_nonjoker) > Enum.count(best_matching_slots, & &1 >= nojoker_start_i)
-                map_size(new_pairing) > length(best_matching_indices) -> true
+                map_size(new_pairing) > num_best_matching_indices -> true
                 true -> false
               end
-              acc = if better_pairing? do
+              acc = if better_pairing? or num_best_matching_indices == 0 do
                 # if seat == :east do IO.inspect({fmt_pairing.(new_pairing), fmt_pairing.(new_pairing_nonjoker)}) end
                 # then we distribute jokers among remaining joker slots in matching_hand_joker
                 # (joker slots are 0..nojoker_start_i-1)

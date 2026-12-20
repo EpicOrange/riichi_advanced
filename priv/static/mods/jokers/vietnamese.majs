@@ -14,10 +14,14 @@ end
 apply set_append, "set_definition.any_joker", ~s"0j|2j|3j|4j|5j|6j|7j|8j"
 apply append, "constants.jokers", ~t"02345678j"
 
-apply append, "wall", ~t"02345678j"
-if !jokers >= 16 do apply append, "wall", ~t"02345678j" end
-if !jokers >= 24 do apply append, "wall", ~t"02345678j" end
-if !jokers >= 32 do apply append, "wall", ~t"02345678j" end
+if equals(!jokers, "all") do
+  apply set, "wall", ~t"02345678023456780234567802345678023456780234567802345678023456780234567802345678023456780234567802345678023456780234567802345678j"
+else
+  apply append, "wall", ~t"02345678j"
+  if !jokers >= 16 do apply append, "wall", ~t"02345678j" end
+  if !jokers >= 24 do apply append, "wall", ~t"02345678j" end
+  if !jokers >= 32 do apply append, "wall", ~t"02345678j" end
+end
 
 on after_start do
   set_tile_alias_all(["0j"], ["any"])

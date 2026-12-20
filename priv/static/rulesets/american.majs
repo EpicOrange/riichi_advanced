@@ -100,7 +100,7 @@ define_mod "american/am_num_jokers_flowers", name: "Joker/Flower Count", desc: "
 config_mod "american/am_num_jokers_flowers", name: "jokers", values: [0,2,4,6,8,10,12,14,16], default: 8
 config_mod "american/am_num_jokers_flowers", name: "flowers", values: [0,2,4,6,8,10,12,14,16,18,20,22,24], default: 8
 define_mod "jokers/vietnamese", order: 4, name: "Vietnamese Jokers", desc: "Adds 8 to 32 jokers to the game. See the Vietnamese ruleset to learn how they work. Note that this mod adds a honors joker instead of a flower joker."
-config_mod "jokers/vietnamese", name: "jokers", values: [8, 16, 24, 32], default: 16
+config_mod "jokers/vietnamese", name: "jokers", values: [8, 16, 24, 32, "all"], default: 16
 define_mod "callable_jokers", order: 4, name: "Callable Jokers", desc: "Allow jokers to be called as pungs, kongs, etc."
 config_mod "callable_jokers", name: "winnable", values: [false, true], default: true
 define_mod "american/am_PIE", name: "PIE", desc: "Each player starts with a set amount of points. Players' point totals can't go negative. If a player runs out of points, they need not pay."
