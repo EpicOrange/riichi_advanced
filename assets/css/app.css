@@ -331,6 +331,7 @@ div.call {
   flex-shrink: 0;
 }
 div.flowers {
+  position: absolute;
   right: calc(1.25 * var(--tile-size));
   bottom: calc(1.25 * var(--tile-size));
   z-index: -2;
