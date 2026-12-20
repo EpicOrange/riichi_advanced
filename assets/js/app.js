@@ -278,7 +278,7 @@ function addCancellableClickListeners() {
   });
   this.el.addEventListener('dblclick', e => {
     e.preventDefault();
-    if (!!window.ignoreDoubleClick) {
+    if (!window.ignoreDoubleClick) {
       doDoubleOrRightClick.bind(this)(e, "double_clicked");
     }
   });
