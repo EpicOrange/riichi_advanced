@@ -257,6 +257,7 @@ defmodule RiichiAdvanced.GameState.American do
   def arrange_american_hand(am_match_definitions, hand, calls, tile_behavior) do
     call_tiles = Enum.map(calls, &Utils.call_to_tiles/1)
     all_attrs = MapSet.put(tile_behavior.attrs, "inactive")
+    all_tiles = Enum.reject(Map.keys(tile_behavior.tile_freqs), & &1 in @jokers)
     tile_behavior = %{ tile_behavior | attrs: all_attrs, uuid: Ecto.UUID.generate() }
 
     # old precalculations
@@ -324,7 +325,12 @@ defmodule RiichiAdvanced.GameState.American do
           match_definition = match_definition
           |> Enum.with_index()
           |> Enum.sort_by(fn {[_groups, num], _i} -> num end)
-          for base_tile <- MatchOld.collect_base_tiles(hand, calls, all_offsets, tile_behavior) do
+          base_tiles = hand
+          |> Utils.strip_attrs()
+          |> Enum.flat_map(&Map.get(tile_behavior.mappings, &1, []))
+          |> MapSet.new()
+          |> MapSet.union(MapSet.new(MatchOld.collect_base_tiles(hand, calls, all_offsets, tile_behavior)))
+          for base_tile <- base_tiles do
             for {[groups, num], orig_ix} <- match_definition, reduce: {hand, call_tiles, []} do
               {hand, calls, nil} -> {hand, calls, nil}
               {hand, calls, ret} ->
