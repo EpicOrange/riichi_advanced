@@ -479,7 +479,8 @@ defmodule RiichiAdvanced.GameState.Kyoku do
         {_, attrs} = Utils.to_attr_tile(t2)
         Utils.add_attr(tile, attrs)
       end
-      arranged_calls = for {c1, {name, c2}} <- Enum.zip(cxt.smt_calls, cxt.assigned_calls) do
+      calls = Enum.reject(cxt.assigned_calls, fn {call_name, _call} -> call_name in Riichi.flower_names() end)
+      arranged_calls = for {c1, {name, c2}} <- Enum.zip(cxt.smt_calls, calls) do
         {name, for {t1, t2} <- Enum.zip(c1, c2) do
           {tile, _} = Utils.to_attr_tile(t1)
           {_, attrs} = Utils.to_attr_tile(t2)
