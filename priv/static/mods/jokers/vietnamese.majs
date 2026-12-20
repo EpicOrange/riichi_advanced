@@ -11,7 +11,7 @@ on after_initialization do
   add_rule("Tiles", "Jokers", "- One %{8j} joker is added to the wall. This joker acts as any manzu tile.", %{"8j": ~t"8j"}, -99)
 end
 
-apply set_append, "set_definition.any_joker", ~s"0j|2j|3j|4j|5j|6j|7j|8j"
+apply set_append, "set_definitions.any_joker", ~s"0j|2j|3j|4j|5j|6j|7j|8j"
 apply append, "constants.jokers", ~t"02345678j"
 
 if equals(!jokers, "all") do
