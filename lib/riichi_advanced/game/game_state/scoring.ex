@@ -1,12 +1,12 @@
 defmodule RiichiAdvanced.GameState.Scoring do
   alias RiichiAdvanced.GameState.Actions, as: Actions
-  alias RiichiAdvanced.GameState.American, as: American
   alias RiichiAdvanced.GameState.Conditions, as: Conditions
   alias RiichiAdvanced.GameState.Debug, as: Debug
   alias RiichiAdvanced.GameState.JokerSolver, as: JokerSolver
   alias RiichiAdvanced.GameState.Payment, as: Payment
   alias RiichiAdvanced.GameState.Rules, as: Rules
   alias RiichiAdvanced.GameState.ScoringOld, as: ScoringOld
+  alias RiichiAdvanced.Match, as: Match
   alias RiichiAdvanced.Utils, as: Utils
   import RiichiAdvanced.GameState
   use Nebulex.Caching
@@ -179,12 +179,17 @@ defmodule RiichiAdvanced.GameState.Scoring do
   # note: the given state will have already called "before_win" and "before_scoring"
   # note: the given state has replaced the state's hand/calls/winning tile
   def lazy_map_state_cxts(state, seat, winning_tiles, win_source, f) do
-    hand = state.players[seat].hand
+    %{hand: hand, calls: calls, tile_behavior: tile_behavior} = state.players[seat]
     is_tenhou? = winning_tiles == nil or winning_tiles == [nil]
     hand = if is_tenhou? do hand ++ Utils.remove_attr(state.players[seat].draw, ["_draw"]) else hand end
+    match_definitions = Rules.get(state.rules_ref, :shanten_definitions, %{}) |> Map.get(:win, [])
     if is_tenhou? do hand else winning_tiles end
     |> Enum.reverse()
     |> Enum.uniq()
+    |> Enum.filter(fn winning_tile ->
+      # only take winning tiles that actually win
+      Match.match_hand([winning_tile | hand], calls, match_definitions, tile_behavior)
+    end)
     |> Enum.map(fn winning_tile ->
       # first, if this was tenhou, we need to remove the winning tile from hand
       hand = if is_tenhou? do
@@ -221,13 +226,7 @@ defmodule RiichiAdvanced.GameState.Scoring do
 
       # now calculate joker assignments
       # and see if any of them result in a score at least min_points and min_minipoints
-      closest_american_hand = if state.ruleset == "american" do
-        hand_length = length(hand) + length(calls |> Enum.flat_map(&Utils.call_to_tiles/1)) + 1
-        update_player(state, seat, &%{ &1 | draw: [winning_tile] })
-        |> American.calculate_closest_american_hands(seat, 1, false)
-        |> Enum.find(&map_size(&1.pairing_r) == hand_length)
-      else nil end
-      JokerSolver.solve_for_jokers(state.mutex, smt_hand, smt_calls, state.smt_solver, state.rules_ref, closest_american_hand, tile_behavior)
+      JokerSolver.solve_for_jokers(state, seat, smt_hand, smt_calls, tile_behavior)
       |> Task.async_stream(fn {obvious_joker_assignment, nonobvious_joker_assignment} ->
         joker_assignment = Map.merge(obvious_joker_assignment, nonobvious_joker_assignment)
         # apply joker assignments

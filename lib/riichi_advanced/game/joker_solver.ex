@@ -1,8 +1,10 @@
 defmodule RiichiAdvanced.GameState.JokerSolver do
+  alias RiichiAdvanced.GameState.American, as: American
   alias RiichiAdvanced.GameState.Rules, as: Rules
   alias RiichiAdvanced.GameState.TileBehavior, as: TileBehavior
   alias RiichiAdvanced.Riichi, as: Riichi
   alias RiichiAdvanced.Utils, as: Utils
+  import RiichiAdvanced.GameState
 
   def is_dealer?(seat, kyoku, available_seats) do
     Riichi.get_east_player_seat(kyoku, available_seats) == seat
@@ -56,7 +58,8 @@ defmodule RiichiAdvanced.GameState.JokerSolver do
 
   # returns a stream of {obvious_joker_assignment, nonobvious_joker_assignment}
   # do Map.merge(obvious_joker_assignment, nonobvious_joker_assignment) to get all assignments
-  def solve_for_jokers(mutex, smt_hand, smt_calls, smt_solver, rules_ref, winning_american_hand, tile_behavior) do
+  def solve_for_jokers(state, seat, smt_hand, smt_calls, tile_behavior) do
+    %{mutex: mutex, smt_solver: smt_solver, rules_ref: rules_ref} = state
     # first grab the obvious jokers (the ones that map only to one value, basically red fives)
     obvious_joker_assignment = get_obvious_joker_assignment(tile_behavior, smt_hand, smt_calls)
     {smt_hand, smt_calls} = replace_obvious_jokers({smt_hand, smt_calls}, obvious_joker_assignment)
@@ -66,6 +69,13 @@ defmodule RiichiAdvanced.GameState.JokerSolver do
       match_definitions = Rules.get(rules_ref, :smt_win, Rules.get(rules_ref, :shanten_definitions, %{}) |> Map.get(:win, []))
       RiichiAdvanced.SMT.match_hand_smt_v4(mutex, smt_solver, smt_hand, smt_calls, match_definitions, tile_behavior)
     else
+      winning_american_hand = if state.ruleset == "american" do
+        hand_length = 1 + Enum.sum(Enum.map([[smt_hand] | smt_calls], &length(&1)))
+        winning_tile = Enum.at(smt_hand, -1)
+        update_player(state, seat, &%{ &1 | draw: [winning_tile] })
+        |> American.calculate_closest_american_hands(seat, 1, false)
+        |> Enum.find(&map_size(&1.pairing_r) == hand_length)
+      else nil end
       if winning_american_hand != nil do
         ret = winning_american_hand.matching_hand
         |> Enum.with_index()
