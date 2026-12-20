@@ -408,8 +408,8 @@ div.hand[phx-hook="Hand"] {
   width: calc(100% - 2 * var(--tile-size));
   &.self {
     left: calc(2 * var(--tile-size));
-    bottom: 0;
-    & div.tile { cursor: pointer; }
+    bottom: var(--tile-size);
+    & div.tiles > div.tile { cursor: pointer; }
   }
   &.shimocha {
     right: var(--tile-size);
@@ -679,6 +679,7 @@ div.pond.kamicha {
   input.mobile-zoom-checkbox:not(:checked) ~ div.hand.self {
     width: calc(100% + 0.5 * var(--tile-size));
     left: 0;
+    bottom: calc(var(--mobile-scale-factor) * var(--tile-size));
     & div.tile {
       --tile-scale-factor: var(--mobile-scale-factor);
       &.drag-item { top: 0 !important; }
