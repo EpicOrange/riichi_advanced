@@ -1,6 +1,6 @@
 define_base_ruleset riichi
 set display_name, "Mini Mahjong"
-set tutorial_link, "https://www.gamedesign.jp/games/minimahjong/"
+set tutorial_link, "https://github.com/EpicOrange/riichi_advanced/blob/main/documentation/mini_mahjong.md"
 
 define_global chii_name, "Chii"
 define_global pon_name, "Pon"

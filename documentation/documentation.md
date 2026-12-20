@@ -595,7 +595,7 @@ Buttons:
 
 Mods:
 
-- `available_mods`: List of available mods. See the [mods documentation]](./mods.md)
+- `available_mods`: List of available mods. See the [mods documentation](./mods.md)
 - `default_mods`: List of ids of mods that are enabled by default
 
 Rules:
