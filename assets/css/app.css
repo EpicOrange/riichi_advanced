@@ -4270,7 +4270,6 @@ div.room > div.seats > div.room-toggles {
   justify-content: space-between;
   align-items: center;
   column-gap: calc(0.25 * var(--tile-size));
-  margin: calc(0.25 * var(--tile-size));
   & > label.shuffle-seats,
   & > label.private-toggle-label {
     font-size: calc(0.875 * var(--tile-size));
