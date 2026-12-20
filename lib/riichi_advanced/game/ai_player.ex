@@ -141,7 +141,7 @@ defmodule RiichiAdvanced.AIPlayer do
     hand = Utils.strip_attrs(state.player.hand ++ state.player.draw)
     joker_indices = Utils.strip_attrs(state.player.hand ++ state.player.draw)
     |> Enum.with_index()
-    |> Enum.filter(fn {t, _i} -> t == :"1j" end)
+    |> Enum.filter(fn {t, _i} -> Riichi.is_joker?(t) end)
     |> Enum.map(fn {_t, i} -> i end)
     # sort by difficulty
     closest_american_hands = closest_american_hands
@@ -459,7 +459,7 @@ defmodule RiichiAdvanced.AIPlayer do
               hand_length = length(player.hand)
               best_shanten = params.closest_american_hands
               |> Enum.map(&hand_length - map_size(&1.pairing_r))
-              |> Enum.min()
+              |> Enum.min(&<=/2, fn -> :infinity end)
               if best_shanten <= 4 do "skip_charleston" else "continue_charleston" end
             "mahjong_discard" in player.buttons and Match.match_hand(player.hand ++ [last_discard], player.calls, state.shanten_definitions.win, player.tile_behavior) -> "mahjong_discard"
             "mahjong_draw" in player.buttons and Match.match_hand(player.hand ++ player.draw, player.calls, state.shanten_definitions.win, player.tile_behavior) -> "mahjong_draw"
@@ -603,7 +603,7 @@ defmodule RiichiAdvanced.AIPlayer do
         "american" ->
           # pick the option using the least jokers
           {called_tile, call_choices} = Enum.at(player.call_buttons, 0)
-          call_choice = Enum.min_by(call_choices, fn call_choice -> Enum.count(Utils.strip_attrs(call_choice), & &1 == :"1j") end)
+          call_choice = Enum.min_by(call_choices, fn call_choice -> Enum.count(Utils.strip_attrs(call_choice), &Riichi.is_joker?/1) end)
           {called_tile, call_choice}
         _ ->
           # pick a random call

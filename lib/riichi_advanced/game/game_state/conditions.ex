@@ -41,7 +41,6 @@ defmodule RiichiAdvanced.GameState.Conditions do
             [{hand ++ state.players[context.seat].hand ++ winning_tile, calls ++ Enum.reject(state.players[context.seat].calls, fn {call_name, _call} -> call_name in Riichi.flower_names() end)}]
           "winning_tile" -> case get_winning_tile(state, context.seat, context.win_source) do
             nil  -> [{hand, calls}]
-            tile when state.ruleset == "american" -> [{hand ++ [Utils.add_attr(tile, ["winning_tile", "am_winning_tile"])], calls}]
             tile -> [{hand ++ [Utils.add_attr(tile, ["winning_tile"])], calls}]
           end
           "orig_hand" -> [{hand ++ state.players[context.seat].cache.orig_hand, calls}]
@@ -119,7 +118,7 @@ defmodule RiichiAdvanced.GameState.Conditions do
             state.players
             |> Enum.flat_map(fn {_seat, player} ->
               player.calls
-              |> Enum.filter(fn {_name, call} -> Utils.has_matching_tile?(call, [:"1j"]) end)
+              |> Enum.filter(fn {_name, call} -> Enum.any?(call, &Riichi.is_joker?/1) end)
               |> Enum.map(&Utils.get_joker_meld_tile(&1, player.tile_behavior))
             end)
             |> Enum.reject(&is_nil/1)

@@ -56,17 +56,26 @@ defmodule RiichiAdvanced.GameState.JokerSolver do
 
   # returns a stream of {obvious_joker_assignment, nonobvious_joker_assignment}
   # do Map.merge(obvious_joker_assignment, nonobvious_joker_assignment) to get all assignments
-  def solve_for_jokers(mutex, smt_hand, smt_calls, smt_solver, rules_ref, tile_behavior) do
+  def solve_for_jokers(mutex, smt_hand, smt_calls, smt_solver, rules_ref, winning_american_hand, tile_behavior) do
     # first grab the obvious jokers (the ones that map only to one value, basically red fives)
     obvious_joker_assignment = get_obvious_joker_assignment(tile_behavior, smt_hand, smt_calls)
     {smt_hand, smt_calls} = replace_obvious_jokers({smt_hand, smt_calls}, obvious_joker_assignment)
-
     use_smt = Rules.get(rules_ref, "score_calculation", %{}) |> Map.get("use_smt", true)
     if use_smt and Enum.any?(Enum.uniq(smt_hand ++ Enum.concat(smt_calls)), &TileBehavior.is_joker?(&1, tile_behavior)) do
       # obtain all joker assignments (as a stream)
       match_definitions = Rules.get(rules_ref, :smt_win, Rules.get(rules_ref, :shanten_definitions, %{}) |> Map.get(:win, []))
       RiichiAdvanced.SMT.match_hand_smt_v4(mutex, smt_solver, smt_hand, smt_calls, match_definitions, tile_behavior)
-    else Stream.concat([]) end
+    else
+      if winning_american_hand != nil do
+        ret = winning_american_hand.matching_hand
+        |> Enum.with_index()
+        |> Enum.zip(Enum.reject(winning_american_hand.arranged_hand, & &1 == :"3x"))
+        |> Enum.filter(fn {{_tile, _i}, joker} -> Map.has_key?(tile_behavior.mappings, joker) end)
+        |> Enum.map(fn {{tile, i}, _joker} -> {i, tile} end)
+        |> Map.new()
+        Stream.concat([[ret]])
+      else Stream.concat([]) end
+    end
     # re-add the obvious jokers back into each assignment
     # also returns Stream.new([[obvious_joker_assignment]]) if stream was empty
     |> Stream.transform(

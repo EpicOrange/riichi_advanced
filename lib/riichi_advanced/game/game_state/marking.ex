@@ -185,6 +185,7 @@ defmodule RiichiAdvanced.GameState.Marking do
         "dragon"            -> Riichi.is_dragon?(tile)
         "terminal_honor"    -> Riichi.is_yaochuuhai?(tile)
         "visible"           -> not Utils.has_matching_tile?([tile], [:"1x", :"2x"])
+        "joker"             -> TileBehavior.is_joker?(tile, state.players[marking_player].tile_behavior)
         "not_joker"         -> not TileBehavior.is_joker?(tile, state.players[marking_player].tile_behavior)
         "not_flower_call"   -> {call_name, _call} = tile; call_name not in Riichi.flower_names()
         "call_has_joker"    -> Enum.any?(Utils.call_to_tiles(tile), &TileBehavior.is_joker?(&1, state.players[marking_player].tile_behavior))

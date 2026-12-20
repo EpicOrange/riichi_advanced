@@ -379,12 +379,13 @@ defmodule RiichiAdvanced.Utils do
     |> Enum.reject(& &1 == false)
   end
 
-  def call_to_tiles({_name, call}, replace_am_jokers \\ false) do
+  def call_to_tiles({_name, call}, remove_jokers \\ false) do
     tiles = remove_attr(call, ["_facedown"])
-    if replace_am_jokers and has_matching_tile?(tiles, [:"1j"]) do
-      # replace all american jokers with the nonjoker tile
-      nonjoker = Enum.find(tiles, &not same_tile(&1, :"1j")) |> strip_attrs()
-      Enum.map(tiles, fn t -> if same_tile(t, :"1j") do nonjoker else t end end)
+    if remove_jokers and Enum.any?(tiles, &Riichi.is_joker?/1) do
+      # replace all jokers with the nonjoker tile
+      nonjoker = Enum.find(tiles, &not Riichi.is_joker?(&1)) |> strip_attrs()
+      Enum.map(tiles, fn t -> if Riichi.is_joker?(t) do nonjoker else t end end)
+      # TODO this could be written better
     else tiles end
   end
 

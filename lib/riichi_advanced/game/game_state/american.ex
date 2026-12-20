@@ -4,9 +4,12 @@ defmodule RiichiAdvanced.GameState.American do
   alias RiichiAdvanced.GameState.Rules, as: Rules
   alias RiichiAdvanced.Match, as: Match
   alias RiichiAdvanced.MatchOld, as: MatchOld
+  alias RiichiAdvanced.Riichi, as: Riichi
   alias RiichiAdvanced.Utils, as: Utils
   import RiichiAdvanced.GameState
   use Nebulex.Caching
+
+  @jokers [:"0j", :"1j", :"2j", :"3j", :"4j", :"5j", :"6j", :"7j", :"8j"]
 
   # each american match definition is a string, like
   # "FF 3333a 6666b 9999c"
@@ -254,7 +257,8 @@ defmodule RiichiAdvanced.GameState.American do
   end
   def arrange_american_hand(am_match_definitions, hand, calls, tile_behavior) do
     call_tiles = Enum.map(calls, &Utils.call_to_tiles/1)
-    anyless_tile_behavior = %{ tile_behavior | attrs: MapSet.put(tile_behavior.attrs, "inactive"), aliases: Map.delete(tile_behavior.aliases, :any), uuid: Ecto.UUID.generate() }
+    all_attrs = MapSet.put(tile_behavior.attrs, "inactive")
+    tile_behavior = %{ tile_behavior | attrs: all_attrs, uuid: Ecto.UUID.generate() }
 
     # old precalculations
     # available_tiles = Enum.reduce(call_tiles, MapSet.new(Utils.strip_attrs(hand)), &MapSet.union(&2, MapSet.new(Utils.strip_attrs(&1)))) |> MapSet.delete(:"1j")
@@ -304,6 +308,12 @@ defmodule RiichiAdvanced.GameState.American do
           end)
         end)
 
+        to_group = fn group -> cond do
+          is_list(group) -> Enum.map(group, &Atom.to_string/1)
+          is_atom(group) -> Atom.to_string(group)
+          true           -> group
+        end end
+
         # calculate which base tiles will make the offsets in match_definition match the hand
         Enum.flat_map(match_definitions, fn match_definition ->
           all_offsets = for [groups, _num] <- Enum.filter(match_definition, &is_list/1),
@@ -328,7 +338,7 @@ defmodule RiichiAdvanced.GameState.American do
                 if nil not in groups do
                   # first, check if this group matches a call exactly
                   i = Enum.find_index(calls, fn call ->
-                    jokerless = Utils.replace_jokers(call, [:"1j"], tile_behavior)
+                    jokerless = Utils.replace_jokers(call, @jokers, tile_behavior)
                     # check how many tiles in jokerless match the ones in groups
                     #   if equal, we found our group
                     Utils.count_tiles(jokerless, groups) == num
@@ -341,34 +351,28 @@ defmodule RiichiAdvanced.GameState.American do
                     # if not, we remove groups one at a time from hand
                     # first we remove tiles from hand, ignoring jokers
                     # then we're left with the remaining tiles, so we remove that number of jokers
-                    new_hand = Enum.reduce_while(1..num, hand, fn i, hand ->
+                    new_hand = Enum.reduce_while(1..num, hand, fn _i, hand_acc ->
                       # first phase: remove a nonjoker group
                       new_hand = Enum.find_value(groups, fn group ->
                         # calls were taken care of above, so we can just focus on hand
                         # we need to turn atoms into strings to make a group that Match likes
-                        group = cond do
-                          is_list(group) -> Enum.map(group, &Atom.to_string/1)
-                          is_atom(group) -> Atom.to_string(group)
-                          true           -> group
-                        end
+                        group = to_group.(group)
                         # this is amerijong so any given removal
                         #   can't really preclude other removal possibilities
                         #   thus we don't need to exhaustively remove
-                        Match.remove_group(hand, group, anyless_tile_behavior, false, [base_tile])
+                        Match.remove_group(hand_acc, group, tile_behavior, false, [base_tile])
                         # remove_group with exhaustive=false gives either empty (failure)
                         #   or a singleton list (success), so we extract
                         |> Enum.at(0)
-                        # |> IO.inspect(label: "hand after removing #{inspect(group)} from #{inspect(hand)}")
+                        # |> IO.inspect(label: "hand after removing #{num} #{inspect(group)} from #{inspect(hand_acc)}")
                       end)
                       if new_hand != nil do
                         # if the match succeeded, keep removing until we remove num-1 groups
                         # num-1 because we only need num-1 separators to split the hand into num groups
                         {:cont, new_hand}
                       else
-                        # second phase: if the match failed, there are no more nonjokers to remove, so remove all jokers
-                        # we removed i-1 nonjokers, so we need n-(i-1) jokers
-                        n = length(List.wrap(Enum.at(groups, 0, []))) * num
-                        {:halt, Match.try_remove_all_tiles(hand, List.duplicate(:"1j", n-(i-1)), anyless_tile_behavior.aliases, tile_behavior.attrs) |> Enum.at(0)}
+                        # failed to match, give up
+                        {:halt, nil}
                       end
                     end)
                     if new_hand != nil do
@@ -376,9 +380,10 @@ defmodule RiichiAdvanced.GameState.American do
                       # (we use try_remove_all_tiles over (--), since tiles have attrs)
                       # later, arrange_american_group/3 will sort 2024, NEWS etc
                       #   according to the corresponding match_definition
-                      new_group = Match.try_remove_all_tiles(hand, new_hand, %{}, tile_behavior.attrs) |> Enum.at(0)
+                      new_group = Match.try_remove_all_tiles(hand, new_hand, %{}, all_attrs) |> Enum.at(0)
+
                       # if new_group == nil or length(new_group) >= 5 do
-                      #   IO.inspect(hand, label: "after removing #{num} groups #{inspect(groups)} from hand")
+                      #   IO.inspect(hand, label: "after removing #{{groups, num}|> inspect(charlists: :as_lists, limit: :infinity)} from hand")
                       #   IO.inspect(new_hand, label: "got new_hand")
                       #   IO.inspect(new_group, label: "therefore new_group is")
                       # end
@@ -393,12 +398,17 @@ defmodule RiichiAdvanced.GameState.American do
                       {new_hand, calls, [{new_group, num, orig_ix} | ret]}
                     else
                       # if am_match_definition == "11a 222a 33a 444a 5555a" do
-                      #   IO.puts("Failed to complete #{am_match_definition} for #{inspect(hand)} / #{inspect(calls)}")
+                      # if base_tile == :"5m" do
+                      #   expected_new_hand_length = length(hand) - length(groups |> Enum.at(0) |> List.wrap()) * num
+                      #   IO.puts("Failed to complete #{am_match_definition} for #{inspect(hand)} / #{inspect(calls)} while removing groups #{{groups, num}|> inspect(charlists: :as_lists, limit: :infinity)} (expected length #{expected_new_hand_length}, got #{new_hand |> inspect(charlists: :as_lists, limit: :infinity)})")
                       # end
                       {[], [], nil}
                     end
                   end
-                else {[], [], nil} end
+                else
+                  # IO.puts("Failed to complete #{am_match_definition} for #{inspect(hand)} / #{inspect(calls)}")
+                  {[], [], nil}
+                end
             end
           end
         end)
@@ -414,19 +424,27 @@ defmodule RiichiAdvanced.GameState.American do
         end, &<=/2, fn -> nil end) 
         |> case do
           nil -> nil
-          {hand, _calls, ret} ->
-            # try to distribute remaining jokers such that each group gets roughly the same number of jokers assigned
-            ret = ret
-            |> Enum.sort_by(fn {_group, _orig_num, orig_ix} -> orig_ix end)
-            |> Enum.map(fn {group, orig_num, orig_ix} -> {orig_num - length(group), orig_num, group, orig_ix} end)
-            for joker <- hand, Utils.strip_attrs(joker) == :"1j", reduce: ret do
-              ret ->
-                {r, n, g, i} = Enum.max(ret)
-                if r <= 0 do ret else List.replace_at(ret, i, {r-1, n, g ++ [joker], i}) end
+          {_hand, _calls, ret} ->
+            tiles = Enum.flat_map(ret, fn {group, _orig_num, _orig_ix} -> group end)
+            if Utils.has_matching_tile?(tiles, @jokers -- [:"1j"]) do
+              # have vietnamese jokers, don't distribute
+              ret
+              |> Enum.sort_by(fn {_group, _orig_num, orig_ix} -> orig_ix end)
+              |> Enum.map(fn {group, _orig_num, _orig_ix} -> group end)
+            else
+              # try to distribute remaining jokers such that each group gets roughly the same number of jokers assigned
+              ret = ret
+              |> Enum.sort_by(fn {_group, _orig_num, orig_ix} -> orig_ix end)
+              |> Enum.map(fn {group, orig_num, orig_ix} -> {orig_num - length(group), orig_num, group, orig_ix} end)
+              for joker <- hand, Utils.strip_attrs(joker) == :"1j", reduce: ret do
+                ret ->
+                  {r, n, g, i} = Enum.max(ret)
+                  if r <= 0 do ret else List.replace_at(ret, i, {r-1, n, g ++ [joker], i}) end
+              end
+              |> Enum.map(fn {_remaining, _orig_num, group, _orig_ix} -> group end)
             end
-            |> Enum.map(fn {_remaining, _orig_num, group, _orig_ix} -> group end)
         end
-      hand -> hand
+      ret -> ret
     end
   end
 
@@ -456,7 +474,7 @@ defmodule RiichiAdvanced.GameState.American do
     calls = state.players[seat].calls
     hand_concealed? = Enum.empty?(calls)
     tile_behavior = state.players[seat].tile_behavior
-    call_tiles = Utils.replace_jokers_in_calls(calls, [:"1j"], tile_behavior) |> Enum.flat_map(&Utils.call_to_tiles/1)
+    call_tiles = Utils.replace_jokers_in_calls(calls, @jokers, tile_behavior) |> Enum.flat_map(&Utils.call_to_tiles/1)
     hand = List.duplicate(:any, length(state.players[seat].hand)) ++ call_tiles
     Rules.get(state.rules_ref, :am_yaku, %{})
     |> Map.values()
@@ -475,7 +493,7 @@ defmodule RiichiAdvanced.GameState.American do
     # use arrange_american_hand instead (this is why we kept around am_match_definition)
     visible_tiles = get_visible_tiles(state) |> Utils.strip_attrs()
     tile_behavior = state.players[seat].tile_behavior
-    calls = Utils.replace_jokers_in_calls(state.players[seat].calls, [:"1j"], tile_behavior)
+    calls = Utils.replace_jokers_in_calls(state.players[seat].calls, @jokers, tile_behavior)
     call_tiles = Enum.flat_map(state.players[seat].calls, &Utils.call_to_tiles/1)
     |> Utils.strip_attrs()
     hand = (Enum.shuffle(state.wall) ++ call_tiles) -- visible_tiles
@@ -552,7 +570,6 @@ defmodule RiichiAdvanced.GameState.American do
             call -> call
           end
           cond do
-            nil in Utils.strip_attrs(instance) -> {[], []}
             nojoker_ix != nil -> Enum.split(instance, nojoker_ix) 
             true -> {instance, []}
           end
@@ -560,40 +577,44 @@ defmodule RiichiAdvanced.GameState.American do
       end 
     end
     |> Enum.unzip()
-    joker = joker |> Enum.map(fn group -> Enum.reject(group, & &1 == :ignore) end) |> Enum.reject(& &1 == [])
-    nojoker = nojoker |> Enum.map(fn group -> Enum.reject(group, & &1 == :ignore) end) |> Enum.reject(& &1 == [])
+    if nil in List.flatten(joker ++ nojoker) do
+      nil
+    else
+      joker = joker |> Enum.map(fn group -> Enum.reject(group, & &1 == :ignore) end) |> Enum.reject(& &1 == [])
+      nojoker = nojoker |> Enum.map(fn group -> Enum.reject(group, & &1 == :ignore) end) |> Enum.reject(& &1 == [])
 
-    # break joker into groups of identical tiles, treating flowers as same tile
-    # this is so we can do exact matches with calls next
-    joker = Enum.flat_map(joker, fn group -> Enum.chunk_while(group, [], fn x, acc ->
-      if Enum.empty?(acc) or Utils.same_tile(x, Enum.at(acc, 0), tile_behavior) do
-        {:cont, [x | acc]}
-      else
-        {:cont, acc, [x]}
-      end
-    end, &{:cont, &1, &1}) end)
-
-    # remove calls from the instantiation -- any american hand must use every existing call
-    joker = for call <- calls, reduce: joker do
-      [] -> []
-      joker ->
-        call_as_group = Utils.replace_jokers(call, [:"1j"], tile_behavior)
-        |> Utils.strip_attrs()
-        |> Enum.map(&Atom.to_string/1)
-        # here we use _remove_group instead of match_hand to ensure the length of the call is matched too
-        case Enum.find_index(joker, &Match.remove_group(&1, call_as_group, tile_behavior, false, [base_tile]) == [[]]) do
-          nil -> [] # this instance does not use one of our calls, discard it
-          i   -> List.delete_at(joker, i)
+      # break joker into groups of identical tiles, treating flowers as same tile
+      # this is so we can do exact matches with calls next
+      joker = Enum.flat_map(joker, fn group -> Enum.chunk_while(group, [], fn x, acc ->
+        if Enum.empty?(acc) or Utils.same_tile(x, Enum.at(acc, 0), tile_behavior) do
+          {:cont, [x | acc]}
+        else
+          {:cont, acc, [x]}
         end
+      end, &{:cont, &1, &1}) end)
+
+      # remove calls from the instantiation -- any american hand must use every existing call
+      joker = for call <- calls, reduce: joker do
+        [] -> []
+        joker ->
+          call_as_group = Utils.replace_jokers(call, @jokers, tile_behavior)
+          |> Utils.strip_attrs()
+          |> Enum.map(&Atom.to_string/1)
+          # here we use _remove_group instead of match_hand to ensure the length of the call is matched too
+          case Enum.find_index(joker, &Match.remove_group(&1, call_as_group, tile_behavior, false, [base_tile]) == [[]]) do
+            nil -> [] # this instance does not use one of our calls, discard it
+            i   -> List.delete_at(joker, i)
+          end
+      end
+      flattened = Enum.concat(joker ++ nojoker)
+      if Enum.empty?(flattened) or nil in flattened do nil else {joker, nojoker} end
     end
-    flattened = Enum.concat(joker ++ nojoker)
-    if Enum.empty?(flattened) or nil in flattened do nil else {joker, nojoker} end
   end
 
   def score_hand_difficulty(_am_match_definition, matched_tiles, _missing_tiles, calls, groups, tile_behavior, concealed?, scaling) do
 
     scaling = if scaling == nil do %{} else scaling end
-    {_joker_matched_tiles, hand_matched_tiles} = Keyword.split(matched_tiles, [:"1j"])
+    {_joker_matched_tiles, hand_matched_tiles} = Keyword.split(matched_tiles, @jokers)
     tile_freqs = hand_matched_tiles
     |> Keyword.values()
     |> Enum.frequencies()
@@ -602,7 +623,7 @@ defmodule RiichiAdvanced.GameState.American do
     groups = for {_name, call} <- calls, reduce: groups do
       [] -> []
       groups ->
-        call_as_group = Utils.replace_jokers(call, [:"1j"], tile_behavior) |> Utils.strip_attrs()
+        call_as_group = Utils.replace_jokers(call, @jokers, tile_behavior) |> Utils.strip_attrs()
         case Enum.find_index(groups, &Match.try_remove_all_tiles(&1, call_as_group, tile_behavior.aliases, tile_behavior.attrs) == [[]]) do
           nil -> groups # this instance does not use one of our calls, discard it
           i   -> List.delete_at(groups, i)
@@ -652,6 +673,7 @@ defmodule RiichiAdvanced.GameState.American do
     defstruct [
       am_match_definition: "",
       pairing_r: %{},
+      matching_hand: [],
       arranged_hand: [],
       missing_tiles: [],
       callable_missing_tiles: MapSet.new(),
@@ -661,14 +683,15 @@ defmodule RiichiAdvanced.GameState.American do
   end
 
   def calculate_closest_american_hands(state, seat, num, use_difficulty? \\ true) do
-    hand = state.players[seat].hand
-    draw = state.players[seat].draw
-    calls = state.players[seat].calls
-    tile_behavior = state.players[seat].tile_behavior
+    %{hand: hand, draw: draw, calls: calls, tile_behavior: tile_behavior} = state.players[seat]
+    jokerless_tile_behavior = %{ tile_behavior |
+      aliases: Map.take(tile_behavior.aliases, [:"1f"]),
+      uuid: Ecto.UUID.generate()
+    }
     
     hand = Utils.strip_attrs(Utils.sort_tiles(hand) ++ draw)
     indexed_hand = Enum.with_index(hand)
-    {indexed_hand_joker, indexed_hand_nojoker} = Enum.split_with(indexed_hand, fn {tile, _j} -> tile == :"1j" end)
+    {indexed_hand_joker, indexed_hand_nojoker} = Enum.split_with(indexed_hand, fn {tile, _j} -> Riichi.is_joker?(tile) end)
     joker_indices = MapSet.new(indexed_hand_joker, fn {_tile, i} -> i end)
     hand_freqs = Enum.frequencies(hand)
 
@@ -684,7 +707,7 @@ defmodule RiichiAdvanced.GameState.American do
         # pairing = index map from am_match_definition to our hand
         # pairing_r = index map from our hand to am_match_definition
         # missing_tiles = all tiles in am_match_definition that aren't in our hand
-        {_edge_cache, {_pairing, pairing_r, missing_tiles, callable_missing_tiles, difficulty}} = for match_definition <- translate_american_match_definitions([am_match_definition]), base_tile <- MatchOld.collect_base_tiles(hand, calls, List.flatten(match_definition), tile_behavior), reduce: {%{}, {%{}, %{}, [], MapSet.new(), 100}} do
+        {_edge_cache, {_pairing, pairing_r, matching_hand, missing_tiles, callable_missing_tiles, difficulty}} = for match_definition <- translate_american_match_definitions([am_match_definition]), base_tile <- MatchOld.collect_base_tiles(hand, calls, List.flatten(match_definition), tile_behavior), reduce: {%{}, {%{}, %{}, [], [], MapSet.new(), 100}} do
           {edge_cache, acc} -> case instantiate_match_definition(match_definition, hand, calls, base_tile, tile_behavior) do
             nil -> {edge_cache, acc}
             {matching_groups_joker, matching_groups_nojoker} ->
@@ -700,8 +723,8 @@ defmodule RiichiAdvanced.GameState.American do
               edge_cache = for tile <- Enum.uniq(matching_hand_joker), tile2 <- Enum.uniq(hand), not Map.has_key?(edge_cache, {tile2, tile, true}), reduce: edge_cache do
                 edge_cache -> Map.put(edge_cache, {tile2, tile, true}, Utils.same_tile(tile2, tile, tile_behavior))
               end
-              edge_cache = for tile <- Enum.uniq(matching_hand_nojoker), tile2 <- Enum.uniq(hand), tile2 != :"1j", not Map.has_key?(edge_cache, {tile2, tile, false}), reduce: edge_cache do
-                edge_cache -> Map.put(edge_cache, {tile2, tile, false}, Utils.same_tile(tile2, tile, %{ tile_behavior | aliases: Map.delete(tile_behavior.aliases, :any), uuid: Ecto.UUID.generate() }))
+              edge_cache = for tile <- Enum.uniq(matching_hand_nojoker), tile2 <- Enum.uniq(hand), not Riichi.is_joker?(tile2), not Map.has_key?(edge_cache, {tile2, tile, false}), reduce: edge_cache do
+                edge_cache -> Map.put(edge_cache, {tile2, tile, false}, Utils.same_tile(tile2, tile, jokerless_tile_behavior))
               end
               # fmt_pairing = &Enum.map(&1, fn {i, j} -> {i, Enum.at(matching_hand, i), j, Enum.at(hand, j)} end)
               # fmt_pairing_r = &Enum.map(&1, fn {i, j} -> {i, Enum.at(hand, i), j, Enum.at(matching_hand, j)} end)
@@ -741,35 +764,35 @@ defmodule RiichiAdvanced.GameState.American do
                   matching_hand_joker
                   |> Enum.with_index()
                   |> Enum.reject(fn {_tile, i} -> Map.has_key?(new_pairing, i) end)
-                  |> Enum.group_by(fn {tile, _i} -> tile end, fn {_tile, i} -> i end)
-                  |> Enum.map(fn {tile, is} -> {length(is), Map.get(hand_freqs, tile, 0), is} end)
+                  |> Enum.group_by(fn {tile, _i} -> tile end)
+                  |> Enum.map(fn {tile, tile_is} -> {length(tile_is), Map.get(hand_freqs, tile, 0), tile_is} end)
                   |> Enum.sort(:desc)
                 else [] end
-
-                {joker_fill_pairing, _} = for {_, j} <- indexed_hand_joker, reduce: {%{}, joker_slots_remaining} do
+                # if seat == :east do
+                #   indexed_hand_joker |> IO.inspect(label: "indexed_hand_joker", charlists: :as_lists, limit: :infinity)
+                #   joker_slots_remaining |> IO.inspect(label: "joker_slots_remaining", charlists: :as_lists, limit: :infinity)
+                # end
+                {joker_fill_pairing, _} = for {joker, j} <- indexed_hand_joker, reduce: {%{}, joker_slots_remaining} do
                   {joker_pairing, []} -> {joker_pairing, []}
-                  {joker_pairing, [{l, f, [i | is]} | rest] = joker_slots_remaining} ->
-                    {i, joker_slots_remaining} = case rest do
-                      [] -> if l <= 1 do {i, rest} else {i, [{l-1, f, is} | rest]} end
-                      [{l2, _, _} | _] ->
-                        if l < l2 do
-                          # need to sort again
-                          [{l, f, [i | is]} | rest] = Enum.sort(joker_slots_remaining, :desc)
-                          if l <= 1 do {i, rest} else {i, [{l-1, f, is} | rest]} end
-                        else
-                          if l <= 1 do {i, rest} else {i, [{l-1, f, is} | rest]} end
-                        end
-                    end
+                  # {joker_pairing, [{l, f, [{tile, i} | is]} | rest] = joker_slots_remaining} ->
+                  {joker_pairing, joker_slots_remaining} ->
+                    joker_slots_remaining = Enum.sort(joker_slots_remaining, :desc)
+                    k = Enum.find_index(joker_slots_remaining, fn {_l, _f, [{tile, _i} | _is]} -> Utils.same_tile(tile, joker, tile_behavior) end)
+                    {i, joker_slots_remaining} = if k != nil do 
+                      {{l, f, [{_tile, i} | is]}, rest} = List.pop_at(joker_slots_remaining, k)
+                      if l <= 1 do {i, rest} else {i, [{l-1, f, is} | rest]} end
+                    else {nil, joker_slots_remaining} end
                     if i != nil do
                       {Map.put(joker_pairing, i, j), joker_slots_remaining}
                     else {joker_pairing, joker_slots_remaining} end
                 end
-                # if seat == :east do IO.inspect({fmt_pairing.(new_pairing), fmt_pairing.(joker_fill_pairing)}) end
                 new_pairing = Map.merge(new_pairing, joker_fill_pairing)
                 new_pairing_r = Map.new(new_pairing, fn {i, j} -> {j, i} end)
+                # if seat == :east do IO.inspect({fmt_pairing.(new_pairing), fmt_pairing.(joker_fill_pairing)}) end
 
                 # get matched and missing tiles for later use
                 missing_tiles = Enum.map(Enum.to_list(0..length(matching_hand)-1) -- Map.keys(new_pairing), fn j -> Enum.at(matching_hand, j) end)
+                # if seat == :east do IO.inspect(missing_tiles, label: "missing_tiles") end
                 # callable_missing_tiles is used by ai players to check callability 
                 callable_missing_tiles = if yaku.concealed do MapSet.new() else MapSet.intersection(MapSet.new(matching_hand_joker), MapSet.new(missing_tiles)) end
                 # callable_missing_tiles = matching_hand_joker
@@ -783,7 +806,7 @@ defmodule RiichiAdvanced.GameState.American do
                   score_hand_difficulty(am_match_definition, matched_tiles, missing_tiles, calls, groups, tile_behavior, yaku.concealed, Rules.get(state.rules_ref, :am_difficulty_scaling))
                 else 0 end
                 # if seat == :east do IO.inspect({fmt_pairing.(new_pairing), fmt_pairing_r.(new_pairing_r), new_pairing_r}, limit: :infinity, charlists: :as_lists) end
-                {new_pairing, new_pairing_r, missing_tiles, callable_missing_tiles, difficulty}
+                {new_pairing, new_pairing_r, matching_hand, missing_tiles, callable_missing_tiles, difficulty}
               else acc end
               {edge_cache, acc}
           end
@@ -795,6 +818,7 @@ defmodule RiichiAdvanced.GameState.American do
         %ClosestAmericanHand{
           am_match_definition: am_match_definition,
           pairing_r: pairing_r,
+          matching_hand: matching_hand,
           missing_tiles: missing_tiles,
           callable_missing_tiles: callable_missing_tiles,
           difficulty: difficulty,
@@ -829,13 +853,11 @@ defmodule RiichiAdvanced.GameState.American do
       missing_tiles = Enum.reject(missing_tiles, &Utils.has_attr?(&1, ["_call"]))
       fixed_hand = kept_tiles ++ Utils.add_attr(missing_tiles, ["inactive"])
       if length(fixed_hand) < length(hand) do
-        # IO.puts("Warning: fixed hand #{inspect(fixed_hand)} generated with #{length(fixed_hand)} tiles and can never be arranged to match #{am_match_definition}")
+        IO.puts("Warning: fixed hand #{inspect(fixed_hand)} generated with #{length(fixed_hand)} tiles and can never be arranged to match #{am_match_definition}")
       end
       arranged_hand = arrange_american_hand([am_match_definition], fixed_hand, calls, tile_behavior)
       if arranged_hand == nil do
-        # if seat == :south do
-        #   IO.puts("Failed to arrange #{inspect(hand)} => #{inspect(fixed_hand)} / #{inspect(Enum.map(calls, &Utils.call_to_tiles/1))} into #{am_match_definition}")
-        # end
+        # if seat == :east do IO.puts("Failed to arrange #{inspect(hand)} => #{inspect(fixed_hand)} / #{inspect(Enum.map(calls, &Utils.call_to_tiles/1))} into #{am_match_definition}") end
         nil
       else
         # IO.puts("#{am_match_definition}\n=> #{inspect(fixed_hand)}\n=> #{inspect(arranged_hand)}")

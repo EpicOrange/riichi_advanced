@@ -96,6 +96,8 @@ config_mod "american/zombie_blanks", name: "count", values: [2,4,6,8,10], defaul
 define_mod "american/am_num_jokers_flowers", name: "Joker/Flower Count", desc: "Change the numbers of jokers and flowers. Note that this doesn't allow you to play by pre-1971 rules, where flowers are treated as jokers."
 config_mod "american/am_num_jokers_flowers", name: "jokers", values: [0,2,4,6,8,10,12,14,16], default: 8
 config_mod "american/am_num_jokers_flowers", name: "flowers", values: [0,2,4,6,8,10,12,14,16,18,20,22,24], default: 8
+define_mod "jokers/vietnamese", order: 4, name: "Vietnamese Jokers", desc: "Adds eight jokers to the game. See the Vietnamese ruleset to learn how they work. Note that this mod adds a honors joker instead of a flower joker."
+config_mod "jokers/vietnamese", name: "jokers", values: [8, 16, 24, 32], default: 16
 define_mod "american/am_PIE", name: "PIE", desc: "Each player starts with a set amount of points. Players' point totals can't go negative. If a player runs out of points, they need not pay."
 config_mod "american/am_PIE", name: "PIE", values: [200,400,600,800,1000,1200], default: 600
 define_mod "american/no_charleston", name: "No Charleston", desc: "Disables the initial Charleston pass."
@@ -175,7 +177,7 @@ end
 
 on before_win do
   make_responsible_for("others")
-  set_counter("jokers", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, dismantle_calls, 1j:1")
+  set_counter("jokers", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, dismantle_calls, (0j 1j 2j 3j 4j 5j 6j 7j 8j):1")
   set_counter_all("jokers", "jokers")
 end
 
@@ -584,8 +586,8 @@ define_button am_joker_swap,
   show_when: status_missing("match_start", "dead_hand") and our_turn and not_just_discarded and match(["hand_draw_nonjoker_any", "anyone_joker_meld_tiles"], ~m"pair:1")
   do
     big_text("Swap")
-    mark [["call", 1, ["1j", "match_call_to_marked_hand"]],
-          ["hand", 1, ["self", "not_1j", "not_5z", "match_hand_to_marked_call"]]]
+    mark [["call", 1, ["joker", "not_1f", "match_call_to_marked_hand"]],
+          ["hand", 1, ["self", "not_joker", "not_5z", "match_hand_to_marked_call"]]]
     swap_out_joker(["1j"])
     recalculate_buttons
   end

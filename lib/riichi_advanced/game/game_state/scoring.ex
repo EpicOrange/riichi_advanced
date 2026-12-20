@@ -1,5 +1,6 @@
 defmodule RiichiAdvanced.GameState.Scoring do
   alias RiichiAdvanced.GameState.Actions, as: Actions
+  alias RiichiAdvanced.GameState.American, as: American
   alias RiichiAdvanced.GameState.Conditions, as: Conditions
   alias RiichiAdvanced.GameState.Debug, as: Debug
   alias RiichiAdvanced.GameState.JokerSolver, as: JokerSolver
@@ -220,7 +221,13 @@ defmodule RiichiAdvanced.GameState.Scoring do
 
       # now calculate joker assignments
       # and see if any of them result in a score at least min_points and min_minipoints
-      JokerSolver.solve_for_jokers(state.mutex, smt_hand, smt_calls, state.smt_solver, state.rules_ref, tile_behavior)
+      closest_american_hand = if state.ruleset == "american" do
+        hand_length = length(hand) + length(calls |> Enum.flat_map(&Utils.call_to_tiles/1)) + 1
+        update_player(state, seat, &%{ &1 | draw: [winning_tile] })
+        |> American.calculate_closest_american_hands(seat, 1, false)
+        |> Enum.find(&map_size(&1.pairing_r) == hand_length)
+      else nil end
+      JokerSolver.solve_for_jokers(state.mutex, smt_hand, smt_calls, state.smt_solver, state.rules_ref, closest_american_hand, tile_behavior)
       |> Task.async_stream(fn {obvious_joker_assignment, nonobvious_joker_assignment} ->
         joker_assignment = Map.merge(obvious_joker_assignment, nonobvious_joker_assignment)
         # apply joker assignments

@@ -376,7 +376,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
       |> Enum.reverse()
       |> Enum.find_index(&Utils.same_tile(winning_tile, &1))
       winning_tile_ix = length(arranged_hand) - winning_tile_ix - 1
-      winning_tile = Utils.add_attr(winning_tile, ["_winning_tile"])
+      winning_tile = Utils.add_attr(winning_tile, ["winning_tile", "am_winning_tile"])
       List.replace_at(arranged_hand, winning_tile_ix, winning_tile)
     else orig_hand end
   end
