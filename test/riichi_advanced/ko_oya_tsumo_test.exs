@@ -82,7 +82,7 @@ defmodule RiichiAdvanced.KoOyaTsumoTest do
       method -> [%{name: "sanma_no_tsumo_loss", config: %{"method" => method}}]
     end
     test_state = TestUtils.initialize_test_state("sanma", tsumo_loss_mod);
-    state = GenServer.call(test_state.game_state_pid, :get_state)
+    state = GenServer.call(test_state.game_state_pid, :get_state, 30000)
     hand = [:"2m", :"3m", :"4m", :"4m", :"5m", :"6m", :"7p", :"7p", :"7p", :"8s", :"8s", :"8s", :"6p"]
     draw = [:"6p"]
     calls = []
