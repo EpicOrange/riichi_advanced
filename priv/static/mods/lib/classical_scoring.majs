@@ -19,9 +19,6 @@ define_scoring win do
     end
   end
 end
-replace all, "buttons", ["win_by_discard"], ["win_by_discard", "win"]
-replace all, "buttons", ["win_by_draw"], ["win_by_draw", "win"]
-replace all, "buttons", ["win_by_call"], ["win_by_call", "win"]
 
 on after_scoring do
   as winner do

@@ -596,17 +596,11 @@ defmodule RiichiAdvancedWeb.GameLive do
       end)
 
       # animate played tiles
-      hand_updates = Enum.flat_map(state.players, fn {seat, player} ->
-        if player.last_discard != nil do
-          {tile, index} = player.last_discard
-          seat = Utils.get_relative_seat(socket.assigns.seat, seat)
-          [{seat, [hand: player.hand ++ player.draw, played_tile: tile, played_tile_index: index]}]
-        else [] end
-      end)
-
-      # # send updates
-      # Enum.group_by(hand_updates ++ call_updates, fn {seat, _update} -> seat end, fn {_seat, update} -> update end)
-      # |> Enum.each(fn {seat, updates} -> send_update(RiichiAdvancedWeb.HandComponent, [id: "hand #{seat}"] ++ Enum.concat(updates)) end)
+      hand_updates = []
+      
+      # send updates
+      Enum.group_by(hand_updates ++ call_updates, fn {seat, _update} -> seat end, fn {_seat, update} -> update end)
+      |> Enum.each(fn {seat, updates} -> send_update(RiichiAdvancedWeb.HandComponent, [id: "hand #{seat}"] ++ Enum.concat(updates)) end)
 
       # get next tutorial scene
       socket = if state.forced_events != nil and Enum.empty?(state.forced_events) do

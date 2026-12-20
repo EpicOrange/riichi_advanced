@@ -114,15 +114,15 @@ define_match ryanshanten, ~m"""
 def count_hand_gold do set_counter("hand_gold", "count_matches", ["hand", "draw"], ~m"any@jin:1") end
 on after_turn_change do count_hand_gold end
 on after_call do count_hand_gold end
-replace 1, "buttons.ron.show_when", %{name: "match", opts: [["hand", "calls"], ["tenpai"]]}, true
-replace 1, "buttons.tsumo.show_when", %{name: "match", opts: [["hand", "calls"], ["tenpai"]]}, true
+replace 1, "buttons.ron.show_when", match(["hand", "calls"], ["tenpai"]), true
+replace 1, "buttons.tsumo.show_when", match(["hand", "calls"], ["tenpai"]), true
 
-replace 1, "buttons.ron.show_when", %{name: "match", opts: [["hand", "calls", "last_discard"], ["win"]]},
+replace 1, "buttons.ron.show_when", match(["hand", "calls", "last_discard"], ["win"]),
      (hand_gold == 0 and match(["hand", "calls", "last_discard"], ["win"]))
   or (hand_gold == 1 and match(["hand", "calls", "last_discard"], ["tenpai"]))
   or (hand_gold == 2 and match(["hand", "calls", "last_discard"], ["iishanten"]))
   or (hand_gold == 3 and match(["hand", "calls", "last_discard"], ["ryanshanten"]))
-replace 1, "buttons.tsumo.show_when", %{name: "match", opts: [["hand", "calls", "draw"], ["win"]]},
+replace 1, "buttons.tsumo.show_when", match(["hand", "calls", "draw"], ["win"]),
      (hand_gold == 0 and match(["hand", "calls", "draw"], ["win"]))
   or (hand_gold == 1 and match(["hand", "calls", "draw"], ["tenpai"]))
   or (hand_gold == 2 and match(["hand", "calls", "draw"], ["iishanten"]))
