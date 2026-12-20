@@ -4,12 +4,11 @@ defmodule RiichiAdvanced.GameState.American do
   alias RiichiAdvanced.GameState.Rules, as: Rules
   alias RiichiAdvanced.Match, as: Match
   alias RiichiAdvanced.MatchOld, as: MatchOld
-  alias RiichiAdvanced.Riichi, as: Riichi
   alias RiichiAdvanced.Utils, as: Utils
   import RiichiAdvanced.GameState
   use Nebulex.Caching
 
-  @jokers [:"0j", :"1j", :"2j", :"3j", :"4j", :"5j", :"6j", :"7j", :"8j"]
+  @jokers [:"0j", :"1j", :"2j", :"3j", :"4j", :"5j", :"6j", :"7j", :"8j", :any]
 
   # each american match definition is a string, like
   # "FF 3333a 6666b 9999c"
@@ -691,7 +690,7 @@ defmodule RiichiAdvanced.GameState.American do
     
     hand = Utils.strip_attrs(Utils.sort_tiles(hand) ++ draw)
     indexed_hand = Enum.with_index(hand)
-    {indexed_hand_joker, indexed_hand_nojoker} = Enum.split_with(indexed_hand, fn {tile, _j} -> Riichi.is_joker?(tile) end)
+    {indexed_hand_joker, indexed_hand_nojoker} = Enum.split_with(indexed_hand, fn {tile, _j} -> tile in @jokers end)
     joker_indices = MapSet.new(indexed_hand_joker, fn {_tile, i} -> i end)
     hand_freqs = Enum.frequencies(hand)
 
@@ -723,7 +722,7 @@ defmodule RiichiAdvanced.GameState.American do
               edge_cache = for tile <- Enum.uniq(matching_hand_joker), tile2 <- Enum.uniq(hand), not Map.has_key?(edge_cache, {tile2, tile, true}), reduce: edge_cache do
                 edge_cache -> Map.put(edge_cache, {tile2, tile, true}, Utils.same_tile(tile2, tile, tile_behavior))
               end
-              edge_cache = for tile <- Enum.uniq(matching_hand_nojoker), tile2 <- Enum.uniq(hand), not Riichi.is_joker?(tile2), not Map.has_key?(edge_cache, {tile2, tile, false}), reduce: edge_cache do
+              edge_cache = for tile <- Enum.uniq(matching_hand_nojoker), tile2 <- Enum.uniq(hand), tile2 not in @jokers, not Map.has_key?(edge_cache, {tile2, tile, false}), reduce: edge_cache do
                 edge_cache -> Map.put(edge_cache, {tile2, tile, false}, Utils.same_tile(tile2, tile, jokerless_tile_behavior))
               end
               # fmt_pairing = &Enum.map(&1, fn {i, j} -> {i, Enum.at(matching_hand, i), j, Enum.at(hand, j)} end)

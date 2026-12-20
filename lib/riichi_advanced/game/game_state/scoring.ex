@@ -180,16 +180,25 @@ defmodule RiichiAdvanced.GameState.Scoring do
   # note: the given state has replaced the state's hand/calls/winning tile
   def lazy_map_state_cxts(state, seat, winning_tiles, win_source, f) do
     %{hand: hand, calls: calls, tile_behavior: tile_behavior} = state.players[seat]
+    # check for tenpai before continuing
     is_tenhou? = winning_tiles == nil or winning_tiles == [nil]
     hand = if is_tenhou? do hand ++ Utils.remove_attr(state.players[seat].draw, ["_draw"]) else hand end
-    match_definitions = Rules.get(state.rules_ref, :shanten_definitions, %{}) |> Map.get(:win, [])
-    if is_tenhou? do hand else winning_tiles end
-    |> Enum.reverse()
-    |> Enum.uniq()
-    |> Enum.filter(fn winning_tile ->
-      # only take winning tiles that actually win
-      Match.match_hand([winning_tile | hand], calls, match_definitions, tile_behavior)
-    end)
+    winning_tiles = if is_tenhou? do hand else winning_tiles end
+    win_match_definitions = Rules.get(state.rules_ref, :shanten_definitions, []) |> Map.get(:win, [])
+    if length(winning_tiles) >= 2 do
+      # do a tenpai check to see if this is actually winning
+      # if the tenpai check fails, it could still be a winning hand,
+      #   we just haven't run before_win and before_scoring yet
+      actual_winning_tiles = winning_tiles
+      |> Enum.reverse()
+      |> Enum.uniq()
+      |> Enum.filter(fn winning_tile ->
+        hand = if is_tenhou? do hand else [winning_tile | hand] end
+        Match.match_hand(hand, calls, win_match_definitions, tile_behavior)
+        # if seat == :east do {ret, hand, calls, win_match_definitions} |> IO.inspect(label: "asdf", charlists: :as_lists, limit: :infinity) end
+      end)
+      if Enum.empty?(actual_winning_tiles) do winning_tiles else actual_winning_tiles end
+    else winning_tiles end
     |> Enum.map(fn winning_tile ->
       # first, if this was tenhou, we need to remove the winning tile from hand
       hand = if is_tenhou? do

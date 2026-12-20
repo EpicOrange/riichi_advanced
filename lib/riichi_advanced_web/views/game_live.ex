@@ -374,6 +374,7 @@ defmodule RiichiAdvancedWeb.GameLive do
     player = socket.assigns.state.players[seat]
     hand = player.hand ++ player.draw
     tenpai_definitions = Rules.get(socket.assigns.state.rules_ref, :shanten_definitions, %{}) |> Map.get(:tenpai, [])
+    # TODO amerijong doesn't calculate tenpai_definitions
     if is_number(ix) do Enum.at(hand, ix) else nil end
     |> case do
       nil when is_number(ix) -> {:noreply, socket}
