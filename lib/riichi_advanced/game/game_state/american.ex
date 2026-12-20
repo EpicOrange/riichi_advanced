@@ -329,6 +329,7 @@ defmodule RiichiAdvanced.GameState.American do
           |> Utils.strip_attrs()
           |> Enum.flat_map(&Map.get(tile_behavior.mappings, &1, []))
           |> MapSet.new()
+          base_tiles = if :any in base_tiles do MapSet.new(all_tiles) else base_tiles end
           |> MapSet.union(MapSet.new(MatchOld.collect_base_tiles(hand, calls, all_offsets, tile_behavior)))
           for base_tile <- base_tiles do
             for {[groups, num], orig_ix} <- match_definition, reduce: {hand, call_tiles, []} do
@@ -756,13 +757,14 @@ defmodule RiichiAdvanced.GameState.American do
               |> Enum.unzip()
               num_best_matching_indices = length(best_matching_indices)
               better_pairing? = cond do
+                num_best_matching_indices == 0 -> true
                 map_size(new_pairing) == num_best_matching_indices ->
                   # tiebreaker is number of matched nonjoker slots
                   map_size(new_pairing_nonjoker) > Enum.count(best_matching_slots, & &1 >= nojoker_start_i)
                 map_size(new_pairing) > num_best_matching_indices -> true
                 true -> false
               end
-              acc = if better_pairing? or num_best_matching_indices == 0 do
+              acc = if better_pairing? do
                 # if seat == :east do IO.inspect({fmt_pairing.(new_pairing), fmt_pairing.(new_pairing_nonjoker)}) end
                 # then we distribute jokers among remaining joker slots in matching_hand_joker
                 # (joker slots are 0..nojoker_start_i-1)
