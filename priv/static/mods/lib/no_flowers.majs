@@ -1,1 +1,9 @@
 apply subtract, "wall", [+@all_flowers]
+
+apply delete_key, "buttons", "start_flower"
+apply delete_key, "buttons", "start_no_flower"
+
+on after_start do
+  unset_status_all("no_flowers", "initial_flowers")
+  set_status_all("first_turn")
+end

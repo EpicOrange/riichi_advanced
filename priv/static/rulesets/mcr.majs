@@ -201,11 +201,10 @@ define_yaku yaku, "Melded and Concealed Kongs", [6, "Fan"], match(["calls"], ~m"
 define_yaku yaku, "Outside Hand", [4, "Fan"], match(["hand", "calls", "winning_tile"], ~m"exhaustive, (yaochuu_l yaochuu_r yaochuu_t):4, yaochuu_pair:1")
 define_yaku yaku, "Fully Concealed Hand", [4, "Fan"], won_by_draw and has_no_call_named("chii", "pon", "daiminkan", "kakan")
 define_yaku yaku, "Two Melded Kongs", [4, "Fan"], match(["calls"], ~m"(daiminkan kakan):2")
-define_set last_tile_3, ~s"0@winning_tile 0 0"
-define_set last_tile_4, ~s"0@winning_tile 0 0 0"
+define_set last_tile, ~s"0 0 0 0 0@winning_tile" # match the winning tile twice
 define_yaku yaku, "Last Tile", [4, "Fan"],
-         (won_by_draw and match(["all_ponds", "all_call_tiles"], ~m"last_tile_3:1"))
-  or (not_won_by_draw and match(["all_ponds", "all_call_tiles"], ~m"last_tile_4:1"))
+     (won_by_draw and match(["all_ponds", "all_call_tiles", "winning_tile", "draw"], ~m"last_tile:1"))
+  or (not_won_by_draw and match(["all_ponds", "all_call_tiles", "winning_tile"], ~m"last_tile:1"))
 
 # 2
 define_yaku yaku, "White Dragon", [2, "Fan"], match(["hand", "calls", "winning_tile"], ~m"haku:1")

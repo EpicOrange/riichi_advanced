@@ -91,10 +91,10 @@ defmodule RiichiAdvanced.YakuTest.MCRYaku do
 
   def test_mcr(test_spec) do
     test_spec = Keyword.update!(test_spec, :yaku, &Enum.map(&1, fn {name, value} -> {name, [value, "Fan"]}; name -> {name, [Map.get(@mcr_yaku, name, 0), "Fan"]} end)) ++ [pre_events: [
-      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "start_no_flower"}, nil, nil, nil]},
-      %{"type" => "buttons_pressed", "buttons" => [nil, %{"button" => "start_no_flower"}, nil, nil]},
-      %{"type" => "buttons_pressed", "buttons" => [nil, nil, %{"button" => "start_no_flower"}, nil]},
-      %{"type" => "buttons_pressed", "buttons" => [nil, nil, nil, %{"button" => "start_no_flower"}]},
+      # %{"type" => "buttons_pressed", "buttons" => [%{"button" => "start_no_flower"}, nil, nil, nil]},
+      # %{"type" => "buttons_pressed", "buttons" => [nil, %{"button" => "start_no_flower"}, nil, nil]},
+      # %{"type" => "buttons_pressed", "buttons" => [nil, nil, %{"button" => "start_no_flower"}, nil]},
+      # %{"type" => "buttons_pressed", "buttons" => [nil, nil, nil, %{"button" => "start_no_flower"}]},
     ]]
     TestUtils.test_win("mcr", ["lib/no_flowers"], test_spec)
   end
@@ -110,6 +110,32 @@ defmodule RiichiAdvanced.YakuTest.MCRYaku do
   end
 
 
+
+  test "mcr - last tile" do
+    TestUtils.test_yaku_advanced("mcr", ["lib/no_flowers"], [], """
+    {
+      "starting_hand": {
+        "east": ["8m", "7p", "8p", "9p", "1s", "2s", "3s", "7s", "8s", "9s", "1z", "1z", "1z"],
+        "south": ["2m", "4m", "9m", "2p", "3p", "4p", "6p", "7p", "8p", "9p", "2s", "4s", "6s"],
+        "west": ["2m", "4m", "9m", "2p", "3p", "4p", "6p", "7p", "8p", "9p", "2s", "4s", "6s"],
+        "north": ["2m", "4m", "9m", "2p", "3p", "4p", "6p", "7p", "8p", "9p", "2s", "4s", "6s"]
+      },
+      "starting_draws": ["1p", "7m", "7m", "7m", "9m", "7m"]
+    }
+    """, [
+      %{"type" => "discard", "tile" => "1p", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "7m", "player" => 1, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "7m", "player" => 2, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "7m", "player" => 3, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "1z", "player" => 0, "tsumogiri" => false},
+      %{"type" => "discard", "tile" => "7m", "player" => 1, "tsumogiri" => true},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]},
+    ], %{
+      east: %{
+        yaku: [{"Last Tile", [4, "Fan"]}, {"Concealed Hand", [2, "Fan"]}, {"Edge Wait", [1, "Fan"]}, {"Mixed Triple Chow", [8, "Fan"]}, {"Outside Hand", [4, "Fan"]}, {"Two Terminal Chows", [1, "Fan"]}]
+      }
+    })
+  end
 
 
 

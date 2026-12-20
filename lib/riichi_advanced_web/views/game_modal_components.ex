@@ -1,5 +1,6 @@
 defmodule RiichiAdvancedWeb.GameModalComponents do
   alias RiichiAdvanced.GameState
+  alias RiichiAdvanced.GameState.Conditions
   alias RiichiAdvanced.GameState.Payment
   alias RiichiAdvanced.GameState.Rules
   alias RiichiAdvanced.Match
@@ -150,22 +151,48 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
     Enum.reverse(ret)
   end
 
+  @standard_targets ~w"hand calls winning_tile"
   @decorate cacheable(cache: RiichiAdvanced.Cache.Memo, key: {:get_yaku_hover_info, state, name}, opts: [ttl: :timer.seconds(30)])
   defp get_yaku_hover_info(state, name) do
     yaku_hints = Rules.get(state.rules_ref, :yaku_hints, %YakuHoverInfo{}) |> Map.get(name, nil)
     if yaku_hints != nil do
-      winner = Map.get(state.winners, Enum.at(state.winner_seats, state.winner_index), nil)
+      seat = Enum.at(state.winner_seats, state.winner_index)
+      winner = Map.get(state.winners, seat, nil)
       tile_behavior = winner.player.tile_behavior
+      tile_behavior = update_in(tile_behavior.attrs, &MapSet.put(&1, "displayed"))
       score_rules = Rules.get(state.rules_ref, "score_calculation")
       value = Utils.get_from_points_list(yaku_hints.value, score_rules["point_name"])
       value = if value == 0 do Utils.get_from_points_list(yaku_hints.value, score_rules["shuugi_name"]) else value end
       separated_hand = Utils.to_salient_attrs(winner.separated_hand)
       separated_calls = Enum.map(winner.separated_calls, fn {name, call} -> {name, Utils.to_salient_attrs(call)} end)
       winning_tile = Utils.to_salient_attrs(winner.winning_tile)
-      hand = Enum.reject(separated_hand, & &1 == :"7x") ++ [winning_tile]
-      hand = Utils.to_salient_attrs(hand)
-      calls = separated_calls
+      # orig_hand is the hand we'll use to look up indices
+      orig_hand = Utils.to_salient_attrs(Enum.reject(separated_hand, & &1 == :"7x") ++ [winning_tile])
+      orig_calls = separated_calls
+
+      {standard_targets, other_targets} = Enum.split_with(yaku_hints.targets, & &1 in @standard_targets)
+      {standard_hand, standard_calls} = for target <- standard_targets, reduce: {[], []} do
+        {hand, calls} ->
+          case target do
+            "hand" -> {hand ++ Enum.reject(separated_hand, & &1 == :"7x"), calls}
+            "calls" -> {hand, calls ++ separated_calls}
+            "winning_tile" -> {hand ++ [winning_tile], calls}
+          end
+      end
+      {other_hand, other_calls} = Conditions.get_hand_calls_spec(state, winner, other_targets) |> Enum.at(0, {[], []})
+
+      # add "displayed" attribute to all tiles we're displaying
+      standard_hand = standard_hand |> Utils.to_salient_attrs() |> Utils.add_attr("displayed")
+      standard_calls = standard_calls |> Enum.map(fn {name, call} -> {name, call |> Utils.to_salient_attrs() |> Utils.add_attr("displayed")} end)
+      orig_hand = orig_hand |> Utils.to_salient_attrs() |> Utils.add_attr("displayed")
+      orig_calls = orig_calls |> Enum.map(fn {name, call} -> {name, call |> Utils.to_salient_attrs() |> Utils.add_attr("displayed")} end)
+      {unused_hand, unused_calls} = {orig_hand -- standard_hand, orig_calls -- standard_hand}
+
+      hand = standard_hand ++ other_hand
+      calls = standard_calls ++ other_calls
       # {hand, calls} |> IO.inspect(label: "Start", charlists: :as_lists, limit: :infinity)
+      # {other_hand, other_calls} |> IO.inspect(label: "Other", charlists: :as_lists, limit: :infinity)
+      # {unused_hand, unused_calls} |> IO.inspect(label: "Unused", charlists: :as_lists, limit: :infinity)
       {hand_ixs, call_ixs} = cond do
         value in ~w"dora ura shadow_dora shadow_ura" ->
           indicators = case value do
@@ -205,7 +232,8 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
             |> case do
               [] -> nil
               result ->
-                if Enum.empty?(rest) do
+                if Enum.all?(rest, &is_binary/1) do # all keywords
+                  # result |> IO.inspect(label: "Returning result", charlists: :as_lists, limit: :infinity)
                   Enum.at(result, 0)
                 else
                   Enum.find(result, fn [remaining_hand | remaining_calls] ->
@@ -224,13 +252,18 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
                 |> case do
                   nil -> nil
                   [remaining_hand | remaining_calls] ->
-                    # convert into indices into separated hand/calls
-                    hand_length = 1 + length(winner.arranged_hand) + Enum.sum(Enum.map(winner.arranged_calls, fn {_name, call} -> length(call) end))
-                    winning_tile = {Enum.at(hand, -1) |> Utils.remove_attr(["discard", "draw", "highlight"]), hand_length - 1}
-                    hand = hand |> Enum.with_index() |> Enum.reverse() |> Enum.drop(1)
-                    calls = calls |> Enum.with_index() |> Enum.reverse()
-                    hand = [winning_tile | hand]
+                    remaining_hand = remaining_hand ++ unused_hand
+                    remaining_calls = remaining_calls ++ unused_calls
                     # {remaining_hand, remaining_calls} |> IO.inspect(label: "Result after removal", charlists: :as_lists, limit: :infinity)
+
+                    # prepare orig_hand and orig_calls for lookup below
+                    hand_length = length(orig_hand) + Enum.sum(Enum.map(winner.arranged_calls, fn {_name, call} -> length(call) end))
+                    winning_tile = {Enum.at(orig_hand, -1) |> Utils.remove_attr(["discard", "draw", "highlight"]), hand_length - 1}
+                    hand = orig_hand |> Enum.with_index() |> Enum.reverse() |> Enum.drop(1)
+                    hand = [winning_tile | hand]
+                    calls = orig_calls |> Enum.with_index() |> Enum.reverse()
+
+                    # convert into indices into separated hand/calls
                     # {hand, calls} |> IO.inspect(label: "Looking up here", charlists: :as_lists, limit: :infinity)
                     {_, hand_ixs} = for tile <- remaining_hand, reduce: {hand, []} do
                       {hand, ixs} ->
@@ -251,6 +284,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
                         end
                     end
                     {hand_ixs, call_ixs}
+                    # |> IO.inspect(label: "hand_ixs, call_ixs", charlists: :as_lists, limit: :infinity)
                 end
             end
           end)

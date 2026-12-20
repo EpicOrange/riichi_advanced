@@ -63,7 +63,7 @@ defmodule RiichiAdvanced.Utils do
   def add_attr({tile, existing_attrs}, attrs), do: {tile, Enum.uniq([attrs | existing_attrs])}
   def add_attr(tiles, attrs) when is_list(tiles), do: Enum.map(tiles, &add_attr(&1, attrs))
   def add_attr(tiles, attrs) when is_struct(tiles, MapSet), do: MapSet.new(tiles, &add_attr(&1, attrs))
-  def add_attr(tile, attrs), do: {tile, attrs}
+  def add_attr(tile, attrs), do: {tile, List.wrap(attrs)}
 
   def remove_attr(tile, []), do: tile
   def remove_attr({tile, existing_attrs}, attrs) do
