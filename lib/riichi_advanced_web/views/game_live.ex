@@ -387,13 +387,19 @@ defmodule RiichiAdvancedWeb.GameLive do
         end
       tile ->
         # first check if we are tenpai
-        tenpai? = not Enum.empty?(tenpai_definitions) and not Match.needed_for_hand(hand, player.calls, tile, tenpai_definitions, player.tile_behavior)
+        tenpai? = not Enum.empty?(tenpai_definitions) and Match.match_hand(hand, player.calls, tenpai_definitions, player.tile_behavior)
+        {tenpai?, hand, tenpai_definitions}
         if tenpai? do
-          # async call; gets handled below in :set_visible_waits
-          game_state = socket.assigns.game_state
-          self = self()
-          socket = start_async(socket, :set_visible_waits, fn -> GenServer.cast(game_state, {:get_visible_waits, self, seat, ix}) end)
-          {:noreply, socket}
+          if not Match.needed_for_hand(hand, player.calls, tile, tenpai_definitions, player.tile_behavior) do
+            # async call; gets handled below in :set_visible_waits
+            game_state = socket.assigns.game_state
+            self = self()
+            socket = start_async(socket, :set_visible_waits, fn -> GenServer.cast(game_state, {:get_visible_waits, self, seat, ix}) end)
+            {:noreply, socket}
+          else
+            send(self(), {:set_visible_waits, %{seat: seat, hand: hand, tile: tile, waits: []}})
+            {:noreply, socket}
+          end
         else
           send(self(), {:set_visible_waits, %{seat: seat, hand: hand, tile: tile, waits: nil}})
           {:noreply, socket}

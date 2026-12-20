@@ -43,7 +43,7 @@ Hooks.SortableHand = {
           let params = {old: e.oldIndex, new: e.newIndex, ...e.item.dataset}
           this.pushEventTo(this.el, "reposition", params)
         } else {
-          this.pushEvent("play_tile", {index: e.oldDraggableIndex})
+          this.pushEvent("play_tile", {index: e.oldDraggableIndex}, playTileCallback)
           this.el.removeAttribute("selected");
           this.el.setAttribute("played", "");
           window.selectedTile = null;
@@ -62,6 +62,12 @@ function getHoveredTileElement(elem) {
   return getHoverTarget(elem.parentElement);
 }
 window.selectedTile = null;
+function playTileCallback() {
+  if (window.selectedTile !== null) {
+    window.selectedTile.removeAttribute("played");
+    window.dispatchEvent(new CustomEvent("phx:clear-waits", {}));
+  }
+}
 Hooks.Hand = {
   mounted() {
     // play and discard tiles
@@ -87,12 +93,7 @@ Hooks.Hand = {
         target.removeAttribute("selected");
         target.setAttribute("played", "");
         window.selectedTile = target;
-        this.pushEvent("play_tile", {index: +target.attributes.getNamedItem("data-id").value}, () => {
-          if (window.selectedTile !== null) {
-            window.selectedTile.removeAttribute("played");
-            window.dispatchEvent(new CustomEvent("phx:clear-waits", {}));
-          }
-        });
+        this.pushEvent("play_tile", {index: +target.attributes.getNamedItem("data-id").value}, playTileCallback);
       }
     });
     window.addEventListener("phx:clear-selection", e => {
@@ -133,11 +134,11 @@ Hooks.ShowWaits = {
     this.waitsByKey = {}; // null if not tenpai
     this.lastHash = null;
     this.el.addEventListener("ra:render-waits", e => {
-      const key = e.detail.viewer === e.detail.seat && e.detail.seat == e.detail.turn ? e.detail.ix : e.detail.seat;
-      this.currentKey = key;
-      if (e.detail.ix === null || this.waitsByKey === null) {
+      if (this.waitsByKey === null || e.detail === null || e.detail.ix === null) {
         this.el.replaceChildren();
       } else {
+        const key = e.detail.viewer === e.detail.seat && e.detail.seat == e.detail.turn ? e.detail.ix : e.detail.seat;
+        this.currentKey = key;
         const waits = this.waitsByKey[key];
         if (waits === undefined || waits === "loading") {
           this.el.replaceChildren();
@@ -199,6 +200,9 @@ Hooks.ShowWaits = {
     });
     window.addEventListener("phx:clear-waits", e => {
       this.waitsByKey = {};
+      const showWaits = document.getElementById("show-waits");
+      if (showWaits === null) return;
+      showWaits.dispatchEvent(new CustomEvent("ra:render-waits"));
     });
   }
 };
