@@ -307,7 +307,7 @@ defmodule RiichiAdvancedWeb.GameLive do
   end
 
   def handle_event("right_clicked", %{"classes" => classes}, socket) do
-    ignore_click = "tile" in classes
+    ignore_click = "tile" in classes and "self" in classes
     # don't discard/skip if it's a tutorial, since they might long press and we don't want to skip things
     if not ignore_click and socket.assigns.tutorial_state == nil do
       skip_or_discard_draw(socket)

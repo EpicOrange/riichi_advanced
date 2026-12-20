@@ -228,13 +228,13 @@ function doDoubleOrRightClick(e, eventName) {
   const lastTile = document.querySelector("[id=\"hand self tiles\"] > div.tile.draw");
   if (lastTile !== null && !lastTile.hasAttribute("played")) {
     lastTile.setAttribute("played", "");
-    this.pushEvent(eventName, {"tag_name": e.target.tagName, "classes": [...e.target.classList]});
+    this.pushEvent(eventName, {"tag_name": e.target.tagName, "classes": [...e.target.classList, ...e.target.parentElement.classList]});
     window.dispatchEvent(new CustomEvent("phx:clear-selection", {}));
   } else {
     const button = document.querySelector("div.buttons > button[phx-value-name=\"skip\"]")
     if (button !== null) {
       document.querySelector("div.buttons").setAttribute("pressed", "");
-      this.pushEvent(eventName, {"tag_name": e.target.tagName, "classes": [...e.target.classList]});
+      this.pushEvent(eventName, {"tag_name": e.target.tagName, "classes": [...e.target.classList, ...e.target.parentElement.classList]});
       window.dispatchEvent(new CustomEvent("phx:clear-selection", {}));
     }
   }
