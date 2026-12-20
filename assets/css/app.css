@@ -2036,6 +2036,8 @@ div.buttons > button.small-text {
   max-width: calc(6 * var(--tile-size));
 }
 div.call-buttons > button {
+  filter: none;
+  background: var(--tile-back);
   transform: none;
   padding-top: calc(0.125 * var(--tile-size));
 }
