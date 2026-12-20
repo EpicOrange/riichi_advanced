@@ -208,7 +208,7 @@ defmodule RiichiAdvanced.GameState do
       hand_revealed: false,
       num_scryed_tiles: 0, # counting from live wall onward
       declared_yaku: nil,
-      last_discard: nil, # for animation purposes and to avoid double discarding
+      last_discard: nil, # {tile, index} for animation purposes and to avoid double discarding
       ready: false,
       ai_thinking: false,
       responsibilities: %{}, # an entry %{seat => [yaku]} means if this player wins, `seat` must pay for `yaku`
@@ -300,6 +300,7 @@ defmodule RiichiAdvanced.GameState do
       named_scryed_tiles: [],
       tags: %{},
       marking: Map.new([:east, :south, :west, :north], fn seat -> {seat, []} end),
+      saki: nil,
       txns: [],
       kyoku: 0,
       honba: 0,

@@ -68,7 +68,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
         game_state={@game_state}
         revealed?={@viewer == seat or @state.players[seat].hand_revealed or @state.log_seeking_mode}
         your_hand?={@viewer == seat}
-        your_turn?={@seat == @state.turn}
+        your_turn?={@seat == @state.turn and @state.awaiting_discard and player.last_discard == nil}
         awaiting_discard?={@state.awaiting_discard and player.last_discard == nil}
         seat={seat}
         viewer={@viewer}
@@ -78,16 +78,14 @@ defmodule RiichiAdvancedWeb.GameComponents do
         calls={player.calls}
         aside={player.aside}
         status={player.status}
-        saki={if Map.has_key?(@state, :saki) do @state.saki else nil end}
+        last_discard={player.last_discard}
+        saki={@state.saki}
         marking={@state.marking[@seat]}
         called_tile={@interaction_state.hovered_called_tile}
         call_choice={@interaction_state.hovered_call_choice}
         playable_indices={@interaction_state.playable_indices}
         dead_hand_buttons={Rules.get(@state.rules_ref, "dead_hand_buttons", false)}
         dead_hand?={"dead_hand" in @state.players[seat].status}
-        mark_tile={&send(self(), {:mark_tile, seat, &1, &2})}
-        unmark_tile={&send(self(), {:unmark_tile, seat, &1, &2})}
-        reindex_hand={&send(self(), {:reindex_hand, &1, &2})}
         :for={{seat, player} <- @state.players} />
       <.live_component module={RiichiAdvancedWeb.PondComponent}
         id={"pond #{Utils.get_relative_seat(@seat, seat)}"}
@@ -98,7 +96,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
         viewer={@viewer}
         pond={player.pond}
         riichi={"riichi" in player.status}
-        saki={if Map.has_key?(@state, :saki) do @state.saki else nil end}
+        saki={@state.saki}
         marking={@state.marking[@seat]}
         four_rows?={Rules.get(@state.rules_ref, "four_rows_discards", false)}
         :for={{seat, player} <- @state.players} />
@@ -109,8 +107,8 @@ defmodule RiichiAdvancedWeb.GameComponents do
         viewer={@viewer}
         player={player}
         kyoku={@state.kyoku}
-        saki={if Map.has_key?(@state, :saki) do @state.saki else nil end}
-        all_drafted={if Map.has_key?(@state, :saki) do RiichiAdvanced.GameState.Saki.check_if_all_drafted(@state) else nil end}
+        saki={@state.saki}
+        all_drafted={if @state.saki != nil do RiichiAdvanced.GameState.Saki.check_if_all_drafted(@state) else nil end}
         num_players={length(@state.available_seats)}
         display_round_marker={Rules.get(@state.rules_ref, "display_round_marker", true)}
         always_east_round={Rules.get(@state.rules_ref, "always_east_round", false)}
@@ -201,7 +199,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
           viewer={@viewer}
           turn={@state.turn}
           marking={@state.marking[@seat]}
-          your_turn?={@seat == @state.turn}
+          your_turn?={@seat == @state.turn and @state.awaiting_discard and @state.players[@seat].last_discard == nil}
           playable_indices={@interaction_state.playable_indices}
           play_tile={&send(self(), {:play_tile, &1, false})}
           mark_tile={&send(self(), {:mark_tile, @seat, &1, &2})}

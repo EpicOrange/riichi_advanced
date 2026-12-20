@@ -17,6 +17,7 @@ defmodule RiichiAdvancedWeb.HandComponent do
     socket = assign(socket, :just_drew, false)
     socket = assign(socket, :called_tile, nil)
     socket = assign(socket, :call_choice, nil)
+    socket = assign(socket, :last_discard, nil)
     socket = assign(socket, :playable_indices, [])
     socket = assign(socket, :status, [])
     socket = assign(socket, :calls, [])
@@ -63,16 +64,19 @@ defmodule RiichiAdvancedWeb.HandComponent do
                 <% removed -> %>
                   <div class={["tile", Utils.strip_attrs(tile), "removed"]} data-id={i}><%= raw debug_tile(tile) %></div>
                 <% not (@your_turn? and not @awaiting_discard?) or i in @playable_indices -> %>
-                  <div class={Utils.get_tile_class(tile, i, assigns, [highlight && "highlight"])} phx-mounted={JS.ignore_attributes(["selected"])} data-id={i}><%= raw debug_tile(tile) %></div>
+                  <div class={Utils.get_tile_class(tile, i, assigns, [highlight && "highlight"])} phx-mounted={JS.ignore_attributes(["selected", "played"])} data-id={i}><%= raw debug_tile(tile) %></div>
                 <% true -> %>
                   <div class={Utils.get_tile_class(tile, i, assigns, ["inactive", highlight && "highlight"])} data-id={i}><%= raw debug_tile(tile) %></div>
               <% end %>
             <% end %>
             <%= for {tile, i} <- prepare_draw(assigns) do %>
-              <%= if not (@your_turn? and not @awaiting_discard?) or i in @playable_indices do %>
-                <div class={Utils.get_tile_class(tile, i, assigns, ["draw"])} phx-mounted={JS.ignore_attributes(["selected"])} data-id={i}><%= raw debug_tile(tile) %></div>
-              <% else %>
-                <div class={Utils.get_tile_class(tile, i, assigns, ["draw", "inactive"])} data-id={i}><%= raw debug_tile(tile) %></div>
+              <%= cond do %>
+                <% @played_tile_index == i -> %>
+                  <div class={["tile", Utils.strip_attrs(tile)]} played data-id={i}><%= raw debug_tile(tile) %></div>
+                <% not (@your_turn? and not @awaiting_discard?) or i in @playable_indices -> %>
+                  <div class={Utils.get_tile_class(tile, i, assigns, ["draw"])} phx-mounted={JS.ignore_attributes(["selected", "played"])} data-id={i}><%= raw debug_tile(tile) %></div>
+                <% true -> %>
+                  <div class={Utils.get_tile_class(tile, i, assigns, ["draw", "inactive"])} data-id={i}><%= raw debug_tile(tile) %></div>
               <% end %>
             <% end %>
           </div>
@@ -130,9 +134,9 @@ defmodule RiichiAdvancedWeb.HandComponent do
             <%= if not Enum.empty?(@marking) and @viewer != :spectator do %>
               <%= cond do %>
                 <% GenServer.call(@game_state, {:can_mark?, @viewer, @seat, i, :aside}) -> %>
-                  <div class={Utils.get_tile_class(tile, i, assigns, ["markable"])} phx-cancellable-click="mark_tile_aside" phx-target={@myself} phx-value-index={i} data-id={i}><%= raw debug_tile(tile) %></div>
+                  <div class={Utils.get_tile_class(tile, i, assigns, ["markable"])} phx-cancellable-click="mark_aside" phx-target={@myself} phx-value-index={i} data-id={i}><%= raw debug_tile(tile) %></div>
                 <% GenServer.call(@game_state, {:is_marked?, @viewer, @seat, i, :aside}) -> %>
-                  <div class={Utils.get_tile_class(tile, i, assigns, ["marked"])} data-id={i}><%= raw debug_tile(tile) %></div>
+                  <div class={Utils.get_tile_class(tile, i, assigns, ["marked"])}  phx-cancellable-click="unmark_aside" phx-target={@myself} phx-value-index={i} data-id={i}><%= raw debug_tile(tile) %></div>
                 <% true -> %>
                   <div class={Utils.get_tile_class(tile, i, assigns)} data-id={i}><%= raw debug_tile(tile) %></div>
               <% end %>
@@ -152,37 +156,43 @@ defmodule RiichiAdvancedWeb.HandComponent do
   end
 
   def handle_event("reposition", %{"new" => to, "old" => from}, socket) do
-    socket.assigns.reindex_hand.(from, to)
+    send(self(), {:reindex_hand, from, to})
     {:noreply, socket}
   end
 
   def handle_event("mark_tile", %{"index" => index}, socket) do
     {ix, _} = Integer.parse(index)
-    socket.assigns.mark_tile.(ix, :hand)
+    send(self(), {:mark_tile, socket.assigns.seat, ix, :hand})
     {:noreply, socket}
   end
 
   def handle_event("unmark_tile", %{"index" => index}, socket) do
     {ix, _} = Integer.parse(index)
-    socket.assigns.unmark_tile.(ix, :hand)
+    send(self(), {:unmark_tile, socket.assigns.seat, ix, :hand})
     {:noreply, socket}
   end
 
   def handle_event("mark_call", %{"index" => index}, socket) do
     {ix, _} = Integer.parse(index)
-    socket.assigns.mark_tile.(ix, :calls)
+    send(self(), {:mark_tile, socket.assigns.seat, ix, :calls})
     {:noreply, socket}
   end
 
   def handle_event("unmark_call", %{"index" => index}, socket) do
     {ix, _} = Integer.parse(index)
-    socket.assigns.unmark_tile.(ix, :calls)
+    send(self(), {:unmark_tile, socket.assigns.seat, ix, :calls})
     {:noreply, socket}
   end
 
-  def handle_event("mark_tile_aside", %{"index" => index}, socket) do
+  def handle_event("mark_aside", %{"index" => index}, socket) do
     {ix, _} = Integer.parse(index)
-    socket.assigns.mark_tile.(ix, :aside)
+    send(self(), {:mark_tile, socket.assigns.seat, ix, :aside})
+    {:noreply, socket}
+  end
+
+  def handle_event("unmark_aside", %{"index" => index}, socket) do
+    {ix, _} = Integer.parse(index)
+    send(self(), {:unmark_tile, socket.assigns.seat, ix, :aside})
     {:noreply, socket}
   end
 
@@ -282,18 +292,30 @@ defmodule RiichiAdvancedWeb.HandComponent do
   end
 
   def update(assigns, socket) do
+    {played_tile, played_tile_index} = Map.get(assigns, :last_discard) || {socket.assigns.played_tile, socket.assigns.played_tile_index}
+
     # randomize position of played tile (if tedashi)
-    no_played_tile_yet? = socket.assigns.played_tile_index == nil
-    assigns = if not socket.assigns.revealed? and Map.has_key?(assigns, :played_tile_index) and assigns.played_tile_index != nil do
-      not_visible = assigns.played_tile_index < length(socket.assigns.hand) and not Utils.has_attr?(Enum.at(socket.assigns.hand, assigns.played_tile_index), ["revealed"])
+    assigns = if played_tile_index != nil do
+      not_visible = not socket.assigns.revealed? and played_tile_index < length(socket.assigns.hand) and not Utils.has_attr?(Enum.at(socket.assigns.hand, played_tile_index), ["revealed"])
       if not_visible do
-        if no_played_tile_yet? do
-          Map.put(assigns, :played_tile_index, Enum.random(1..length(socket.assigns.hand)) - 1)
+        if socket.assigns.played_tile_index == nil do
+          assigns
+          |> Map.put(:played_tile_index, Enum.random(1..length(socket.assigns.hand)) - 1)
         else
-          Map.put(assigns, :played_tile_index, socket.assigns.played_tile_index)
+          assigns
+          |> Map.put(:played_tile, socket.assigns.played_tile)
+          |> Map.put(:played_tile_index, socket.assigns.played_tile_index)
         end
-      else assigns end
+      else
+        assigns
+        |> Map.put(:played_tile, played_tile)
+        |> Map.put(:played_tile_index, played_tile_index)
+      end
     else assigns end
+
+    # if Map.get(socket.assigns, :seat) == :east do
+    #   {Map.get(assigns, :last_discard), Map.get(assigns, :played_tile), Map.get(assigns, :played_tile_index)} |> IO.inspect(label: "updated for east", charlists: :as_lists, limit: :infinity)
+    # end
 
     # animate incoming calls
     socket = if Map.has_key?(assigns, :calls) do
@@ -329,13 +351,10 @@ defmodule RiichiAdvancedWeb.HandComponent do
 
     # animate played tile by inserting an invisible tile at its index
     # this gets undone after 750ms by sending :reset_hand_anim
-    socket = if Map.has_key?(socket.assigns, :played_tile_index) do
-      socket = if socket.assigns.played_tile_index != nil do
-        actual_hand = socket.assigns.hand ++ socket.assigns.draw
-        socket = assign(socket, :hand, List.insert_at(actual_hand, socket.assigns.played_tile_index, socket.assigns.played_tile))
-        :timer.apply_after(750, Kernel, :send, [self(), {:reset_hand_anim, socket.assigns.seat}])
-        socket
-      else socket end
+    socket = if socket.assigns.played_tile_index != nil do
+      actual_hand = socket.assigns.hand ++ socket.assigns.draw
+      socket = assign(socket, :hand, List.insert_at(actual_hand, socket.assigns.played_tile_index, socket.assigns.played_tile))
+      :timer.apply_after(750, Kernel, :send, [self(), {:reset_hand_anim, socket.assigns.seat}])
       socket
     else socket end
 

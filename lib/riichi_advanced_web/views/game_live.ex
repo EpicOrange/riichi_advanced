@@ -297,21 +297,15 @@ defmodule RiichiAdvancedWeb.GameLive do
     {:reply, %{}, socket}
   end
 
-  def handle_event("double_clicked", %{"classes" => classes}, socket) do
-    ignore_click = "tile" in classes
+  def handle_event("double_clicked", _assigns, socket) do
     # don't discard/skip if it's a tutorial, since tutorials need a lot of clicking and we don't want to skip things
-    if not ignore_click and socket.assigns.tutorial_state == nil do
-      skip_or_discard_draw(socket)
-    end
+    if socket.assigns.tutorial_state == nil do skip_or_discard_draw(socket) end
     {:noreply, socket}
   end
 
-  def handle_event("right_clicked", %{"classes" => classes}, socket) do
-    ignore_click = "tile" in classes and "self" in classes
+  def handle_event("right_clicked", _assigns, socket) do
     # don't discard/skip if it's a tutorial, since they might long press and we don't want to skip things
-    if not ignore_click and socket.assigns.tutorial_state == nil do
-      skip_or_discard_draw(socket)
-    end
+    if socket.assigns.tutorial_state == nil do skip_or_discard_draw(socket) end
     {:noreply, socket}
   end
 
@@ -587,24 +581,32 @@ defmodule RiichiAdvancedWeb.GameLive do
 
   def handle_info(%{topic: topic, event: "state_updated", payload: %{"state" => state}}, socket) do
     if topic == (socket.assigns.ruleset <> ":" <> socket.assigns.room_code) do
+      # if socket.assigns.seat == :east do IO.puts("State update") end
       # animate new calls
       num_calls_before = Map.new(socket.assigns.state.players, fn {seat, player} -> {seat, length(player.calls)} end)
       num_calls_after = Map.new(state.players, fn {seat, player} -> {seat, length(player.calls)} end)
-      Enum.each(Map.keys(num_calls_before), fn seat ->
-        if num_calls_after[seat] != nil and num_calls_after[seat] > num_calls_before[seat] do
-          relative_seat = Utils.get_relative_seat(socket.assigns.seat, seat)
-          send_update(RiichiAdvancedWeb.HandComponent, id: "hand #{relative_seat}", num_new_calls: num_calls_after[seat] - num_calls_before[seat])
-        end
+      call_updates = Enum.flat_map(Map.keys(num_calls_before), fn seat ->
+        calls_before = Map.get(num_calls_before, seat) || 0
+        calls_after = Map.get(num_calls_after, seat) || 0
+        num_new_calls = calls_after - calls_before
+        if num_new_calls > 0 do
+          seat = Utils.get_relative_seat(socket.assigns.seat, seat)
+          [{seat, [num_new_calls: num_new_calls]}]
+        else [] end
       end)
 
       # animate played tiles
-      Enum.each(state.players, fn {seat, player} ->
+      hand_updates = Enum.flat_map(state.players, fn {seat, player} ->
         if player.last_discard != nil do
           {tile, index} = player.last_discard
-          relative_seat = Utils.get_relative_seat(socket.assigns.seat, seat)
-          send_update(RiichiAdvancedWeb.HandComponent, id: "hand #{relative_seat}", hand: player.hand ++ player.draw, played_tile: tile, played_tile_index: index)
-        end
+          seat = Utils.get_relative_seat(socket.assigns.seat, seat)
+          [{seat, [hand: player.hand ++ player.draw, played_tile: tile, played_tile_index: index]}]
+        else [] end
       end)
+
+      # # send updates
+      # Enum.group_by(hand_updates ++ call_updates, fn {seat, _update} -> seat end, fn {_seat, update} -> update end)
+      # |> Enum.each(fn {seat, updates} -> send_update(RiichiAdvancedWeb.HandComponent, [id: "hand #{seat}"] ++ Enum.concat(updates)) end)
 
       # get next tutorial scene
       socket = if state.forced_events != nil and Enum.empty?(state.forced_events) do
@@ -656,7 +658,7 @@ defmodule RiichiAdvancedWeb.GameLive do
 
   def handle_info({:reset_hand_anim, seat}, socket) do
     relative_seat = Utils.get_relative_seat(socket.assigns.seat, seat)
-    send_update(RiichiAdvancedWeb.HandComponent, id: "hand #{relative_seat}", hand: socket.assigns.state.players[seat].hand, played_tile: nil, played_tile_index: nil)
+    send_update(RiichiAdvancedWeb.HandComponent, id: "hand #{relative_seat}", hand: socket.assigns.state.players[seat].hand, last_discard: {nil, nil}, played_tile: nil, played_tile_index: nil)
     {:noreply, socket}
   end
 

@@ -68,13 +68,12 @@ Hooks.Hand = {
     this.el.addEventListener('mousedown', e => {
       let target = getHoveredTileElement(e.target);
       if (target === null) return;
-      if (!target.parentElement.id.includes("self")) return;
       // if we're a piano key, find the corresponding tile
-      if (!target.classList.contains("tile")) {
+      if (!target.parentElement.id.includes("self")) {
         const hand = document.getElementById("hand self tiles");
         const ix = [...target.parentElement.children].indexOf(target);
         target = hand.children[ix] || null;
-      }
+      } else if (!target.parentElement.id.includes("self")) return;
       if (target.classList.contains("markable") || target.classList.contains("marked")) {
         return; // mark instead
       }
@@ -84,9 +83,10 @@ Hooks.Hand = {
         if (window.selectedTile !== null) window.selectedTile.removeAttribute("selected");
         target.setAttribute("selected", "");
         window.selectedTile = target;
-      } else if (this.el.classList.contains("your-turn")) {
-        window.selectedTile.removeAttribute("selected");
-        window.selectedTile.setAttribute("played", "");
+      } else if (target.parentElement.parentElement.classList.contains("your-turn") && target.hasAttribute("selected")) {
+        target.removeAttribute("selected");
+        target.setAttribute("played", "");
+        window.selectedTile = target;
         this.pushEvent("play_tile", {index: +target.attributes.getNamedItem("data-id").value}, () => {
           if (window.selectedTile !== null) {
             window.selectedTile.removeAttribute("played");
@@ -213,25 +213,27 @@ function getHoverTarget(elem) {
   if (elem.attributes.hasOwnProperty("phx-hover")) return elem;
   return getHoverTarget(elem.parentElement);
 }
-function shouldIgnoreDoubleOrRightClick(elem) {
+function isButtonElement(elem) {
   if (!elem) return false;
   if (elem.tagName == "LABEL" || elem.tagName == "BUTTON") return true;
-  var attrs = elem.attributes
+  const attrs = elem.attributes;
   if (attrs.hasOwnProperty("phx-click") || attrs.hasOwnProperty("phx-cancellable-click")) return true;
-  return shouldIgnoreDoubleOrRightClick(elem.parentElement);
+  return isButtonElement(elem.parentElement);
 }
 
 window.mouseDownElement = null;
 window.hoverElement = null;
 window.ignoreDoubleClick = false;
 function doDoubleOrRightClick(e, eventName) {
-  const lastTile = document.querySelector("[id=\"hand self tiles\"] > div.tile.draw");
-  if (lastTile !== null && !lastTile.hasAttribute("played")) {
-    lastTile.setAttribute("played", "");
+  if (isButtonElement(e.target)) return;
+  const firstDraw = document.querySelector("[id=\"hand self tiles\"] > div.tile.draw");
+  const tileClicked = e.target.classList.contains("tile") || e.target.classList.contains("tiles");
+  if (firstDraw !== null && !firstDraw.hasAttribute("played") && !tileClicked) {
+    firstDraw.setAttribute("played", "");
     this.pushEvent(eventName, {"tag_name": e.target.tagName, "classes": [...e.target.classList, ...e.target.parentElement.classList]});
     window.dispatchEvent(new CustomEvent("phx:clear-selection", {}));
-  } else {
-    const button = document.querySelector("div.buttons > button[phx-value-name=\"skip\"]")
+  } else if (!tileClicked && !e.target.parentElement.classList.contains("self")) {
+    const button = document.querySelector("div.buttons > button[phx-value-name=\"skip\"]");
     if (button !== null) {
       document.querySelector("div.buttons").setAttribute("pressed", "");
       this.pushEvent(eventName, {"tag_name": e.target.tagName, "classes": [...e.target.classList, ...e.target.parentElement.classList]});
@@ -246,7 +248,7 @@ function addCancellableClickListeners() {
       window.mouseDownElement = target;
     }
     // prevent double click if the first click was on a button
-    window.ignoreDoubleClick = shouldIgnoreDoubleOrRightClick(e.target);
+    window.ignoreDoubleClick = isButtonElement(e.target);
   });
   this.el.addEventListener('mouseup', e => {
     var target = getCancellableClickTarget(e.target);
@@ -266,24 +268,23 @@ function addCancellableClickListeners() {
         }
       }
       window.mouseDownElement = null;
-      if (window.ignoreDoubleClick) {
+      if (isButtonElement(e.target)) {
         // if a button was clicked, unset ignoreDoubleClick and unselect tile
         window.ignoreDoubleClick = false;
+        document.querySelector("div.buttons").setAttribute("pressed", "");
         window.dispatchEvent(new CustomEvent("phx:clear-selection", {}));
       }
     }
   });
   this.el.addEventListener('dblclick', e => {
     e.preventDefault();
-    if (!shouldIgnoreDoubleOrRightClick(e.target) && !window.ignoreDoubleClick) {
+    if (!!window.ignoreDoubleClick) {
       doDoubleOrRightClick.bind(this)(e, "double_clicked");
     }
   });
   this.el.addEventListener('contextmenu', e => {
     e.preventDefault();
-    if (!shouldIgnoreDoubleOrRightClick(e.target)) {
-      doDoubleOrRightClick.bind(this)(e, "right_clicked");
-    }
+    doDoubleOrRightClick.bind(this)(e, "right_clicked");
   });
   this.el.addEventListener('mousemove', e => {
     const old_target = window.hoverElement;
@@ -640,5 +641,5 @@ liveSocket.connect();
 // >> liveSocket.disableLatencySim()
 // window.liveSocket = liveSocket
 
-// liveSocket.enableLatencySim(1000)
+// liveSocket.enableLatencySim(200)
 // liveSocket.disableLatencySim()
