@@ -145,7 +145,7 @@ define_const concealed, has_no_call_named("am_pung", "am_kong", "am_quint", "am_
 
 define_yaku extra_yaku, "Heavenly", [2, "×"], status("heavenly_available")
 define_yaku extra_yaku, "Earthly", [2, "×"], status("earthly_available")
-define_yaku extra_yaku, "Jokerless", [2, "×"], jokers == 0 and not_match(["hand", "call_tiles", "winning_tile"], ~m"nojoker, 1j:1")
+define_yaku extra_yaku, "Jokerless", [2, "×"], jokers == 0 and not_match(["hand", "call_tiles", "winning_tile"], ~m"nojoker, any_joker:1")
 
 define_scoring win do
   # if we have two hands, then take the highest-scoring one
