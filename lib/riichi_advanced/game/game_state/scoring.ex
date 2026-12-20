@@ -195,7 +195,7 @@ defmodule RiichiAdvanced.GameState.Scoring do
       |> Enum.filter(fn winning_tile ->
         hand = if is_tenhou? do hand else [winning_tile | hand] end
         Match.match_hand(hand, calls, win_match_definitions, tile_behavior)
-        # if seat == :east do {ret, hand, calls, win_match_definitions} |> IO.inspect(label: "asdf", charlists: :as_lists, limit: :infinity) end
+        # if seat == :east do {ret, hand, calls, win_match_definitions} |> IO.inspect(label: "ret, hand, calls, win_match_definitions", charlists: :as_lists, limit: :infinity) end
       end)
       if Enum.empty?(actual_winning_tiles) do winning_tiles else actual_winning_tiles end
     else winning_tiles end

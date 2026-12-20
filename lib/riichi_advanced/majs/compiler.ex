@@ -541,8 +541,8 @@ defmodule RiichiAdvanced.Compiler do
          value2_val <- (with [action] <- value2_val do action end),
          {:ok, value2} <- Jason.encode(value2_val) do
       operation = case Jason.decode(name) do
-        {:ok, "all"} -> {:ok, "walk(if . == #{value1} then #{value2} else . end)"}
-        {:ok, n} when is_integer(n) -> {:ok, "reduce limit(#{n}; paths(. == #{value1})) as $_path (.; setpath($_path; #{value2}))"}
+        {:ok, "all"} -> {:ok, "walk(if . == #{value1} or [.] == #{value1} then #{value2} else . end)"}
+        {:ok, n} when is_integer(n) -> {:ok, "reduce limit(#{n}; paths(. == #{value1} or [.] == #{value1})) as $_path (.; setpath($_path; #{value2}))"}
         {:error, _} -> case name do
           <<"$v." <> _>> = var -> {:ok, "if (#{var} | type == \"number\") then reduce limit(#{var}; paths(. == #{value1})) as $_path (.; setpath($_path; #{value2})) else . end"}
           _ -> {:error, "Compiler.compile: at line #{line}:#{column}, `replace` got invalid method #{name}"}

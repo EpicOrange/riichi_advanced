@@ -542,7 +542,7 @@ defmodule RiichiAdvanced.GameState.American do
                 |> Enum.with_index()
                 |> Enum.sort_by(fn {group, _i} -> cond do
                   group in MatchOld.group_keywords() -> 2
-                  not Utils.has_matching_tile?(tiles, [Utils.to_tile(group)]) -> 0
+                  Utils.is_tile(group) and not Utils.has_matching_tile?(tiles, [Utils.to_tile(group)]) -> 0
                   true -> 1
                 end end)
                 |> Enum.map(fn {_group, i} -> i end)
@@ -576,7 +576,7 @@ defmodule RiichiAdvanced.GameState.American do
       end 
     end
     |> Enum.unzip()
-    if nil in List.flatten(joker ++ nojoker) do
+    if nil in Utils.strip_attrs(List.flatten(joker ++ nojoker)) do
       nil
     else
       joker = joker |> Enum.map(fn group -> Enum.reject(group, & &1 == :ignore) end) |> Enum.reject(& &1 == [])
@@ -594,14 +594,15 @@ defmodule RiichiAdvanced.GameState.American do
 
       # remove calls from the instantiation -- any american hand must use every existing call
       joker = for call <- calls, reduce: joker do
-        [] -> []
+        [] -> [[nil]]
+        [[nil]] -> [[nil]]
         joker ->
           call_as_group = Utils.replace_jokers(call, @jokers, tile_behavior)
           |> Utils.strip_attrs()
           |> Enum.map(&Atom.to_string/1)
           # here we use _remove_group instead of match_hand to ensure the length of the call is matched too
           case Enum.find_index(joker, &Match.remove_group(&1, call_as_group, tile_behavior, false, [base_tile]) == [[]]) do
-            nil -> [] # this instance does not use one of our calls, discard it
+            nil -> [[nil]] # this instance does not use one of our calls, discard it
             i   -> List.delete_at(joker, i)
           end
       end
@@ -683,6 +684,7 @@ defmodule RiichiAdvanced.GameState.American do
 
   def calculate_closest_american_hands(state, seat, num, use_difficulty? \\ true) do
     %{hand: hand, draw: draw, calls: calls, tile_behavior: tile_behavior} = state.players[seat]
+    hand_length = length(hand)
     jokerless_tile_behavior = %{ tile_behavior |
       aliases: Map.take(tile_behavior.aliases, [:"1f"]),
       uuid: Ecto.UUID.generate()
@@ -851,8 +853,8 @@ defmodule RiichiAdvanced.GameState.American do
       kept_tiles = Enum.map(Map.keys(pairing_r), fn i -> Enum.at(hand, i) end)
       missing_tiles = Enum.reject(missing_tiles, &Utils.has_attr?(&1, ["_call"]))
       fixed_hand = kept_tiles ++ Utils.add_attr(missing_tiles, ["inactive"])
-      if length(fixed_hand) < length(hand) do
-        IO.puts("Warning: fixed hand #{inspect(fixed_hand)} generated with #{length(fixed_hand)} tiles and can never be arranged to match #{am_match_definition}")
+      if length(fixed_hand) < hand_length do
+        IO.puts("Warning: fixed hand #{inspect(fixed_hand)} generated with #{length(fixed_hand)} < #{hand_length} tiles and can never be arranged to match #{am_match_definition}")
       end
       arranged_hand = arrange_american_hand([am_match_definition], fixed_hand, calls, tile_behavior)
       if arranged_hand == nil do

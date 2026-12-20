@@ -397,7 +397,7 @@ defmodule RiichiAdvanced.Utils do
     else
       # don't pass tile_behavior to has_matching_tile?/3 here
       # so that we only get exact matches for the joker tile
-      non_joker_tiles = Enum.reject(tiles, &has_matching_tile?([&1], joker_tiles))
+      non_joker_tiles = Enum.reject(tiles, &has_matching_tile?(joker_tiles, [&1]))
       has_joker = length(non_joker_tiles) < length(tiles)
       has_nonjoker = length(non_joker_tiles) > 0
       default_tile = Enum.at(non_joker_tiles, -1, Enum.at(tiles, 0))

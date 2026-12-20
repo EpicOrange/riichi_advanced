@@ -113,12 +113,12 @@ defmodule RiichiAdvanced.GameState.Conditions do
             |> Enum.map(&Utils.get_joker_meld_tile(&1, tile_behavior))
             |> Enum.reject(&is_nil/1)
             |> Enum.flat_map(fn tile -> [{hand ++ [tile], calls}] end)
-          "anyone_1j_meld_tiles" ->
+          "anyone_joker_meld_tiles" ->
             # used in american, this selects one nonjoker tile from each exposed call containing a joker
             state.players
             |> Enum.flat_map(fn {_seat, player} ->
               player.calls
-              |> Enum.filter(fn {_name, call} -> Enum.any?(call, & &1 == :"1j") end)
+              |> Enum.filter(fn {_name, call} -> Enum.any?(call, &Riichi.is_joker?/1) end)
               |> Enum.map(&Utils.get_joker_meld_tile(&1, player.tile_behavior))
             end)
             |> Enum.reject(&is_nil/1)
@@ -427,7 +427,7 @@ defmodule RiichiAdvanced.GameState.Conditions do
         non_flower_calls = Enum.reject(cxt_player.calls, fn {call_name, _call} -> call_name in Riichi.flower_names() end)
         winning_hand = cxt_player.hand ++ Enum.flat_map(non_flower_calls, &Utils.call_to_tiles/1)
         Enum.all?(winning_hand, &Utils.has_matching_tile?(Enum.concat([&1], Map.get(tile_mappings, &1, [])), tiles))
-      "all_saki_cards_drafted"   -> Map.has_key?(state, :saki) and Saki.check_if_all_drafted(state)
+      "all_saki_cards_drafted"   -> state.saki != nil and Saki.check_if_all_drafted(state)
       "has_existing_yaku"        ->
         yaku = Scoring.dedup_yaku(context.yaku)
         by_name = Enum.all?(opts, fn

@@ -41,6 +41,9 @@ set wall, ["1m", "1m", "1m", "1m",
            "1j", "1j", "1j", "1j",
            "1j", "1j", "1j", "1j"]
 
+define_set any_joker, ~s"1j"
+define_const jokers, ~t"1j"
+
 on after_initialization do
   add_rule("Tiles", "Base Tiles", "By default, American mahjong uses the following 152 tiles:", -100)
   add_rule("Tiles", "Base Tiles", "- Four each of the 1 to 9 of circles %{pinzu}", %{pinzu: ~t"123456789p"})
@@ -96,8 +99,10 @@ config_mod "american/zombie_blanks", name: "count", values: [2,4,6,8,10], defaul
 define_mod "american/am_num_jokers_flowers", name: "Joker/Flower Count", desc: "Change the numbers of jokers and flowers. Note that this doesn't allow you to play by pre-1971 rules, where flowers are treated as jokers."
 config_mod "american/am_num_jokers_flowers", name: "jokers", values: [0,2,4,6,8,10,12,14,16], default: 8
 config_mod "american/am_num_jokers_flowers", name: "flowers", values: [0,2,4,6,8,10,12,14,16,18,20,22,24], default: 8
-define_mod "jokers/vietnamese", order: 4, name: "Vietnamese Jokers", desc: "Adds eight jokers to the game. See the Vietnamese ruleset to learn how they work. Note that this mod adds a honors joker instead of a flower joker."
+define_mod "jokers/vietnamese", order: 4, name: "Vietnamese Jokers", desc: "Adds 8 to 32 jokers to the game. See the Vietnamese ruleset to learn how they work. Note that this mod adds a honors joker instead of a flower joker."
 config_mod "jokers/vietnamese", name: "jokers", values: [8, 16, 24, 32], default: 16
+define_mod "callable_jokers", order: 4, name: "Callable Jokers", desc: "Allow jokers to be called as pungs, kongs, etc."
+config_mod "callable_jokers", name: "winnable", values: [false, true], default: true
 define_mod "american/am_PIE", name: "PIE", desc: "Each player starts with a set amount of points. Players' point totals can't go negative. If a player runs out of points, they need not pay."
 config_mod "american/am_PIE", name: "PIE", values: [200,400,600,800,1000,1200], default: 600
 define_mod "american/no_charleston", name: "No Charleston", desc: "Disables the initial Charleston pass."
@@ -177,7 +182,7 @@ end
 
 on before_win do
   make_responsible_for("others")
-  set_counter("jokers", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, dismantle_calls, (0j 1j 2j 3j 4j 5j 6j 7j 8j):1")
+  set_counter("jokers", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, dismantle_calls, any_joker:1")
   set_counter_all("jokers", "jokers")
 end
 
@@ -540,8 +545,8 @@ define_button "1_am_pung",
   call: [[0, 0], ["1f", "1f"]],
   call_name: "am_pung",
   call_conditions: hand_length_at_least(3)
-    and not_called_tile_contains(["1j"], 1)
-    and (call_contains([+@flowers, "1j"], 3) or not_call_contains([+@flowers], 1))
+    and not_called_tile_contains(@jokers, 1)
+    and (call_contains([+@flowers, +@jokers], 3) or not_call_contains([+@flowers], 1))
   do
     big_text("Pung")
     call
@@ -556,8 +561,8 @@ define_button "2_am_kong",
   call: [[0, 0, 0], ["1f", "1f", "1f"]],
   call_name: "am_kong",
   call_conditions: hand_length_at_least(4)
-    and not_called_tile_contains(["1j"], 1)
-    and (call_contains([+@flowers, "1j"], 4) or not_call_contains([+@flowers], 1))
+    and not_called_tile_contains(@jokers, 1)
+    and (call_contains([+@flowers, +@jokers], 4) or not_call_contains([+@flowers], 1))
   do
     big_text("Kong")
     call
@@ -572,8 +577,8 @@ define_button "3_am_quint",
   call: [[0, 0, 0, 0], ["1f", "1f", "1f", "1f"]],
   call_name: "am_quint",
   call_conditions: hand_length_at_least(5)
-    and not_called_tile_contains(["1j"], 1)
-    and (call_contains([+@flowers, "1j"], 5) or not_call_contains([+@flowers], 1))
+    and not_called_tile_contains(@jokers, 1)
+    and (call_contains([+@flowers, +@jokers], 5) or not_call_contains([+@flowers], 1))
   do
     big_text("Quint")
     call
@@ -583,12 +588,12 @@ define_button "3_am_quint",
 
 define_button am_joker_swap,
   display_name: "Swap for exposed joker",
-  show_when: status_missing("match_start", "dead_hand") and our_turn and not_just_discarded and match(["hand_draw_nonjoker_any", "anyone_1j_meld_tiles"], ~m"pair:1")
+  show_when: status_missing("match_start", "dead_hand") and our_turn and not_just_discarded and match(["hand_draw_nonjoker_any", "anyone_joker_meld_tiles"], ~m"nojoker, pair:1")
   do
     big_text("Swap")
     mark [["call", 1, ["joker", "not_1f", "match_call_to_marked_hand"]],
           ["hand", 1, ["self", "not_joker", "not_5z", "match_hand_to_marked_call"]]]
-    swap_out_joker(["1j"])
+    swap_out_joker(["1j", "0j", "2j", "3j", "4j", "5j", "6j", "7j", "8j"])
     recalculate_buttons
   end
 
@@ -611,7 +616,7 @@ define_button mahjong_draw,
 define_button mahjong_discard,
   display_name: "Mah Jongg",
   show_when: status_missing("match_start", "dead_hand") and not_our_turn and someone_else_just_discarded
-      and not_match(["last_discard"], ~m"nojoker, 1j:1")
+      and not_match(["last_discard"], ~m"nojoker, any_joker:1")
       and has_yaku_with_discard,
   precedence_over: ["1_am_pung", "2_am_kong", "3_am_quint", "4_am_sextet", "mahjong_discard"]
   do

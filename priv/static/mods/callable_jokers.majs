@@ -1,0 +1,10 @@
+default winnable, false
+
+replace all, "buttons[\"1_am_pung\"].call_conditions", not_called_tile_contains(@jokers, 1), true
+replace all, "buttons[\"2_am_kong\"].call_conditions", not_called_tile_contains(@jokers, 1), true
+replace all, "buttons[\"3_am_quint\"].call_conditions", not_called_tile_contains(@jokers, 1), true
+replace all, "buttons[\"4_am_sextet\"].call_conditions", not_called_tile_contains(@jokers, 1), true
+
+if !winnable do
+  replace all, "buttons[\"mahjong_discard\"].call_conditions", not_match(["last_discard"], ~m"nojoker, any_joker:1"), true
+end
