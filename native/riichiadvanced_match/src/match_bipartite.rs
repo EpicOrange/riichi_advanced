@@ -6,7 +6,7 @@ use num::abs;
 
 use crate::encode::{decode, decode_tiles};
 use crate::offsets::{apply_offsets_early_exit};
-use crate::tileset::{_check_equivalence, move_jokers_to_end, remove_tileset_indices, sort_by_joker_power};
+use crate::tileset::{_check_equivalence, remove_tileset_indices};
 use crate::types::{BaseTileVec, Hands, HandsIterator, Hash, IndexVec, MatchInfo, MatchOffset, OffsetVec, RowIndex, Tile};
 
 // we only care about the hand, so calls will pass right through
@@ -35,7 +35,7 @@ pub fn perform_bipartite_match<'a>(
     // if debug { println!("Giving up early since there exists only {} of the {} groups we need to remove", num_offsets, num); }
     return Box::new(empty());
   }
-  Box::new(acc.flat_map(move |mut hands| -> HandsIterator<'a> {
+  Box::new(acc.flat_map(move |hands| -> HandsIterator<'a> {
     if hands.is_empty() {
       // if debug { println!("Giving up early since hand is empty"); }
       return Box::new(empty());
@@ -44,10 +44,6 @@ pub fn perform_bipartite_match<'a>(
       // if debug { println!("Giving up early since hand only has {} tiles but we need to remove {} groups", hands[0].attrs.len(), num); }
       return Box::new(empty());
     }
-
-    // we always want to choose jokers last, so put them at the end and sort them by power
-    let (num_nonjokers, _) = move_jokers_to_end(&mut hands[0].attrs, &match_info.joker_tiles);
-    sort_by_joker_power(&mut hands[0].attrs[num_nonjokers..], &match_info.mapping);
 
     if debug {
       println!("Attempting to match and remove {} offsets {:?} from hand {:?}; base tiles <{:?}>",
@@ -69,7 +65,12 @@ pub fn perform_bipartite_match<'a>(
 
       if nojoker { nojoker_ix = 0; } // match keyword overrides group keyword
 
-      if debug { println!("nojoker_ix for offsets {offset_tiles:?} is {nojoker_ix:?}"); }
+      if debug {
+        println!("nojoker_ix for offsets {:?} given hand {:?} is {:?}",
+          decode(&hands[0], &match_info.all_attrs),
+          decode_tiles(&offset_tiles, &match_info.all_attrs),
+          nojoker_ix);
+      }
 
       // enumerate all matchings for offset_tiles via backtracking search
       // once a matching is found, emit it as an iterator value by removing it from hand

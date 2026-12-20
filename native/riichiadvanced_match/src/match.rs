@@ -15,7 +15,7 @@ use crate::match_info::prepare_tiles;
 use crate::offsets::{__generate_groups, get_base_tiles};
 use crate::profile::{PROFILE_MATCH, CALL_COUNT, MAX_NANOS, TOTAL_NANOS};
 use crate::tile_table::TILE_TABLE;
-use crate::tileset::{__subtract, _subtract_check_attrs_exhaustive};
+use crate::tileset::{__subtract, _subtract_check_attrs_exhaustive, move_jokers_to_end, sort_by_joker_power};
 use crate::types::{ANY_PRIME, BaseTileVec, ElixirAliases, ElixirHand, ElixirHandCalls, ElixirTile, ElixirTileOrdering, FIXED_OFFSETS, Hands, HandsIterator, MatchDefinition, MatchDefinitionElem, MatchDefinitions, MatchGroup, MatchInfo, MatchOffset, RemovableGroup, Tile, TileSet};
 use crate::utils::remove_indices;
 
@@ -161,6 +161,9 @@ pub fn __remove_match_definition<'a>(
               hand.hash *= call.hash;
               hand.attrs.append(&mut call.attrs);
             }
+            // we always want to choose jokers last, so put them at the end and sort them by power
+            let (num_nonjokers, _) = move_jokers_to_end(&mut hand.attrs, &match_info.joker_tiles);
+            sort_by_joker_power(&mut hand.attrs[num_nonjokers..], &match_info.mapping);
             hands.clear();
             hands.push(hand);
             hands
@@ -411,7 +414,6 @@ pub fn _remove_group(
       get_base_tiles(&match_info, &match_definition)
     }
   };
-
   __remove_group(
     match_info.initial_hands[0].clone(), group,
     &match_info,
@@ -445,7 +447,10 @@ pub fn __remove_group(
   if debug {
     // println!("Hand tiles: {0:?}", match_info.initial_hands.iter().collect::<Vec<_>>());
     // println!("Relevant tiles: {0:?}", match_info.relevant_tiles.iter().collect::<Vec<_>>());
-    reified_groups_iter = Box::new(reified_groups_iter.inspect(|group| {
+    let mut visited: HashSet<RemovableGroup> = HashSet::new();
+    reified_groups_iter = Box::new(reified_groups_iter.inspect(move |group| {
+      if visited.contains(group) { return; }
+      visited.insert(group.clone());
       println!("Reified group: {:?} into the groups:", &group);
       match group {
         RemovableGroup::CallName(name) => println!("- \"{0:?}\"", name),
@@ -456,7 +461,10 @@ pub fn __remove_group(
   }
 
   let mut ret: Vec<TileSet> = vec!();
+  let mut visited: HashSet<RemovableGroup> = HashSet::new();
   for group in reified_groups_iter {
+    if visited.contains(&group) { continue; }
+    visited.insert(group.clone());
     let mut result = _elim_group(smallvec!(hand.clone()), &group, &match_info.aliases, &match_info.mapping, &match_info.joker_tiles, exhaustive);
     if let Some(hands) = result.next() {
       ret.push(hands[0].clone());

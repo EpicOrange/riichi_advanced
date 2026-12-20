@@ -3,7 +3,7 @@ use std::collections::HashSet;
 
 use crate::encode::{convert_to_mapping, encode, encode_aliases, encode_tiles};
 use crate::primes::to_prime;
-use crate::tileset::{_check_equivalence, sort_by_joker_power};
+use crate::tileset::{_check_equivalence, move_jokers_to_end, sort_by_joker_power};
 use crate::types::{ANY_PRIME, ElixirAliases, ElixirHand, ElixirHandCalls, ElixirTile, ElixirTileOrdering, Hands, MatchInfo, Tile, TileOrdering};
 
 // move all tiles from (hand, calls) into two structures:
@@ -60,8 +60,10 @@ pub fn prepare_tiles<'a>(
     initial_hands.push(ret);
   }
 
-  // sort actual hand by joker power
-  sort_by_joker_power(&mut initial_hands[0].attrs, &mapping);
+  // we always want to choose jokers last, so put them at the end and sort them by power
+  let (num_nonjokers, _) = move_jokers_to_end(&mut initial_hands[0].attrs, &joker_tiles);
+  sort_by_joker_power(&mut initial_hands[0].attrs[num_nonjokers..], &mapping);
+  // println!("initial_hands[0]: {:?}", crate::encode::decode(&initial_hands[0], &all_attrs));
 
   // map ordering and ordering_r to primes
   let map_to_prime = |(k, v)| {
