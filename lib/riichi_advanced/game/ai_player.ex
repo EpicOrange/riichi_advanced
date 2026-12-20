@@ -162,8 +162,8 @@ defmodule RiichiAdvanced.AIPlayer do
         |> Map.new(fn {k, v} -> {k, v * 10} end)
         |> Map.merge(Map.keys(pairing_r) |> Enum.frequencies(), fn _k, v1, v2 -> v1 + v2 end)
     end
-    # jokers are weighted double so if the top move is a jokerless hand we might consider dropping jokers
-    |> Map.new(fn {i, n} -> {i, if i in joker_indices do n * 2 else n end} end)
+    # jokers are weighted 1.5x so if the top move is a jokerless hand we might consider dropping jokers
+    |> Map.new(fn {i, n} -> {i, if i in joker_indices do n * 1.5 else n end} end)
 
     # usages
     # |> Enum.map(fn {k, v} -> {k, Enum.at(hand, k), v} end)
