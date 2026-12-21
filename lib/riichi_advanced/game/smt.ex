@@ -512,17 +512,33 @@ defmodule RiichiAdvanced.SMT do
     |> Enum.with_index()
     |> Enum.map(fn {set, i} ->
       if Enum.any?(set, & &1 >= 10) do
-        # multi-suit set; must be equal to one of three possible suit rotations
-        str1 = set_to_bitvector(set, len)
-        str2 = set_to_bitvector(Enum.map(set, &Integer.mod(&1 + 10, 40)), len)
-        str3 = set_to_bitvector(Enum.map(set, &Integer.mod(&1 + 20, 40)), len)
-        """
-        (declare-const set#{i+1}_sel (_ BitVec 2))
-        (define-fun set#{i+1} () (_ BitVec #{len})
-          (ite (= (_ bv1 2) set#{i+1}_sel) #{str1}
-          (ite (= (_ bv2 2) set#{i+1}_sel) #{str2}
-          (ite (= (_ bv3 2) set#{i+1}_sel) #{str3} zero))))
-        """
+        if Map.has_key?(encoding, :"1t") do
+          # multi-suit set; must be equal to one of four possible suit rotations
+          str1 = set_to_bitvector(set, len)
+          str2 = set_to_bitvector(Enum.map(set, &Integer.mod(&1 + 10, 40)), len)
+          str3 = set_to_bitvector(Enum.map(set, &Integer.mod(&1 + 20, 40)), len)
+          str4 = set_to_bitvector(Enum.map(set, &Integer.mod(&1 + 30, 40)), len)
+          """
+          (declare-const set#{i+1}_sel (_ BitVec 3))
+          (define-fun set#{i+1} () (_ BitVec #{len})
+            (ite (= (_ bv1 3) set#{i+1}_sel) #{str1}
+            (ite (= (_ bv2 3) set#{i+1}_sel) #{str2}
+            (ite (= (_ bv3 3) set#{i+1}_sel) #{str3}
+            (ite (= (_ bv4 3) set#{i+1}_sel) #{str4} zero)))))
+          """
+        else
+          # multi-suit set; must be equal to one of three possible suit rotations
+          str1 = set_to_bitvector(set, len)
+          str2 = set_to_bitvector(Enum.map(set, &Integer.mod(&1 + 10, 30)), len)
+          str3 = set_to_bitvector(Enum.map(set, &Integer.mod(&1 + 20, 30)), len)
+          """
+          (declare-const set#{i+1}_sel (_ BitVec 2))
+          (define-fun set#{i+1} () (_ BitVec #{len})
+            (ite (= (_ bv1 2) set#{i+1}_sel) #{str1}
+            (ite (= (_ bv2 2) set#{i+1}_sel) #{str2}
+            (ite (= (_ bv3 2) set#{i+1}_sel) #{str3} zero))))
+          """
+        end
       else
         str = set_to_bitvector(set, len)
         "(define-fun set#{i+1} () (_ BitVec #{len}) #{str})\n"

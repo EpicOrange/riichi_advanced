@@ -795,9 +795,9 @@ defmodule RiichiAdvanced.Utils do
 
     # construct a map that lets us go from winning hand indices to separated hand indices
     smt_hand = winner.smt_hand |> to_salient_attrs() |> add_attr("displayed")
-    |> IO.inspect(label: "smt_hand", charlists: :as_lists, limit: :infinity)
+    # |> IO.inspect(label: "smt_hand", charlists: :as_lists, limit: :infinity)
     separated_hand = (Enum.reject(winner.separated_hand, & &1 == :"7x") ++ [winner.arranged_winning_tile]) |> to_salient_attrs() |> add_attr("displayed")
-    |> IO.inspect(label: "separated_hand", charlists: :as_lists, limit: :infinity)
+    # |> IO.inspect(label: "separated_hand", charlists: :as_lists, limit: :infinity)
     {_, separate_map} = for {tile, i} <- Enum.with_index(smt_hand), reduce: {separated_hand, %{}} do
       {separated_hand, acc} ->
         j = Enum.find_index(separated_hand, &same_tile(tile, &1))
