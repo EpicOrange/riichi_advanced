@@ -9,7 +9,7 @@ end
 apply append, "wall", ["31j"]
 on after_start do set_tile_alias_all(["31j"], ["1z", "2z", "3z", "4z", "5z", "6z", "7z"]) end
 apply merge, "custom_style.tile_indices", %{"31j": "kanchan"}
-apply merge, "dora_indicators", %{"31j": ["1z", "2z", "3z", "4z", "5z", "6z", "7z"]}
+apply deep_merge, "dora_indicators", %{"31j": ["1z", "2z", "3z", "4z", "5z", "6z", "7z"]}
 
 # this gives it kanchan ability
 apply append, "set_definitions.mentsu", ~s"0 31j 2"

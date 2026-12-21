@@ -16,7 +16,7 @@ replace 1, "wall", "7s", "27s"
 replace 1, "wall", "7t", "27t"
 replace 1, "wall", "5p", "35p"
 
-apply set_merge, "dora_indicators", %{
+apply deep_merge, "dora_indicators", %{
   "05m": ["5m"],
   "05p": ["5p"],
   "05s": ["5s"],

@@ -31,7 +31,7 @@ on after_start do
   tag_tiles("dora", ["01z", "02z", "03z", "04z", "05z", "06z", "07z"])
 end
 
-apply set_merge, "dora_indicators", %{
+apply deep_merge, "dora_indicators", %{
   "01z": ["2z"],
   "02z": ["3z"],
   "03z": ["4z"],

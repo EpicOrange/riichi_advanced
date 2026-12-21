@@ -16,7 +16,7 @@ on after_start do
   tag_tiles("dora", [["47p", "rainbow"], ["47s", "rainbow"]])
 end
 
-apply set_merge, "dora_indicators", %{
+apply deep_merge, "dora_indicators", %{
   "47p": ["8p"],
   "47s": ["8s"],
 }

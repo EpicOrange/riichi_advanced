@@ -21,7 +21,7 @@ on after_start do
   do_tag_aka(%{tile: "010t"})
 end
 
-apply set_merge, "dora_indicators", %{
+apply deep_merge, "dora_indicators", %{
   "010m": ["1m"],
   "010p": ["1p"],
   "010s": ["1s"],

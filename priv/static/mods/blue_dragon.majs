@@ -50,7 +50,7 @@ define_yaku yakuman, "Shousuugen", [1, "★"], match(["hand", "calls", "winning_
 define_yaku yakuman, "Daisuugen", [2, "★"], match(["hand", "calls", "winning_tile"], ["daisuugen"]), ["Shousuugen"]
 
 if defined("dora") do
-  apply merge, "dora_indicators", %{
+  apply deep_merge, "dora_indicators", %{
     "0z": ["5z"],
     "7z": ["0z"],
     "07z": ["0z"],

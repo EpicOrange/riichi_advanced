@@ -172,7 +172,7 @@ end
 if defined("dora") do
   # first do suited tiles
   if defined("ten") do # 10 -> 1
-    apply merge, "dora_indicators", %{
+    apply deep_merge, "dora_indicators", %{
       "1m": ["12m", "12p", "12s"],
       "2m": ["13m", "13p", "13s"],
       "3m": ["14m", "14p", "14s"],
@@ -235,7 +235,7 @@ if defined("dora") do
       "110s": ["1m", "1p", "1s", "11m", "11p", "11s"],
     }
     if defined("star_suit") do
-      apply merge, "dora_indicators", %{
+      apply deep_merge, "dora_indicators", %{
         "1m": ["12t"],
         "2m": ["13t"],
         "3m": ["14t"],
@@ -309,7 +309,7 @@ if defined("dora") do
       }
     end
   else # 9 -> 1
-    apply merge, "dora_indicators", %{
+    apply deep_merge, "dora_indicators", %{
       "1m": ["12m", "12p", "12s"],
       "2m": ["13m", "13p", "13s"],
       "3m": ["14m", "14p", "14s"],
@@ -366,7 +366,7 @@ if defined("dora") do
       "19s": ["1m", "1p", "1s", "11m", "11p", "11s"],
     }
     if defined("star_suit") do
-      apply merge, "dora_indicators", %{
+      apply deep_merge, "dora_indicators", %{
         "1m": ["12t"],
         "2m": ["13t"],
         "3m": ["14t"],
@@ -435,7 +435,7 @@ if defined("dora") do
   end
 
   # then do honor tiles
-  apply merge, "dora_indicators", %{
+  apply deep_merge, "dora_indicators", %{
     "1z": ["11z", "12z", "13z", "14z"],
     "2z": ["11z", "12z", "13z", "14z"],
     "3z": ["11z", "12z", "13z", "14z"],
@@ -456,13 +456,13 @@ if defined("dora") do
   if defined("sanma") do
     if defined("ten") do
       # 1m maps to 10m (sanma)
-      apply merge, "dora_indicators", %{
+      apply deep_merge, "dora_indicators", %{
         "1m": ["110m", "110p", "110s"],
         "11m": ["10m", "10p", "10s", "110m", "110p", "110s"],
       }
     else
       # 1m maps to 9m (sanma)
-      apply merge, "dora_indicators", %{
+      apply deep_merge, "dora_indicators", %{
         "1m": ["19m", "19p", "19s"],
         "11m": ["9m", "9p", "9s", "19m", "19p", "19s"],
       }

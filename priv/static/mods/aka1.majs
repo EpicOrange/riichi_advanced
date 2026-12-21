@@ -23,14 +23,14 @@ end
 
 if defined("sanma") do
   if defined("ten") do
-    apply set_merge, "dora_indicators", %{
+    apply deep_merge, "dora_indicators", %{
       "01m": ["10m"],
       "01p": ["10p"],
       "01s": ["10s"],
       "01t": ["10t"]
     }
   else
-    apply set_merge, "dora_indicators", %{
+    apply deep_merge, "dora_indicators", %{
       "01m": ["9m"],
       "01p": ["9p"],
       "01s": ["9s"],
@@ -38,7 +38,7 @@ if defined("sanma") do
     }
   end
 else
-  apply set_merge, "dora_indicators", %{
+  apply deep_merge, "dora_indicators", %{
     "01m": ["2m"],
     "01p": ["2p"],
     "01s": ["2s"],

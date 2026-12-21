@@ -485,11 +485,14 @@ defmodule RiichiAdvanced.Compiler do
         "append"                               -> {:ok, "#{path} |= _safe_append(.; #{value})"}
         "merge"      when is_map(value_val)    -> {:ok, "#{path} += #{value}"}
         "merge"                                -> {:error, "tried to merge a non-map value #{inspect(value_val)}"}
+        "set_merge"  when is_map(value_val)    -> {:ok, "#{path} |= if type == \"object\" then . + #{value} else #{value} end"}
+        "set_merge"                            -> {:error, "tried to set_merge a non-map value #{inspect(value_val)}"}
         "subtract"                             -> {:ok, "#{path} -= #{value}"}
         "delete_all" when is_list(value_val)   -> {:ok, "#{path} |= map(select(#{value} | index(.) | not))"}
         "delete"                               -> {:ok, "#{path} |= map(select(. != #{value}))"}
         "multiply"                             -> {:ok, "#{path} *= #{value}"}
-        "deep_merge"                           -> {:ok, "#{path} *= #{value}"}
+        "deep_merge" when is_map(value_val)    -> {:ok, "#{path} |= if type == \"object\" then . * #{value} else #{value} end"}
+        "deep_merge"                           -> {:error, "tried to deep_merge a non-map value #{inspect(value_val)}"}
         "divide"     when is_number(value_val) -> {:ok, "#{path} /= #{value}"}
         "modulo"     when is_number(value_val) -> {:ok, "#{path} %= #{value}"}
         "round"                                -> {:ok, "#{path} |= round"}

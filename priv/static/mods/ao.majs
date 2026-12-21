@@ -34,7 +34,7 @@ end
 
 define_yaku extra_yaku, "Ao", ["ao", "Han"], counter_at_least("ao", 1)
 
-apply set_merge, "dora_indicators", %{
+apply deep_merge, "dora_indicators", %{
   "25m": ["6m"],
   "25p": ["6p"],
   "25s": ["6s"],

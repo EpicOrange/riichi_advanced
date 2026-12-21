@@ -39,7 +39,7 @@ define_auto_button _5_auto_flower,
   end
 
 if defined("dora") do
-  apply set_merge, "dora_indicators", %{
+  apply deep_merge, "dora_indicators", %{
     "1f": ["1f","2f","3f","4f"],
     "2f": ["1f","2f","3f","4f"],
     "3f": ["1f","2f","3f","4f"],

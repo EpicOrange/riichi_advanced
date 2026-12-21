@@ -8,7 +8,7 @@ end
 replace 1, "wall", "6z", "06z"
 replace 1, "wall", "7z", "37z"
 
-apply merge, "dora_indicators", %{
+apply deep_merge, "dora_indicators", %{
   "06z": ["7z"],
   "37z": ["5z"]
 }

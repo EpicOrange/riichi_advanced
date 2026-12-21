@@ -107,7 +107,7 @@ on after_start do
 end
 
 # make sure they indicate dora
-apply set_merge, "dora_indicators", %{
+apply deep_merge, "dora_indicators", %{
   "01m": ["2m"],
   "02m": ["3m"],
   "03m": ["4m"],

@@ -45,7 +45,7 @@ on before_turn_change do
   end
 end
 
-apply set_merge, "dora_indicators", %{
+apply deep_merge, "dora_indicators", %{
   "9z": ["6z"],
 }
 

@@ -44,13 +44,13 @@ end
 
 # expand dora indicator map, if it exists
 if defined("dora") do
-  apply merge, "dora_indicators", %{
+  apply deep_merge, "dora_indicators", %{
     "10m": ["1m"],
     "10p": ["1p"],
     "10s": ["1s"],
   }
   # reset 9s to connect to 10s
-  apply merge, "dora_indicators", %{
+  apply deep_merge, "dora_indicators", %{
     "9m": ["10m"],
     "9p": ["10p"],
     "9s": ["10s"],
@@ -64,10 +64,10 @@ if defined("dora") do
 
   # do the same with star suit
   if defined("star_suit") do
-    apply merge, "dora_indicators", %{"10t": ["1t"]}
-    apply merge, "dora_indicators", %{"9t": ["10t"]}
+    apply deep_merge, "dora_indicators", %{"10t": ["1t"]}
+    apply deep_merge, "dora_indicators", %{"9t": ["10t"]}
     if defined("sanma") do
-      apply merge, "dora_indicators", %{"1t": ["10t"]}
+      apply deep_merge, "dora_indicators", %{"1t": ["10t"]}
     end
   end
 end

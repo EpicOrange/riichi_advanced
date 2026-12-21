@@ -40,7 +40,7 @@ on after_start do
 end
 
 if defined("dora") do
-  apply merge, "dora_indicators", %{
+  apply deep_merge, "dora_indicators", %{
     "1t": ["2t"],
     "2t": ["3t"],
     "3t": ["4t"],
