@@ -3,7 +3,6 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
   alias RiichiAdvanced.GameState.Conditions
   alias RiichiAdvanced.GameState.Payment
   alias RiichiAdvanced.GameState.Rules
-  alias RiichiAdvanced.Match
   alias RiichiAdvanced.Riichi
   alias RiichiAdvanced.Utils
   import Phoenix.LiveView
@@ -56,7 +55,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
               </div>
             </div>
             <div class="hand winning-hand separated-hand">
-              <%= for {tile, i} <- index_separated_hand(@winner.separated_hand) do %>
+              <%= for {tile, i} <- Utils.index_separated_hand(@winner.separated_hand |> Utils.remove_attr("transparent")) do %>
                 <%= if Utils.has_attr?(tile, ["am_winning_tile"]) do %>
                   <div class="winning-tile-container">
                     <div class={Utils.get_tile_class(tile, i, assigns, [@yaku_hover_info && i in @yaku_hover_info.hand_ixs && "inactive"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
@@ -144,14 +143,6 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
     ret
   end
 
-  defp index_separated_hand(hand) do
-    {ret, _} = for tile <- hand, reduce: {[], 0} do
-      {ret, i} -> {[{tile, i} | ret], if tile != :"7x" do i + 1 else i end}
-    end
-    Enum.reverse(ret)
-  end
-
-  @standard_targets ~w"hand calls winning_tile"
   @decorate cacheable(cache: RiichiAdvanced.Cache.Memo, key: {:get_yaku_hover_info, state, name}, opts: [ttl: :timer.seconds(30)])
   defp get_yaku_hover_info(state, name) do
     yaku_hints = Rules.get(state.rules_ref, :yaku_hints, %YakuHoverInfo{}) |> Map.get(name, nil)
@@ -159,40 +150,13 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
       seat = Enum.at(state.winner_seats, state.winner_index)
       winner = Map.get(state.winners, seat, nil)
       tile_behavior = winner.player.tile_behavior
-      tile_behavior = update_in(tile_behavior.attrs, &MapSet.put(&1, "displayed"))
       score_rules = Rules.get(state.rules_ref, "score_calculation")
       value = Utils.get_from_points_list(yaku_hints.value, score_rules["point_name"])
       value = if value == 0 do Utils.get_from_points_list(yaku_hints.value, score_rules["shuugi_name"]) else value end
-      separated_hand = Utils.to_salient_attrs(winner.separated_hand)
-      separated_calls = Enum.map(winner.separated_calls, fn {name, call} -> {name, Utils.to_salient_attrs(call)} end)
-      winning_tile = Utils.to_salient_attrs(winner.winning_tile)
-      # orig_hand is the hand we'll use to look up indices
-      orig_hand = Utils.to_salient_attrs(Enum.reject(separated_hand, & &1 == :"7x") ++ [winning_tile])
-      orig_calls = separated_calls
+      winning_tile = winner.winning_tile
+      hand = Utils.to_salient_attrs(Enum.reject(winner.separated_hand, & &1 == :"7x") ++ [winning_tile])
+      calls = Enum.map(winner.separated_calls, fn {name, call} -> {name, Utils.to_salient_attrs(call)} end)
 
-      {standard_targets, other_targets} = Enum.split_with(yaku_hints.targets, & &1 in @standard_targets)
-      {standard_hand, standard_calls} = for target <- standard_targets, reduce: {[], []} do
-        {hand, calls} ->
-          case target do
-            "hand" -> {hand ++ Enum.reject(separated_hand, & &1 == :"7x"), calls}
-            "calls" -> {hand, calls ++ separated_calls}
-            "winning_tile" -> {hand ++ [winning_tile], calls}
-          end
-      end
-      {other_hand, other_calls} = Conditions.get_hand_calls_spec(state, winner, other_targets) |> Enum.at(0, {[], []})
-
-      # add "displayed" attribute to all tiles we're displaying
-      standard_hand = standard_hand |> Utils.to_salient_attrs() |> Utils.add_attr("displayed")
-      standard_calls = standard_calls |> Enum.map(fn {name, call} -> {name, call |> Utils.to_salient_attrs() |> Utils.add_attr("displayed")} end)
-      orig_hand = orig_hand |> Utils.to_salient_attrs() |> Utils.add_attr("displayed")
-      orig_calls = orig_calls |> Enum.map(fn {name, call} -> {name, call |> Utils.to_salient_attrs() |> Utils.add_attr("displayed")} end)
-      {unused_hand, unused_calls} = {orig_hand -- standard_hand, orig_calls -- standard_hand}
-
-      hand = standard_hand ++ other_hand
-      calls = standard_calls ++ other_calls
-      # {hand, calls} |> IO.inspect(label: "Start", charlists: :as_lists, limit: :infinity)
-      # {other_hand, other_calls} |> IO.inspect(label: "Other", charlists: :as_lists, limit: :infinity)
-      # {unused_hand, unused_calls} |> IO.inspect(label: "Unused", charlists: :as_lists, limit: :infinity)
       {hand_ixs, call_ixs} = cond do
         value in ~w"dora ura shadow_dora shadow_ura" ->
           indicators = case value do
@@ -226,70 +190,9 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
           |> Enum.map(fn {_tile, i} -> i end)
           {hand_ixs, []}
         not Enum.empty?(yaku_hints.targets) and not Enum.empty?(yaku_hints.split_defns) ->
-          Enum.map(yaku_hints.split_defns, fn {highlight, rest} ->
-            # highlight |> IO.inspect(label: "Removing highlight", charlists: :as_lists, limit: :infinity)
-            Enum.flat_map(highlight, &Match.remove_match_definition(hand, calls, &1, tile_behavior))
-            |> case do
-              [] -> nil
-              result ->
-                if Enum.all?(rest, &is_binary/1) do # all keywords
-                  # result |> IO.inspect(label: "Returning result", charlists: :as_lists, limit: :infinity)
-                  Enum.at(result, 0)
-                else
-                  Enum.find(result, fn [remaining_hand | remaining_calls] ->
-                    # restore call names in remaining_calls
-                    remaining_calls = for call <- remaining_calls do
-                      Enum.find(separated_calls, fn {_name, tiles} -> Utils.sort_tiles(tiles) == call end)
-                    end
-                    |> Enum.reject(&is_nil/1)
-                    # [remaining_hand | remaining_calls] |> IO.inspect(label: "Remaining", charlists: :as_lists, limit: :infinity)
-                    # rest |> IO.inspect(label: "Matching rest", charlists: :as_lists, limit: :infinity)
-                    # try to match rest with the remainder
-                    Match.match_hand(remaining_hand, remaining_calls, rest, tile_behavior)
-                    # |> IO.inspect(label: "Result", charlists: :as_lists, limit: :infinity)
-                  end)
-                end
-                |> case do
-                  nil -> nil
-                  [remaining_hand | remaining_calls] ->
-                    remaining_hand = remaining_hand ++ unused_hand
-                    remaining_calls = remaining_calls ++ unused_calls
-                    # {remaining_hand, remaining_calls} |> IO.inspect(label: "Result after removal", charlists: :as_lists, limit: :infinity)
-
-                    # prepare orig_hand and orig_calls for lookup below
-                    hand_length = length(orig_hand) + Enum.sum(Enum.map(winner.arranged_calls, fn {_name, call} -> length(call) end))
-                    winning_tile = {Enum.at(orig_hand, -1) |> Utils.remove_attr(["discard", "draw", "highlight"]), hand_length - 1}
-                    hand = orig_hand |> Enum.with_index() |> Enum.reverse() |> Enum.drop(1)
-                    hand = [winning_tile | hand]
-                    calls = orig_calls |> Enum.with_index() |> Enum.reverse()
-
-                    # convert into indices into separated hand/calls
-                    # {hand, calls} |> IO.inspect(label: "Looking up here", charlists: :as_lists, limit: :infinity)
-                    {_, hand_ixs} = for tile <- remaining_hand, reduce: {hand, []} do
-                      {hand, ixs} ->
-                        case Enum.find_index(hand, fn {tile2, _i} -> tile2 == tile end) do
-                          nil -> {hand, ixs}
-                          pos ->
-                            {{_, ix}, hand} = List.pop_at(hand, pos)
-                            {hand, [ix | ixs]}
-                        end
-                    end
-                    {_, call_ixs} = for call <- remaining_calls, reduce: {calls, []} do
-                      {calls, ixs} ->
-                        case Enum.find_index(calls, fn {{_name, tiles}, _i} -> Utils.sort_tiles(tiles) == call end) do
-                          nil -> {calls, ixs}
-                          pos ->
-                            {{_, ix}, calls} = List.pop_at(calls, pos)
-                            {calls, [ix | ixs]}
-                        end
-                    end
-                    {hand_ixs, call_ixs}
-                    # |> IO.inspect(label: "hand_ixs, call_ixs", charlists: :as_lists, limit: :infinity)
-                end
-            end
-          end)
-          |> Enum.reject(&is_nil/1)
-          |> Enum.min_by(fn {hand_ixs, call_ixs} -> {-length(call_ixs), length(hand_ixs)} end, &<=/2, fn -> {[], []} end)
+          {standard_targets, other_targets} = Enum.split_with(yaku_hints.targets, & &1 in ~w"hand calls winning_tile")
+          {other_hand, other_calls} = Conditions.get_hand_calls_spec(state, winner, other_targets) |> Enum.at(0, {[], []})
+          Utils.get_hovered_yaku_highlights(winner, yaku_hints.split_defns, standard_targets, other_hand, other_calls)
         true -> {[], []}
       end
       # special case yakuhai and ura

@@ -2,6 +2,7 @@ defmodule RiichiAdvanced.Utils do
   alias RiichiAdvanced.Constants, as: Constants
   alias RiichiAdvanced.GameState.Rules, as: Rules
   alias RiichiAdvanced.GameState.TileBehavior, as: TileBehavior
+  alias RiichiAdvanced.Match, as: Match
   alias RiichiAdvanced.Riichi, as: Riichi
   require Logger
 
@@ -682,6 +683,7 @@ defmodule RiichiAdvanced.Utils do
       Enum.map_join(tiles, fn
         {id, []} when length(id) > 1 -> "(#{serialize_tile(id, suit)})"
         {id, []} -> serialize_tile(id, suit)
+        {id, attrs} when length(id) > 1 -> "#{serialize_tile(id, suit) |> String.replace_suffix(")", "")}@#{Enum.join(attrs, "&")})"
         {id, attrs} -> "(#{serialize_tile(id, suit)}@#{Enum.join(attrs, "&")})"
         id when length(id) > 1 -> "(#{serialize_tile(id, suit)})"
         id -> serialize_tile(id, suit)
@@ -759,5 +761,160 @@ defmodule RiichiAdvanced.Utils do
     |> Enum.filter(&is_tile/1)
     |> Enum.map(&to_tile/1)
     |> sort_tiles()
+  end
+
+  def index_separated_hand(hand) do
+    {ret, _} = for tile <- hand, reduce: {[], 0} do
+      {ret, i} -> {[{tile, i} | ret], if tile != :"7x" do i + 1 else i end}
+    end
+    Enum.reverse(ret)
+  end
+
+  def get_hovered_yaku_highlights(winner, split_defns, standard_targets, other_hand, other_calls) do
+    winning_tile = winner.winning_tile
+    orig_hand = winner.player.hand
+    orig_calls = winner.player.calls
+    tile_behavior = winner.player.tile_behavior
+    tile_behavior = update_in(tile_behavior.attrs, &MapSet.put(&1, "displayed"))
+
+    {standard_hand, standard_calls} = for target <- standard_targets, reduce: {[], []} do
+      {hand, calls} -> case target do
+        "hand" -> {hand ++ orig_hand, calls}
+        "calls" -> {hand, calls ++ orig_calls}
+        "winning_tile" -> {hand ++ [winning_tile], calls}
+      end
+    end
+
+    # add "displayed" attribute to all tiles we're displaying
+    standard_hand = standard_hand |> add_attr("displayed")
+    standard_calls = standard_calls |> Enum.map(fn {name, call} -> {name, call |> add_attr("displayed")} end)
+    orig_hand = orig_hand |> add_attr("displayed")
+    orig_calls = orig_calls |> Enum.map(fn {name, call} -> {name, call |> add_attr("displayed")} end)
+    winning_tile = winning_tile |> add_attr("displayed")
+    {unused_hand, unused_calls} = {orig_hand -- standard_hand, orig_calls -- standard_hand}
+
+    # construct a map that lets us go from winning hand indices to arranged hand indices
+    hand_tiles = orig_hand ++ Enum.flat_map(orig_calls, &call_to_tiles(&1))
+    hand_length = length(hand_tiles)
+    arrange_map = hand_tiles
+    |> Enum.with_index()
+    |> Enum.sort_by(fn {tile, i} -> Constants.sort_value(Map.get(winner.joker_assignment, i, tile)) end)
+    |> Enum.with_index()
+    |> Map.new(fn {{_tile, i}, j} -> {i, j} end)
+    |> Map.put(hand_length, hand_length)
+    # |> IO.inspect(label: "arrange_map", charlists: :as_lists, limit: :infinity)
+
+    hand = standard_hand ++ other_hand
+    calls = standard_calls ++ other_calls
+    # {hand, calls} |> IO.inspect(label: "Start", charlists: :as_lists, limit: :infinity)
+
+    Enum.map(split_defns, fn {highlight, rest} ->
+      # highlight |> IO.inspect(label: "Removing highlight", charlists: :as_lists, limit: :infinity)
+      Enum.flat_map(highlight, &Match.remove_match_definition(hand, calls, &1, tile_behavior))
+      |> case do
+        [] -> nil
+        result ->
+          if Enum.all?(rest, &is_binary/1) do # all keywords
+            # result |> IO.inspect(label: "Returning result", charlists: :as_lists, limit: :infinity)
+            Enum.at(result, 0)
+          else
+            Enum.find(result, fn [remaining_hand | remaining_calls] ->
+              # restore call names in remaining_calls
+              remaining_calls = for call <- remaining_calls do
+                Enum.find(winner.separated_calls, fn {_name, tiles} -> sort_tiles(tiles) == call end)
+              end
+              |> Enum.reject(&is_nil/1)
+              # [remaining_hand | remaining_calls] |> IO.inspect(label: "Remaining", charlists: :as_lists, limit: :infinity)
+              # rest |> IO.inspect(label: "Matching rest", charlists: :as_lists, limit: :infinity)
+              # try to match rest with the remainder
+              Match.match_hand(remaining_hand, remaining_calls, rest, tile_behavior)
+              # |> IO.inspect(label: "Result", charlists: :as_lists, limit: :infinity)
+            end)
+          end
+          |> case do
+            nil -> nil
+            [remaining_hand | remaining_calls] ->
+              remaining_hand = remaining_hand ++ unused_hand
+              remaining_calls = remaining_calls ++ unused_calls
+              # {remaining_hand, remaining_calls} |> IO.inspect(label: "Result after removal", charlists: :as_lists, limit: :infinity)
+
+              # prepare orig_hand and orig_calls for lookup below
+              hand_length = length(orig_hand) + Enum.sum(Enum.map(winner.arranged_calls, fn {_name, call} -> length(call) end))
+              hand = orig_hand |> Enum.with_index() |> Enum.reverse()
+              hand = [{winning_tile, hand_length} | hand]
+              calls = orig_calls |> Enum.with_index() |> Enum.reverse()
+
+              # convert into indices for separated hand/calls
+              # {hand, calls} |> IO.inspect(label: "Looking up here", charlists: :as_lists, limit: :infinity)
+              {_, hand_ixs} = for tile <- remaining_hand, reduce: {hand, []} do
+                {hand, ixs} ->
+                  case Enum.find_index(hand, fn {tile2, _i} -> tile2 == tile end) do
+                    nil -> {hand, ixs}
+                    pos ->
+                      {{_, ix}, hand} = List.pop_at(hand, pos)
+                      {hand, [ix | ixs]}
+                  end
+              end
+              {_, call_ixs} = for call <- remaining_calls, reduce: {calls, []} do
+                {calls, ixs} ->
+                  case Enum.find_index(calls, fn {{_name, tiles}, _i} -> sort_tiles(tiles) == call end) do
+                    nil -> {calls, ixs}
+                    pos ->
+                      {{_, ix}, calls} = List.pop_at(calls, pos)
+                      {calls, [ix | ixs]}
+                  end
+              end
+
+              # look for jokers in remaining_hand that can be swapped with one in orig_hand
+              # (they have to map to each others' tile)
+              joker_hand = winner.smt_hand |> remove_attr("winning_tile")
+              value_hand = (winner.assigned_hand ++ [winner.assigned_winning_tile]) |> remove_attr("winning_tile")
+              assignment = Enum.zip(joker_hand, value_hand) |> Enum.with_index()
+              swaps = for {{joker1, value1}, i} <- assignment,
+                          {{joker2, value2}, j} <- Enum.drop(assignment, i+1),
+                          (i in hand_ixs) != (j in hand_ixs),
+                          same_tile(value2, joker1, tile_behavior),
+                          same_tile(value1, joker2, tile_behavior),
+                          do: {Map.get(arrange_map, i), Map.get(arrange_map, j)}
+              # swaps |> IO.inspect(label: "swaps", charlists: :as_lists, limit: :infinity)
+              hand_ixs = Enum.map(hand_ixs, &Map.get(arrange_map, &1))
+              delimiters = index_separated_hand(winner.separated_hand)
+              |> Enum.filter(fn {tile, _i} -> tile == :"7x" end)
+              |> Enum.map(fn {_tile, i} -> i end)
+              delimiters = Enum.zip([0 | delimiters], delimiters ++ [hand_length])
+              # |> IO.inspect(label: "delimiters", charlists: :as_lists, limit: :infinity)
+              # score 1 for each separated group that is either all selected, or not all selected
+              score_swap = fn i, j ->
+                hand_ixs = if i in hand_ixs do [j | List.delete(hand_ixs, i)] else if j in hand_ixs do [i | List.delete(hand_ixs, j)] else hand_ixs end end
+                Enum.reduce(delimiters, 0, fn {from, to}, acc ->
+                  cond do
+                    Enum.all?(from..to-1, & &1 in hand_ixs) -> acc + 1
+                    Enum.all?(from..to-1, & &1 not in hand_ixs) -> acc + 1
+                    true -> acc
+                  end
+                end)
+              end
+              {i, j, _} = for {i, j} <- swaps, reduce: {0, 0, score_swap.(0, 0)} do
+                {_, _, best_score} = best ->
+                  score = score_swap.(i, j)
+                  # {i, j, score} |> IO.inspect(label: "i, j, score", charlists: :as_lists, limit: :infinity)
+                  if score > best_score do
+                    {i, j, score}
+                  else best end
+              end
+              # |> IO.inspect(label: "resulting i, j, score", charlists: :as_lists, limit: :infinity)
+              hand_ixs = hand_ixs
+              # |> IO.inspect(label: "hand_ixs before", charlists: :as_lists, limit: :infinity)
+              hand_ixs = if i in hand_ixs do [j | List.delete(hand_ixs, i)] else if j in hand_ixs do [i | List.delete(hand_ixs, j)] else hand_ixs end end
+              # |> IO.inspect(label: "hand_ixs after", charlists: :as_lists, limit: :infinity)
+
+
+              {hand_ixs, call_ixs}
+              # |> IO.inspect(label: "hand_ixs, call_ixs", charlists: :as_lists, limit: :infinity)
+          end
+      end
+    end)
+    |> Enum.reject(&is_nil/1)
+    |> Enum.min_by(fn {hand_ixs, call_ixs} -> {-length(call_ixs), length(hand_ixs)} end, &<=/2, fn -> {[], []} end)
   end
 end

@@ -1,17 +1,17 @@
 defmodule RiichiAdvanced.GameState.Kyoku do
-  alias RiichiAdvanced.GameState.Actions, as: Actions
-  alias RiichiAdvanced.GameState.American, as: American
-  alias RiichiAdvanced.GameState.Buttons, as: Buttons
-  alias RiichiAdvanced.GameState.Log, as: Log
-  alias RiichiAdvanced.GameState.Payment, as: Payment
-  alias RiichiAdvanced.GameState.Rules, as: Rules
-  alias RiichiAdvanced.GameState.Scoring, as: Scoring
-  alias RiichiAdvanced.GameState.ScoringOld, as: ScoringOld
-  alias RiichiAdvanced.Match, as: Match
-  alias RiichiAdvanced.Riichi, as: Riichi
-  alias RiichiAdvanced.Types, as: Types
-  alias RiichiAdvanced.Types.Transaction, as: Transaction
-  alias RiichiAdvanced.Utils, as: Utils
+  alias RiichiAdvanced.GameState.Actions
+  alias RiichiAdvanced.GameState.American
+  alias RiichiAdvanced.GameState.Buttons
+  alias RiichiAdvanced.GameState.Log
+  alias RiichiAdvanced.GameState.Payment
+  alias RiichiAdvanced.GameState.Rules
+  alias RiichiAdvanced.GameState.Scoring
+  alias RiichiAdvanced.GameState.ScoringOld
+  alias RiichiAdvanced.Match
+  alias RiichiAdvanced.Riichi
+  alias RiichiAdvanced.Types
+  alias RiichiAdvanced.Types.Transaction
+  alias RiichiAdvanced.Utils
   import RiichiAdvanced.GameState
   require Logger
 
@@ -473,8 +473,14 @@ defmodule RiichiAdvanced.GameState.Kyoku do
       # arrange the hand for display on yaku screen
       arranged_hand = Utils.sort_tiles(state.players[seat].hand, cxt.joker_assignment)
 
+      winning_tile = cxt.winning_tile
+      |> Utils.remove_attr(["discard", "draw", "highlight", "winning_tile"])
+      |> Utils.add_attr(["winning_tile"])
+      assigned_winning_tile = cxt.assigned_winning_tile
+      |> Utils.remove_attr(["discard", "draw", "highlight", "winning_tile"])
+      |> Utils.add_attr(["winning_tile"])
       # we need to take the attributes from the assigned (no jokers) hand/calls and put them onto actual (jokers) hand/calls
-      smt_hand = for {t1, t2} <- Enum.zip(cxt.smt_hand, cxt.assigned_hand ++ [cxt.assigned_winning_tile]) do
+      smt_hand = for {t1, t2} <- Enum.zip(cxt.smt_hand, cxt.assigned_hand ++ [assigned_winning_tile]) do
         {tile, _} = Utils.to_attr_tile(t1)
         {_, attrs} = Utils.to_attr_tile(t2)
         Utils.add_attr(tile, attrs)
@@ -488,7 +494,6 @@ defmodule RiichiAdvanced.GameState.Kyoku do
         end}
       end
       smt_calls = arranged_calls |> Enum.map(&Utils.call_to_tiles/1)
-      arranged_winning_tile = Enum.at(smt_hand, -1)
       
       # arrange the hand more nicely when you hover over it
       tile_behavior = state.players[seat].tile_behavior
@@ -514,6 +519,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
           )
           {separated_hand, arranged_calls}
       end
+
       score_rules = Rules.get(state.rules_ref, "score_calculation", %{})
       flowers = Enum.filter(state.players[seat].calls, fn {call_name, _call} -> call_name in Riichi.flower_names() end)
       winner = cxt
@@ -559,7 +565,10 @@ defmodule RiichiAdvanced.GameState.Kyoku do
           # hand to show in the yaku screen
           arranged_hand: arranged_hand,
           arranged_calls: arranged_calls ++ flowers,
-          winning_tile: arranged_winning_tile |> Utils.remove_attr(["discard", "draw", "highlight"]) |> Utils.add_attr(["winning_tile"]),
+          smt_hand: smt_hand,
+          smt_calls: smt_calls,
+          winning_tile: winning_tile,
+          assigned_winning_tile: assigned_winning_tile,
           # hand to show on hover in the yaku screen
           separated_hand: separated_hand,
           separated_calls: separated_calls ++ flowers,
