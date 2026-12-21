@@ -60,7 +60,7 @@ defmodule RiichiAdvanced.Utils do
   def get_attrs(_tile), do: []
 
   def add_attr(tile, []), do: tile
-  def add_attr({tile, existing_attrs}, attrs) when is_list(attrs), do: {tile, Enum.uniq(attrs ++ existing_attrs)}
+  def add_attr({tile, existing_attrs}, attrs) when is_list(attrs), do: {tile, Enum.uniq(attrs ++ existing_attrs) |> Enum.sort()}
   def add_attr({tile, existing_attrs}, attrs), do: {tile, Enum.uniq([attrs | existing_attrs])}
   def add_attr(tiles, attrs) when is_list(tiles), do: Enum.map(tiles, &add_attr(&1, attrs))
   def add_attr(tiles, attrs) when is_struct(tiles, MapSet), do: MapSet.new(tiles, &add_attr(&1, attrs))
@@ -793,16 +793,17 @@ defmodule RiichiAdvanced.Utils do
     winning_tile = winning_tile |> add_attr("displayed")
     {unused_hand, unused_calls} = {orig_hand -- standard_hand, orig_calls -- standard_hand}
 
-    # construct a map that lets us go from winning hand indices to arranged hand indices
-    hand_tiles = orig_hand ++ Enum.flat_map(orig_calls, &call_to_tiles(&1))
-    hand_length = length(hand_tiles)
-    arrange_map = hand_tiles
-    |> Enum.with_index()
-    |> Enum.sort_by(fn {tile, i} -> Constants.sort_value(Map.get(winner.joker_assignment, i, tile)) end)
-    |> Enum.with_index()
-    |> Map.new(fn {{_tile, i}, j} -> {i, j} end)
-    |> Map.put(hand_length, hand_length)
-    # |> IO.inspect(label: "arrange_map", charlists: :as_lists, limit: :infinity)
+    # construct a map that lets us go from winning hand indices to separated hand indices
+    smt_hand = winner.smt_hand |> to_salient_attrs() |> add_attr("displayed")
+    |> IO.inspect(label: "smt_hand", charlists: :as_lists, limit: :infinity)
+    separated_hand = (Enum.reject(winner.separated_hand, & &1 == :"7x") ++ [winner.arranged_winning_tile]) |> to_salient_attrs() |> add_attr("displayed")
+    |> IO.inspect(label: "separated_hand", charlists: :as_lists, limit: :infinity)
+    {_, separate_map} = for {tile, i} <- Enum.with_index(smt_hand), reduce: {separated_hand, %{}} do
+      {separated_hand, acc} ->
+        j = Enum.find_index(separated_hand, &same_tile(tile, &1))
+        {List.replace_at(separated_hand, j, nil), Map.put(acc, i, j)}
+    end
+    # separate_map |> IO.inspect(label: "separate_map", charlists: :as_lists, limit: :infinity)
 
     hand = standard_hand ++ other_hand
     calls = standard_calls ++ other_calls
@@ -872,20 +873,20 @@ defmodule RiichiAdvanced.Utils do
               assignment = Enum.zip(joker_hand, value_hand) |> Enum.with_index()
               swaps = for {{joker1, value1}, i} <- assignment,
                           {{joker2, value2}, j} <- Enum.drop(assignment, i+1),
-                          (i in hand_ixs) != (j in hand_ixs),
+                          # (i in hand_ixs) != (j in hand_ixs),
                           same_tile(value2, joker1, tile_behavior),
                           same_tile(value1, joker2, tile_behavior),
-                          do: {Map.get(arrange_map, i), Map.get(arrange_map, j)}
+                          do: {i, j}
               # swaps |> IO.inspect(label: "swaps", charlists: :as_lists, limit: :infinity)
-              hand_ixs = Enum.map(hand_ixs, &Map.get(arrange_map, &1))
               delimiters = index_separated_hand(winner.separated_hand)
               |> Enum.filter(fn {tile, _i} -> tile == :"7x" end)
               |> Enum.map(fn {_tile, i} -> i end)
               delimiters = Enum.zip([0 | delimiters], delimiters ++ [hand_length])
               # |> IO.inspect(label: "delimiters", charlists: :as_lists, limit: :infinity)
               # score 1 for each separated group that is either all selected, or not all selected
-              score_swap = fn i, j ->
+              score_swap = fn hand_ixs, i, j ->
                 hand_ixs = if i in hand_ixs do [j | List.delete(hand_ixs, i)] else if j in hand_ixs do [i | List.delete(hand_ixs, j)] else hand_ixs end end
+                hand_ixs = hand_ixs |> Enum.map(&Map.get(separate_map, &1))
                 Enum.reduce(delimiters, 0, fn {from, to}, acc ->
                   cond do
                     Enum.all?(from..to-1, & &1 in hand_ixs) -> acc + 1
@@ -894,19 +895,25 @@ defmodule RiichiAdvanced.Utils do
                   end
                 end)
               end
-              {i, j, _} = for {i, j} <- swaps, reduce: {0, 0, score_swap.(0, 0)} do
-                {_, _, best_score} = best ->
-                  score = score_swap.(i, j)
-                  # {i, j, score} |> IO.inspect(label: "i, j, score", charlists: :as_lists, limit: :infinity)
-                  if score > best_score do
-                    {i, j, score}
-                  else best end
-              end
-              # |> IO.inspect(label: "resulting i, j, score", charlists: :as_lists, limit: :infinity)
-              hand_ixs = hand_ixs
-              # |> IO.inspect(label: "hand_ixs before", charlists: :as_lists, limit: :infinity)
-              hand_ixs = if i in hand_ixs do [j | List.delete(hand_ixs, i)] else if j in hand_ixs do [i | List.delete(hand_ixs, j)] else hand_ixs end end
-              # |> IO.inspect(label: "hand_ixs after", charlists: :as_lists, limit: :infinity)
+              # hand_ixs |> Enum.map(&Map.get(separate_map, &1)) |> IO.inspect(label: "hand_ixs before", charlists: :as_lists, limit: :infinity)
+              hand_ixs = Enum.reduce_while(1..10, hand_ixs, fn _, hand_ixs ->
+                {i, j, _} = for {i, j} <- swaps, (i in hand_ixs) != (j in hand_ixs), reduce: {0, 0, score_swap.(hand_ixs, 0, 0)} do
+                  {_, _, best_score} = best ->
+                    score = score_swap.(hand_ixs, i, j)
+                    # {i, j, score} |> IO.inspect(label: "i, j, score", charlists: :as_lists, limit: :infinity)
+                    if score > best_score do
+                      {i, j, score}
+                    else best end
+                end
+                # |> IO.inspect(label: "resulting i, j, score", charlists: :as_lists, limit: :infinity)
+                if {i, j} == {0, 0} do
+                  {:halt, hand_ixs}
+                else
+                  {:cont, if i in hand_ixs do [j | List.delete(hand_ixs, i)] else if j in hand_ixs do [i | List.delete(hand_ixs, j)] else hand_ixs end end}
+                end
+              end)
+              # hand_ixs |> Enum.map(&Map.get(separate_map, &1)) |> IO.inspect(label: "hand_ixs after", charlists: :as_lists, limit: :infinity)
+              hand_ixs = hand_ixs |> Enum.map(&Map.get(separate_map, &1))
 
 
               {hand_ixs, call_ixs}

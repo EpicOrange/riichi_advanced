@@ -153,7 +153,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
       score_rules = Rules.get(state.rules_ref, "score_calculation")
       value = Utils.get_from_points_list(yaku_hints.value, score_rules["point_name"])
       value = if value == 0 do Utils.get_from_points_list(yaku_hints.value, score_rules["shuugi_name"]) else value end
-      winning_tile = winner.winning_tile
+      winning_tile = winner.arranged_winning_tile
       hand = Utils.to_salient_attrs(Enum.reject(winner.separated_hand, & &1 == :"7x") ++ [winning_tile])
       calls = Enum.map(winner.separated_calls, fn {name, call} -> {name, Utils.to_salient_attrs(call)} end)
 

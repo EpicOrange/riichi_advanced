@@ -479,8 +479,12 @@ defmodule RiichiAdvanced.GameState.Kyoku do
       assigned_winning_tile = cxt.assigned_winning_tile
       |> Utils.remove_attr(["discard", "draw", "highlight", "winning_tile"])
       |> Utils.add_attr(["winning_tile"])
+      arranged_winning_tile =
+        with {id, _attrs} <- winning_tile,
+             {_id, attrs} <- assigned_winning_tile,
+             do: {id, attrs}
       # we need to take the attributes from the assigned (no jokers) hand/calls and put them onto actual (jokers) hand/calls
-      smt_hand = for {t1, t2} <- Enum.zip(cxt.smt_hand, cxt.assigned_hand ++ [assigned_winning_tile]) do
+      smt_hand = for {t1, t2} <- Enum.zip(cxt.smt_hand, cxt.assigned_hand ++ [arranged_winning_tile]) do
         {tile, _} = Utils.to_attr_tile(t1)
         {_, attrs} = Utils.to_attr_tile(t2)
         Utils.add_attr(tile, attrs)
@@ -569,6 +573,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
           smt_calls: smt_calls,
           winning_tile: winning_tile,
           assigned_winning_tile: assigned_winning_tile,
+          arranged_winning_tile: arranged_winning_tile,
           # hand to show on hover in the yaku screen
           separated_hand: separated_hand,
           separated_calls: separated_calls ++ flowers,
