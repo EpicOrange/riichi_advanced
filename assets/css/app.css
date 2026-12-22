@@ -1896,10 +1896,6 @@ div.tile.removed {
   animation: tilePlayed 0.75s ease forwards;
   &::before, &::after { display: none; }
 }
-div.tile.removed ~ div.tile.draw {
-  margin-left: 0;
-
-}
 /* tiles just discarded in pond */
 @keyframes slideUp {
   0% {

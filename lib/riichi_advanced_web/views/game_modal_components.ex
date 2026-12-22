@@ -189,6 +189,12 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
           |> Enum.reject(fn {tile, _i} -> Utils.has_attr?(tile, "original") end)
           |> Enum.map(fn {_tile, i} -> i end)
           {hand_ixs, []}
+        value == "golden_chuns" ->
+          # count 37zs
+          hand_ixs = Enum.with_index(Enum.drop(hand, -1) ++ Enum.flat_map(calls, &Utils.call_to_tiles/1) ++ [winning_tile])
+          |> Enum.reject(fn {tile, _i} -> Utils.same_tile(tile, :"37z") end)
+          |> Enum.map(fn {_tile, i} -> i end)
+          {hand_ixs, []}
         not Enum.empty?(yaku_hints.targets) and not Enum.empty?(yaku_hints.split_defns) ->
           {standard_targets, other_targets} = Enum.split_with(yaku_hints.targets, & &1 in ~w"hand calls winning_tile")
           {other_hand, other_calls} = Conditions.get_hand_calls_spec(state, winner, other_targets) |> Enum.at(0, {[], []})
@@ -199,6 +205,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
       title = cond do
         name in ["White Dragon", "Green Dragon", "Red Dragon", "Haku", "Hatsu", "Chun", "Prevalent Wind", "Round Wind", "Seat Wind"] -> "Yakuhai"
         name in ["Ura", "Shadow Dora", "Shadow Ura"] -> "Dora"
+        value == "golden_chuns" -> "Golden Chun"
         true -> name
       end
       rules_text = state.rules_text

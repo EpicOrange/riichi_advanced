@@ -43,9 +43,9 @@ Hooks.SortableHand = {
           let params = {old: e.oldIndex, new: e.newIndex, ...e.item.dataset}
           this.pushEventTo(this.el, "reposition", params)
         } else {
-          this.pushEvent("play_tile", {index: e.oldDraggableIndex}, playTileCallback)
           this.el.removeAttribute("selected");
           this.el.setAttribute("played", "");
+          this.pushEvent("play_tile", {index: e.oldDraggableIndex}, playTileCallback(this.el))
           window.selectedTile = null;
         }
         window.dragging = false;
@@ -62,11 +62,10 @@ function getHoveredTileElement(elem) {
   return getHoverTarget(elem.parentElement);
 }
 window.selectedTile = null;
-function playTileCallback() {
-  if (window.selectedTile !== null) {
-    window.selectedTile.removeAttribute("played");
-    window.dispatchEvent(new CustomEvent("phx:clear-waits", {}));
-  }
+const playTileCallback = playedTile => () => {
+  console.log(playedTile);
+  playedTile.removeAttribute("played");
+  window.dispatchEvent(new CustomEvent("phx:clear-waits", {}));
 }
 Hooks.Hand = {
   mounted() {
@@ -78,7 +77,7 @@ Hooks.Hand = {
       if (!target.parentElement.id.includes("self")) {
         const hand = document.getElementById("hand self tiles");
         const ix = [...target.parentElement.children].indexOf(target);
-        target = hand.children[ix] || null;
+        target = [...hand.children].filter(e => !e.classList.contains("removed"))[ix] || null;
       } else if (!target.parentElement.id.includes("self")) return;
       if (target.classList.contains("markable") || target.classList.contains("marked")) {
         return; // mark instead
@@ -92,8 +91,8 @@ Hooks.Hand = {
       } else if (target.parentElement.parentElement.classList.contains("your-turn") && target.hasAttribute("selected")) {
         target.removeAttribute("selected");
         target.setAttribute("played", "");
-        window.selectedTile = target;
-        this.pushEvent("play_tile", {index: +target.attributes.getNamedItem("data-id").value}, playTileCallback);
+        window.selectedTile = null;
+        this.pushEvent("play_tile", {index: +target.attributes.getNamedItem("data-id").value}, playTileCallback(target));
       }
     });
     window.addEventListener("phx:clear-selection", e => {
@@ -234,8 +233,8 @@ function doDoubleOrRightClick(e, eventName) {
   const tileClicked = e.target.classList.contains("tile") || e.target.classList.contains("tiles");
   if (firstDraw !== null && !firstDraw.hasAttribute("played") && !tileClicked) {
     firstDraw.setAttribute("played", "");
-    this.pushEvent(eventName, {"tag_name": e.target.tagName, "classes": [...e.target.classList, ...e.target.parentElement.classList]});
-    window.dispatchEvent(new CustomEvent("phx:clear-selection", {}));
+    window.selectedTile = null;
+    this.pushEvent(eventName, {"tag_name": e.target.tagName, "classes": [...e.target.classList, ...e.target.parentElement.classList]}, playTileCallback(firstDraw));
   } else if (!tileClicked && !e.target.parentElement.classList.contains("self")) {
     const button = document.querySelector("div.buttons > button[phx-value-name=\"skip\"]");
     if (button !== null) {

@@ -71,8 +71,6 @@ defmodule RiichiAdvancedWeb.HandComponent do
             <% end %>
             <%= for {tile, i} <- prepare_draw(assigns) do %>
               <%= cond do %>
-                <% @played_tile_index == i -> %>
-                  <div class={["tile", Utils.strip_attrs(tile)]} played data-id={i}><%= raw debug_tile(tile) %></div>
                 <% not (@your_turn? and not @awaiting_discard?) or i in @playable_indices -> %>
                   <div class={Utils.get_tile_class(tile, i, assigns, ["draw"])} phx-mounted={JS.ignore_attributes(["selected", "played"])} data-id={i}><%= raw debug_tile(tile) %></div>
                 <% true -> %>
@@ -244,7 +242,7 @@ defmodule RiichiAdvancedWeb.HandComponent do
   def prepare_draw(assigns) do
     # map tiles to [{tile, index}]
     # even if we didn't use assigns, we need to pass in assigns so that marking changes will update these tiles
-    hand_length = length(assigns.hand)
+    hand_length = length(assigns.hand) - if assigns.played_tile_index != nil do 1 else 0 end
     assigns.draw
     |> hide_tiles(assigns.revealed?, assigns.your_hand?)
     |> Enum.with_index()
@@ -352,9 +350,10 @@ defmodule RiichiAdvancedWeb.HandComponent do
     # animate played tile by inserting an invisible tile at its index
     # this gets undone after 750ms by sending :reset_hand_anim
     socket = if socket.assigns.played_tile_index != nil do
-      actual_hand = socket.assigns.hand ++ socket.assigns.draw
+      actual_hand = socket.assigns.hand
       socket = assign(socket, :hand, List.insert_at(actual_hand, socket.assigns.played_tile_index, socket.assigns.played_tile))
-      :timer.apply_after(750, Kernel, :send, [self(), {:reset_hand_anim, socket.assigns.seat}])
+      # note: this makes the draw stutter
+      # :timer.apply_after(750, Kernel, :send, [self(), {:reset_hand_anim, socket.assigns.seat}])
       socket
     else socket end
 
