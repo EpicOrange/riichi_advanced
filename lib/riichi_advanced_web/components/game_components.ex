@@ -68,11 +68,9 @@ defmodule RiichiAdvancedWeb.GameComponents do
         game_state={@game_state}
         revealed?={@viewer == seat or @state.players[seat].hand_revealed or @state.log_seeking_mode}
         your_hand?={@viewer == seat}
-        your_turn?={@seat == @state.turn and @state.awaiting_discard and player.last_discard == nil}
-        awaiting_discard?={@state.awaiting_discard and player.last_discard == nil}
+        your_turn?={@state.turn == seat and @state.awaiting_discard and player.last_discard == nil}
         seat={seat}
         viewer={@viewer}
-        turn={@state.turn}
         hand={player.hand}
         draw={player.draw}
         calls={player.calls}
@@ -81,8 +79,8 @@ defmodule RiichiAdvancedWeb.GameComponents do
         last_discard={player.last_discard}
         saki={@state.saki}
         marking={@state.marking[@seat]}
-        called_tile={@interaction_state.hovered_called_tile}
-        call_choice={@interaction_state.hovered_call_choice}
+        called_tile={if @viewer == seat do @interaction_state.hovered_called_tile else nil end}
+        call_choice={if @viewer == seat do @interaction_state.hovered_call_choice else nil end}
         playable_indices={@interaction_state.playable_indices}
         dead_hand_buttons={Rules.get(@state.rules_ref, "dead_hand_buttons", false)}
         dead_hand?={"dead_hand" in @state.players[seat].status}

@@ -8,7 +8,6 @@ defmodule RiichiAdvancedWeb.HandComponent do
   def mount(socket) do
     socket = assign(socket, :your_hand?, false)
     socket = assign(socket, :revealed?, false)
-    socket = assign(socket, :awaiting_discard?, nil)
     socket = assign(socket, :played_tile, nil)
     socket = assign(socket, :played_tile_index, nil)
     socket = assign(socket, :just_called, nil)
@@ -30,7 +29,7 @@ defmodule RiichiAdvancedWeb.HandComponent do
 
   def render(assigns) do
     ~H"""
-    <div id={@id} class={[@id, @just_called != nil && "just-called", @just_upgraded != nil && "just-upgraded", @just_called_flower != nil && "just-called-flower", @just_drew && "just-drew", not Enum.empty?(@marking) && "marking", @your_turn? && "your-turn"]} phx-hook="Hand" data-seat={@seat} data-viewer={@viewer} data-turn={@turn}>
+    <div id={@id} class={[@id, @just_called != nil && "just-called", @just_upgraded != nil && "just-upgraded", @just_called_flower != nil && "just-called-flower", @just_drew && "just-drew", not Enum.empty?(@marking) && "marking", @your_turn? && "your-turn"]} phx-hook="Hand" data-seat={@seat} data-your-turn={@your_turn?}>
       <%= if @your_hand? do %>
         <%= if not Enum.empty?(@marking) and @viewer != :spectator do %>
           <div class={[@id, "tiles"]} phx-hook="SortableHand" id={@id <> " tiles"}>
@@ -63,7 +62,7 @@ defmodule RiichiAdvancedWeb.HandComponent do
               <%= cond do %>
                 <% removed -> %>
                   <div class={["tile", Utils.strip_attrs(tile), "removed"]} data-id={i}><%= raw debug_tile(tile) %></div>
-                <% not (@your_turn? and not @awaiting_discard?) or i in @playable_indices -> %>
+                <% i in @playable_indices -> %>
                   <div class={Utils.get_tile_class(tile, i, assigns, [highlight && "highlight"])} phx-mounted={JS.ignore_attributes(["selected", "played"])} data-id={i}><%= raw debug_tile(tile) %></div>
                 <% true -> %>
                   <div class={Utils.get_tile_class(tile, i, assigns, ["inactive", highlight && "highlight"])} data-id={i}><%= raw debug_tile(tile) %></div>
@@ -71,7 +70,7 @@ defmodule RiichiAdvancedWeb.HandComponent do
             <% end %>
             <%= for {tile, i} <- prepare_draw(assigns) do %>
               <%= cond do %>
-                <% not (@your_turn? and not @awaiting_discard?) or i in @playable_indices -> %>
+                <% i in @playable_indices -> %>
                   <div class={Utils.get_tile_class(tile, i, assigns, ["draw"])} phx-mounted={JS.ignore_attributes(["selected", "played"])} data-id={i}><%= raw debug_tile(tile) %></div>
                 <% true -> %>
                   <div class={Utils.get_tile_class(tile, i, assigns, ["draw", "inactive"])} data-id={i}><%= raw debug_tile(tile) %></div>

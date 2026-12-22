@@ -111,17 +111,15 @@ Hooks.Hand = {
       if (showWaits === null) return;
       const ix = +target.attributes.getNamedItem("data-id").value;
       const seat = this.el.attributes.getNamedItem("data-seat").value;
-      const viewer = this.el.attributes.getNamedItem("data-viewer").value;
-      const turn = this.el.attributes.getNamedItem("data-turn").value;
-      showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {seat, viewer, turn, ix}}));
+      const yourTurn = this.el.attributes.getNamedItem("data-your-turn").value;
+      showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {seat, yourTurn, ix}}));
     }, true);
     this.el.addEventListener("mouseleave", e => {
       const showWaits = document.getElementById("show-waits");
       if (showWaits === null) return;
       const seat = this.el.attributes.getNamedItem("data-seat").value;
-      const viewer = this.el.attributes.getNamedItem("data-viewer").value;
-      const turn = this.el.attributes.getNamedItem("data-turn").value;
-      showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {seat, viewer, turn, ix: null}}));
+      const yourTurn = this.el.attributes.getNamedItem("data-your-turn").value;
+      showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {seat, yourTurn, ix: null}}));
     }, true);
   }
 };
@@ -135,7 +133,7 @@ Hooks.ShowWaits = {
       if (this.waitsByKey === null || e.detail === null || e.detail.ix === null) {
         this.el.replaceChildren();
       } else {
-        const key = e.detail.viewer === e.detail.seat && e.detail.seat == e.detail.turn ? e.detail.ix : e.detail.seat;
+        const key = e.detail.yourTurn ? e.detail.ix : e.detail.seat;
         this.currentKey = key;
         const waits = this.waitsByKey[key];
         if (waits === undefined || waits === "loading") {
@@ -145,7 +143,6 @@ Hooks.ShowWaits = {
             // retrieve waits
             this.waitsByKey[key] = "loading";
             this.seat = e.detail.seat;
-            this.viewer = e.detail.viewer;
             this.pushEvent("retrieve_waits", {ix: key, seat: e.detail.seat});
           }
         } else {
@@ -189,7 +186,7 @@ Hooks.ShowWaits = {
       if (waits === null || this.waitsByKey == null) {
         // not tenpai
         this.waitsByKey = null;
-      } else if (e.detail.viewer === e.detail.seat && e.detail.seat == e.detail.turn) {
+      } else if (e.detail.yourTurn) {
         for (const ix of ixs) this.waitsByKey[ix] = waits;
       } else {
         this.waitsByKey[e.detail.seat] = waits;

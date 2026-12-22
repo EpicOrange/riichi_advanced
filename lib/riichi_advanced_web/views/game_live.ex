@@ -575,25 +575,6 @@ defmodule RiichiAdvancedWeb.GameLive do
   def handle_info(%{topic: topic, event: "state_updated", payload: %{"state" => state}}, socket) do
     if topic == (socket.assigns.ruleset <> ":" <> socket.assigns.room_code) do
       # if socket.assigns.seat == :east do IO.puts("State update") end
-      # animate new calls
-      num_calls_before = Map.new(socket.assigns.state.players, fn {seat, player} -> {seat, length(player.calls)} end)
-      num_calls_after = Map.new(state.players, fn {seat, player} -> {seat, length(player.calls)} end)
-      call_updates = Enum.flat_map(Map.keys(num_calls_before), fn seat ->
-        calls_before = Map.get(num_calls_before, seat) || 0
-        calls_after = Map.get(num_calls_after, seat) || 0
-        num_new_calls = calls_after - calls_before
-        if num_new_calls > 0 do
-          seat = Utils.get_relative_seat(socket.assigns.seat, seat)
-          [{seat, [num_new_calls: num_new_calls]}]
-        else [] end
-      end)
-
-      # animate played tiles
-      hand_updates = []
-      
-      # send updates
-      Enum.group_by(hand_updates ++ call_updates, fn {seat, _update} -> seat end, fn {_seat, update} -> update end)
-      |> Enum.each(fn {seat, updates} -> send_update(RiichiAdvancedWeb.HandComponent, [id: "hand #{seat}"] ++ Enum.concat(updates)) end)
 
       # get next tutorial scene
       socket = if state.forced_events != nil and Enum.empty?(state.forced_events) do
