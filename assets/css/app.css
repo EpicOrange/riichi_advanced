@@ -1894,6 +1894,7 @@ div.tile.removed {
   background: transparent;
   box-shadow: none !important;
   animation: tilePlayed 0.75s ease forwards;
+  &::before, &::after { display: none; }
 }
 div.tile.removed ~ div.tile.draw {
   margin-left: 0;
