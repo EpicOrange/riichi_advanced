@@ -331,61 +331,67 @@ div.call {
   flex-shrink: 0;
 }
 div.flowers {
+  display: flex;
+  flex-flow: row-reverse nowrap;
   position: absolute;
   right: calc(1.25 * var(--tile-size));
   bottom: calc(1.25 * var(--tile-size));
   z-index: -2;
 }
 /* reverse the z-index of calls so they overlap correctly */
-div.calls > div:nth-child(1) { z-index: -1; }
-div.calls > div:nth-child(2) { z-index: -2; }
-div.calls > div:nth-child(3) { z-index: -3; }
-div.calls > div:nth-child(4) { z-index: -4; }
-div.calls > div:nth-child(5) { z-index: -5; }
-div.calls > div:nth-child(6) { z-index: -6; }
-div.calls > div:nth-child(7) { z-index: -7; }
-div.calls > div:nth-child(8) { z-index: -8; }
-div.calls > div:nth-child(9) { z-index: -9; }
-div.calls > div:nth-child(10) { z-index: -10; }
-div.calls > div:nth-child(11) { z-index: -11; }
-div.calls > div:nth-child(12) { z-index: -12; }
-div.calls > div:nth-child(13) { z-index: -13; }
-div.calls > div:nth-child(14) { z-index: -14; }
-div.calls > div:nth-child(15) { z-index: -15; }
-div.calls > div:nth-child(16) { z-index: -16; }
-div.calls > div:nth-child(17) { z-index: -17; }
-div.calls > div:nth-child(18) { z-index: -18; }
-div.calls > div:nth-child(19) { z-index: -19; }
-div.calls > div:nth-child(20) { z-index: -20; }
-div.calls > div:nth-child(21) { z-index: -21; }
-div.calls > div:nth-child(22) { z-index: -22; }
-div.calls > div:nth-child(23) { z-index: -23; }
-div.calls > div:nth-child(24) { z-index: -24; }
+div.calls, div.flowers {
+  & > div:nth-child(1) { z-index: -1; }
+  & > div:nth-child(2) { z-index: -2; }
+  & > div:nth-child(3) { z-index: -3; }
+  & > div:nth-child(4) { z-index: -4; }
+  & > div:nth-child(5) { z-index: -5; }
+  & > div:nth-child(6) { z-index: -6; }
+  & > div:nth-child(7) { z-index: -7; }
+  & > div:nth-child(8) { z-index: -8; }
+  & > div:nth-child(9) { z-index: -9; }
+  & > div:nth-child(10) { z-index: -10; }
+  & > div:nth-child(11) { z-index: -11; }
+  & > div:nth-child(12) { z-index: -12; }
+  & > div:nth-child(13) { z-index: -13; }
+  & > div:nth-child(14) { z-index: -14; }
+  & > div:nth-child(15) { z-index: -15; }
+  & > div:nth-child(16) { z-index: -16; }
+  & > div:nth-child(17) { z-index: -17; }
+  & > div:nth-child(18) { z-index: -18; }
+  & > div:nth-child(19) { z-index: -19; }
+  & > div:nth-child(20) { z-index: -20; }
+  & > div:nth-child(21) { z-index: -21; }
+  & > div:nth-child(22) { z-index: -22; }
+  & > div:nth-child(23) { z-index: -23; }
+  & > div:nth-child(24) { z-index: -24; }
+}
 /* shimocha's calls overlap in the reverse order */
-div.shimocha div.calls > div:nth-child(1) { z-index: -24; }
-div.shimocha div.calls > div:nth-child(2) { z-index: -23; }
-div.shimocha div.calls > div:nth-child(3) { z-index: -22; }
-div.shimocha div.calls > div:nth-child(4) { z-index: -21; }
-div.shimocha div.calls > div:nth-child(5) { z-index: -20; }
-div.shimocha div.calls > div:nth-child(6) { z-index: -19; }
-div.shimocha div.calls > div:nth-child(7) { z-index: -18; }
-div.shimocha div.calls > div:nth-child(8) { z-index: -17; }
-div.shimocha div.calls > div:nth-child(9) { z-index: -16; }
-div.shimocha div.calls > div:nth-child(10) { z-index: -15; }
-div.shimocha div.calls > div:nth-child(11) { z-index: -14; }
-div.shimocha div.calls > div:nth-child(12) { z-index: -13; }
-div.shimocha div.calls > div:nth-child(13) { z-index: -12; }
-div.shimocha div.calls > div:nth-child(14) { z-index: -11; }
-div.shimocha div.calls > div:nth-child(15) { z-index: -10; }
-div.shimocha div.calls > div:nth-child(16) { z-index: -9; }
-div.shimocha div.calls > div:nth-child(17) { z-index: -8; }
-div.shimocha div.calls > div:nth-child(18) { z-index: -7; }
-div.shimocha div.calls > div:nth-child(19) { z-index: -6; }
-div.shimocha div.calls > div:nth-child(20) { z-index: -5; }
-div.shimocha div.calls > div:nth-child(21) { z-index: -4; }
-div.shimocha div.calls > div:nth-child(22) { z-index: -3; }
-div.shimocha div.calls > div:nth-child(23) { z-index: -2; }
-div.shimocha div.calls > div:nth-child(24) { z-index: -1; }
+div.shimocha div.calls, div.shimocha div.flowers {
+  & > div:nth-child(1) { z-index: -24; }
+  & > div:nth-child(2) { z-index: -23; }
+  & > div:nth-child(3) { z-index: -22; }
+  & > div:nth-child(4) { z-index: -21; }
+  & > div:nth-child(5) { z-index: -20; }
+  & > div:nth-child(6) { z-index: -19; }
+  & > div:nth-child(7) { z-index: -18; }
+  & > div:nth-child(8) { z-index: -17; }
+  & > div:nth-child(9) { z-index: -16; }
+  & > div:nth-child(10) { z-index: -15; }
+  & > div:nth-child(11) { z-index: -14; }
+  & > div:nth-child(12) { z-index: -13; }
+  & > div:nth-child(13) { z-index: -12; }
+  & > div:nth-child(14) { z-index: -11; }
+  & > div:nth-child(15) { z-index: -10; }
+  & > div:nth-child(16) { z-index: -9; }
+  & > div:nth-child(17) { z-index: -8; }
+  & > div:nth-child(18) { z-index: -7; }
+  & > div:nth-child(19) { z-index: -6; }
+  & > div:nth-child(20) { z-index: -5; }
+  & > div:nth-child(21) { z-index: -4; }
+  & > div:nth-child(22) { z-index: -3; }
+  & > div:nth-child(23) { z-index: -2; }
+  & > div:nth-child(24) { z-index: -1; }
+}
 div.call, div:not(.draw) + div.draw:not(.drag-item) {
   margin-left: calc(0.25 * var(--tile-size));
 }
