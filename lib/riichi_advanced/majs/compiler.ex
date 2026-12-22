@@ -491,7 +491,7 @@ defmodule RiichiAdvanced.Compiler do
         "delete_all" when is_list(value_val)   -> {:ok, "#{path} |= map(select(#{value} | index(.) | not))"}
         "delete"                               -> {:ok, "#{path} |= map(select(. != #{value}))"}
         "multiply"                             -> {:ok, "#{path} *= #{value}"}
-        "deep_merge" when is_map(value_val)    -> {:ok, "#{path} |= if type == \"object\" then . * #{value} else #{value} end"}
+        "deep_merge" when is_map(value_val)    -> {:ok, "#{path} |= _deep_merge(#{value})"}
         "deep_merge"                           -> {:error, "tried to deep_merge a non-map value #{inspect(value_val)}"}
         "divide"     when is_number(value_val) -> {:ok, "#{path} /= #{value}"}
         "modulo"     when is_number(value_val) -> {:ok, "#{path} %= #{value}"}
@@ -1356,6 +1356,10 @@ defmodule RiichiAdvanced.Compiler do
     if IN($name; (.enabled_mods // [])[] | if type == "object" then .name else . end) then . else call end;
   def _uniq_mods:
     to_entries | group_by(.value | if type == "object" then .name else . end) | map(.[0]) | sort_by(.key) | map(.value);
+  def _deep_merge($r):
+    if type == "object" then reduce ([(., $r) | keys[]] | unique[]) as $k (.; .[$k] |= _deep_merge($r[$k]))
+    elif type == "array" then . + $r
+    else $r // . end;
   """
   def header(), do: @header
 

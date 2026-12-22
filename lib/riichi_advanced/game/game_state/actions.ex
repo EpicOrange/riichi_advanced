@@ -655,9 +655,10 @@ defmodule RiichiAdvanced.GameState.Actions do
           [] -> 0
           [{hand, calls} | _] ->
             hand = hand ++ Enum.flat_map(calls, &Utils.call_to_tiles/1)
+            tile_behavior = %{state.players[context.seat].tile_behavior | aliases: %{}, mappings: %{}, uuid: Ecto.UUID.generate()}
             if dora_indicator != nil do
               doras = Map.get(Rules.get(state.rules_ref, :dora_indicators, %{}), Utils.strip_attrs(dora_indicator), [])
-              Utils.count_tiles(hand, doras, state.players[context.seat].tile_behavior)
+              Utils.count_tiles(hand, doras, tile_behavior)
             else 0 end
         end
       ["count_reverse_dora" | opts] ->
@@ -666,9 +667,10 @@ defmodule RiichiAdvanced.GameState.Actions do
           [] -> 0
           [{hand, calls} | _] ->
             hand = hand ++ Enum.flat_map(calls, &Utils.call_to_tiles/1)
+            tile_behavior = %{state.players[context.seat].tile_behavior | aliases: %{}, mappings: %{}, uuid: Ecto.UUID.generate()}
             if dora_indicator != nil do
               doras = Map.get(Rules.get(state.rules_ref, :reverse_dora_indicators, %{}), Utils.strip_attrs(dora_indicator), [])
-              Utils.count_tiles(hand, doras, state.players[context.seat].tile_behavior)
+              Utils.count_tiles(hand, doras, tile_behavior)
             else 0 end
         end
       ["dice" | _opts] -> Enum.sum(state.dice)
