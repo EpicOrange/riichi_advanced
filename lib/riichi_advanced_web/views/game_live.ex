@@ -3,7 +3,6 @@ defmodule RiichiAdvancedWeb.GameLive.InteractionState do
   defstruct [
     hovered_called_tile: nil,
     hovered_call_choice: nil,
-    hovered_hand: nil,
     playable_indices: [],
     hide_buttons: false, # used to hide buttons on the client side after clicking one
   ]
@@ -430,18 +429,6 @@ defmodule RiichiAdvancedWeb.GameLive do
 
   def handle_event("hover_off_button", _assigns, socket) do
     socket = update_interaction_state(socket, &%{&1 | hovered_called_tile: nil, hovered_call_choice: nil})
-    {:noreply, socket}
-  end
-
-  # for nearest american hand checking
-  def handle_event("hover_hand", %{"seat" => seat}, socket) do
-    seat = String.to_existing_atom(seat)
-    socket = update_interaction_state(socket, &%{&1 | hovered_hand: seat})
-    {:noreply, socket}
-  end
-
-  def handle_event("hover_off_hand", _assigns, socket) do
-    socket = update_interaction_state(socket, &%{&1 | hovered_hand: nil})
     {:noreply, socket}
   end
 

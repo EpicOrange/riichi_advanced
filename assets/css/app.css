@@ -1784,15 +1784,18 @@ div.tile.sideways:not(.flat) {
   box-shadow: 0 calc(var(--tile-height) / -8) 0 0 var(--tile-front-side),
               0 calc(var(--tile-height) / -4) 0 0 var(--tile-back-side);
 }
-div.hand.self div.tiles > div.tile:not(.flat) {
+div.hand.self div.tiles > div.tile:not(.flat),
+div.pond.self div.tiles > div.tile:not(.flat) {
   box-shadow: 0 calc(var(--tile-height) / -8) 0 0 var(--tile-front-side),
               0 calc(var(--tile-height) / -4) 0 0 var(--tile-back-side);
 }
-div.shimocha div.tile:not(.flat) {
+div.hand.shimocha div.tile:not(.flat),
+div.pond.shimocha div.tile:not(.flat) {
   box-shadow: calc(var(--tile-height) / -8) 0 0 0 var(--tile-front-side),
               calc(var(--tile-height) / -4) 0 0 0 var(--tile-back-side);
 }
-div.kamicha div.tile:not(.flat) {
+div.hand.kamicha div.tile:not(.flat),
+div.pond.kamicha div.tile:not(.flat) {
   box-shadow: calc(var(--tile-height) / 8) 0 0 0 var(--tile-front-side),
               calc(var(--tile-height) / 4) 0 0 0 var(--tile-back-side);
 }
@@ -2351,7 +2354,7 @@ div.display-am-hand-hover {
 }
 div.display-am-hand-container {
   position: absolute;
-  display: flex;
+  display: none;
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
@@ -2368,6 +2371,10 @@ div.display-am-hand-container {
   z-index: 1000;
   pointer-events: none;
 }
+div.display-am-hand-hover:hover ~ div.display-am-hand-container.self,
+div.hand.kamicha:hover ~ div.display-am-hand-container.kamicha,
+div.hand.toimen:hover ~ div.display-am-hand-container.toimen,
+div.hand.shimocha:hover ~ div.display-am-hand-container.shimocha { display: flex; }
 div.display-am-hand {
   display: flex;
   flex-flow: row;

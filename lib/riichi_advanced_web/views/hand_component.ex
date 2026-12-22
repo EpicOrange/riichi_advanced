@@ -81,7 +81,7 @@ defmodule RiichiAdvancedWeb.HandComponent do
         <% end %>
       <% else %>
         <%= if @revealed? do %>
-          <div class={[@id, "tiles"]} phx-hover="hover_hand" phx-hover-off="hover_off_hand" phx-value-seat={@seat}>
+          <div class={[@id, "tiles"]}>
             <%= for {i, tile, removed, highlight} <- prepare_hand(assigns) do %>
               <div class={Utils.get_tile_class(tile, i, assigns, [removed && "removed", highlight && "highlight"])} data-id={i}><%= raw debug_tile(tile) %></div>
             <% end %>

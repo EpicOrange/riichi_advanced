@@ -364,7 +364,6 @@ defmodule RiichiAdvanced.GameState.Rules do
       Map.new(reverse_dora_indicators, fn {k, v} -> {Utils.to_tile(k), MapSet.new(v, &Utils.to_tile/1)} end)
     else %{} end
     :ets.insert(rules_ref, {:reverse_dora_indicators, reverse_dora_indicators})
-
   end
 
   def get(rules_ref, key, default \\ nil)

@@ -63,7 +63,6 @@ function getHoveredTileElement(elem) {
 }
 window.selectedTile = null;
 const playTileCallback = playedTile => () => {
-  console.log(playedTile);
   playedTile.removeAttribute("played");
   window.dispatchEvent(new CustomEvent("phx:clear-waits", {}));
 }
