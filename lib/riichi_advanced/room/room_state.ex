@@ -221,7 +221,7 @@ defmodule RiichiAdvanced.RoomState do
 
   def set_preset(state, ix) do
     # disable all mods
-    state = for {mod_name, mod} <- state.mods, mod.enabled, reduce: state do
+    state = for {mod_name, mod} <- state.mods, mod.enabled, mod.category != "Global", reduce: state do
       state -> toggle_mod(state, mod_name, false)
     end
     # enable mods in the preset
