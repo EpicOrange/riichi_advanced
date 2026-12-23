@@ -124,7 +124,7 @@ defmodule RiichiAdvancedWeb.LobbyLive do
       <div class="top-right-container">
         <.menu_buttons lang={@lang} back_button={true} client_settings={@client_settings}/>
       </div>
-      <.live_component module={RiichiAd1vancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
+      <.live_component module={RiichiAdvancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
       <div class="ruleset">
         <div class="ruleset-text"><%= t(@lang, "Ruleset:") %></div>
         <textarea readonly><%= @state.ruleset_json %></textarea>

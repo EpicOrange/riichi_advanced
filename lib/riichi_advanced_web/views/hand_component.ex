@@ -28,6 +28,7 @@ defmodule RiichiAdvancedWeb.HandComponent do
   end
 
   def render(assigns) do
+    # assigns.__changed__|> IO.inspect(label: "Rerendering #{assigns.seat}", charlists: :as_lists, limit: :infinity)
     ~H"""
     <div id={@id} class={[@id, @just_called != nil && "just-called", @just_upgraded != nil && "just-upgraded", @just_called_flower != nil && "just-called-flower", @just_drew && "just-drew", not Enum.empty?(@marking) && "marking", @your_turn? && "your-turn"]} phx-hook="Hand" data-seat={@seat} data-your-turn={@your_turn?}>
       <%= if @your_hand? do %>

@@ -3893,7 +3893,7 @@ div#index-page > form > input.nickname-input {
   height: 1.5em;
 }
 /* enter buttons for index and lobby */
-div#index-page div.enter-buttons {
+div#container div.enter-buttons {
   width: calc(15.75 * var(--tile-size));
   margin: calc(0.25 * var(--tile-size));
   margin-left: calc(0.5 * var(--tile-size));
@@ -3903,7 +3903,13 @@ div#index-page div.enter-buttons {
   justify-content: stretch;
   column-gap: calc(0.25 * var(--tile-size));
 }
-div#index-page div.enter-buttons > button {
+div#container.lobby div.enter-buttons {
+  position: absolute;
+  width: calc(16 * var(--tile-size));
+  margin: 0;
+  bottom: 0;
+}
+div#container div.enter-buttons > button {
   font-size: calc(0.8 * var(--tile-size));
   flex-grow: 1;
 }
