@@ -83,7 +83,7 @@ Hooks.Hand = {
       }
       window.ignoreDoubleClick = true;
       e.stopPropagation();
-      if (window.selectedTile !== target) {
+      if (window.selectedTile !== target || !target.hasAttribute("selected")) {
         if (window.selectedTile !== null) window.selectedTile.removeAttribute("selected");
         target.setAttribute("selected", "");
         window.selectedTile = target;
