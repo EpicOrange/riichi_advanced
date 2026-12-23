@@ -271,8 +271,10 @@ function addCancellableClickListeners() {
       if (isButtonElement(e.target)) {
         // if a button was clicked, unset ignoreDoubleClick and unselect tile
         window.ignoreDoubleClick = false;
-        document.querySelector("div.buttons").setAttribute("pressed", "");
         window.dispatchEvent(new CustomEvent("phx:clear-selection", {}));
+        document.querySelector("div.buttons").setAttribute("pressed", "");
+        // undo the pressed attribute in 3 seconds if necessary
+        window.setTimeout(() => {document.querySelector("div.buttons").removeAttribute("pressed");}, 3000)
       }
     }
   });
