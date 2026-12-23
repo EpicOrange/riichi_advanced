@@ -72,7 +72,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
                 </div>
               <% end %>
               <%= if not Enum.any?(@winner.separated_hand, &Utils.has_attr?(&1, ["am_winning_tile"])) do %>
-                <% i = length(@winner.arranged_hand) + Enum.sum(Enum.map(@winner.arranged_calls, fn {_name, call} -> length(call) end)) %>
+                <% i = @winner.hand_tile_count %>
                 <div class="winning-tile-container call">
                   <div class={Utils.get_tile_class(@winner.winning_tile, i, assigns, ["winning-tile", @yaku_hover_info && i in @yaku_hover_info.hand_ixs && "inactive"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(@winner.winning_tile) %></div>
                   <div class="winning-tile-text"><%= dt(@lang, @winner.winning_tile_text) %></div>
@@ -137,8 +137,8 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
     # the UI will display this specially if there are too many flowers
     {flowers, calls} = Enum.split_with(calls, fn {call_name, _call} -> call_name in Riichi.flower_names() end)
     flowers_combined = {"_flowers", Enum.flat_map(flowers, &Utils.call_to_tiles/1)}
-    {_, _, ret} = for {name, call} <- [flowers_combined | calls], reduce: {length(calls), hand_length, []} do
-      {i, j, acc} -> {i - 1, j + length(call), [{name, call, i, j} | acc]}
+    {_, _, ret} = for {name, call} <- [flowers_combined | calls], reduce: {0, hand_length, []} do
+      {i, j, acc} -> {i + 1, j + length(call), [{name, call, i, j} | acc]}
     end
     ret
   end
@@ -155,7 +155,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
       value = if value == 0 do Utils.get_from_points_list(yaku_hints.value, score_rules["shuugi_name"]) else value end
       winning_tile = winner.arranged_winning_tile
       hand = Utils.to_salient_attrs(Enum.reject(winner.separated_hand, & &1 == :"7x") ++ [winning_tile])
-      calls = Enum.map(winner.separated_calls, fn {name, call} -> {name, Utils.to_salient_attrs(call)} end)
+      calls = process_calls(winner.separated_calls, length(hand) - 1) |> Enum.map(fn {name, call, _i, _j} -> {name, Utils.to_salient_attrs(call)} end)
 
       {hand_ixs, call_ixs} = cond do
         value in ~w"dora ura shadow_dora shadow_ura" ->
@@ -196,7 +196,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
           |> Enum.map(fn {_tile, i} -> i end)
           {hand_ixs, []}
         not Enum.empty?(yaku_hints.targets) and not Enum.empty?(yaku_hints.split_defns) ->
-          {standard_targets, other_targets} = Enum.split_with(yaku_hints.targets, & &1 in ~w"hand calls winning_tile")
+          {standard_targets, other_targets} = Enum.split_with(yaku_hints.targets, & &1 in ~w"hand calls winning_tile flowers last_discard last_called_tile draw")
           {other_hand, other_calls} = Conditions.get_hand_calls_spec(state, winner, other_targets) |> Enum.at(0, {[], []})
           Utils.get_hovered_yaku_highlights(winner, yaku_hints.split_defns, standard_targets, other_hand, other_calls)
         true -> {[], []}

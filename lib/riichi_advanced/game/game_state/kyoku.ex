@@ -489,7 +489,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
         {_, attrs} = Utils.to_attr_tile(t2)
         Utils.add_attr(tile, attrs)
       end
-      calls = Enum.reject(cxt.assigned_calls, fn {call_name, _call} -> call_name in Riichi.flower_names() end)
+      {flowers, calls} = Enum.split_with(cxt.assigned_calls, fn {call_name, _call} -> call_name in Riichi.flower_names() end)
       arranged_calls = for {c1, {name, c2}} <- Enum.zip(cxt.smt_calls, calls) do
         {name, for {t1, t2} <- Enum.zip(c1, c2) do
           {tile, _} = Utils.to_attr_tile(t1)
@@ -525,7 +525,8 @@ defmodule RiichiAdvanced.GameState.Kyoku do
       end
 
       score_rules = Rules.get(state.rules_ref, "score_calculation", %{})
-      flowers = Enum.filter(state.players[seat].calls, fn {call_name, _call} -> call_name in Riichi.flower_names() end)
+      # hand_tile_count includes quads, flowers, but not winning tile
+      hand_tile_count = length(state.players[seat].hand) + Enum.sum(Enum.map(state.players[seat].calls, fn {_name, call} -> length(call) end))
       winner = cxt
       |> Map.merge(%{
           # things that modify_winner modifies should be overwritten by current winner object
@@ -571,7 +572,10 @@ defmodule RiichiAdvanced.GameState.Kyoku do
           arranged_calls: arranged_calls ++ flowers,
           smt_hand: smt_hand,
           smt_calls: smt_calls,
+          nonflower_calls: calls,
+          flowers: flowers,
           winning_tile: winning_tile,
+          hand_tile_count: hand_tile_count,
           assigned_winning_tile: assigned_winning_tile,
           arranged_winning_tile: arranged_winning_tile,
           # hand to show on hover in the yaku screen

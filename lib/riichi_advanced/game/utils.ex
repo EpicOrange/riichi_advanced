@@ -773,7 +773,8 @@ defmodule RiichiAdvanced.Utils do
   def get_hovered_yaku_highlights(winner, split_defns, standard_targets, other_hand, other_calls) do
     winning_tile = winner.winning_tile
     orig_hand = winner.player.hand
-    orig_calls = winner.player.calls
+    orig_calls = winner.nonflower_calls
+    orig_flowers = winner.flowers
     tile_behavior = winner.player.tile_behavior
     tile_behavior = update_in(tile_behavior.attrs, &MapSet.put(&1, "displayed"))
 
@@ -782,6 +783,10 @@ defmodule RiichiAdvanced.Utils do
         "hand" -> {hand ++ orig_hand, calls}
         "calls" -> {hand, calls ++ orig_calls}
         "winning_tile" -> {hand ++ [winning_tile], calls}
+        "last_discard" -> {hand ++ if winner.win_source == :discard do [winning_tile] else [] end, calls}
+        "last_called_tile" -> {hand ++ if winner.win_source == :call do [winning_tile] else [] end, calls}
+        "draw" -> {hand ++ if winner.win_source == :draw do [winning_tile] else [] end, calls}
+        "flowers" -> {hand, calls ++ orig_flowers}
       end
     end
 
@@ -790,9 +795,10 @@ defmodule RiichiAdvanced.Utils do
     standard_calls = standard_calls |> Enum.map(fn {name, call} -> {name, call |> add_attr("displayed")} end)
     orig_hand = orig_hand |> add_attr("displayed")
     orig_calls = orig_calls |> Enum.map(fn {name, call} -> {name, call |> add_attr("displayed")} end)
-    winning_tile = winning_tile |> add_attr("displayed")
-    {unused_hand, unused_calls} = {orig_hand -- standard_hand, orig_calls -- standard_hand}
-
+    orig_flowers = orig_flowers |> Enum.map(fn {name, call} -> {name, call |> add_attr("displayed")} end)
+    orig_flowers_calls = orig_flowers ++ orig_calls
+    unused_winning_tile = if not Enum.any?(~w"winning_tile last_discard last_called_tile draw", & &1 in standard_targets) do [winning_tile] else [] end
+    {unused_hand, unused_calls} = {(orig_hand ++ unused_winning_tile) -- standard_hand, orig_flowers_calls -- standard_calls}
     # construct a map that lets us go from winning hand indices to separated hand indices
     smt_hand = winner.smt_hand |> to_salient_attrs() |> add_attr("displayed")
     # |> IO.inspect(label: "smt_hand", charlists: :as_lists, limit: :infinity)
@@ -822,7 +828,7 @@ defmodule RiichiAdvanced.Utils do
             Enum.find(result, fn [remaining_hand | remaining_calls] ->
               # restore call names in remaining_calls
               remaining_calls = for call <- remaining_calls do
-                Enum.find(winner.separated_calls, fn {_name, tiles} -> sort_tiles(tiles) == call end)
+                Enum.find(orig_flowers_calls, fn {_name, tiles} -> sort_tiles(tiles) == call end)
               end
               |> Enum.reject(&is_nil/1)
               # [remaining_hand | remaining_calls] |> IO.inspect(label: "Remaining", charlists: :as_lists, limit: :infinity)
@@ -835,18 +841,24 @@ defmodule RiichiAdvanced.Utils do
           |> case do
             nil -> nil
             [remaining_hand | remaining_calls] ->
+              # restore call names in remaining_calls
+              remaining_calls = for call <- remaining_calls do
+                Enum.find(orig_flowers_calls, fn {_name, tiles} -> sort_tiles(tiles) == call end)
+              end
+              |> Enum.reject(&is_nil/1)
+
               remaining_hand = remaining_hand ++ unused_hand
               remaining_calls = remaining_calls ++ unused_calls
               # {remaining_hand, remaining_calls} |> IO.inspect(label: "Result after removal", charlists: :as_lists, limit: :infinity)
 
               # prepare orig_hand and orig_calls for lookup below
               hand_length = length(orig_hand) + Enum.sum(Enum.map(winner.arranged_calls, fn {_name, call} -> length(call) end))
-              hand = orig_hand |> Enum.with_index() |> Enum.reverse()
-              hand = [{winning_tile, hand_length} | hand]
-              calls = orig_calls |> Enum.with_index() |> Enum.reverse()
+              hand = orig_hand |> Enum.with_index() |> Enum.reverse([{winning_tile, winner.hand_tile_count}]) # reverse to find the last instance in hand
+              flowers = orig_flowers |> Enum.with_index()
+              calls = [nil | orig_calls] |> Enum.with_index() |> Enum.drop(1) # flowers are call index 0, so skip index 0
 
               # convert into indices for separated hand/calls
-              # {hand, calls} |> IO.inspect(label: "Looking up here", charlists: :as_lists, limit: :infinity)
+              # {hand, flowers, calls} |> IO.inspect(label: "Looking up here", charlists: :as_lists, limit: :infinity)
               {_, hand_ixs} = for tile <- remaining_hand, reduce: {hand, []} do
                 {hand, ixs} ->
                   case Enum.find_index(hand, fn {tile2, _i} -> tile2 == tile end) do
@@ -856,15 +868,26 @@ defmodule RiichiAdvanced.Utils do
                       {hand, [ix | ixs]}
                   end
               end
-              {_, call_ixs} = for call <- remaining_calls, reduce: {calls, []} do
-                {calls, ixs} ->
-                  case Enum.find_index(calls, fn {{_name, tiles}, _i} -> sort_tiles(tiles) == call end) do
-                    nil -> {calls, ixs}
+              {_, _, flower_ixs, call_ixs} = for call <- remaining_calls, reduce: {flowers, calls, [], []} do
+                {flowers, calls, f_ixs, c_ixs} ->
+                  case Enum.find_index(calls, fn {call2, _i} -> call2 == call end) do
+                    nil ->
+                      case Enum.find_index(flowers, fn {call2, _i} -> call2 == call end) do
+                        nil -> {flowers, calls, f_ixs, c_ixs}
+                        pos ->
+                          {{_, ix}, flowers} = List.pop_at(flowers, pos)
+                          {flowers, calls, [ix | f_ixs], c_ixs}
+                      end
                     pos ->
                       {{_, ix}, calls} = List.pop_at(calls, pos)
-                      {calls, [ix | ixs]}
+                      {flowers, calls, f_ixs, [ix | c_ixs]}
                   end
               end
+
+              # translate flower_ixs to the corresponding hand_ixs
+              hand_ixs = hand_ixs ++ Enum.map(flower_ixs, & &1 + length(orig_hand))
+
+              # {hand_ixs, call_ixs, flower_ixs} |> IO.inspect(label: "hand_ixs, call_ixs, flower_ixs", charlists: :as_lists, limit: :infinity)
 
               # look for jokers in remaining_hand that can be swapped with one in orig_hand
               # (they have to map to each others' tile)
@@ -886,7 +909,7 @@ defmodule RiichiAdvanced.Utils do
               # score 1 for each separated group that is either all selected, or not all selected
               score_swap = fn hand_ixs, i, j ->
                 hand_ixs = if i in hand_ixs do [j | List.delete(hand_ixs, i)] else if j in hand_ixs do [i | List.delete(hand_ixs, j)] else hand_ixs end end
-                hand_ixs = hand_ixs |> Enum.map(&Map.get(separate_map, &1))
+                hand_ixs = hand_ixs |> Enum.map(&Map.get(separate_map, &1, &1))
                 Enum.reduce(delimiters, 0, fn {from, to}, acc ->
                   cond do
                     Enum.all?(from..to-1, & &1 in hand_ixs) -> acc + 1
@@ -913,8 +936,7 @@ defmodule RiichiAdvanced.Utils do
                 end
               end)
               # hand_ixs |> Enum.map(&Map.get(separate_map, &1)) |> IO.inspect(label: "hand_ixs after", charlists: :as_lists, limit: :infinity)
-              hand_ixs = hand_ixs |> Enum.map(&Map.get(separate_map, &1))
-
+              hand_ixs = hand_ixs |> Enum.map(&Map.get(separate_map, &1, &1))
 
               {hand_ixs, call_ixs}
               # |> IO.inspect(label: "hand_ixs, call_ixs", charlists: :as_lists, limit: :infinity)

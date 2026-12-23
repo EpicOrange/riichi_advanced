@@ -27,14 +27,18 @@ apply prepend, "buttons.flower.show_when", status_missing("first_turn") or has_c
 define_play_restriction not_flower_or_joker, match(["hand", "draw"], "any_flower") and not_has_call_named("flower", "start_flower", "joker", "start_joker")
 
 # flower yaku (seat flowers and seat season already defined by default_flowers mod)
-define_yaku yaku, "Seat King", [1, "Phán"], seat_is("east") and match(["flowers"], ~m"1k:1")
-define_yaku yaku, "Seat King", [1, "Phán"], seat_is("south") and match(["flowers"], ~m"2k:1")
-define_yaku yaku, "Seat King", [1, "Phán"], seat_is("west") and match(["flowers"], ~m"3k:1")
-define_yaku yaku, "Seat King", [1, "Phán"], seat_is("north") and match(["flowers"], ~m"4k:1")
-define_yaku yaku, "Seat Queen", [1, "Phán"], seat_is("east") and match(["flowers"], ~m"1q:1")
-define_yaku yaku, "Seat Queen", [1, "Phán"], seat_is("south") and match(["flowers"], ~m"2q:1")
-define_yaku yaku, "Seat Queen", [1, "Phán"], seat_is("west") and match(["flowers"], ~m"3q:1")
-define_yaku yaku, "Seat Queen", [1, "Phán"], seat_is("north") and match(["flowers"], ~m"4q:1")
+on before_scoring do
+  cond do
+    seat_is("east")  -> add_attr(["flowers"], ["seat"], ["1k"]); add_attr(["flowers"], ["seat"], ["1q"])
+    seat_is("south") -> add_attr(["flowers"], ["seat"], ["2k"]); add_attr(["flowers"], ["seat"], ["2q"])
+    seat_is("west")  -> add_attr(["flowers"], ["seat"], ["3k"]); add_attr(["flowers"], ["seat"], ["3q"])
+    seat_is("north") -> add_attr(["flowers"], ["seat"], ["4k"]); add_attr(["flowers"], ["seat"], ["4q"])
+  end
+end
+define_set seat_king, ~s"1k@seat|2k@seat|3k@seat|4k@seat"
+define_set seat_queen, ~s"1q@seat|2q@seat|3q@seat|4q@seat"
+define_yaku yaku, "Seat King", [1, "Phán"], match(["flowers"], ~m"seat_king:1")
+define_yaku yaku, "Seat Queen", [1, "Phán"], match(["flowers"], ~m"seat_queen:1")
 
 # flower sets
 # replace their names with Bouquet

@@ -40,15 +40,19 @@ define_const north_flowers, ~t"4f4g"
 apply append, "wall", +@all_flowers
 apply set_append, "constants.disable_button_statuses", ["initial_flowers"]
 
+on before_scoring do
+  cond do
+    seat_is("east")  -> add_attr(["flowers"], ["seat"], ["1f"]); add_attr(["flowers"], ["seat"], ["1g"])
+    seat_is("south") -> add_attr(["flowers"], ["seat"], ["2f"]); add_attr(["flowers"], ["seat"], ["2g"])
+    seat_is("west")  -> add_attr(["flowers"], ["seat"], ["3f"]); add_attr(["flowers"], ["seat"], ["3g"])
+    seat_is("north") -> add_attr(["flowers"], ["seat"], ["4f"]); add_attr(["flowers"], ["seat"], ["4g"])
+  end
+end
 if !matching_flower_value > 0 do
-  define_yaku yaku, "Seat Flower", [!matching_flower_value, !matching_flower_han], seat_is("east") and match(["flowers"], ~m"1f:1")
-  define_yaku yaku, "Seat Flower", [!matching_flower_value, !matching_flower_han], seat_is("south") and match(["flowers"], ~m"2f:1")
-  define_yaku yaku, "Seat Flower", [!matching_flower_value, !matching_flower_han], seat_is("west") and match(["flowers"], ~m"3f:1")
-  define_yaku yaku, "Seat Flower", [!matching_flower_value, !matching_flower_han], seat_is("north") and match(["flowers"], ~m"4f:1")
-  define_yaku yaku, "Seat Season", [!matching_flower_value, !matching_flower_han], seat_is("east") and match(["flowers"], ~m"1g:1")
-  define_yaku yaku, "Seat Season", [!matching_flower_value, !matching_flower_han], seat_is("south") and match(["flowers"], ~m"2g:1")
-  define_yaku yaku, "Seat Season", [!matching_flower_value, !matching_flower_han], seat_is("west") and match(["flowers"], ~m"3g:1")
-  define_yaku yaku, "Seat Season", [!matching_flower_value, !matching_flower_han], seat_is("north") and match(["flowers"], ~m"4g:1")
+  define_set seat_flower, ~s"1f@seat|2f@seat|3f@seat|4f@seat"
+  define_set seat_season, ~s"1g@seat|2g@seat|3g@seat|4g@seat"
+  define_yaku yaku, "Seat Flower", [!matching_flower_value, !matching_flower_han], match(["flowers"], ~m"seat_flower:1")
+  define_yaku yaku, "Seat Season", [!matching_flower_value, !matching_flower_han], match(["flowers"], ~m"seat_season:1")
 end
 if !four_flowers_value > 0 do
   define_yaku yaku, "All Flowers", [!four_flowers_value, !four_flowers_han], match(["flowers"], ~m"1f:1, 2f:1, 3f:1, 4f:1"), ["Seat Flower"]
