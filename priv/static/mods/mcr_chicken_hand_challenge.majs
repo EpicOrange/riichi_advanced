@@ -1,3 +1,5 @@
+define "chicken_hand_challenge"
+
 replace all, "yaku", [1, "Fan"], [0, "Fan"]
 replace all, "yaku", [2, "Fan"], [0, "Fan"]
 replace all, "yaku", [4, "Fan"], [0, "Fan"]

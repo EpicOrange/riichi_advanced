@@ -1,0 +1,39 @@
+on before_scoring do
+  ch_points = max(@min_points, 8)
+end
+
+replace_yaku meta_yaku, "Chicken Hand", ["ch_points", "Han"]
+
+if defined("chicken_hand_challenge") do
+  on after_initialization do
+    rename_rule_tab("24 Fan", "12+ Fan") # for chiitoi mod
+    rename_rule_tab("88 Fan", "12+ Fan") # for kokushi mod
+  end
+  on after_initialization do
+    if @min_points > 8 do
+      delete_rule("Chicken Hand", "Chicken Hand")
+      add_rule("Chicken Hand", "Chicken Hand", "%{min} Fan if none of the other Fan apply to your hand (except for flower tiles).", %{min: @min_points}, -1)
+      add_rule("Chicken Hand", "Chicken Hand", "%{example_hand}", %{example_hand: ~t"234456m78p00z 44p4P 9p"})
+      add_rule("Chicken Hand", "Chicken Hand", @chicken_hand_desc)
+    end
+  end
+else
+  on after_initialization do
+    rename_rule_tab("24 Fan", "24+ Fan") # for chiitoi mod
+    rename_rule_tab("88 Fan", "24+ Fan") # for kokushi mod
+  end
+  on after_initialization do
+    if @min_points > 8 do
+      delete_rule("8 Fan", "Chicken Hand")
+      if @min_points < 24 do
+        add_rule("$min Fan", "Chicken Hand", "%{min} Fan if none of the other Fan apply to your hand (except for flower tiles).", %{min: @min_points}, -1)
+        add_rule("$min Fan", "Chicken Hand", "%{example_hand}", %{example_hand: ~t"234456m78p00z 44p4P 9p", min: @min_points})
+        add_rule("$min Fan", "Chicken Hand", @chicken_hand_desc, %{min: @min_points})
+      else
+        add_rule("24+ Fan", "Chicken Hand", "%{min} Fan if none of the other Fan apply to your hand (except for flower tiles).", %{min: @min_points}, -1)
+        add_rule("24+ Fan", "Chicken Hand", "%{example_hand}", %{example_hand: ~t"234456m78p00z 44p4P 9p", min: @min_points})
+        add_rule("24+ Fan", "Chicken Hand", @chicken_hand_desc, %{min: @min_points})
+      end
+    end
+  end
+end

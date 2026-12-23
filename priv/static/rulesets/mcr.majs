@@ -27,8 +27,8 @@ require "yaku/chiitoitsu", %{name: "Seven Pairs", value: 24}
 require "yaku/kokushi", %{name: "Thirteen Orphans", value: 88}
 require "head_bump"
 require "default_flowers", %{auto_flower_by_default: true}
-require "min_han", %{min: 8}
 require_after "global_mods"
+require_after "mcr_fix_yaku"
 
 set custom_style, %{
   tile_indices: %{
@@ -402,6 +402,23 @@ define_scoring tsumo do
   total += points :: "Self-drawn payment"
 end
 
+define_const chicken_hand_desc, """
+  In practice, this means the following:
+  - You must have two winds or two dragons as your pair, and these are the only honor tiles in hand. (avoids No Honors and All Types)
+  - You must discard any other terminal or honor pairs. (avoids Terminal or Honor Triplets, Pure Double Chow)
+  - You must have at least one triplet, but not all triplets or more than one concealed triplet. (avoids All Chows, All Pungs, Two Concealed Triplets)
+  - You must call at least once (no kongs) and not four times. (avoids Concealed Hand, Melded Hand, and any Kong)
+  - You must have all three suits in hand. (avoids One Voided Suit)
+  - You must have more than one wait. (avoids Closed Wait, Edge Wait, and Single Wait)
+  - You must win off a discard, and not on the fourth tile where three are visible. (avoids Self-Drawn, Robbing a Kong, Last Tile)
+  - You must avoid the following:
+    - 234 234 in one or two suits (Mixed Double Chow or Pure Double Chow)
+    - 234 567 in one suit (Short Straight)
+    - 222 222 in two suits (Double Pung)
+    - 123 789 in one suit (Two Terminal Chows)
+    - 234 345 456 in three suits (Mixed Shifted Chows)
+    - including all four of a single tile (Tile Hog)
+  """
 on after_initialization do
   add_rule("Rules", "Win Condition", "- (Knitted Straight) A knitted straight plus one set and a pair. A knitted straight consists of 147 of one suit, 258 of a second suit, and 369 of a third suit.", -100)
   add_rule("Rules", "Win Condition", "- (Knitted Hand) 14 unique tiles (no pair) from the following set of 16 tiles: 147 of one suit, 258 of a second suit, 369 of a third suit, all winds, and all dragons.", -100)
@@ -505,25 +522,9 @@ on after_initialization do
   add_rule("8 Fan", "Mixed Triple Chow", "%{example_hand}", %{example_hand: ~t"234m234p23477s44z 4z"})
   add_rule("8 Fan", "Mixed Straight", "You have 123 456 789, all of different suits.")
   add_rule("8 Fan", "Mixed Straight", "%{example_hand}", %{example_hand: ~t"123m789p456s1112z 2z"})
-  add_rule("8 Fan", "Chicken Hand", "None of the other Fan apply to your hand (except for flower tiles).", -1)
+  add_rule("8 Fan", "Chicken Hand", "8 Fan if none of the other Fan apply to your hand (except for flower tiles).", -1)
   add_rule("8 Fan", "Chicken Hand", "%{example_hand}", %{example_hand: ~t"234456m78p00z 44p4P 9p"})
-  add_rule("8 Fan", "Chicken Hand", """
-    In practice, this means the following:
-    - You must have two winds or two dragons as your pair, and these are the only honor tiles in hand. (avoids No Honors and All Types)
-    - You must discard any other terminal or honor pairs. (avoids Terminal or Honor Triplets, Pure Double Chow)
-    - You must have at least one triplet, but not all triplets or more than one concealed triplet. (avoids All Chows, All Pungs, Two Concealed Triplets)
-    - You must call at least once (no kongs) and not four times. (avoids Concealed Hand, Melded Hand, and any Kong)
-    - You must have all three suits in hand. (avoids One Voided Suit)
-    - You must have more than one wait. (avoids Closed Wait, Edge Wait, and Single Wait)
-    - You must win off a discard, and not on the fourth tile where three are visible. (avoids Self-Drawn, Robbing a Kong, Last Tile)
-    - You must avoid the following:
-      - 234 234 in one or two suits (Mixed Double Chow or Pure Double Chow)
-      - 234 567 in one suit (Short Straight)
-      - 222 222 in two suits (Double Pung)
-      - 123 789 in one suit (Two Terminal Chows)
-      - 234 345 456 in three suits (Mixed Shifted Chows)
-      - including all four of a single tile (Tile Hog)
-    """)
+  add_rule("8 Fan", "Chicken Hand", @chicken_hand_desc)
   add_rule("8 Fan", "Reversible Tiles", "Your hand is composed of tiles from the following (ignore flowers):")
   add_rule("8 Fan", "Reversible Tiles", "- Circle tiles: %{reversible_p}", %{reversible_p: ~t"1234589p"})
   add_rule("8 Fan", "Reversible Tiles", "- Bamboo tiles: %{reversible_s}", %{reversible_s: ~t"245689s"})
@@ -624,8 +625,6 @@ on after_initialization do
   add_rule("24+ Fan", "Seven Shifted Pairs (88 Fan)", "%{example_hand}", %{example_hand: ~t"3345566778899p 4p"})
   add_rule("24+ Fan", "Nine Gates (88 Fan)", "Your hand is concealed and is all one suit in the nine gates shape (1112345678999 + one extra tile).")
   add_rule("24+ Fan", "Nine Gates (88 Fan)", "%{example_hand}", %{example_hand: ~t"1123456789999s 1s"})
-  rename_rule_tab("24 Fan", "24+ Fan") # chiitoi mod
-  rename_rule_tab("88 Fan", "24+ Fan") # kokushi mod
 end
 
 set interruptible_actions, ["play_tile", "draw", "self_call", "upgrade_call"]
@@ -636,7 +635,13 @@ set max_rounds, 16
 
 # mods
 
+set default_mods, [
+  %{name: "lib/min_han", config: %{min: 8}},
+]
+
 define_mod_category "MCR"
+define_mod "lib/min_han", order: 1, name: "Minimum Fan", desc: "Minimum fan required to win (default 8). If this is 8 or higher, the value of Chicken Hand will be adjusted to match."
+config_mod "lib/min_han", name: "min", values: [0, 1, 2, 4, 8, 12, 16, 24, 32, 48, 64, 88], default: 8
 define_mod "mcr_mil_rules", name: "MIL rules", desc: "Adds the Mahjong International League rules regarding which fan can be scored with which. A guide is added to the Rules tab."
 define_mod "lib/tonpuu", name: "East Round Only", desc: "Play only the East Round (4 hands), instead of all four rounds (16 hands)"
 define_mod "lib/no_flowers", name: "No Flowers", desc: "Remove flowers from the game."
