@@ -1,5 +1,6 @@
 defmodule RiichiAdvancedWeb.CompassComponent do
   alias RiichiAdvanced.Riichi, as: Riichi
+  alias RiichiAdvanced.Utils, as: Utils
   use RiichiAdvancedWeb, :live_component
 
   def mount(socket) do
@@ -11,7 +12,7 @@ defmodule RiichiAdvancedWeb.CompassComponent do
   def render(assigns) do
     ~H"""
     <div class={["compass", @seat]} phx-click="compass_clicked" phx-target={@myself}>
-      <div class="centerpiece">
+      <div class={["centerpiece", Utils.get_relative_seat(@seat, @turn)]}>
         <div class="tiles-left"><%= @tiles_left %></div>
         <div class="riichi-stick-counter" :if={@display_riichi_sticks}><%= @riichi_sticks %></div>
         <div class="honba-counter" :if={@display_honba}><%= @honba %></div>

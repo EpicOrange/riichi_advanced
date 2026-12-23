@@ -895,14 +895,26 @@ div.compass > div.centerpiece {
   color: white;
   transform-origin: 50% 50%;
 }
-div.compass > div.centerpiece::before {
-  position: absolute;
-  content: "";
-  background: #5F5F5F;
-  border: calc(0.55 * var(--tile-size)) ridge #5F5F5F;
-  left: calc(50% - (0.55 * var(--tile-size)));
-  top: calc(50% - (0.55 * var(--tile-size)));
-  z-index: -1;
+div.compass > div.centerpiece {
+  &::before, &::after {
+    position: absolute;
+    content: "";
+    background: #5F5F5F;
+    border: calc(0.55 * var(--tile-size)) solid #5F5F5F;
+    border-radius: 50%;
+    left: calc(50% - (0.55 * var(--tile-size)));
+    top: calc(50% - (0.55 * var(--tile-size)));
+    z-index: -1;
+  }
+  &::after {
+    border: calc(0.45 * var(--tile-size)) solid #5F5F5F;
+    left: calc(50% - (0.45 * var(--tile-size)));
+    top: calc(50% - (0.45 * var(--tile-size)));
+  }
+  &.self::before { border-bottom-color: var(--tile-back); }
+  &.shimocha::before { border-right-color: var(--tile-back); }
+  &.toimen::before { border-top-color: var(--tile-back); }
+  &.kamicha::before { border-left-color: var(--tile-back); }
 }
 div.compass > div.centerpiece > div.tiles-left:last-child {
   transform: translateY(calc(0.2 * var(--tile-size)));
