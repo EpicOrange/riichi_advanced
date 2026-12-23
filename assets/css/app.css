@@ -1949,7 +1949,7 @@ div.tile[played] {
   }
   100% {}
 }
-div.hand.just-drew div.tiles > div:not(.draw) ~ div.draw:not(.drag-item) {
+div.hand div.tiles > div:not(.draw) ~ div.draw:not(.drag-item) {
   animation: slideLeft 0.2s ease forwards;
 }
 

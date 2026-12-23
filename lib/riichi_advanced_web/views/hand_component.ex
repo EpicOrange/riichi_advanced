@@ -28,8 +28,9 @@ defmodule RiichiAdvancedWeb.HandComponent do
   end
 
   def render(assigns) do
+    assigns.__changed__|> IO.inspect(label: "Rerendering #{assigns.seat}", charlists: :as_lists, limit: :infinity)
     ~H"""
-    <div id={@id} class={[@id, @just_called != nil && "just-called", @just_upgraded != nil && "just-upgraded", @just_called_flower != nil && "just-called-flower", @just_drew && "just-drew", not Enum.empty?(@marking) && "marking", @your_turn? && "your-turn"]} phx-hook="Hand" data-seat={@seat}>
+    <div id={@id} class={[@id, @just_called != nil && "just-called", @just_upgraded != nil && "just-upgraded", @just_called_flower != nil && "just-called-flower", not Enum.empty?(@marking) && "marking", @your_turn? && "your-turn"]} phx-hook="Hand" data-seat={@seat}>
       <%= if @your_hand? do %>
         <%= if not Enum.empty?(@marking) and @viewer != :spectator do %>
           <div class={[@id, "tiles"]} phx-hook="SortableHand" id={@id <> " tiles"}>
@@ -335,12 +336,12 @@ defmodule RiichiAdvancedWeb.HandComponent do
       else socket end
     else socket end
 
-    # animate incoming draws
-    socket = if Map.has_key?(assigns, :draw) and length(assigns.draw) > length(socket.assigns.draw) do
-      socket = assign(socket, :just_drew, true)
-      :timer.apply_after(750, Kernel, :send, [self(), {:reset_draw_anim, assigns.seat}])
-      socket
-    else socket end
+    # # animate incoming draws
+    # socket = if Map.has_key?(assigns, :draw) and length(assigns.draw) > length(socket.assigns.draw) do
+    #   socket = assign(socket, :just_drew, true)
+    #   :timer.apply_after(750, Kernel, :send, [self(), {:reset_draw_anim, assigns.seat}])
+    #   socket
+    # else socket end
 
     socket = assigns
     |> Map.drop([:flash])
