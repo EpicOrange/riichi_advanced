@@ -372,6 +372,7 @@ defmodule RiichiAdvancedWeb.GameLive do
     |> case do
       nil when is_number(ix) -> {:noreply, socket}
       nil ->
+        hand = player.hand # no draw
         # check if opponent is visible and tenpai
         tenpai? = player.hand_revealed and not Enum.empty?(tenpai_definitions) and Match.match_hand(hand, player.calls, tenpai_definitions, player.tile_behavior)
         if tenpai? do
@@ -589,6 +590,7 @@ defmodule RiichiAdvancedWeb.GameLive do
       socket = socket
       |> assign(:state, state)
       |> update_interaction_state(&%{&1 | playable_indices: state.players[socket.assigns.seat].cache.playable_indices, hide_buttons: false})
+      |> push_event("clear-waits", %{})
       |> assign(:revealed_tiles, RiichiAdvanced.GameState.get_revealed_tiles(state))
       |> assign(:marking, RiichiAdvanced.GameState.Marking.needs_marking?(state, socket.assigns.seat))
       {:noreply, socket}

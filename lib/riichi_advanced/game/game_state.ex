@@ -1121,8 +1121,7 @@ defmodule RiichiAdvanced.GameState do
 
   def get_visible_waits(state, seat, index) do
     player = state.players[seat]
-    hand = player.hand ++ player.draw
-    hand = if index != nil do List.delete_at(hand, index) else hand end
+    hand = if index != nil do List.delete_at(player.hand ++ player.draw, index) else player.hand end
     calls = player.calls
     win_definitions = Rules.get(state.rules_ref, :show_waits_definitions, [])
     tile_behavior = player.tile_behavior

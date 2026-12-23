@@ -111,15 +111,15 @@ Hooks.Hand = {
       if (showWaits === null) return;
       const ix = +target.attributes.getNamedItem("data-id").value;
       const seat = this.el.attributes.getNamedItem("data-seat").value;
-      const yourTurn = this.el.attributes.getNamedItem("data-your-turn").value;
-      showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {seat, yourTurn, ix}}));
+      const yourHand = this.el.classList.contains("self");
+      showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {seat, yourHand, ix}}));
     }, true);
     this.el.addEventListener("mouseleave", e => {
       const showWaits = document.getElementById("show-waits");
       if (showWaits === null) return;
       const seat = this.el.attributes.getNamedItem("data-seat").value;
-      const yourTurn = this.el.attributes.getNamedItem("data-your-turn").value;
-      showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {seat, yourTurn, ix: null}}));
+      const yourHand = this.el.classList.contains("self");
+      showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {seat, yourHand, ix: null}}));
     }, true);
   }
 };
@@ -133,13 +133,13 @@ Hooks.ShowWaits = {
       if (this.waitsByKey === null || e.detail === null || e.detail.ix === null) {
         this.el.replaceChildren();
       } else {
-        const key = e.detail.yourTurn ? e.detail.ix : e.detail.seat;
+        const key = e.detail.yourHand ? e.detail.ix : e.detail.seat;
         this.currentKey = key;
         const waits = this.waitsByKey[key];
         if (waits === undefined || waits === "loading") {
           this.el.replaceChildren();
           this.el.appendChild(document.importNode(document.getElementById("visible-waits-loading").content, true));
-          if (waits !== "loading") {
+          if (waits === undefined) {
             // retrieve waits
             this.waitsByKey[key] = "loading";
             this.seat = e.detail.seat;
@@ -186,6 +186,7 @@ Hooks.ShowWaits = {
       if (waits === null || this.waitsByKey == null) {
         // not tenpai
         this.waitsByKey = null;
+        this.currentKey = null;
       } else if (e.detail.yourTurn) {
         for (const ix of ixs) this.waitsByKey[ix] = waits;
       } else {
