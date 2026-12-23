@@ -901,7 +901,7 @@ div.compass > div.centerpiece {
     content: "";
     background: #5F5F5F;
     border: calc(0.55 * var(--tile-size)) solid #5F5F5F;
-    border-radius: 50%;
+    border-radius: calc(0.05 * var(--tile-size));
     left: calc(50% - (0.55 * var(--tile-size)));
     top: calc(50% - (0.55 * var(--tile-size)));
     z-index: -1;
