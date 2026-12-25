@@ -3,17 +3,12 @@ on after_initialization do
   add_rule("Rules", !name, "If all four players discard the same wind tile as their first discard, the game ends in an abortive draw.")
 end
 
-def set_suufonrenda do
-  if status("discards_empty") do
-    set_status("$status")
-    if status("$status", as: "everyone") do
-      pause(1000)
-      abortive_draw(!name)
-    end
+def discard_passed, append: true do
+  if num_players(4) and no_calls_yet and not_ended_by_abortive_draw
+      and last_discard_matches("wind") and match(["all_ponds"], ~m"quad:1, any:-1") do
+    pause(1000)
+    abortive_draw(!name)
   end
 end
 
-define_play_effect "1z" do set_suufonrenda(%{status: "suufonrenda_1z"}) end
-define_play_effect "2z" do set_suufonrenda(%{status: "suufonrenda_2z"}) end
-define_play_effect "3z" do set_suufonrenda(%{status: "suufonrenda_3z"}) end
-define_play_effect "4z" do set_suufonrenda(%{status: "suufonrenda_4z"}) end
+apply append, "constants.can_draw_condition", not_ended_by_abortive_draw
