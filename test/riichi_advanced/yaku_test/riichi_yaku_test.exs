@@ -348,14 +348,14 @@ defmodule RiichiAdvanced.YakuTest.RiichiYaku do
         "west": ["2m", "4m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "4z", "5z", "6z"],
         "north": ["2m", "4m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "4z", "5z", "6z"]
       },
-      "starting_draws": ["3z", "3z", "3z", "3z", "4p", "6p"],
+      "starting_draws": ["3z", "3z", "3z", "9m", "4p", "6p"],
       "starting_round": 4
     }
     """, [
       %{"type" => "discard", "tile" => "3z", "player" => 0, "tsumogiri" => true},
       %{"type" => "discard", "tile" => "3z", "player" => 1, "tsumogiri" => true},
       %{"type" => "discard", "tile" => "3z", "player" => 2, "tsumogiri" => true},
-      %{"type" => "discard", "tile" => "3z", "player" => 3, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "9m", "player" => 3, "tsumogiri" => true},
       %{"type" => "discard", "tile" => "4p", "player" => 0, "tsumogiri" => true},
       %{"type" => "buttons_pressed", "buttons" => [nil, %{"button" => "chii", "call_choice" => ["2p", "3p"], "called_tile" => "4p"}, nil, nil]},
       %{"type" => "discard", "tile" => "4z", "player" => 1, "tsumogiri" => false},
@@ -378,13 +378,13 @@ defmodule RiichiAdvanced.YakuTest.RiichiYaku do
         "west": ["4m", "8m", "1p", "2p", "5p", "8p", "3s", "6s", "9s", "1z", "2z", "4z", "5z"],
         "north": ["4m", "8m", "1p", "2p", "5p", "8p", "3s", "6s", "9s", "1z", "2z", "4z", "5z"]
       },
-      "starting_draws": ["3z", "3z", "3z", "3z", "4p", "3m"]
+      "starting_draws": ["3z", "3z", "3z", "9m", "4p", "3m"]
     }
     """, [
       %{"type" => "discard", "tile" => "3z", "player" => 0, "tsumogiri" => true},
       %{"type" => "discard", "tile" => "3z", "player" => 1, "tsumogiri" => true},
       %{"type" => "discard", "tile" => "3z", "player" => 2, "tsumogiri" => true},
-      %{"type" => "discard", "tile" => "3z", "player" => 3, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "9m", "player" => 3, "tsumogiri" => true},
       %{"type" => "discard", "tile" => "4p", "player" => 0, "tsumogiri" => true},
       %{"type" => "buttons_pressed", "buttons" => [nil, %{"button" => "chii"}, nil, nil]},
       %{"type" => "discard", "tile" => "4z", "player" => 1, "tsumogiri" => false},
