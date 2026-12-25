@@ -12,7 +12,7 @@ end
 # additional furiten check for chankan
 def discard_passed, append: true do
   as everyone do
-    if @can_chankan and match(["hand", "calls", "last_called_tile"], ["win"]) do
+    if +@can_chankan and match(["hand", "calls", "last_called_tile"], ["win"]) do
       set_status("furiten")
     end
   end
