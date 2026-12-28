@@ -141,7 +141,6 @@ Hooks.ShowWaits = {
   mounted() {
     this.currentKey = null;
     this.waitsByKey = {}; // null if not tenpai
-    this.lastHash = null;
     this.el.addEventListener("ra:render-waits", e => {
       if (this.waitsByKey === null || e.detail === null || e.detail.ix === null) {
         this.el.replaceChildren();
@@ -160,7 +159,7 @@ Hooks.ShowWaits = {
           }
         } else {
           this.el.replaceChildren();
-          if (waits[0] !== undefined) {
+          if (waits !== null && waits[0] !== undefined) {
             let total = 0;
             for (const {tile, num, label} of waits) {
               const waitElement = document.createElement("div");
@@ -196,13 +195,14 @@ Hooks.ShowWaits = {
       const waits = e.detail.waits;
       const showWaits = document.getElementById("show-waits");
       if (showWaits === null) return;
-      if (e.detail.yourTurn) {
+      const yourHand = e.detail.viewer === e.detail.seat;
+      if (yourHand) {
         for (const ix of ixs) this.waitsByKey[ix] = waits;
       } else {
         this.waitsByKey[e.detail.seat] = waits;
       }
       if (waits === null) this.currentKey = null;
-      showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {...e.detail, ix: this.currentKey}}));
+      showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {...e.detail, yourHand, ix: this.currentKey}}));
     });
     window.addEventListener("phx:clear-waits", e => {
       this.waitsByKey = {};
