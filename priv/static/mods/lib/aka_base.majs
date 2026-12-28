@@ -1,11 +1,48 @@
-# count aka
-on before_win do
-  # use add_counter to be compatible with other aka mods
-  add_counter("aka", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, aka:1")
-end
-
-define_yaku extra_yaku, "Aka", "aka", counter_at_least("aka", 1)
+default closed_only, false
+default closed_only_aka, !closed_only
+default closed_only_ao, !closed_only
+default closed_only_kin, !closed_only
+default open_only, false
+default open_only_aka, !open_only
+default open_only_ao, !open_only
+default open_only_kin, !open_only
 
 def do_tag_aka do
   tag_tiles("dora", "$tile")
+end
+
+# count aka
+on before_win do
+  add_counter("aka", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, aka:1")
+  add_counter("ao",  "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, ao:1")
+  add_counter("kin", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, kin:1")
+end
+
+cond do
+  !closed_only_aka -> define_yaku extra_yaku, "Aka", ["aka", !han], aka >= 1 and @closed_hand
+  !open_only_aka   -> define_yaku extra_yaku, "Aka", ["aka", !han], aka >= 1 and not @closed_hand
+  true             -> define_yaku extra_yaku, "Aka", ["aka", !han], aka >= 1
+end
+cond do
+  !closed_only_ao  -> define_yaku extra_yaku, "Ao", ["ao", !han], ao >= 1 and @closed_hand
+  !open_only_ao    -> define_yaku extra_yaku, "Ao", ["ao", !han], ao >= 1 and not @closed_hand
+  true             -> define_yaku extra_yaku, "Ao", ["ao", !han], ao >= 1
+end
+cond do
+  !closed_only_kin -> define_yaku extra_yaku, "Kin", ["kin", !han], kin >= 1 and @closed_hand
+  !open_only_kin   -> define_yaku extra_yaku, "Kin", ["kin", !han], kin >= 1 and not @closed_hand
+  true             -> define_yaku extra_yaku, "Kin", ["kin", !han], kin >= 1
+end
+
+cond do
+  !closed_only_aka -> on after_initialization do add_rule("Tiles", "Aka", "(Closed hands only)") end
+  !open_only_aka   -> on after_initialization do add_rule("Tiles", "Aka", "(Open hands only)") end
+end
+cond do
+  !closed_only_ao  -> on after_initialization do add_rule("Tiles", "Ao", "(Closed hands only)") end
+  !open_only_ao    -> on after_initialization do add_rule("Tiles", "Ao", "(Open hands only)") end
+end
+cond do
+  !closed_only_kin -> on after_initialization do add_rule("Tiles", "Kin", "(Closed hands only)") end
+  !open_only_kin   -> on after_initialization do add_rule("Tiles", "Kin", "(Open hands only)") end
 end

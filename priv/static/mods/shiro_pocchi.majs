@@ -1,5 +1,7 @@
+default ippatsu_only, false
+
 on after_initialization do
-  add_rule("Tiles", "Shiro Pocchi", "One of the white dragons %{5z} is replaced with a shiro pocchi %{shiro_pocchi}. Shiro pocchi acts a joker tile when drawn while in riichi.", %{"5z": ~t"5z", shiro_pocchi: ~t"9z"}, -99)
+  add_rule("Tiles", "Shiro Pocchi", "One of the white dragons %{5z} is replaced with a shiro pocchi %{shiro_pocchi}. Shiro pocchi acts a joker tile when drawn while in riichi.", %{"5z": ~t"5z", shiro_pocchi: ~t"9z"}, -80)
 end
 
 replace 1, "wall", "5z", "9z"

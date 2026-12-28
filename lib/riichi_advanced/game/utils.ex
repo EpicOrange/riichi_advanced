@@ -136,7 +136,9 @@ defmodule RiichiAdvanced.Utils do
     |> Enum.reduce(MapSet.new(), &MapSet.union/2)
   end
   def apply_tile_aliases(tile, tile_behavior) do
+    tile = strip_attrs(tile, :invisible)
     Map.get(tile_behavior.mappings, tile, MapSet.new())
+    |> MapSet.union(Map.get(tile_behavior.mappings, tile, MapSet.new()))
     |> MapSet.union(Map.get(tile_behavior.mappings, strip_attrs(tile), MapSet.new()))
     |> MapSet.put(tile)
     # every joker is connected to any-tile jokers

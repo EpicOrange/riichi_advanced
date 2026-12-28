@@ -1,5 +1,5 @@
 # replace closed call check
-replace all, "", ["chii", "pon", "daiminkan", "kakan"], ["ton", "chii", "chon", "chon_honors", "daiminfuun", "pon", "daiminkan", "kapon", "kakakan", "kafuun", "kakan"]
+define_const closed_hand, has_no_call_named("ton", "chii", "chon", "chon_honors", "daiminfuun", "pon", "daiminkan", "kapon", "kakakan", "kafuun", "kakan")
 replace all, "buttons.kakan.show_when", ["kakan"], ["kakan", "kakakan"]
 apply set_append, "constants.closed_kans", ["anfuun"]
 apply set_append, "set_definitions.closed_kan_call", ~s"anfuun"

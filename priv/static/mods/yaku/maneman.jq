@@ -52,7 +52,7 @@
 ]
 |
 .yaku_precedence += {
-  "Maneman": [1, 2, 3, 4]
+  "Maneman": [[1, "Han"], [2, "Han"], [3, "Han"], [4, "Han"]]
 }
 |
 if .score_calculation.yaku_lists | any(index("maneman")) then . else

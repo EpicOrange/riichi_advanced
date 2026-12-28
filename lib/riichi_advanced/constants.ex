@@ -487,6 +487,7 @@ defmodule RiichiAdvanced.Constants do
     {"hochi_rules",  "Hochi Rules", "The oldest written ruleset for Riichi, featuring 300 point riichi bets and no fu rounding."},
     {"tokyo_rules",  "Tokyo Rules (beta)", "Tokyo rules introduces the 1 han minimum, with 100 point riichi bets, dora, and dice providing bonus han."},
     {"mini_mahjong", "Mini Mahjong", "Standard riichi mahjong except you have 7 tiles and win on 8."},
+    {"aka_kin",      "Aka-Kin Mahjong (beta)", "Riichi mahjong that replaces 17 tiles with special ones: eight aka (red) tiles that are good for closed hands, eight kin (gold) tiles that are good for open hands, and one prismatic/rainbow tile that is good for both."},
   ]
   @available_other_rulesets [
     {"hk",           "Hong Kong", "Hong Kong Old Style mahjong. Three point minimum, everyone pays for a win, and win instantly if you have seven flowers."},
