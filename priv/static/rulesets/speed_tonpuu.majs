@@ -36,7 +36,7 @@ apply set_append, "default_mods", [
   %{name: "lib/yaku/sanrenkou", config: %{san_name: "Sanrenkou", san_value: 2}},
   "lib/yaku/riichi_suurenkou",
   %{name: "lib/yaku/shiisanpuutaa", config: %{list: "yakuman", value: 1, han: "★"}},
-  "yaku/shiisanuushi",
+  %{name: "lib/yaku/shiisanuushi", config: %{list: "yakuman", value: 1, han: "★"}},
   "lib/pao_suukantsu",
   "pao_rinshan",
   %{name: "lib/yaku/riichi_renhou", config: %{is: "Yakuman"}},

@@ -305,7 +305,7 @@ define_preset "Just Like Modded Minecraft", [
   "yaku/ishino_uenimo_sannen",
   "yaku/toukanhou",
   %{name: "lib/yaku/shiisanpuutaa", config: %{list: "yakuman", value: 1, han: "★"}},
-  "yaku/shiisanuushi",
+  %{name: "lib/yaku/shiisanuushi", config: %{list: "yakuman", value: 1, han: "★"}},
   "lib/yaku/riichi_suurenkou",
   "yaku/suuchoupaikou",
   "lib/yaku/shousharin",
