@@ -369,34 +369,6 @@ defmodule RiichiAdvancedWeb.LogLive do
     end
   end
 
-  def handle_info(%{event: "reset_visible_waits"}, socket) do
-    {:noreply, socket}
-  end
-
-  def handle_info({:reset_hand_anim, seat}, socket) do
-    relative_seat = Utils.get_relative_seat(socket.assigns.seat, seat)
-    send_update(RiichiAdvancedWeb.HandComponent, id: "hand #{relative_seat}", hand: socket.assigns.state.players[seat].hand, played_tile: nil, played_tile_index: nil)
-    {:noreply, socket}
-  end
-
-  def handle_info({:reset_call_anim, seat}, socket) do
-    relative_seat = Utils.get_relative_seat(socket.assigns.seat, seat)
-    send_update(RiichiAdvancedWeb.HandComponent, id: "hand #{relative_seat}", just_called: false)
-    {:noreply, socket}
-  end
-
-  def handle_info({:reset_draw_anim, seat}, socket) do
-    relative_seat = Utils.get_relative_seat(socket.assigns.seat, seat)
-    send_update(RiichiAdvancedWeb.HandComponent, id: "hand #{relative_seat}", just_drew: false)
-    {:noreply, socket}
-  end
-
-  def handle_info({:reset_discard_anim, seat}, socket) do
-    relative_seat = Utils.get_relative_seat(socket.assigns.seat, seat)
-    send_update(RiichiAdvancedWeb.PondComponent, id: "pond #{relative_seat}", just_discarded: false)
-    {:noreply, socket}
-  end
-
   def handle_info({:play_tile, _index}, socket), do: {:noreply, socket}
   def handle_info({:mark_tile, _seat, _index, _source}, socket), do: {:noreply, socket}
   def handle_info({:unmark_tile, _seat, _index, _source}, socket), do: {:noreply, socket}

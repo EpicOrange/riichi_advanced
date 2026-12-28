@@ -334,7 +334,6 @@ defmodule RiichiAdvanced.Utils do
     not_visible = (facedown or concealed) and not Map.get(assigns, :your_hand?, true) # i.e. send 1x to other players
     anim = has_attr?(tile, ["anim"])
     sideways = i != nil and i == Map.get(assigns, :riichi_index, nil) or has_attr?(tile, ["sideways"])
-    just_played = Map.get(assigns, :just_discarded?, false) and Map.has_key?(assigns, :pond) and i != nil and i == length(assigns.pond) - 1
     riichi = Map.has_key?(assigns, :riichi_index) and i != nil and i == assigns.riichi_index
     number_class = case Riichi.to_num(tile) do
       1 -> ["one"]
@@ -374,7 +373,6 @@ defmodule RiichiAdvanced.Utils do
       reversed && "reversed",
       anim && "anim",
       sideways && "sideways",
-      just_played && "just-played",
       riichi && "sideways",
     ] ++ extra_classes ++ number_class ++ color_classes
     |> Enum.reject(& &1 == false)

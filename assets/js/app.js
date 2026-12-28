@@ -24,28 +24,32 @@ Hooks.SortableHand = {
   mounted() {
     new Sortable(this.el, {
       animation: 150,
-      delay: 0,
+      delay: 50,
+      filter: ".call, .removed",
       dragClass: "drag-item",
-      filter: ".call",
       ghostClass: "drag-ghost",
-      fallbackTolerance: 10,
+      fallbackClass: "drag-fallback",
       forceFallback: true,
       sort: true,
       onStart: e => {
         window.dragging = true;
         window.mouseDownElement = null;
+        if (window.selectedTile !== null) window.selectedTile.removeAttribute("selected");
+        this.el.parentElement.setAttribute("no-anim", "");
+        window.selectedTile = null;
       },
       onEnd: e => {
+        const index = +e.item.attributes.getNamedItem("data-id").value; // of dragged item
         const {clientX, clientY} = e.originalEvent.changedTouches?.[0] || e.originalEvent;
-        // just check cursor position to see if we landed in this element
+        // just check final cursor position to see if it's in the sortable element
         const elems = document.elementsFromPoint(clientX, clientY);
         if (elems.includes(this.el)) {
-          let params = {old: e.oldIndex, new: e.newIndex, ...e.item.dataset}
-          this.pushEventTo(this.el, "reposition", params)
+          let params = {old: index, new: e.newDraggableIndex, ...e.item.dataset};
+          this.pushEventTo(this.el, "reposition", params);
         } else {
-          this.el.removeAttribute("selected");
-          this.el.setAttribute("played", "");
-          this.pushEvent("play_tile", {index: e.oldDraggableIndex}, playTileCallback(this.el))
+          e.item.removeAttribute("selected");
+          e.item.setAttribute("played", "");
+          this.pushEvent("play_tile", {index}, playTileCallback(e.item));
           window.selectedTile = null;
         }
         window.dragging = false;
@@ -69,11 +73,12 @@ const playTileCallback = playedTile => () => {
 Hooks.Hand = {
   mounted() {
     // play and discard tiles
-    this.el.addEventListener('mousedown', e => {
+    this.el.addEventListener('mouseup', e => {
+      if (window.dragging) return;
       let target = getHoveredTileElement(e.target);
       if (target === null) return;
       // if we're a piano key, find the corresponding tile
-      if (!target.parentElement.id.includes("self")) {
+      if (target.classList.contains("hand-piano-key")) {
         const hand = document.getElementById("hand self tiles");
         const ix = [...target.parentElement.children].indexOf(target);
         target = [...hand.children].filter(e => !e.classList.contains("removed"))[ix] || null;
@@ -82,13 +87,13 @@ Hooks.Hand = {
         return; // mark instead
       }
       window.ignoreDoubleClick = true;
-      e.stopPropagation();
       if (window.selectedTile !== target || !target.hasAttribute("selected")) {
         if (window.selectedTile !== null) window.selectedTile.removeAttribute("selected");
         target.setAttribute("selected", "");
         window.selectedTile = target;
       } else if (target.parentElement.parentElement.classList.contains("your-turn") && target.hasAttribute("selected")) {
         target.removeAttribute("selected");
+        this.el.removeAttribute("no-anim");
         target.setAttribute("played", "");
         window.selectedTile = null;
         this.pushEvent("play_tile", {index: +target.attributes.getNamedItem("data-id").value}, playTileCallback(target));
@@ -99,6 +104,14 @@ Hooks.Hand = {
       const tiles = this.el.querySelector(".tiles");
       for (const tile of tiles.children) tile.removeAttribute("selected");
       window.selectedTile = null;
+    });
+    window.addEventListener("phx:new-round", e => {
+      this.el.removeAttribute("no-anim");
+      window.dispatchEvent(new CustomEvent("phx:clear-waits"));
+      window.dispatchEvent(new CustomEvent("phx:clear-selection"));
+    });
+    window.addEventListener("phx:round-end", e => {
+      this.el.setAttribute("no-anim", "");
     });
 
     // need to not let the liveview send hover diffs while dragging
@@ -183,15 +196,12 @@ Hooks.ShowWaits = {
       const waits = e.detail.waits;
       const showWaits = document.getElementById("show-waits");
       if (showWaits === null) return;
-      if (waits === null || this.waitsByKey == null) {
-        // not tenpai
-        this.waitsByKey = null;
-        this.currentKey = null;
-      } else if (e.detail.yourTurn) {
+      if (e.detail.yourTurn) {
         for (const ix of ixs) this.waitsByKey[ix] = waits;
       } else {
         this.waitsByKey[e.detail.seat] = waits;
       }
+      if (waits === null) this.currentKey = null;
       showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {...e.detail, ix: this.currentKey}}));
     });
     window.addEventListener("phx:clear-waits", e => {
@@ -333,7 +343,7 @@ Hooks.ClickListener = {
   updated() {
     document.querySelectorAll("div.tile.dora").forEach(tile => {
       for (const anim of tile.getAnimations({subtree: true}))
-        if (anim.animationName.startsWith("dora"))
+        if (anim && anim.animationName.startsWith("dora"))
           anim.startTime = 0;
     });
   }

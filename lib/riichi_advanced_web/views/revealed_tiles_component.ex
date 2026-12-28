@@ -15,16 +15,16 @@ defmodule RiichiAdvancedWeb.RevealedTilesComponent do
     ~H"""
     <div class={[@id]}>
       <%= if Enum.empty?(@marking) do %>
-        <div class={Utils.get_tile_class(tile, i, assigns)} :for={{tile, i} <- prepare_revealed_tiles(@revealed_tiles, @marking)}></div>
+        <div class={Utils.get_tile_class(tile, i)} :for={{tile, i} <- prepare_revealed_tiles(@revealed_tiles, @marking)}></div>
       <% else %>
         <%= for {tile, i} <- prepare_revealed_tiles(@revealed_tiles, @marking) do %>
           <%= if GenServer.call(@game_state, {:can_mark?, @viewer, nil, i, :revealed_tile}) do %>
-            <div class={Utils.get_tile_class(tile, i, assigns, ["markable"])} phx-cancellable-click="mark_tile" phx-target={@myself} phx-value-index={i}></div>
+            <div class={Utils.get_tile_class(tile, i, ["markable"])} phx-cancellable-click="mark_tile" phx-target={@myself} phx-value-index={i}></div>
           <% else %>
             <%= if GenServer.call(@game_state, {:is_marked?, @viewer, nil, i, :revealed_tile}) do %>
-              <div class={Utils.get_tile_class(tile, i, assigns, ["marked"])}></div>
+              <div class={Utils.get_tile_class(tile, i, ["marked"])}></div>
             <% else %>
-              <div class={Utils.get_tile_class(tile, i, assigns)}></div>
+              <div class={Utils.get_tile_class(tile, i)}></div>
             <% end %>
           <% end %>
         <% end %>

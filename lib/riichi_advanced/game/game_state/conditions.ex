@@ -562,7 +562,7 @@ defmodule RiichiAdvanced.GameState.Conditions do
       "call_choice_contains" ->
         tiles = Enum.at(opts, 0, []) |> Enum.map(&Utils.to_tile(&1))
         count = Enum.at(opts, 1, 1)
-        called_tiles = context.choice.chosen_call_choice
+        called_tiles = context.choice.chosen_call_choice || []
         Utils.count_tiles(called_tiles, tiles) >= count
       "tag_exists"          -> Enum.all?(opts, &Map.has_key?(state.tags, &1))
       "tagged"              ->

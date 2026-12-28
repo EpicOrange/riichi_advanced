@@ -42,15 +42,15 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
         <%= if @winner != nil and Map.has_key?(@winner, :yaku) and @winner.yaku != nil do %>
           <div class="winning-hand-container">
             <div class="hand winning-hand">
-              <div class={Utils.get_tile_class(tile, i, assigns)} :for={{tile, i} <- Enum.with_index(@winner.arranged_hand)}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
+              <div class={Utils.get_tile_class(tile, i, %{})} :for={{tile, i} <- Enum.with_index(@winner.arranged_hand)}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
               <%= for {name, call, i, _j} <- process_calls(@winner.arranged_calls, length(@winner.arranged_hand)) do %>
                 <div class={["call", (name == "_flowers" and length(call) > 3) && "winning-flowers"]}>
                   <div class="flower-count" :if={name == "_flowers" and length(call) > 3}>&#215;<%= length(call) %></div>
-                  <div class={Utils.get_tile_class(tile, i, assigns)} :for={tile <- call}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
+                  <div class={Utils.get_tile_class(tile, i, %{})} :for={tile <- call}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
                 </div>
               <% end %>
               <div class="winning-tile-container call">
-                <div class={Utils.get_tile_class(@winner.winning_tile, nil, assigns, ["winning-tile"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(@winner.winning_tile) %></div>
+                <div class={Utils.get_tile_class(@winner.winning_tile, nil, %{}, ["winning-tile"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(@winner.winning_tile) %></div>
                 <div class="winning-tile-text"><%= dt(@lang, @winner.winning_tile_text) %></div>
               </div>
             </div>
@@ -58,23 +58,23 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
               <%= for {tile, i} <- Utils.index_separated_hand(@winner.separated_hand |> Utils.remove_attr("transparent")) do %>
                 <%= if Utils.has_attr?(tile, ["am_winning_tile"]) do %>
                   <div class="winning-tile-container">
-                    <div class={Utils.get_tile_class(tile, i, assigns, [@yaku_hover_info && i in @yaku_hover_info.hand_ixs && "inactive"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
+                    <div class={Utils.get_tile_class(tile, i, %{}, [@yaku_hover_info && i in @yaku_hover_info.hand_ixs && "inactive"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
                     <div class="winning-tile-text"><%= dt(@lang, @winner.winning_tile_text) %></div>
                   </div>
                 <% else %>
-                  <div class={Utils.get_tile_class(tile, i, assigns, [@yaku_hover_info && i in @yaku_hover_info.hand_ixs && "inactive"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
+                  <div class={Utils.get_tile_class(tile, i, %{}, [@yaku_hover_info && i in @yaku_hover_info.hand_ixs && "inactive"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
                 <% end %>
               <% end %>
               <%= for {name, call, i, j} <- process_calls(@winner.separated_calls, length(@winner.arranged_hand)) do %>
                 <div class={["call", (name == "_flowers" and length(call) > 3) && "winning-flowers"]}>
                   <div class="flower-count" :if={name == "_flowers" and length(call) > 3}>&#215;<%= length(call) %></div>
-                  <div class={Utils.get_tile_class(tile, i, assigns, [@yaku_hover_info && (i in @yaku_hover_info.call_ixs or j+k in @yaku_hover_info.hand_ixs) && "inactive"])} :for={{tile, k} <- Enum.with_index(call)}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
+                  <div class={Utils.get_tile_class(tile, i, %{}, [@yaku_hover_info && (i in @yaku_hover_info.call_ixs or j+k in @yaku_hover_info.hand_ixs) && "inactive"])} :for={{tile, k} <- Enum.with_index(call)}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
                 </div>
               <% end %>
               <%= if not Enum.any?(@winner.separated_hand, &Utils.has_attr?(&1, ["am_winning_tile"])) do %>
                 <% i = @winner.hand_tile_count %>
                 <div class="winning-tile-container call">
-                  <div class={Utils.get_tile_class(@winner.winning_tile, i, assigns, ["winning-tile", @yaku_hover_info && i in @yaku_hover_info.hand_ixs && "inactive"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(@winner.winning_tile) %></div>
+                  <div class={Utils.get_tile_class(@winner.winning_tile, i, %{}, ["winning-tile", @yaku_hover_info && i in @yaku_hover_info.hand_ixs && "inactive"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(@winner.winning_tile) %></div>
                   <div class="winning-tile-text"><%= dt(@lang, @winner.winning_tile_text) %></div>
                 </div>
               <% end %>

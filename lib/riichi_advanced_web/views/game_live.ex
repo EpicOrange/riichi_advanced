@@ -587,10 +587,25 @@ defmodule RiichiAdvancedWeb.GameLive do
         assign(socket, :waiting_on_timer, false)
       else socket end
 
+      # reset anims if visible screen changed to nil
+      socket = if socket.assigns.state.visible_screen != nil and state.visible_screen == nil do
+        push_event(socket, "new-round", %{})
+      else socket end
+
+      # disable anims if visible screen changed to non-nil
+      socket = if socket.assigns.state.visible_screen == nil and state.visible_screen != nil do
+        push_event(socket, "round-end", %{})
+      else socket end
+
+      # clear waits if any player hand changed
+      keys = [:hand, :calls, :draw]
+      socket = if Enum.any?(socket.assigns.state.players, fn {seat, player} -> Map.take(player, keys) !== Map.take(state.players[seat], keys) end) do
+        push_event(socket, "clear-waits", %{})
+      else socket end
+
       socket = socket
       |> assign(:state, state)
       |> update_interaction_state(&%{&1 | playable_indices: state.players[socket.assigns.seat].cache.playable_indices, hide_buttons: false})
-      |> push_event("clear-waits", %{})
       |> assign(:revealed_tiles, RiichiAdvanced.GameState.get_revealed_tiles(state))
       |> assign(:marking, RiichiAdvanced.GameState.Marking.needs_marking?(state, socket.assigns.seat))
       {:noreply, socket}
@@ -615,39 +630,6 @@ defmodule RiichiAdvancedWeb.GameLive do
     else
       {:noreply, socket}
     end
-  end
-
-  def handle_info(%{topic: topic, event: "reset_visible_waits", payload: %{"seat" => seat}}, socket) do
-    if topic == (socket.assigns.ruleset <> ":" <> socket.assigns.room_code) and socket.assigns.seat == seat do
-      socket = push_event(socket, "clear-waits", %{})
-      {:noreply, socket}
-    else
-      {:noreply, socket}
-    end
-  end
-
-  def handle_info({:reset_hand_anim, seat}, socket) do
-    relative_seat = Utils.get_relative_seat(socket.assigns.seat, seat)
-    send_update(RiichiAdvancedWeb.HandComponent, id: "hand #{relative_seat}", hand: socket.assigns.state.players[seat].hand, last_discard: {nil, nil}, played_tile: nil, played_tile_index: nil)
-    {:noreply, socket}
-  end
-
-  def handle_info({:reset_call_anim, seat}, socket) do
-    relative_seat = Utils.get_relative_seat(socket.assigns.seat, seat)
-    send_update(RiichiAdvancedWeb.HandComponent, id: "hand #{relative_seat}", just_called: nil, just_upgraded: nil, just_called_flower: nil)
-    {:noreply, socket}
-  end
-
-  def handle_info({:reset_draw_anim, seat}, socket) do
-    relative_seat = Utils.get_relative_seat(socket.assigns.seat, seat)
-    send_update(RiichiAdvancedWeb.HandComponent, id: "hand #{relative_seat}", just_drew: false, hand: socket.assigns.state.players[seat].hand, played_tile: nil, played_tile_index: nil)
-    {:noreply, socket}
-  end
-
-  def handle_info({:reset_discard_anim, seat}, socket) do
-    relative_seat = Utils.get_relative_seat(socket.assigns.seat, seat)
-    send_update(RiichiAdvancedWeb.PondComponent, id: "pond #{relative_seat}", just_discarded: false)
-    {:noreply, socket}
   end
 
   # hand is hand ++ draw

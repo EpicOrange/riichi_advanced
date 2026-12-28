@@ -16,7 +16,7 @@ defmodule RiichiAdvancedWeb.DisplayWallWallComponent do
           <% else %>
             <div class="tile-stack">
               <%= for {tile, i} <- Enum.with_index(Enum.reverse(tiles)) do %>
-                <div class={Utils.get_tile_class(tile, i, assigns)} style={"--level: #{i}"}></div>
+                <div class={Utils.get_tile_class(tile, i)} style={"--level: #{i}"}></div>
               <% end %>
             </div>
           <% end %>
