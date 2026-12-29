@@ -1,11 +1,6 @@
 require "aka_base"
 apply set_append, "set_definitions.kin", ~s"35m|35p|35s|35t"
 
-default man, 1
-default pin, 1
-default sou, 1
-default star, !man # just reuse !man, keep it simple
-
 on after_initialization do
   add_rule("Tiles", "Kin", "%{man}x %{5m}, %{pin}x %{5p}, and %{sou}x %{5s} are replaced with gold \"kin dora\" fives %{kindora_fives} that are worth one extra han each.", %{man: !man, pin: !pin, sou: !sou, "5m": ["5m"], "5p": ["5p"], "5s": ["5s"], kindora_fives: ["35m", "35p", "35s"]}, -99)
 end
@@ -13,7 +8,7 @@ end
 replace !man, "wall", "5m", "35m"
 replace !pin, "wall", "5p", "35p"
 replace !sou, "wall", "5s", "35s"
-replace !star, "wall", "5t", "35t"
+replace !man, "wall", "5t", "35t" # just reuse !man, keep it simple
 
 on after_start do
   set_tile_alias_all(["35m"], ["5m"])
@@ -25,14 +20,6 @@ on after_start do
   do_tag_aka(%{tile: "35s"})
   do_tag_aka(%{tile: "35t"})
 end
-
-# count kin
-on before_win do
-  # use set_counter to be compatible with other kin mods
-  set_counter("kin", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, (35m 35p 35s 35t):1")
-end
-
-define_yaku extra_yaku, "Kin", ["kin", "Han"], counter_at_least("kin", 1)
 
 apply deep_merge, "dora_indicators", %{
   "35m": ["6m"],

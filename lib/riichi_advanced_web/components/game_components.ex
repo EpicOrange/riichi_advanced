@@ -72,11 +72,11 @@ defmodule RiichiAdvancedWeb.GameComponents do
         seat={seat}
         viewer={@viewer}
         hand={player.hand}
+        hand_length={length(player.hand)}
         draw={player.draw}
         calls={player.calls}
         aside={player.aside}
         status={player.status}
-        last_discard={player.last_discard}
         saki={@state.saki}
         marking={@state.marking[@seat]}
         called_tile={if @viewer == seat do @interaction_state.hovered_called_tile else nil end}
@@ -88,10 +88,10 @@ defmodule RiichiAdvancedWeb.GameComponents do
       <.live_component module={RiichiAdvancedWeb.PondComponent}
         id={"pond #{Utils.get_relative_seat(@seat, seat)}"}
         game_state={@game_state}
-        seat_turn?={seat == @state.turn}
         viewer_buttons?={not Enum.empty?(@state.players[@seat].buttons)}
         seat={seat}
         viewer={@viewer}
+        turn={@state.turn}
         pond={player.pond}
         riichi={"riichi" in player.status}
         saki={@state.saki}

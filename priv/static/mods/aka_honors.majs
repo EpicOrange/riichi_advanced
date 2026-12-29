@@ -1,6 +1,8 @@
 require "aka_base"
 apply set_append, "set_definitions.aka", ~s"01z|02z|03z|04z|05z|06z|07z"
 
+default num, 1
+
 on after_initialization do
   add_rule("Tiles", "Aka", "%{num} of each honor tile is replaced with a red \"aka dora\" honor tile %{aka_honors} that are worth one extra han each.", %{num: !num, aka_honors: ~T"01z 02z 03z 04z 05z 06z 07z"}, -99)
 end

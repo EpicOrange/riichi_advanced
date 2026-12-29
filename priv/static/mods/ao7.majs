@@ -1,0 +1,39 @@
+require "aka_base"
+apply set_append, "set_definitions.ao", ~s"27m|27p|27s|27t"
+
+default man, 1
+default pin, 1
+default sou, 1
+default star, !man
+
+on after_initialization do
+  add_rule("Tiles", "Ao", "%{man}x %{27m}, %{pin}x %{27p}, and %{sou}x %{27s} are replaced with blue \"ao dora\" fives %{aodora_sevens} that are worth one extra han each.", %{man: !man, pin: !pin, sou: !sou, "27m": ["27m"], "27p": ["27p"], "27s": ["27s"], aodora_sevens: ["27m", "27p", "27s"]}, -99)
+end
+
+replace !man, "wall", "7m", "27m"
+replace !pin, "wall", "7p", "27p"
+replace !sou, "wall", "7s", "27s"
+replace !star, "wall", "7t", "27t"
+
+on after_start do
+  set_tile_alias_all(["27m"], ["7m"])
+  set_tile_alias_all(["27p"], ["7p"])
+  set_tile_alias_all(["27s"], ["7s"])
+  set_tile_alias_all(["27t"], ["7t"])
+  do_tag_aka(%{tile: "27m"})
+  do_tag_aka(%{tile: "27p"})
+  do_tag_aka(%{tile: "27s"})
+  do_tag_aka(%{tile: "27t"})
+end
+
+apply deep_merge, "dora_indicators", %{
+  "27m": ["8m"],
+  "27p": ["8p"],
+  "27s": ["8s"],
+  "27t": ["8t"]
+}
+
+# add tile indices for stars, tens, and so on
+apply set_merge, "custom_style.tile_indices", %{
+  "27t": "7"
+}

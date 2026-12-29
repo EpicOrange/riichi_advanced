@@ -24,28 +24,32 @@ Hooks.SortableHand = {
   mounted() {
     new Sortable(this.el, {
       animation: 150,
-      delay: 0,
+      delay: 50,
+      filter: ".call, .removed",
       dragClass: "drag-item",
-      filter: ".call",
       ghostClass: "drag-ghost",
-      fallbackTolerance: 10,
+      fallbackClass: "drag-fallback",
       forceFallback: true,
       sort: true,
       onStart: e => {
         window.dragging = true;
         window.mouseDownElement = null;
+        if (window.selectedTile !== null) window.selectedTile.removeAttribute("selected");
+        this.el.parentElement.setAttribute("no-anim", "");
+        window.selectedTile = null;
       },
       onEnd: e => {
+        const index = +e.item.attributes.getNamedItem("data-id").value; // of dragged item
         const {clientX, clientY} = e.originalEvent.changedTouches?.[0] || e.originalEvent;
-        // just check cursor position to see if we landed in this element
+        // just check final cursor position to see if it's in the sortable element
         const elems = document.elementsFromPoint(clientX, clientY);
         if (elems.includes(this.el)) {
-          let params = {old: e.oldIndex, new: e.newIndex, ...e.item.dataset}
-          this.pushEventTo(this.el, "reposition", params)
+          let params = {old: index, new: e.newDraggableIndex, ...e.item.dataset};
+          this.pushEventTo(this.el, "reposition", params);
         } else {
-          this.el.removeAttribute("selected");
-          this.el.setAttribute("played", "");
-          this.pushEvent("play_tile", {index: e.oldDraggableIndex}, playTileCallback(this.el))
+          e.item.removeAttribute("selected");
+          e.item.setAttribute("played", "");
+          this.pushEvent("play_tile", {index}, playTileCallback(e.item));
           window.selectedTile = null;
         }
         window.dragging = false;
@@ -56,10 +60,18 @@ Hooks.SortableHand = {
 
 function getHoveredTileElement(elem) {
   if (!elem) return null;
-  const isTile = elem.classList.contains("tile") || elem.classList.contains("hand-piano-key");
+  const isTile = elem.classList.contains("tile");
+  const isPianoKey = elem.classList.contains("hand-piano-key");
   const isCall = elem.classList.contains("call");
-  if ((isTile || isCall) && elem.attributes.hasOwnProperty("data-id")) return elem;
-  return getHoverTarget(elem.parentElement);
+  if ((isTile || isCall) && elem.attributes.hasOwnProperty("data-id")) {
+    return elem;
+  } else if (isPianoKey) {
+    const hand = document.getElementById("hand self tiles");
+    const ix = [...elem.parentElement.children].indexOf(elem);
+    return [...hand.children].filter(e => !e.classList.contains("removed"))[ix] || null;
+  } else {
+    return getHoverTarget(elem.parentElement);
+  }
 }
 window.selectedTile = null;
 const playTileCallback = playedTile => () => {
@@ -69,26 +81,20 @@ const playTileCallback = playedTile => () => {
 Hooks.Hand = {
   mounted() {
     // play and discard tiles
-    this.el.addEventListener('mousedown', e => {
+    this.el.addEventListener('mouseup', e => {
+      if (window.dragging) return;
       let target = getHoveredTileElement(e.target);
       if (target === null) return;
-      // if we're a piano key, find the corresponding tile
-      if (!target.parentElement.id.includes("self")) {
-        const hand = document.getElementById("hand self tiles");
-        const ix = [...target.parentElement.children].indexOf(target);
-        target = [...hand.children].filter(e => !e.classList.contains("removed"))[ix] || null;
-      } else if (!target.parentElement.id.includes("self")) return;
-      if (target.classList.contains("markable") || target.classList.contains("marked")) {
-        return; // mark instead
-      }
+      if (!target.parentElement.id.includes("self")) return; // can only play our own tiles
+      if (target.classList.contains("markable") || target.classList.contains("marked")) return; // mark instead
       window.ignoreDoubleClick = true;
-      e.stopPropagation();
       if (window.selectedTile !== target || !target.hasAttribute("selected")) {
         if (window.selectedTile !== null) window.selectedTile.removeAttribute("selected");
         target.setAttribute("selected", "");
         window.selectedTile = target;
       } else if (target.parentElement.parentElement.classList.contains("your-turn") && target.hasAttribute("selected")) {
         target.removeAttribute("selected");
+        this.el.removeAttribute("no-anim");
         target.setAttribute("played", "");
         window.selectedTile = null;
         this.pushEvent("play_tile", {index: +target.attributes.getNamedItem("data-id").value}, playTileCallback(target));
@@ -100,26 +106,32 @@ Hooks.Hand = {
       for (const tile of tiles.children) tile.removeAttribute("selected");
       window.selectedTile = null;
     });
+    window.addEventListener("phx:new-round", e => {
+      this.el.removeAttribute("no-anim");
+      window.dispatchEvent(new CustomEvent("phx:clear-waits"));
+      window.dispatchEvent(new CustomEvent("phx:clear-selection"));
+    });
+    window.addEventListener("phx:round-end", e => {
+      this.el.setAttribute("no-anim", "");
+    });
 
-    // need to not let the liveview send hover diffs while dragging
-    // so we manually orchestrate the firing of hover events, instead of using phx-hover
+    // hover logic
     this.el.addEventListener("mouseenter", e => {
       if (window.dragging) return;
-      const target = getHoveredTileElement(e.target);
+      let target = getHoveredTileElement(e.target);
       if (target === null) return;
       const showWaits = document.getElementById("show-waits");
       if (showWaits === null) return;
-      const ix = +target.attributes.getNamedItem("data-id").value;
       const seat = this.el.attributes.getNamedItem("data-seat").value;
-      const yourHand = this.el.classList.contains("self");
-      showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {seat, yourHand, ix}}));
+      const ix = +target.attributes.getNamedItem("data-id").value;
+      const yourTurn = target.parentElement.parentElement.classList.contains("your-turn");
+      const yourHand = target.parentElement.classList.contains("self");
+      showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {seat, ix, yourTurn, yourHand}}));
     }, true);
     this.el.addEventListener("mouseleave", e => {
       const showWaits = document.getElementById("show-waits");
       if (showWaits === null) return;
-      const seat = this.el.attributes.getNamedItem("data-seat").value;
-      const yourHand = this.el.classList.contains("self");
-      showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {seat, yourHand, ix: null}}));
+      showWaits.dispatchEvent(new CustomEvent("ra:render-waits"));
     }, true);
   }
 };
@@ -128,26 +140,38 @@ Hooks.ShowWaits = {
   mounted() {
     this.currentKey = null;
     this.waitsByKey = {}; // null if not tenpai
-    this.lastHash = null;
     this.el.addEventListener("ra:render-waits", e => {
-      if (this.waitsByKey === null || e.detail === null || e.detail.ix === null) {
-        this.el.replaceChildren();
+      this.el.replaceChildren();
+      if (this.waitsByKey === null || e.detail === null) {
+        // just hide waits
+        // console.log("hiding waits");
       } else {
-        const key = e.detail.yourHand ? e.detail.ix : e.detail.seat;
-        this.currentKey = key;
-        const waits = this.waitsByKey[key];
-        if (waits === undefined || waits === "loading") {
-          this.el.replaceChildren();
-          this.el.appendChild(document.importNode(document.getElementById("visible-waits-loading").content, true));
-          if (waits === undefined) {
+        const byTile = e.detail.yourHand && e.detail.yourTurn;
+        const key = this.currentKey = byTile ? e.detail.ix : e.detail.seat;
+        if (this.waitsByKey[e.detail.seat] === null) {
+          // console.log(`case 0: ${e.detail.seat} is not visible and tenpai`);
+          return;
+        }
+        switch (this.waitsByKey[key]) {
+          case undefined:
+            // console.log(`case 1: waits have not been retrieved yet for key ${key}`);
+            this.el.appendChild(document.importNode(document.getElementById("visible-waits-loading").content, true));
             // retrieve waits
             this.waitsByKey[key] = "loading";
             this.seat = e.detail.seat;
-            this.pushEvent("retrieve_waits", {ix: key, seat: e.detail.seat});
-          }
-        } else {
-          this.el.replaceChildren();
-          if (waits[0] !== undefined) {
+            this.pushEvent("retrieve_waits", {...e.detail, ix: key});
+            break;
+          case "loading":
+            // console.log(`case 2: key ${key} is pending`);
+            this.el.appendChild(document.importNode(document.getElementById("visible-waits-loading").content, true));
+            break;
+          case null: case []:
+            // console.log(`case 3: key ${key} is not a wait`);
+            this.waitsByKey[e.detail.seat] = null;
+            break;
+          default:
+            const waits = this.waitsByKey[key];
+            // console.log(`case 4: displaying ${waits.length} waits for key ${key}`);
             let total = 0;
             for (const {tile, num, label} of waits) {
               const waitElement = document.createElement("div");
@@ -174,31 +198,40 @@ Hooks.ShowWaits = {
               totalElem.textContent = ` = ${total}`;
               this.el.appendChild(totalElem);
             }
-          }
         }
       }
     });
     window.addEventListener("phx:save-waits", e => {
-      const ixs = e.detail.ixs;
-      const waits = e.detail.waits;
+      const {ixs, waits, seat, turn} = e.detail;
+      const yourTurn = seat === turn;
       const showWaits = document.getElementById("show-waits");
       if (showWaits === null) return;
-      if (waits === null || this.waitsByKey == null) {
-        // not tenpai
-        this.waitsByKey = null;
-        this.currentKey = null;
-      } else if (e.detail.yourTurn) {
+      if (ixs !== null) {
         for (const ix of ixs) this.waitsByKey[ix] = waits;
       } else {
-        this.waitsByKey[e.detail.seat] = waits;
+        this.waitsByKey[seat] = waits;
       }
-      showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {...e.detail, ix: this.currentKey}}));
+      if (waits === null) {
+        showWaits.dispatchEvent(new CustomEvent("ra:render-waits"));
+      } else {
+        showWaits.dispatchEvent(new CustomEvent("ra:render-waits", {detail: {...e.detail, yourTurn, ix: this.currentKey}}));
+      }
     });
     window.addEventListener("phx:clear-waits", e => {
-      this.waitsByKey = {};
-      const showWaits = document.getElementById("show-waits");
-      if (showWaits === null) return;
-      showWaits.dispatchEvent(new CustomEvent("ra:render-waits"));
+      const seats = e.detail.seats;
+      if (this.waitsByKey === null) {
+        this.waitsByKey = {};
+      } else {
+        const newWaitsByKey = {};
+        for (const dir of ["east", "south", "west", "north"]) {
+          if (!seats.includes(dir)) newWaitsByKey[dir] = this.waitsByKey[dir];
+        }
+        this.waitsByKey = newWaitsByKey;
+      }
+      if (seats.includes(this.currentKey)) {
+        const showWaits = document.getElementById("show-waits");
+        if (showWaits !== null) showWaits.dispatchEvent(new CustomEvent("ra:render-waits"));
+      }
     });
   }
 };
@@ -333,7 +366,7 @@ Hooks.ClickListener = {
   updated() {
     document.querySelectorAll("div.tile.dora").forEach(tile => {
       for (const anim of tile.getAnimations({subtree: true}))
-        if (anim.animationName.startsWith("dora"))
+        if (anim && anim.animationName.startsWith("dora"))
           anim.startTime = 0;
     });
   }
@@ -363,7 +396,7 @@ window.safe_diff = async (from, to) => {
     worker.onerror = (e) => {
       clearTimeout(timeout);
       worker.terminate();
-      console.log(e);
+      console.error(e);
       // delete and reinsert everything
       resolve(to.concat(from.diff(new Delta())));
     };

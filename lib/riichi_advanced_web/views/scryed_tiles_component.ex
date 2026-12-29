@@ -16,16 +16,16 @@ defmodule RiichiAdvancedWeb.ScryedTilesComponent do
     <div class="scryed-tiles-container">
       <div class={[@id]}>
         <%= if Enum.empty?(@marking) do %>
-          <div class={Utils.get_tile_class(tile, i, assigns)} :for={{tile, i} <- prepare_scryed_tiles(assigns)}></div>
+          <div class={Utils.get_tile_class(tile, i)} :for={{tile, i} <- prepare_scryed_tiles(@wall, @wall_index, @num_scryed_tiles, @named_scryed_tiles, @marking)}></div>
         <% else %>
-          <%= for {tile, i} <- prepare_scryed_tiles(assigns) do %>
+          <%= for {tile, i} <- prepare_scryed_tiles(@wall, @wall_index, @num_scryed_tiles, @named_scryed_tiles, @marking) do %>
             <%= if GenServer.call(@game_state, {:can_mark?, @viewer, nil, i, :scry}) do %>
-              <div class={Utils.get_tile_class(tile, i, assigns, ["markable"])} phx-cancellable-click="mark_tile" phx-target={@myself} phx-value-index={i}></div>
+              <div class={Utils.get_tile_class(tile, i, ["markable"])} phx-cancellable-click="mark_tile" phx-target={@myself} phx-value-index={i}></div>
             <% else %>
               <%= if GenServer.call(@game_state, {:is_marked?, @viewer, nil, i, :scry}) do %>
-                <div class={Utils.get_tile_class(tile, i, assigns, ["marked"])}></div>
+                <div class={Utils.get_tile_class(tile, i, ["marked"])}></div>
               <% else %>
-                <div class={Utils.get_tile_class(tile, i, assigns)}></div>
+                <div class={Utils.get_tile_class(tile, i)}></div>
               <% end %>
             <% end %>
           <% end %>
@@ -35,12 +35,12 @@ defmodule RiichiAdvancedWeb.ScryedTilesComponent do
     """
   end
 
-  def prepare_scryed_tiles(assigns) do
-    # need to pass in assigns, so that this updates when marking updates
-    if not Enum.empty?(assigns.named_scryed_tiles) do
-      assigns.named_scryed_tiles
+  def prepare_scryed_tiles(wall, wall_index, num_scryed_tiles, named_scryed_tiles, _marking) do
+    # need to pass in marking so that marking changes will update these tiles
+    if not Enum.empty?(named_scryed_tiles) do
+      named_scryed_tiles
     else
-      Enum.slice(assigns.wall, assigns.wall_index, assigns.num_scryed_tiles)
+      Enum.slice(wall, wall_index, num_scryed_tiles)
     end
     |> Enum.with_index()
   end

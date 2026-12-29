@@ -14,7 +14,10 @@ define_button conceal,
     push_message("bet 1000 points to discard facedown")
     bet_points(1000)
     set_status("discard_facedown")
+    set_status_all("revealing_discard")
+    unset_status("revealing_discard")
   end
+
 apply append, "constants.no_auto_discard_buttons", ["conceal", "lock"]
 
 define_button reveal,
@@ -22,9 +25,8 @@ define_button reveal,
   show_when: not_our_turn
     and has_score(2000)
     and someone_else_just_discarded
-    and not_discarder_status("discard_passed")
-    and discarder_status("discard_facedown")
-    and not_discarder_status("lock_discard"),
+    and status("revealing_discard")
+    and discarder_status("discard_facedown"),
   precedence_over: ["reveal", "reveal_skip"],
   unskippable: true
   do
@@ -32,7 +34,6 @@ define_button reveal,
     push_message("bet 2000 points to prevent a facedown discard")
     bet_points(2000)
     unset_status_all("discard_facedown")
-    set_status("revealing_discard")
     recalculate_buttons
   end
 
@@ -41,12 +42,14 @@ define_button reveal_skip,
   show_when: not_our_turn
     and has_score(2000)
     and someone_else_just_discarded
-    and not_discarder_status("discard_passed")
-    and discarder_status("discard_facedown")
-    and not_discarder_status("lock_discard"),
+    and status("revealing_discard")
+    and discarder_status("discard_facedown"),
   unskippable: true
   do
-    advance_turn
+    unset_status("revealing_discard")
+    if not_anyone_status("revealing_discard") do
+      advance_turn
+    end
   end
 
 define_button lock,
@@ -62,7 +65,7 @@ define_button lock,
     big_text("Lock")
     push_message("bet 4000 points to force a facedown discard")
     bet_points(4000)
-    set_status("discard_facedown", "lock_discard")
+    set_status("discard_facedown")
     advance_turn
   end
 
@@ -81,5 +84,5 @@ define_button lock_skip,
     advance_turn
   end
 
-on before_turn_change do unset_status_all("discard_facedown", "revealing_discard", "lock_discard") end
-on before_call do unset_status_all("discard_facedown", "revealing_discard", "lock_discard") end
+on before_turn_change do unset_status_all("discard_facedown", "revealing_discard") end
+on before_call do unset_status_all("discard_facedown", "revealing_discard") end

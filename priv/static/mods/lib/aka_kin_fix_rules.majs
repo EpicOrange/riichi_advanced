@@ -1,0 +1,17 @@
+
+on after_initialization do
+  add_rule("Shuugi", "Aka-Kin", "Aka (red) tiles %{akas} are worth 1 han and 1 chip, but only in a closed hand.", %{akas: ~T"03m03p03s0m0p0s 57z@orange 9z"})
+  add_rule("Shuugi", "Aka-Kin", "Kin (gold) tiles %{kins} are worth 1 han and 1 chip, but only in an open hand.", %{kins: ~T"35m35p35s37m37p37s36z34z"})
+  update_rule("1 ★", "Ryuuiisou", "(Aka-Kin) You may still use %{more_tiles} for this.", %{more_tiles: ~T"03m03p03s36z"})
+end
+
+# do this last so we can undo it
+on after_start do
+  setup_aka_chun
+end
+
+# in aka-kin, shiro pocchi shuugi is just called aka, so we don't need this
+remove_yaku shuugi, "Shiro Pocchi"
+
+# maneman should override aka and kin han
+define_yaku_precedence "Maneman", [["Aka", ["Han"]], ["Kin", ["Han"]]]

@@ -1,4 +1,4 @@
-define_yaku yaku, "2014 #1", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"NEWS EW SSSS 2014a")
+define_yaku yaku, "2014 #1", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"NNNN EW SSSS 2014a")
 define_yaku yaku, "2014 #2", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"222a 000 1111b 4444b")
 define_yaku yaku, "2014 #3", [30, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FFFF 2222a 0000 14a")
 define_yaku yaku, "2014 #4", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FF 2014a 1111b 4444c")
@@ -39,8 +39,9 @@ define_yaku yaku, "Winds and Dragons #5", [30, "Pts"], @uniq and @concealed and 
 define_yaku yaku, "Winds and Dragons #6", [30, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FFFF DDDDa DDb DDDDc")
 define_yaku yaku, "369 #1", [30, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FF 3333a 66a 9999a DDa")
 define_yaku yaku, "369 #2", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"333a 666a 6666b 9999b")
-define_yaku yaku, "369 #3", [30, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"33a 66a 99a 3333b 3333b", ~a"33a 66a 99a 6666b 6666b", ~a"33a 66a 99a 9999b 9999b"])
+define_yaku yaku, "369 #3", [30, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"33a 66a 99a 3333b 3333c", ~a"33a 66a 99a 6666b 6666c", ~a"33a 66a 99a 9999b 9999c"])
 define_yaku yaku, "369 #4", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FF 3333a 6666a 9999a")
+# note: this next hand really does require a double pung
 define_yaku yaku, "369 #5", [30, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"333a 66a 999a 333b 333b", ~a"333a 66a 999a 666b 666b", ~a"333a 66a 999a 999b 999b"])
 define_yaku yaku, "369 #6", [30, "Pts"], @uniq and @concealed and match(["hand", "call_tiles", "winning_tile"], ~a"333a 6a 999a 333b 6b 999b")
 define_yaku yaku, "Singles and Pairs #1", [50, "Pts"], @uniq and @concealed and match(["hand", "call_tiles", "winning_tile"], ~a"NN EE WW SS XX0a XX0b XX0c"), ["Jokerless"]

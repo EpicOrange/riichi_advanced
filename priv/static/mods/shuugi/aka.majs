@@ -1,4 +1,6 @@
+default chips, 1
 default closed_only, true
+default open_only, false
 
 on after_initialization do
   if !closed_only do
@@ -12,44 +14,40 @@ on before_win do
   aka_payment = aka * !chips
 end
 
-if !closed_only do
-  define_yaku shuugi, "Aka", ["aka_payment", "⛀"], aka_payment > 0 and @closed_hand
-else
-  define_yaku shuugi, "Aka", ["aka_payment", "⛀"], aka_payment > 0
+cond do
+  !open_only   -> define_yaku shuugi, "Aka", ["aka_payment", "⛀"], aka_payment > 0 and not @closed_hand
+  !closed_only -> define_yaku shuugi, "Aka", ["aka_payment", "⛀"], aka_payment > 0 and @closed_hand
+  true         -> define_yaku shuugi, "Aka", ["aka_payment", "⛀"], aka_payment > 0
 end
 
 def announce_shuugi_payment, append: true do
   if aka >= 1 do
     if won_by_draw do
-      unless !closed_only do
-        if !chips == 1 do
-          push_system_message("Everyone pays 1 chip per aka dora (shuugi)")
-        else
-          push_system_message("Everyone pays %{chips} chips per aka dora (shuugi)", %{chips: !chips})
+      if !chips == 1 do
+        cond do
+          !closed_only -> if @closed_hand do push_system_message("Everyone pays 1 chip per aka dora in a closed hand (shuugi)") end
+          !open_only   -> unless @closed_hand do push_system_message("Everyone pays 1 chip per aka dora in an open hand (shuugi)") end
+          true         -> push_system_message("Everyone pays 1 chip per aka dora (shuugi)")
         end
       else
-        if @closed_hand do
-          if !chips == 1 do
-            push_system_message("Everyone pays 1 chip per aka dora in a closed hand (shuugi)")
-          else
-            push_system_message("Everyone pays %{chips} chips per aka dora in a closed hand (shuugi)", %{chips: !chips})
-          end
+        cond do
+          !closed_only -> if @closed_hand do push_system_message("Everyone pays %{chips} chips per aka dora in a closed hand (shuugi)", %{chips: !chips}) end
+          !open_only   -> unless @closed_hand do push_system_message("Everyone pays %{chips} chips per aka dora in an open hand (shuugi)", %{chips: !chips}) end
+          true         -> push_system_message("Everyone pays %{chips} chips per aka dora (shuugi)", %{chips: !chips})
         end
       end
     else
-      unless !closed_only do
-        if !chips == 1 do
-          push_system_message("Discarder pays 1 chip per aka dora (shuugi)")
-        else
-          push_system_message("Discarder pays %{chips} chips per aka dora (shuugi)", %{chips: !chips})
+      if !chips == 1 do
+        cond do
+          !closed_only -> if @closed_hand do push_system_message("Discarder pays 1 chip per aka dora in a closed hand (shuugi)") end
+          !open_only   -> unless @closed_hand do push_system_message("Discarder pays 1 chip per aka dora in an open hand (shuugi)") end
+          true         -> push_system_message("Discarder pays 1 chip per aka dora (shuugi)")
         end
       else
-        if @closed_hand do
-          if !chips == 1 do
-            push_system_message("Discarder pays 1 chip per aka dora in a closed hand (shuugi)")
-          else
-            push_system_message("Discarder pays %{chips} chips per aka dora in a closed hand (shuugi)", %{chips: !chips})
-          end
+        cond do
+          !closed_only -> if @closed_hand do push_system_message("Discarder pays %{chips} chips per aka dora in a closed hand (shuugi)", %{chips: !chips}) end
+          !open_only   -> unless @closed_hand do push_system_message("Discarder pays %{chips} chips per aka dora in an open hand (shuugi)", %{chips: !chips}) end
+          true         -> push_system_message("Discarder pays %{chips} chips per aka dora (shuugi)", %{chips: !chips})
         end
       end
     end

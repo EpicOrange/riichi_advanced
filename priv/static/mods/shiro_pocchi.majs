@@ -1,5 +1,7 @@
+default ippatsu_only, false
+
 on after_initialization do
-  add_rule("Tiles", "Shiro Pocchi", "One of the white dragons %{5z} is replaced with a shiro pocchi %{shiro_pocchi}. Shiro pocchi acts a joker tile when drawn while in riichi.", %{"5z": ~t"5z", shiro_pocchi: ~t"9z"}, -99)
+  add_rule("Tiles", "Shiro Pocchi", "One of the white dragons %{5z} is replaced with a shiro pocchi %{shiro_pocchi}. Shiro pocchi acts a joker tile when drawn while in riichi.", %{"5z": ~t"5z", shiro_pocchi: ~t"9z"}, -80)
 end
 
 replace 1, "wall", "5z", "9z"
@@ -9,9 +11,9 @@ end
 
 # when drawing shiro pocchi in riichi, it becomes a wildcard
 def activate_shiro_pocchi do
-  unless status_missing("riichi")
-      or (!ippatsu_only and status_missing("ippatsu"))
-      or not_match(["draw"], ~m"nojoker, 9z:1") do
+  if status("riichi")
+      and (not !ippatsu_only or status("ippatsu"))
+      and match(["draw"], ~m"nojoker, 9z:1") do
     set_status("shiro_pocchi")
     save_tile_behavior("before_shiro_pocchi")
     set_tile_alias(["9z"], ["any"])
@@ -28,9 +30,7 @@ on before_turn_change do
   end
 end
 
-apply deep_merge, "dora_indicators", %{
-  "9z": ["6z"],
-}
+apply deep_merge, "dora_indicators", %{"9z": ["6z"]}
 
 if defined("shuugi") do
   on after_initialization do

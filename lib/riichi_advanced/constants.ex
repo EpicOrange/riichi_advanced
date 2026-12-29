@@ -481,12 +481,13 @@ defmodule RiichiAdvanced.Constants do
     {"chinitsu",     "Chinitsu", "Two-player variant where the only tiles are bamboo tiles. Try not to chombo!"},
     {"minefield",    "Minefield", "Two-player variant where you start with 34 tiles to make a mangan+ hand, and your remaining tiles are your discards."},
     {"speed_tonpuu", "Speed Tonpuu", "Parlor-style riichi with a focus on shuugi payments. Includes blue sevens and a gold five."},
-    {"super_bingo",  "Super Bingo (beta)", "Sanma but you replace the 19m with four 7p and four 7s, with big shuugi payments."},
+    {"super_bingo",  "Super Bingo", "Sanma but you replace the 19m with four 7p and four 7s, with big shuugi payments."},
     {"saki",         "Sakicards v1.3", "Riichi, but everyone gets a different Saki power, which changes the game quite a bit. Some give you bonus han every time you use your power. Some let you recover dead discards. Some let you swap tiles around the entire board, including the dora indicator."},
     {"arushiiaru",   "Arushiiaru", "Predecessor of Riichi mahjong, which is basically the same thing except scores are 4 times smaller and max out at 2000 (Mangan)."},
     {"hochi_rules",  "Hochi Rules", "The oldest written ruleset for Riichi, featuring 300 point riichi bets and no fu rounding."},
-    {"tokyo_rules",  "Tokyo Rules (beta)", "Tokyo rules introduces the 1 han minimum, with 100 point riichi bets, dora, and dice providing bonus han."},
+    {"tokyo_rules",  "Tokyo Rules", "Tokyo rules introduces the 1 han minimum, with 100 point riichi bets, dora, and dice providing bonus han."},
     {"mini_mahjong", "Mini Mahjong", "Standard riichi mahjong except you have 7 tiles and win on 8."},
+    {"aka_kin",      "Aka-Kin Mahjong", "Riichi mahjong that replaces 17 tiles with special ones: eight aka (red) tiles that are good for closed hands, eight kin (gold) tiles that are good for open hands, and one prismatic/rainbow tile that is good for both."},
   ]
   @available_other_rulesets [
     {"hk",           "Hong Kong", "Hong Kong Old Style mahjong. Three point minimum, everyone pays for a win, and win instantly if you have seven flowers."},

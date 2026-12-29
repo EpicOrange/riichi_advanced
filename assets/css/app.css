@@ -392,7 +392,7 @@ div.shimocha div.calls, div.shimocha div.flowers {
   & > div:nth-child(23) { z-index: -2; }
   & > div:nth-child(24) { z-index: -1; }
 }
-div.call, div:not(.draw) + div.draw:not(.drag-item) {
+div.call, div:not(.draw) + div.draw:not(.drag-item):not(:has(+ .tile:not(.draw):not(.drag-fallback))) {
   margin-left: calc(0.25 * var(--tile-size));
 }
 div.winning-tile-container {
@@ -716,7 +716,7 @@ div.pond.kamicha {
     transform-origin: 100% 100%;
     margin-right: calc(0.5 * var(--tile-size));
   }
-  input.mobile-zoom-checkbox:not(:checked) ~ div.hand.self > div.tiles > div:not(.draw) + div.draw {
+  input.mobile-zoom-checkbox:not(:checked) ~ div.hand.self > div.tiles > div:not(.draw) + div.draw:not(:has(+ .tile:not(.draw):not(.drag-fallback))) {
     margin-left: calc(0.25 * var(--tile-size) * var(--mobile-scale-factor));
   }
   /* move buttons up */
@@ -1903,19 +1903,23 @@ div.tiles div.tile.facedown:not(.flat) {
 
 
 /* tile animations */
+div.hand[no-anim] div.tile,
+div.hand[no-anim] div.call {
+  animation: none !important;
+}
 @keyframes tilePlayed {
-  67% {
-    width: var(--tile-width);
-  }
-  100% {
-    width: 0;
-  }
+  0% { width: var(--tile-width); }
+  67% { width: var(--tile-width); }
+  100% { width: 0; }
 }
 div.tile.removed {
   background: transparent;
   box-shadow: none !important;
-  animation: tilePlayed 0.75s ease forwards;
+  width: 0;
   &::before, &::after { display: none; }
+}
+div.tile[played] + div.tile.removed {
+  animation: tilePlayed 0.75s ease forwards;
 }
 /* tiles just discarded in pond */
 @keyframes slideUp {
@@ -1925,7 +1929,7 @@ div.tile.removed {
   }
   100% {}
 }
-div.pond > div.tile.just-played:last-child {
+div.pond > div.tile:last-child {
   animation: slideUp 0.2s ease forwards;
 }
 /* tiles just played in hand */

@@ -1,6 +1,11 @@
 require "aka_base"
 apply set_append, "set_definitions.aka", ~s"09m|09p|09s|09t"
 
+default man, 1
+default pin, 1
+default sou, 1
+default star, !man
+
 on after_initialization do
   add_rule("Tiles", "Aka", "%{man}x %{9m}, %{pin}x %{9p}, and %{sou}x %{9s} are replaced with red \"aka dora\" nines %{akadora_nines} that are worth one extra han each.", %{man: !man, pin: !pin, sou: !sou, "9m": ["9m"], "9p": ["9p"], "9s": ["9s"], akadora_nines: ["09m", "09p", "09s"]}, -99)
 end
@@ -8,7 +13,7 @@ end
 replace !man, "wall", "9m", "09m"
 replace !pin, "wall", "9p", "09p"
 replace !sou, "wall", "9s", "09s"
-replace !man, "wall", "9t", "09t" # just reuse !man, keep it simple
+replace !star, "wall", "9t", "09t"
 
 on after_start do
   set_tile_alias_all(["09m"], ["9m"])
@@ -31,4 +36,3 @@ apply deep_merge, "dora_indicators", %{
 apply set_merge, "custom_style.tile_indices", %{
   "09t": "9"
 }
-

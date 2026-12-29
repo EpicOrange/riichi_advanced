@@ -1,6 +1,11 @@
 require "aka_base"
 apply set_append, "set_definitions.aka", ~s"06m|06p|06s|06t"
 
+default man, 1
+default pin, 1
+default sou, 1
+default star, !man
+
 on after_initialization do
   add_rule("Tiles", "Aka", "%{man}x %{6m}, %{pin}x %{6p}, and %{sou}x %{6s} are replaced with red \"aka dora\" sixes %{akadora_sixes} that are worth one extra han each.", %{man: !man, pin: !pin, sou: !sou, "6m": ["6m"], "6p": ["6p"], "6s": ["6s"], akadora_sixes: ["06m", "06p", "06s"]}, -99)
 end
@@ -8,7 +13,7 @@ end
 replace !man, "wall", "6m", "06m"
 replace !pin, "wall", "6p", "06p"
 replace !sou, "wall", "6s", "06s"
-replace !man, "wall", "6t", "06t" # just reuse !man, keep it simple
+replace !star, "wall", "6t", "06t"
 
 on after_start do
   set_tile_alias_all(["06m"], ["6m"])

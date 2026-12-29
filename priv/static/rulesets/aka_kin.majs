@@ -1,0 +1,197 @@
+define_base_ruleset riichi
+set display_name, "Aka-Kin Mahjong"
+set tutorial_link, "https://pastebin.com/miG0Y760"
+
+require_after "aka_kin_fix_rules"
+
+remove_mod "golden_chun"
+
+define_mod kin7, order: 3, name: "Kin 7", category: "Dora", desc: "Adds kin sevens, worth 1 han each."
+config_mod kin7, name: "man", values: [0,1,2,3,4], default: 1
+config_mod kin7, name: "pin", values: [0,1,2,3,4], default: 1
+config_mod kin7, name: "sou", values: [0,1,2,3,4], default: 1
+
+require "aka_base", %{closed_only_aka: true, open_only_kin: true}
+
+apply subtract, "default_mods", [
+  %{name: "honba", config: %{value: 100}},
+  %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
+  %{name: "uma", config: %{_1st: 10, _2nd: 5, _3rd: -5, _4th: -10}},
+  %{name: "nagashi", config: %{counts_as: "draw", is: "Mangan"}},
+  "suucha_riichi",
+  "lib/suukaikan",
+]
+apply append, "default_mods", [
+  %{name: "honba", config: %{value: 500}},
+  %{name: "uma", config: %{_1st: 30, _2nd: 10, _3rd: -10, _4th: -30}},
+  %{name: "oka", config: %{ante: 5}},
+  %{name: "nagashi", config: %{counts_as: "tsumo", is: "Mangan"}},
+  "lib/double_round_wind",
+  %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
+  %{name: "aka3", config: %{man: 1, pin: 1, sou: 1}},
+  %{name: "kin", config: %{man: 1, pin: 1, sou: 1}},
+  %{name: "kin7", config: %{man: 1, pin: 1, sou: 1}},
+  %{name: "lib/shuugi", config: %{worth: 2000, starting_shuugi: 100, pao_pays_all: true}},
+  %{name: "shuugi/ippatsu", config: %{chips: 1}},
+  %{name: "shuugi/ura", config: %{chips: 1}},
+  %{name: "shuugi/yakuman", config: %{ron_chips: 10, tsumo_chips: 5, per_yakuman: false, allow_kazoe: false}},
+  %{name: "shuugi/aka", config: %{chips: 1, closed_only: true}},
+  %{name: "shuugi/kin", config: %{chips: 1, closed_only: false, open_only: true}},
+  %{name: "shiro_pocchi", config: %{ippatsu_only: false}},
+  "yaku/open_riichi",
+  %{name: "yaku/maneman", config: %{threshold: 6, threshold_yakuman: 12, calls_invalidate: false}},
+]
+apply subtract, "constants.standard_riichi_yaku", [
+  %{name: "lib/yaku/chiitoitsu", config: %{kansai: false, name: "Chiitoitsu", value: 2}},
+]
+apply append, "constants.standard_riichi_yaku", [
+  %{name: "lib/yaku/chiitoitsu", config: %{kansai: true, name: "Chiitoitsu", value: 2}},
+]
+
+# aka chun
+replace 1, "wall", "7z", "57z@orange"
+apply set_append, "set_definitions.aka", ~s"57z@orange"
+def setup_aka_chun do
+  save_tile_behavior("before_aka_chun")
+  set_tile_alias_all(["57z@orange"], ["5m@aka_chun_as_five", "5p@aka_chun_as_five", "5s@aka_chun_as_five", "7z"])
+end
+apply deep_merge, "dora_indicators", %{"57z@orange" => ["5z"]}
+apply set_merge, "custom_style.tile_indices", %{"57z@orange" => "R"}
+on after_initialization do
+  add_rule("Tiles", "Aka Chun", "(Aka-Kin) One of the red dragons %{7z} is replaced with an aka chun %{aka_chun}. Having aka chun is worth 1 han and 1 chip. The aka chun can be used as a five of any suit %{fives} unless it is called or discarded, in which case it acts as a regular red dragon. It can only be called as a red dragon, not as a five.", %{"7z": ~t"7z", aka_chun: ~T"57z@orange", fives: ~t"5m5p5s"}, -80)
+end
+# if discarded, it just becomes a 7z
+define_play_effect "57z" do
+  load_tile_behavior("before_aka_chun")
+  set_tile_alias_all(["57z@orange"], ["7z"])
+end
+# cannot self-call unless as 7z
+apply append, "buttons.kakan.call_conditions", not_match(["called_tile"], ~m"57z@orange:1") or match(["call_choice"], ~m"7z:1")
+apply append, "buttons.ankan.call_conditions", not_match(["called_tile"], ~m"57z@orange:1") or match(["call_choice"], ~m"7z:1")
+apply append, "buttons.kanobekan.call_conditions", not_match(["called_tile"], ~m"57z@orange:1") or match(["call_choice"], ~m"7z:1")
+apply append, "buttons.annobekan.call_conditions", not_match(["called_tile"], ~m"57z@orange:1") or match(["call_choice"], ~m"7z:1")
+
+# aka shiro pocchi (handled by mod)
+apply set_append, "set_definitions.aka", ~s"9z"
+on after_initialization do
+  update_rule("Tiles", "Shiro Pocchi", "(Aka-Kin) If used in a closed hand, adds 1 han and 1 chip.")
+end
+
+# kin hatsu
+replace 1, "wall", "6z", "36z"
+apply set_append, "set_definitions.kin", ~s"36z"
+on after_initialization do
+  add_rule("Tiles", "Kin Hatsu", "(Aka-Kin) One of the green dragons %{6z} is replaced with a gold hatsu %{gold_hatsu}, which acts as a shiro pocchi for open hands (i.e. it acts as a joker tile when drawn with a tenpai open hand.)", %{"6z": ~t"6z", gold_hatsu: ~T"36z"}, -80)
+end
+on after_start do
+  set_tile_alias_all(["36z"], ["6z"])
+  do_tag_aka(%{tile: "36z"})
+end
+apply deep_merge, "dora_indicators", %{"36z": ["7z", "57z@orange"]}
+apply set_merge, "custom_style.tile_indices", %{"36z": "G"}
+on after_turn_change do
+  # when drawing kin hatsu with an open hand, it can be used as a wildcard
+  if has_calls and match(["draw"], ~m"nojoker, 36z:1") do
+    set_status("shiro_pocchi")
+    save_tile_behavior("before_shiro_pocchi")
+    set_tile_alias(["36z"], ["any"])
+  end
+end
+on before_turn_change do
+  if status("shiro_pocchi") do
+    unset_status("shiro_pocchi")
+    load_tile_behavior("before_shiro_pocchi")
+  end
+end
+
+# kin pei
+replace 1, "wall", "4z", "34z"
+apply set_append, "set_definitions.kin", ~s"34z"
+on after_initialization do
+  add_rule("Tiles", "Kin Pei", "(Aka-Kin) One of the north winds %{4z} is replaced with a gold north wind %{kin_pei}, which is worth one chip (paid by discarder) if used in a pon, or three chips (one chip from everyone) if used in a kan (including ankan in a closed hand).", %{"4z": ~t"4z", kin_pei: ~T"34z"}, -80)
+end
+on after_start do
+  set_tile_alias_all(["34z"], ["4z"])
+  do_tag_aka(%{tile: "34z"})
+end
+apply deep_merge, "dora_indicators", %{"34z": ["1z"]}
+apply set_merge, "custom_style.tile_indices", %{"34z": "N"}
+on after_call, prepend: true do
+  if call_contains(["34z"]) and last_call_is("pon", "daiminkan", "ankan", "kakan") do
+    cond do
+      last_call_is("daiminkan", "ankan", "kakan") -> set_status("kin_pei_all")
+      seat_is("callee", as: "shimocha") -> set_status("kin_pei_shimocha")
+      seat_is("callee", as: "toimen")   -> set_status("kin_pei_toimen")
+      seat_is("callee", as: "kamicha")  -> set_status("kin_pei_kamicha")
+    end
+  end
+end
+on before_win do
+  cond do
+    status("kin_pei_all") -> push_system_message("Everyone pays 1 chip for kin pei used in a kan")
+      shuugi += 3
+      as others do shuugi -= 1 end
+    status("kin_pei_shimocha") ->
+      push_message("pays 1 chip for discarding kin pei used in a pon", as: "shimocha")
+      shuugi += 1
+      as shimocha do shuugi -= 1 end
+    status("kin_pei_toimen")   ->
+      push_message("pays 1 chip for discarding kin pei used in a pon", as: "toimen")
+      shuugi += 1
+      as toimen do shuugi -= 1 end
+    status("kin_pei_kamicha")  ->
+      push_message("pays 1 chip for discarding kin pei used in a pon", as: "kamicha")
+      shuugi += 1
+      as kamicha do shuugi -= 1 end
+  end
+end
+
+# prismatic 5p
+replace 1, "wall", "5p", "55p@rainbow"
+apply set_append, "set_definitions.aka", ~s"55p@rainbow"
+on after_initialization do
+  add_rule("Tiles", "Prismatic Five", "(Aka-Kin) One of the 5 circles %{5p} is replaced with a prismatic five %{prismatic}. In an open hand with no other yaku, it counts as a 1 han yaku. In a closed hand, it is just an aka dora, worth one (non-yaku) han + one chip. This tile does not count towards any All Stars yaku.", %{"5p": ~t"5p", prismatic: ~T"55p@rainbow"}, -80)
+end
+on after_start do
+  set_tile_alias_all(["55p@rainbow"], ["5p"])
+  do_tag_aka(%{tile: "55p@rainbow"})
+end
+apply deep_merge, "dora_indicators", %{"55p@rainbow" => ["6p"]}
+apply set_merge, "custom_style.tile_indices", %{"55p@rainbow" => "5"}
+on before_win, prepend: true do
+  if match(["hand", "call_tiles", "winning_tile"], ~m"nojoker, 55p@rainbow:1") do
+    set_status("prismatic")
+    unless @closed_hand do
+      aka -= 1 # don't count it as aka, if open hand
+    end
+  end
+end
+define_yaku yaku, "Prismatic Five", [1, "Han"], status("prismatic") and not @closed_hand and not_has_existing_yaku("yaku")
+
+# all stars
+define_set aka3s, ~s"03m 03p 03s"
+define_set aka5s, ~s"0m 0p 0s"
+define_set kin5s, ~s"35m 35p 35s"
+define_set kin7s, ~s"37m 37p 37s"
+on after_initialization do
+  add_rule("1 Han", "All Stars", "(Aka-Kin) Use three of the same-numbered aka or kin tiles matching your hand state (e.g. %{akas} for closed hands, %{kins} for open hands)", %{akas: ~T"03m03p03s", kins: ~T"37m37p37s"})
+  add_rule("3+ Han", "Big All Stars", "(Aka-Kin) Use all six of the numbered aka or kin tiles matching your hand state (i.e. %{akas} for closed hands, %{kins} for open hands)", %{akas: ~T"03m03p03s0m0p0s", kins: ~T"35m35p35s37m37p37s"})
+  add_rule("Yakuman", "Yakuman All Stars", "(Aka-Kin) Use all eight of the aka or kin tiles matching your hand state (i.e. %{akas} for closed hands, %{kins} for open hands).", %{akas: ~T"03m03p03s0m0p0s 57z@orange 9z", kins: ~T"35m35p35s37m37p37s36z34z"})
+end
+on before_win do
+  # pre-check
+  if @closed_hand do
+    add_counter("all_stars", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, unique, (03m 03p 03s 0m 0p 0s 57z@orange 9z):1")
+    if all_stars >= 3 do
+      add_counter("all_numbered_stars", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, unique, (aka3s aka5s):1")
+    end
+  else
+    add_counter("all_stars", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, unique, (35m 35p 35s 37m 37p 37s 36z 34z):1")
+    if all_stars >= 3 do
+      add_counter("all_numbered_stars", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, unique, (kin5s kin7s):1")
+    end
+  end
+end
+define_yaku yaku, "All Stars", [1, "Han"], all_numbered_stars >= 1
+define_yaku yaku, "Big All Stars", [3, "Han"], all_numbered_stars >= 2, ["All Stars"]
+define_yaku yakuman, "Yakuman All Stars", [1, "★"], all_stars >= 8

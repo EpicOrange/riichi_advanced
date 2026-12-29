@@ -594,7 +594,7 @@ define_button am_joker_swap,
   do
     big_text("Swap")
     mark [["call", 1, ["joker", "not_1f", "match_call_to_marked_hand"]],
-          ["hand", 1, ["self", "not_joker", "not_5z", "match_hand_to_marked_call"]]]
+          ["hand", 1, ["self", "not_1j", "not_5z", "match_hand_to_marked_call"]]]
     swap_out_joker(["1j", "0j", "2j", "3j", "4j", "5j", "6j", "7j", "8j"])
     recalculate_buttons
   end

@@ -1,0 +1,39 @@
+require "standard_sets"
+
+default list, "yaku"
+default name, "Shiisanuushi"
+default value, 1
+default han, "★"
+default hand_size, 14
+
+on after_initialization do
+  add_rule("Rules", "Win Condition", "- (Shiisanuushi) Start with 14 disconnected tiles.", -100)
+  if equals(!name, "Shiisanuushi") do
+    add_rule("$value $han", !name, "\"Thirteen Independent\". Yakuman if you start with 14 disconnected tiles. Calls invalidate.", %{value: !value, han: !han}, 113)
+  else
+    add_rule("$value $han", !name, "Yakuman if you start with 14 disconnected tiles. Calls invalidate.", %{value: !value, han: !han}, 113)
+  end
+end
+cond do
+  !hand_size == 5 -> on after_initialization do update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"14p8s4z 7z"}) end
+  !hand_size == 8 -> on after_initialization do update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"148p258s4z 7z"}) end
+  !hand_size == 11 -> on after_initialization do update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"208m148p258s4z 7z"}) end
+  !hand_size == 14 -> on after_initialization do update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"208m449p47s12345z 6z"}) end
+  !hand_size == 17 -> on after_initialization do update_rule("$value $han", !name, "%{example_hand}", %{value: !value, han: !han, example_hand: ~t"208m1449p147s123456z 7z"}) end
+end
+
+define_match shiisanuushi, ~m"taatsu:-1"
+define_yaku !list, !name, [!value, !han], status("shiisanuushi"), ["Tsumo"]
+
+define_button shiisanuushi,
+  display_name: "Tsumo (Shiisanuushi)",
+  show_when: our_turn and has_draw and status("discards_empty") and match(["hand", "draw"], ["shiisanuushi"])
+  do
+    set_counter("fu", 30)
+    set_status("shiisanuushi")
+    unset_status("first_turn") # prevent tenhou/chiihou
+    big_text("Tsumo")
+    pause(1000)
+    reveal_hand
+    win_by_draw("tsumo")
+  end

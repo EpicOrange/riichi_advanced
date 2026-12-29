@@ -5,8 +5,9 @@ end
 replace 1, "buttons.ankan.actions", set_status("kan"), set_status("kan", "can_chankan")
 apply append, "buttons.ankan.actions" do unset_status("can_chankan") end
 
+apply initialize, "kokushi_tenpai_definition", []
 define_const can_chankan,
   status("can_chankan", as: "caller")
-  or (last_call_is("ankan") and match(["hand", "calls"], ["kokushi_tenpai"]))
+  and (not_last_call_is("ankan") or match(["hand", "calls"], ["kokushi_tenpai"]))
 
 apply set_append, "interruptible_actions", ["self_call"]

@@ -1,3 +1,6 @@
+require "aka_base"
+apply set_append, "set_definitions.aka", ~s"06z"
+
 on after_initialization do
   add_rule("Tiles", "Golden Chun", "One of the green dragons is red and acts as aka dora. %{akahatsu}", %{akahatsu: ~T"06z"})
   add_rule("Tiles", "Golden Chun", "One of the red dragons is the golden chun, which can be used as a five of any suit, and grants 1 extra han when used as a five. %{golden_chun}", %{golden_chun: ~T"37z"})
@@ -22,32 +25,30 @@ end
 
 # treat golden chun as 5 wildcard or chun
 
-# support for star suit mod
+# use the "gold_as_five" attribute to keep track of when the golden chun is used as a five
+on after_start do
+  set_tile_alias_all(["37z"], [["5m", "gold_as_five"], ["5p", "gold_as_five"], ["5s", "gold_as_five"], "7z"])
+end
 if defined("star_suit") do
   on after_start do
-    # we can use the "_golden" attribute to keep track of when the golden chun is used as a five
-    set_tile_alias_all(["37z"], [["5m", "_golden"], ["5p", "_golden"], ["5s", "_golden"], ["5t", "_golden"], "7z"])
-  end
-else
-  on after_start do
-    # we can use the "_golden" attribute to keep track of when the golden chun is used as a five
-    set_tile_alias_all(["37z"], [["5m", "_golden"], ["5p", "_golden"], ["5s", "_golden"], "7z"])
+    set_tile_alias_all(["37z"], [["5t", "gold_as_five"]])
   end
 end
 
-# track aka hatsu count and set aka hatsu status for aka mod
+# set aka hatsu status (before joker assignments applied)
 on before_win, prepend: true do
-  add_counter("aka", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, 06z:1")
-  if aka > 0 do set_status("aka_h") end
+  if match(["hand", "call_tiles", "winning_tile"], ~m"nojoker, 06z:1") do
+    set_status("aka_h")
+  end
 end
-# ditto but for golden chun
+# ditto but for golden chun (after joker assignments applied)
 on before_scoring do
-  add_counter("golden_chuns", "count_matches", ["hand", "call_tiles", "winning_tile"], ~m"nojoker, any@golden:1")
-  golden_chun_shuugi = golden_chuns * @golden_chun_shuugi
-  if golden_chuns > 0 do set_status("golden_chun") end
+  if match(["hand", "call_tiles", "winning_tile"], ~m"nojoker, any@gold_as_five:1") do
+    set_status("golden_chun")
+  end
 end
 
-define_yaku extra_yaku, "Kin", ["golden_chuns", "Han"], golden_chuns >= 1
+define_yaku extra_yaku, "Kin", [1, "Han"], status("golden_chun")
 define_yaku yakuman, "Sangen Pocchi", [1, "★"], status("shiro_pocchi", "aka_h", "golden_chun")
 
 # can't call golden chun unless as a chun
@@ -64,7 +65,7 @@ if defined("shuugi") do
   on after_initialization do
     add_rule("Shuugi", "Golden Chun", "(Golden Chun) Winning with a hand that uses the golden chun %{golden_chun} as a five adds %{chips} shuugi to the payment.", %{golden_chun: ~T"37z", chips: @golden_chun_shuugi})
   end
-  define_yaku shuugi, "Kin", [@golden_chun_shuugi, "⛀"], golden_chun_shuugi >= 1
+  define_yaku shuugi, "Kin", [@golden_chun_shuugi, "⛀"], status("golden_chun")
   def announce_shuugi_payment, prepend: true do
     if won_by_draw do
       if status("golden_chun") do push_system_message("Everyone pays %{chips} chips for golden chun used as a five (golden chun)", %{chips: @golden_chun_shuugi}) end

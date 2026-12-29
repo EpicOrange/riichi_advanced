@@ -12,6 +12,13 @@ on after_call do
   if last_call_is("daiminkan") do
     as callee do
       set_status("rinshan_pao_eligible")
+    end
+  end
+end
+
+def actualize_rinshan_pao do
+  as others do
+    if status("rinshan_pao_eligible") do
       if status("pao") do
         set_status("double_pao")
       else
@@ -20,24 +27,20 @@ on after_call do
     end
   end
 end
+# need to do this before the win call
+apply prepend, "buttons.ron.actions" do actualize_rinshan_pao end
+apply prepend, "buttons.chankan.actions" do actualize_rinshan_pao end
+apply prepend, "buttons.tsumo.actions" do actualize_rinshan_pao end
 
-on before_turn_change do
-  as everyone do
-    if status("rinshan_pao_eligible") do
-      if status("double_pao") do
-        unset_status("double_pao")
-      else
-        unset_status("pao")
-      end
-    end
-  end
+def discard_passed, append: true do
+  unset_status_all("rinshan_pao_eligible")
 end
 
-on before_win do
+def setup_responsibilities, append: true do
   as others do
     if status("rinshan_pao_eligible") do
       as everyone do clear_responsibilities end
-      make_responsible_for("last_seat", "all", as: "last_seat")
+      make_responsible_for("prev_seat", "all", as: "prev_seat")
     end
   end
 end

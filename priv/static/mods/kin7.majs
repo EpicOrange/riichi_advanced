@@ -1,0 +1,34 @@
+require "aka_base"
+apply set_append, "set_definitions.kin", ~s"37m|37p|37s|37t"
+
+on after_initialization do
+  add_rule("Tiles", "Kin", "%{man}x %{7m}, %{pin}x %{7p}, and %{sou}x %{7s} are replaced with gold \"kin dora\" fives %{kindora_sevens} that are worth one extra han each.", %{man: !man, pin: !pin, sou: !sou, "7m": ["7m"], "7p": ["7p"], "7s": ["7s"], kindora_sevens: ["37m", "37p", "37s"]}, -99)
+end
+
+replace !man, "wall", "7m", "37m"
+replace !pin, "wall", "7p", "37p"
+replace !sou, "wall", "7s", "37s"
+replace !man, "wall", "7t", "37t" # just reuse !man, keep it simple
+
+on after_start do
+  set_tile_alias_all(["37m"], ["7m"])
+  set_tile_alias_all(["37p"], ["7p"])
+  set_tile_alias_all(["37s"], ["7s"])
+  set_tile_alias_all(["37t"], ["7t"])
+  do_tag_aka(%{tile: "37m"})
+  do_tag_aka(%{tile: "37p"})
+  do_tag_aka(%{tile: "37s"})
+  do_tag_aka(%{tile: "37t"})
+end
+
+apply deep_merge, "dora_indicators", %{
+  "37m": ["8m"],
+  "37p": ["8p"],
+  "37s": ["8s"],
+  "37t": ["8t"]
+}
+
+# add tile indices for stars, tens, and so on
+apply set_merge, "custom_style.tile_indices", %{
+  "37t": "7"
+}

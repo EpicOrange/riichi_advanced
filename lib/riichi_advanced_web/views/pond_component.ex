@@ -8,13 +8,13 @@ defmodule RiichiAdvancedWeb.PondComponent do
     socket = assign(socket, :viewer, nil)
     socket = assign(socket, :pond, [])
     socket = assign(socket, :highlight?, false)
-    socket = assign(socket, :just_discarded?, false)
-    socket = assign(socket, :seat_turn?, false)
+    socket = assign(socket, :turn, nil)
     socket = assign(socket, :viewer_buttons?, false)
     socket = assign(socket, :riichi_index, nil)
     socket = assign(socket, :four_rows?, false)
     socket = assign(socket, :secondary_pond?, false)
     socket = assign(socket, :marking, %{})
+    socket = assign(socket, :tile_assigns, %{riichi_index: false})
     {:ok, socket}
   end
 
@@ -25,34 +25,34 @@ defmodule RiichiAdvancedWeb.PondComponent do
         <%= if not Enum.empty?(@marking) do %>
           <%= for {tile, i} <- prepare_pond(@pond |> Enum.take(24), @seat == @viewer, @marking) do %>
             <%= if GenServer.call(@game_state, {:can_mark?, @viewer, @seat, i, :discard}) do %>
-              <div class={Utils.get_tile_class(tile, i, assigns, ["markable"])} phx-cancellable-click="mark_tile" phx-target={@myself} phx-value-index={i}><%= raw debug_tile(tile) %></div>
+              <div class={Utils.get_tile_class(tile, i, @tile_assigns, ["markable"])} phx-cancellable-click="mark_tile" phx-target={@myself} phx-value-index={i}><%= raw debug_tile(tile) %></div>
             <% else %>
               <%= if GenServer.call(@game_state, {:is_marked?, @viewer, @seat, i, :discard}) do %>
-                <div class={Utils.get_tile_class(tile, i, assigns, ["marked"])}><%= raw debug_tile(tile) %></div>
+                <div class={Utils.get_tile_class(tile, i, @tile_assigns, ["marked"])}><%= raw debug_tile(tile) %></div>
               <% else %>
-                <div class={Utils.get_tile_class(tile, i, assigns)}><%= raw debug_tile(tile) %></div>
+                <div class={Utils.get_tile_class(tile, i, @tile_assigns)}><%= raw debug_tile(tile) %></div>
               <% end %>
             <% end %>
           <% end %>
         <% else %>
-          <div :for={{tile, i} <- prepare_pond(@pond |> Enum.take(24), @seat == @viewer, nil)} class={Utils.get_tile_class(tile, i, assigns)}><%= raw debug_tile(tile) %></div>
+          <div :for={{tile, i} <- prepare_pond(@pond |> Enum.take(24), @seat == @viewer, nil)} class={Utils.get_tile_class(tile, i, @tile_assigns)}><%= raw debug_tile(tile) %></div>
         <% end %>
       </div>
       <div class={[@id, "secondary-pond", @highlight? && "highlight"]} :if={@secondary_pond?}>
         <%= if not Enum.empty?(@marking) do %>
           <%= for {tile, i} <- prepare_pond(@pond, @seat == @viewer, @marking) |> Enum.drop(24) do %>
             <%= if GenServer.call(@game_state, {:can_mark?, @viewer, @seat, i, :discard}) do %>
-              <div class={Utils.get_tile_class(tile, i, assigns, ["markable"])} phx-cancellable-click="mark_tile" phx-target={@myself} phx-value-index={i}><%= raw debug_tile(tile) %></div>
+              <div class={Utils.get_tile_class(tile, i, @tile_assigns, ["markable"])} phx-cancellable-click="mark_tile" phx-target={@myself} phx-value-index={i}><%= raw debug_tile(tile) %></div>
             <% else %>
               <%= if GenServer.call(@game_state, {:is_marked?, @viewer, @seat, i, :discard}) do %>
-                <div class={Utils.get_tile_class(tile, i, assigns, ["marked"])}><%= raw debug_tile(tile) %></div>
+                <div class={Utils.get_tile_class(tile, i, @tile_assigns, ["marked"])}><%= raw debug_tile(tile) %></div>
               <% else %>
-                <div class={Utils.get_tile_class(tile, i, assigns)}><%= raw debug_tile(tile) %></div>
+                <div class={Utils.get_tile_class(tile, i, @tile_assigns)}><%= raw debug_tile(tile) %></div>
               <% end %>
             <% end %>
           <% end %>
         <% else %>
-          <div :for={{tile, i} <- prepare_pond(@pond, @seat == @viewer, nil) |> Enum.drop(24)} class={Utils.get_tile_class(tile, i, assigns)}><%= raw debug_tile(tile) %></div>
+          <div :for={{tile, i} <- prepare_pond(@pond, @seat == @viewer, nil) |> Enum.drop(24)} class={Utils.get_tile_class(tile, i, @tile_assigns)}><%= raw debug_tile(tile) %></div>
         <% end %>
       </div>
     </div>
@@ -98,22 +98,18 @@ defmodule RiichiAdvancedWeb.PondComponent do
       end
     else socket end
 
-    # animate incoming discards
-    socket = if Map.has_key?(assigns, :pond) and length(assigns.pond) > length(socket.assigns.pond) do
-      socket = assign(socket, :just_discarded?, true)
-      :timer.apply_after(750, Kernel, :send, [self(), {:reset_discard_anim, assigns.seat}])
-      socket
-    else socket end
-
     # toggle secondary pond
     socket = assign(socket, :secondary_pond?, socket.assigns.four_rows? and (socket.assigns.secondary_pond? or length(Map.get(assigns, :pond, [])) > 24))
 
     # toggle highlight
-    socket = assign(socket, :highlight?, socket.assigns.viewer != socket.assigns.seat and socket.assigns.seat_turn? and socket.assigns.viewer_buttons? and socket.assigns.just_discarded?)
+    socket = assign(socket, :highlight?, socket.assigns.viewer != socket.assigns.seat and socket.assigns.seat == socket.assigns.turn and socket.assigns.viewer_buttons?)
 
     socket = assigns
     |> Map.drop([:flash])
     |> Enum.reduce(socket, fn {key, value}, acc_socket -> assign(acc_socket, key, value) end)
+
+    # subset of assigns that need to be passed to tiles to render tile classes
+    socket = assign(socket, :tile_assigns, Map.take(socket.assigns, [:riichi_index]))
 
     {:ok, socket}
   end

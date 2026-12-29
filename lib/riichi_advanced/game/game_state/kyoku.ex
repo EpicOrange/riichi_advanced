@@ -480,21 +480,21 @@ defmodule RiichiAdvanced.GameState.Kyoku do
       |> Utils.remove_attr(["discard", "draw", "highlight", "winning_tile"])
       |> Utils.add_attr(["winning_tile"])
       arranged_winning_tile =
-        with {id, _attrs} <- winning_tile,
-             {_id, attrs} <- assigned_winning_tile,
-             do: {id, attrs}
+        with {id,  attrs1} <- winning_tile,
+             {_id, attrs2} <- assigned_winning_tile,
+             do: {id, attrs1 ++ attrs2}
       # we need to take the attributes from the assigned (no jokers) hand/calls and put them onto actual (jokers) hand/calls
       smt_hand = for {t1, t2} <- Enum.zip(cxt.smt_hand, cxt.assigned_hand ++ [arranged_winning_tile]) do
-        {tile, _} = Utils.to_attr_tile(t1)
-        {_, attrs} = Utils.to_attr_tile(t2)
-        Utils.add_attr(tile, attrs)
+        {tile, attrs1} = Utils.to_attr_tile(t1)
+        {_, attrs2} = Utils.to_attr_tile(t2)
+        Utils.add_attr(tile, attrs1 ++ attrs2)
       end
       {flowers, calls} = Enum.split_with(cxt.assigned_calls, fn {call_name, _call} -> call_name in Riichi.flower_names() end)
       arranged_calls = for {c1, {name, c2}} <- Enum.zip(cxt.smt_calls, calls) do
         {name, for {t1, t2} <- Enum.zip(c1, c2) do
-          {tile, _} = Utils.to_attr_tile(t1)
-          {_, attrs} = Utils.to_attr_tile(t2)
-          Utils.add_attr(tile, attrs)
+          {tile, attrs1} = Utils.to_attr_tile(t1)
+          {_, attrs2} = Utils.to_attr_tile(t2)
+          Utils.add_attr(tile, attrs1 ++ attrs2)
         end}
       end
       smt_calls = arranged_calls |> Enum.map(&Utils.call_to_tiles/1)
