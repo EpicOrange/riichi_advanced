@@ -14,7 +14,7 @@ define_yaku yaku, "Like Numbers #2", [30, "Pts"], @uniq and @concealed and match
 define_yaku yaku, "Eleven Hands #1", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"FFFF 2222a 9999a 11a", ~a"FFFF 2222a 9999b 11c"])
 define_yaku yaku, "Eleven Hands #2", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"FFFF 3333a 8888a 11a", ~a"FFFF 3333a 8888b 11c"])
 define_yaku yaku, "Eleven Hands #3", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"FFFF 4444a 7777a 11a", ~a"FFFF 4444a 7777b 11c"])
-define_yaku yaku, "Quints #1", [40, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"XX0aX1aX2a XXXXX0b XXXXX0c", ~a"X0aXX1aX2a XXXXX1b XXXXX1c", ~a"X0aX1aXX2a XXXXX2b XXXXX2c"])
+define_yaku yaku, "Quints #1", [40, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"XX0a X1a X2a XXXXX0b XXXXX0c", ~a"X0a XX1a X2a XXXXX1b XXXXX1c", ~a"X0a X1a XX2a XXXXX2b XXXXX2c"])
 define_yaku yaku, "Quints #2", [45, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"XXXXX0a XXXX1a XXXXX2a", ~a"XXXXX0a XXXX1b XXXXX2c"])
 define_yaku yaku, "Quints #3", [40, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FFFF ZZZZZ XXXXX0a")
 define_yaku yaku, "Quints #4", [45, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"FF 11111a 66a 77777a", ~a"FF 11111a 66b 77777c"])
@@ -41,6 +41,7 @@ define_yaku yaku, "369 #1", [25, "Pts"], @uniq and match(["hand", "call_tiles", 
 define_yaku yaku, "369 #2", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"333a 666a 6666b 9999b")
 define_yaku yaku, "369 #3", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"FF 3333a 6666a 9999a", ~a"FF 3333a 6666b 9999c"])
 define_yaku yaku, "369 #4", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"33a 66a 333b 666b 9999c")
+# note: this next hand really does require a double pung
 define_yaku yaku, "369 #5", [30, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"333a 66a 999a 333b 333b", ~a"333a 66a 999a 666b 666b", ~a"333a 66a 999a 999b 999b"])
 define_yaku yaku, "369 #6", [30, "Pts"], @uniq and @concealed and match(["hand", "call_tiles", "winning_tile"], ~a"333a 6a 999a 333b 6b 999b")
 define_yaku yaku, "Singles and Pairs #1", [50, "Pts"], @uniq and @concealed and match(["hand", "call_tiles", "winning_tile"], ~a"NN 11a 33a 55a 77a 99a SS"), ["Jokerless"]
