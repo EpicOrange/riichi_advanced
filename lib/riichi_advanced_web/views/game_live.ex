@@ -362,7 +362,7 @@ defmodule RiichiAdvancedWeb.GameLive do
     {:noreply, socket}
   end
 
-  def handle_event("retrieve_waits", %{"ix" => ix, "seat" => seat}, socket) do
+  def handle_event("retrieve_waits", %{"ix" => ix, "seat" => seat, "yourHand" => your_hand?}, socket) do
     seat = String.to_existing_atom(seat)
     player = socket.assigns.state.players[seat]
     hand = player.hand ++ player.draw
@@ -372,23 +372,23 @@ defmodule RiichiAdvancedWeb.GameLive do
     |> case do
       nil when is_number(ix) -> {:noreply, socket}
       nil ->
-        hand = player.hand # no draw
+        hand = player.hand ++ if your_hand? do [] else player.draw end
         # check if opponent is visible and tenpai
-        tenpai? = player.hand_revealed and not Enum.empty?(tenpai_definitions) and Match.match_hand(hand, player.calls, tenpai_definitions, player.tile_behavior)
-        if tenpai? do
+        revealed? = your_hand? or player.hand_revealed
+        tenpai? = not Enum.empty?(tenpai_definitions) and Match.match_hand(hand, player.calls, tenpai_definitions, player.tile_behavior)
+        if revealed? and tenpai? do
           # async call; gets handled below in :set_visible_waits
           game_state = socket.assigns.game_state
           self = self()
           socket = start_async(socket, :set_visible_waits, fn -> GenServer.cast(game_state, {:get_visible_waits, self, seat, nil}) end)
           {:noreply, socket}
         else
-          send(self(), {:set_visible_waits, %{seat: seat, hand: hand, tile: nil, waits: []}})
+          send(self(), {:set_visible_waits, %{seat: seat, hand: hand, tile: nil, waits: nil}})
           {:noreply, socket}
         end
       tile ->
         # first check if we are tenpai
         tenpai? = not Enum.empty?(tenpai_definitions) and Match.match_hand(hand, player.calls, tenpai_definitions, player.tile_behavior)
-        {tenpai?, hand, tenpai_definitions}
         if tenpai? do
           if not Match.needed_for_hand(hand, player.calls, tile, tenpai_definitions, player.tile_behavior) do
             # async call; gets handled below in :set_visible_waits
@@ -463,7 +463,7 @@ defmodule RiichiAdvancedWeb.GameLive do
   def handle_info({:play_tile, index}, socket) do
     if socket.assigns.seat == socket.assigns.state.turn do
       socket = push_event(socket, "clear-selection", %{})
-      socket = push_event(socket, "clear-waits", %{})
+      socket = push_event(socket, "clear-waits", %{seats: [socket.assigns.seat]})
       GenServer.cast(socket.assigns.game_state, {:play_tile, socket.assigns.seat, index})
       {:noreply, socket}
     else
@@ -483,7 +483,7 @@ defmodule RiichiAdvancedWeb.GameLive do
 
   def handle_info({:reindex_hand, from, to}, socket) do
     GenServer.cast(socket.assigns.game_state, {:reindex_hand, socket.assigns.seat, from, to})
-      socket = push_event(socket, "clear-waits", %{})
+      socket = push_event(socket, "clear-waits", %{seats: [socket.assigns.seat]})
     {:noreply, socket}
   end
 
@@ -599,8 +599,12 @@ defmodule RiichiAdvancedWeb.GameLive do
 
       # clear waits if any player hand changed
       keys = [:hand, :calls, :draw]
-      socket = if Enum.any?(socket.assigns.state.players, fn {seat, player} -> Map.take(player, keys) !== Map.take(state.players[seat], keys) end) do
-        push_event(socket, "clear-waits", %{})
+      to_update = 
+        for {seat, player} <- socket.assigns.state.players,
+            Map.take(player, keys) !== Map.take(state.players[seat], keys),
+            do: seat
+      socket = if not Enum.empty?(to_update) do
+        push_event(socket, "clear-waits", %{seats: to_update})
       else socket end
 
       socket = socket
@@ -640,17 +644,19 @@ defmodule RiichiAdvancedWeb.GameLive do
     player = socket.assigns.state.players[seat]
     viewer = socket.assigns.viewer
     curr_hand = if seat == viewer do player.hand ++ player.draw else player.hand end
-    socket = if curr_hand !== hand do push_event(socket, "clear-waits", %{}) else socket end
+    socket = if curr_hand !== hand do push_event(socket, "clear-waits", %{seats: [seat]}) else socket end
     # look at every index that has the same tile
-    ixs = hand
-    |> Enum.with_index()
-    |> Enum.filter(fn {t, _i} -> t == tile end)
-    |> Enum.map(fn {_t, i} -> i end)
+    ixs = if tile != nil do
+      hand
+      |> Enum.with_index()
+      |> Enum.filter(fn {t, _i} -> t == tile end)
+      |> Enum.map(fn {_t, i} -> i end)
+    else nil end
     waits = if waits != nil do
       Enum.map(waits, fn {wait, ukeire, label} -> %{tile: Utils.get_tile_class(wait) |> Enum.join(" "), num: ukeire, label: label} end)
     else nil end
     turn = socket.assigns.state.turn
-    socket = push_event(socket, "save-waits", %{seat: seat, viewer: viewer, turn: turn, ixs: ixs, waits: waits})
+    socket = push_event(socket, "save-waits", %{seat: seat, turn: turn, ixs: ixs, waits: waits, yourHand: seat == viewer})
     {:noreply, socket}
   end
 
