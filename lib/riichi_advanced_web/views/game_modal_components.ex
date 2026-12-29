@@ -155,7 +155,8 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
       value = if value == 0 do Utils.get_from_points_list(yaku_hints.value, score_rules["shuugi_name"]) else value end
       winning_tile = winner.arranged_winning_tile
       hand = Utils.to_salient_attrs(Enum.reject(winner.separated_hand, & &1 == :"7x") ++ [winning_tile])
-      calls = process_calls(winner.separated_calls, length(hand) - 1) |> Enum.map(fn {name, call, _i, _j} -> {name, Utils.to_salient_attrs(call)} end)
+      hand_length = length(hand) - 1
+      calls = process_calls(winner.separated_calls, hand_length) |> Enum.map(fn {name, call, _i, _j} -> {name, Utils.to_salient_attrs(call)} end)
 
       {hand_ixs, call_ixs} = cond do
         value in ~w"dora ura shadow_dora shadow_ura" ->
@@ -195,6 +196,26 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
           |> Enum.reject(fn {tile, _i} -> Utils.same_tile(tile, :"37z") end)
           |> Enum.map(fn {_tile, i} -> i end)
           {hand_ixs, []}
+        value in ["tong_value", "thung_value", "sooc_value", "man_value", "hoa_value", "hi_value", "nguyen_value", "hop_value"] ->
+          targets = %{
+            "tong_value" => [:"0j", :"00j", :"50j", :"80j"],
+            "thung_value" => [:"6j", :"06j", :"56j", :"86j"],
+            "sooc_value" => [:"7j", :"07j", :"57j", :"87j"],
+            "man_value" => [:"8j", :"08j", :"58j", :"88j"],
+            "hoa_value" => [:"9j", :"09j", :"59j", :"89j"],
+            "hi_value" => [:"5j", :"05j", :"55j", :"85j"],
+            "nguyen_value" => [:"4j", :"04j", :"54j", :"84j"],
+            "hop_value" => [:"2j", :"02j", :"52j", :"82j"],
+          } |> Map.get(value)
+          hand_ixs = Enum.with_index(Enum.drop(hand, -1))
+          |> Enum.map(fn {_tile, i} -> i end)
+          {[{{"_flowers", flowers}, 0}], call_ixs} = Enum.split(Enum.with_index(Enum.reverse(calls)), 1)
+          call_ixs = Enum.map(call_ixs, fn {_call, i} -> i end)
+          flower_ixs = Enum.with_index(flowers)
+          |> Enum.reject(fn {tile, _i} -> Utils.has_matching_tile?([tile], targets) end)
+          |> Enum.map(fn {_tile, i} -> hand_length + i end)
+          winning_tile_ix = hand_length + length(Enum.flat_map(calls, &Utils.call_to_tiles/1))
+          {[winning_tile_ix | hand_ixs] ++ flower_ixs, call_ixs}
         not Enum.empty?(yaku_hints.targets) and not Enum.empty?(yaku_hints.split_defns) ->
           {standard_targets, other_targets} = Enum.split_with(yaku_hints.targets, & &1 in ~w"hand calls winning_tile flowers last_discard last_called_tile draw")
           {other_hand, other_calls} = Conditions.get_hand_calls_spec(state, winner, other_targets) |> Enum.at(0, {[], []})

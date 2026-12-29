@@ -771,10 +771,13 @@ defmodule RiichiAdvanced.Utils do
   end
 
   def get_hovered_yaku_highlights(winner, split_defns, standard_targets, other_hand, other_calls) do
-    winning_tile = winner.winning_tile
-    orig_hand = winner.player.hand
-    orig_calls = winner.nonflower_calls
-    orig_flowers = winner.flowers
+    # add "displayed" attribute to all tiles we're displaying
+    smt_hand = winner.smt_hand |> to_salient_attrs() |> add_attr("displayed")
+    {orig_hand, [winning_tile]} = smt_hand |> add_attr("displayed") |> Enum.split(-1)
+    orig_calls = winner.nonflower_calls |> Enum.map(fn {name, call} -> {name, call |> add_attr("displayed")} end)
+    orig_flowers = winner.flowers |> Enum.map(fn {name, call} -> {name, call |> add_attr("displayed")} end)
+    orig_flowers_calls = orig_flowers ++ orig_calls
+    winning_tile = winning_tile |> add_attr("displayed")
     tile_behavior = winner.player.tile_behavior
     tile_behavior = update_in(tile_behavior.attrs, &MapSet.put(&1, "displayed"))
 
@@ -789,18 +792,10 @@ defmodule RiichiAdvanced.Utils do
         "flowers" -> {hand, calls ++ orig_flowers}
       end
     end
-
-    # add "displayed" attribute to all tiles we're displaying
-    standard_hand = standard_hand |> add_attr("displayed")
-    standard_calls = standard_calls |> Enum.map(fn {name, call} -> {name, call |> add_attr("displayed")} end)
-    orig_hand = orig_hand |> add_attr("displayed")
-    orig_calls = orig_calls |> Enum.map(fn {name, call} -> {name, call |> add_attr("displayed")} end)
-    orig_flowers = orig_flowers |> Enum.map(fn {name, call} -> {name, call |> add_attr("displayed")} end)
-    orig_flowers_calls = orig_flowers ++ orig_calls
     unused_winning_tile = if not Enum.any?(~w"winning_tile last_discard last_called_tile draw", & &1 in standard_targets) do [winning_tile] else [] end
     {unused_hand, unused_calls} = {(orig_hand ++ unused_winning_tile) -- standard_hand, orig_flowers_calls -- standard_calls}
+    
     # construct a map that lets us go from winning hand indices to separated hand indices
-    smt_hand = winner.smt_hand |> to_salient_attrs() |> add_attr("displayed")
     # |> IO.inspect(label: "smt_hand", charlists: :as_lists, limit: :infinity)
     separated_hand = (Enum.reject(winner.separated_hand, & &1 == :"7x") ++ [winner.arranged_winning_tile]) |> to_salient_attrs() |> add_attr("displayed")
     # |> IO.inspect(label: "separated_hand", charlists: :as_lists, limit: :infinity)
@@ -857,7 +852,7 @@ defmodule RiichiAdvanced.Utils do
               flowers = orig_flowers |> Enum.with_index()
               calls = [nil | orig_calls] |> Enum.with_index() |> Enum.drop(1) # flowers are call index 0, so skip index 0
 
-              # convert into indices for separated hand/calls
+              # convert into indices for seperated hand/calls
               # {hand, flowers, calls} |> IO.inspect(label: "Looking up here", charlists: :as_lists, limit: :infinity)
               {_, hand_ixs} = for tile <- remaining_hand, reduce: {hand, []} do
                 {hand, ixs} ->
