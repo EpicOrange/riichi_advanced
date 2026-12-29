@@ -53,15 +53,17 @@ replace 1, "wall", "7z", ["57z", "orange"]
 apply set_append, "set_definitions.aka", ~s"57z@orange"
 def setup_aka_chun do
   save_tile_behavior("before_aka_chun")
-  set_tile_alias_all([%{tile: "57z", attrs: ["orange"]}], [["5m", "aka_chun_as_five"], ["5p", "aka_chun_as_five"], ["5s", "aka_chun_as_five"], "7z"])
+  set_tile_alias_all(["57z@orange"], ["5m@aka_chun_as_five", "5p@aka_chun_as_five", "5s@aka_chun_as_five", "7z"])
 end
+apply deep_merge, "dora_indicators", %{"57z@orange" => ["5z"]}
+apply set_merge, "custom_style.tile_indices", %{"57z@orange" => "R"}
 on after_initialization do
   add_rule("Tiles", "Aka Chun", "(Aka-Kin) One of the red dragons %{7z} is replaced with an aka chun %{aka_chun}. Having aka chun is worth 1 han and 1 chip. The aka chun can be used as a five of any suit %{fives} unless it is called or discarded, in which case it acts as a regular red dragon. It can only be called as a red dragon, not as a five.", %{"7z": ~t"7z", aka_chun: ~T"57z@orange", fives: ~t"5m5p5s"}, -80)
 end
 # if discarded, it just becomes a 7z
 define_play_effect "57z" do
   load_tile_behavior("before_aka_chun")
-  set_tile_alias_all([%{tile: "57z", attrs: ["orange"]}], ["7z"])
+  set_tile_alias_all(["57z@orange"], ["7z"])
 end
 # cannot self-call unless as 7z
 apply append, "buttons.kakan.call_conditions", not_match(["called_tile"], ~m"57z@orange:1") or match(["call_choice"], ~m"7z:1")
@@ -81,13 +83,18 @@ apply set_append, "set_definitions.kin", ~s"36z"
 on after_initialization do
   add_rule("Tiles", "Kin Hatsu", "(Aka-Kin) One of the green dragons %{6z} is replaced with a gold hatsu %{gold_hatsu}, which acts as a shiro pocchi for open hands (i.e. it acts as a joker tile when drawn with a tenpai open hand.)", %{"6z": ~t"6z", gold_hatsu: ~T"36z"}, -80)
 end
+on after_start do
+  set_tile_alias_all(["36z"], ["6z"])
+  do_tag_aka(%{tile: "36z"})
+end
+apply deep_merge, "dora_indicators", %{"36z": ["7z", "57z@orange"]}
+apply set_merge, "custom_style.tile_indices", %{"36z": "G"}
 on after_turn_change do
   # when drawing kin hatsu with an open hand, it can be used as a wildcard
   if has_calls and match(["draw"], ~m"nojoker, 36z:1") do
     set_status("shiro_pocchi")
     save_tile_behavior("before_shiro_pocchi")
     set_tile_alias(["36z"], ["any"])
-    # set_tile_alias([[%{tile: "56z", attrs: ["green"]}]], ["any"])
   end
 end
 on before_turn_change do
@@ -105,7 +112,10 @@ on after_initialization do
 end
 on after_start do
   set_tile_alias_all(["34z"], ["4z"])
+  do_tag_aka(%{tile: "34z"})
 end
+apply deep_merge, "dora_indicators", %{"34z": ["1z"]}
+apply set_merge, "custom_style.tile_indices", %{"34z": "N"}
 on after_call, prepend: true do
   if call_contains(["34z"]) and last_call_is("pon", "daiminkan", "ankan", "kakan") do
     cond do
@@ -140,11 +150,14 @@ end
 replace 1, "wall", "5p", ["55p", "rainbow"]
 apply set_append, "set_definitions.aka", ~s"55p@rainbow"
 on after_initialization do
-  add_rule("Tiles", "Prismatic Five", "(Aka-Kin) One of the 5 circles %{5p} is replaced with a prismatic five %{prismatic}. In an open hand with no other yaku, it counts as a 1 han yaku. In a closed hand, it is just an aka dora, worth one (non-yaku) han + 1 chip. This tile does not count towards any All Stars yaku.", %{"5p": ~t"5p", prismatic: ~T"55p@rainbow"}, -80)
+  add_rule("Tiles", "Prismatic Five", "(Aka-Kin) One of the 5 circles %{5p} is replaced with a prismatic five %{prismatic}. In an open hand with no other yaku, it counts as a 1 han yaku. In a closed hand, it is just an aka dora, worth one (non-yaku) han + one chip. This tile does not count towards any All Stars yaku.", %{"5p": ~t"5p", prismatic: ~T"55p@rainbow"}, -80)
 end
 on after_start do
-  set_tile_alias_all([%{tile: "55p", attrs: ["rainbow"]}], ["5p"])
+  set_tile_alias_all(["55p@rainbow"], ["5p"])
+  do_tag_aka(%{tile: "55p@rainbow"})
 end
+apply deep_merge, "dora_indicators", %{"55p@rainbow" => ["6p"]}
+apply set_merge, "custom_style.tile_indices", %{"55p@rainbow" => "5"}
 on before_win, prepend: true do
   if match(["hand", "call_tiles", "winning_tile"], ~m"nojoker, 55p@rainbow:1") do
     set_status("prismatic")
