@@ -49,6 +49,7 @@ set score_calculation, %{
 
 define_const can_draw_condition, true # set by "base" mod, but we don't have flowers
 define_const ryuukyoku, ryuukyoku("Ryuukyoku", "ryuukyoku")
+define_const initial_score, 25000
 
 set interruptible_actions, ["play_tile", "advance_turn", "draw", "self_call"]
 set display_wall, true
@@ -106,6 +107,7 @@ config_mod uma, name: "_1st", values: [-30,-25,-20,-15,-10,-5,0,5,10,15,20,25,30
 config_mod uma, name: "_2nd", values: [-30,-25,-20,-15,-10,-5,0,5,10,15,20,25,30], default: 5
 config_mod uma, name: "_3rd", values: [-30,-25,-20,-15,-10,-5,0,5,10,15,20,25,30], default: -5
 config_mod uma, name: "_4th", values: [-30,-25,-20,-15,-10,-5,0,5,10,15,20,25,30], default: -10
+config_mod uma, name: "float", values: [0,5,10,15,20,25,30], default: 0
 define_mod oka, name: "Oka", desc: "Enable oka. Everyone antes the given amount, and the total is awarded to first place at the end of the game."
 config_mod oka, name: "ante", values: [5,10,15,20,25,30], default: 5
 define_mod atozuke_nashi, deps: ["min_han"], name: "Atozuke Nashi", desc: "Disallow wins if one of your waiting tiles does not earn yaku."

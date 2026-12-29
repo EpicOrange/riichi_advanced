@@ -1,6 +1,18 @@
+default _1st, 0
+default _2nd, 0
+default _3rd, 0
+default _4th, 0
+default float, 0
+
 on after_initialization do
   add_rule("Rules", "Uma", "At the end of the game, 1st/2nd/3rd/4th receive a bonus of %{1st}/%{2nd}/%{3rd}/%{4th} points.",
      %{"1st": @uma_1st, "2nd": @uma_2nd, "3rd": @uma_3rd, "4th": @uma_4th})
+end
+if !float > 0 do
+  on after_initialization do
+    add_rule("Rules", "Uma", "If only one player is above starting score at the end, they recieve a bonus of %{bonus} points from 2nd place.", %{"bonus": !float})
+    add_rule("Rules", "Uma", "If only one player is below starting score at the end, they pay a penalty of %{bonus} points to 3rd place.", %{"bonus": !float})
+  end
 end
 
 define_const uma_1st, !_1st * 1000
@@ -12,15 +24,40 @@ define_const uma_2nd_base, !_2nd
 define_const uma_3rd_base, !_3rd
 define_const uma_4th_base, !_4th
 
+def calc_floating_uma do
+  num_above = 0
+  as everyone do
+    if score >= @initial_score do
+      as prev_seat do num_above += 1 end
+    end
+  end
+  cond do
+    num_above == 3 ->
+      float_uma_3rd = !float
+      float_uma_4th = -!float
+    num_above == 1 ->
+      float_uma_1st = !float
+      float_uma_2nd = -!float
+  end
+  set_counter_all("float_uma_1st", "float_uma_1st")
+  set_counter_all("float_uma_2nd", "float_uma_2nd")
+  set_counter_all("float_uma_3rd", "float_uma_3rd")
+  set_counter_all("float_uma_4th", "float_uma_4th")
+end
 def apply_uma do
   cond do
-    placement(1) -> add_score(@uma_1st)
-    placement(2) -> add_score(@uma_2nd)
-    placement(3) -> add_score(@uma_3rd)
-    placement(4) -> add_score(@uma_4th)
+    placement(1) -> add_score(@uma_1st + float_uma_1st)
+    placement(2) -> add_score(@uma_2nd + float_uma_2nd)
+    placement(3) -> add_score(@uma_3rd + float_uma_3rd)
+    placement(4) -> add_score(@uma_4th + float_uma_4th)
   end
 end
 
+if !float > 0 do
+  on before_conclusion do
+    calc_floating_uma
+  end
+end
 on before_conclusion do
   as everyone do apply_uma end
   push_system_message("Applied uma of %{_1st}/%{_2nd}/%{_3rd}/%{_4th}.", %{_1st: @uma_1st, _2nd: @uma_2nd, _3rd: @uma_3rd, _4th: @uma_4th})

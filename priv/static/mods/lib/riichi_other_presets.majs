@@ -144,6 +144,29 @@ define_preset "WRC 2025", [
   "cancellable_riichi",
   %{name: "starting_score", config: %{points: 30000}}
 ]
+define_preset "ARML", [
+  "lib/yaku/menzentsumo",
+  %{name: "lib/yaku/riichi", config: %{bet: 1000, drawless: true, double_value: 2}},
+  "lib/yaku/ippatsu", "lib/yaku/chankan", "lib/yaku/rinshan", "lib/yaku/haitei", "lib/yaku/pinfu", "lib/yaku/tanyao", "lib/yaku/iipeikou", "lib/yaku/yakuhai", "lib/yaku/chiitoitsu", "lib/yaku/chanta", "lib/yaku/ittsuu", "lib/yaku/sanshoku_doujun", "lib/yaku/sanshoku_doukou", "lib/yaku/sankantsu", "lib/yaku/toitoi", "lib/yaku/sanankou", "lib/yaku/shousangen", "lib/yaku/honroutou", "lib/yaku/honitsu", "lib/yaku/tenhou", "lib/yaku/tsuuiisou", "lib/yaku/ryuuiisou", "lib/yaku/chuurenpoutou", "lib/yaku/kokushi", "lib/yaku/shousuushii", "lib/yaku/suukantsu",
+  %{name: "honba", config: %{value: 100}},
+  %{name: "uma", config: %{_1st: 15, _2nd: 5, _3rd: -5, _4th: -15, float: 5}},
+  "lib/agarirenchan",
+  "lib/tenpairenchan",
+  "tenpaiyame",
+  "lib/kuikae_nashi",
+  "kiriage_mangan",
+  "lib/pao_standard",
+  "lib/pao_suukantsu",
+  "no_double_yakuman",
+  %{name: "dora", config: %{start_indicators: 1}},
+  "ura",
+  "kandora",
+  %{name: "lib/yaku/riichi_renhou", config: %{is: "Mangan"}},
+  "show_waits",
+  %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
+  "cancellable_riichi",
+  %{name: "starting_score", config: %{points: 30000}}
+]
 define_preset "M.League", [
   +@standard_riichi_yaku,
   %{name: "lib/yaku/riichi_renhou", config: %{is: "Yakuman"}},

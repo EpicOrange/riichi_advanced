@@ -1,3 +1,4 @@
 default points, 24000
 
+define_const initial_score, !points
 set initial_score, !points
