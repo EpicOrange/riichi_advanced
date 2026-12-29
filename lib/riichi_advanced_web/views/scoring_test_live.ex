@@ -117,9 +117,9 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
             <select name="ruleset" class="ruleset-dropdown" phx-change="switch_ruleset">
               <%= for {ruleset, name, _desc} <- Constants.available_rulesets(), ruleset not in excluded_rulesets do %>
                 <%= if ruleset == @ruleset do %>
-                  <option value={ruleset} selected><%= name %></option>
+                  <option value={ruleset} selected><%= dt(@lang, name) %></option>
                 <% else %>
-                  <option value={ruleset}><%= name %></option>
+                  <option value={ruleset}><%= dt(@lang, name) %></option>
                 <% end %>
               <% end %>
             </select>

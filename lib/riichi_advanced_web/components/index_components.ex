@@ -26,20 +26,20 @@ defmodule RiichiAdvancedWeb.IndexComponents do
         <div class="ruleset-box riichi-ruleset-selection">
           <%= for {{ruleset, name, desc}, i} <- Enum.with_index(Constants.available_riichi_rulesets()) do %>
             <input type="radio" id={ruleset} name="ruleset" value={ruleset} checked={ruleset == @ruleset} phx-change="change_ruleset">
-            <label for={ruleset} title={dpt(@lang, "Description of a mahjong ruleset.", desc)} data-name={dpt(@lang, "Name of a mahjong ruleset.", name)} tabindex={i}><%= dpt(@lang, "Name of a mahjong ruleset.", name) %></label>
+            <label for={ruleset} title={dt(@lang, desc)} data-name={dt(@lang, name)} tabindex={i}><%= dt(@lang, name) %></label>
           <% end %>
         </div>
         <div class="ruleset-box other-ruleset-selection">
           <%= for {{ruleset, name, desc}, i} <- Enum.with_index(Constants.available_other_rulesets()) do %>
             <input type="radio" id={ruleset} name="ruleset" value={ruleset} checked={ruleset == @ruleset} phx-change="change_ruleset">
-            <label for={ruleset} title={dpt(@lang, "Description of a mahjong ruleset.", desc)} data-name={dpt(@lang, "Name of a mahjong ruleset.", name)} tabindex={i}><%= dpt(@lang, "Name of a mahjong ruleset.", name) %></label>
+            <label for={ruleset} title={dt(@lang, desc)} data-name={dt(@lang, name)} tabindex={i}><%= dt(@lang, name) %></label>
           <% end %>
         </div>
         <div class="ruleset-box unimplemented-selection">
           <b><%= pt(@lang, "Header for a list of mahjong variants.", "To be implemented:") %></b>
           <%= for {{ruleset, name, desc, link}, i} <- Enum.with_index(Constants.unimplemented_rulesets()) do %>
             <input type="radio" id={ruleset} name="ruleset" value={ruleset} disabled>
-            <label for={ruleset} title={dpt(@lang, "Description of a mahjong ruleset.", desc)} data-name={dpt(@lang, "Name of a mahjong ruleset.", name)} tabindex={i}><a href={link} target="_blank"><%= dpt(@lang, "Name of a mahjong ruleset.", name) %></a></label>
+            <label for={ruleset} title={dt(@lang, desc)} data-name={dt(@lang, name)} tabindex={i}><a href={link} target="_blank"><%= dt(@lang, name) %></a></label>
           <% end %>
         </div>
       </div>
