@@ -39,7 +39,7 @@ apply append, "default_mods", [
   %{name: "shuugi/kin", config: %{chips: 1, closed_only: false, open_only: true}},
   %{name: "shiro_pocchi", config: %{ippatsu_only: false}},
   "yaku/open_riichi",
-  # "yaku/maneman", # TODO make this work with chinitsu meta_yaku, and do one row/two rows distinction
+  %{name: "yaku/maneman", config: %{threshold: 6, threshold_yakuman: 12, calls_invalidate: false}},
 ]
 apply subtract, "constants.standard_riichi_yaku", [
   %{name: "lib/yaku/chiitoitsu", config: %{kansai: false, name: "Chiitoitsu", value: 2}},

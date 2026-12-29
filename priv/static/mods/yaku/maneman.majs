@@ -1,0 +1,74 @@
+default threshold, 5
+default threshold_yakuman, 0
+default calls_invalidate, true
+
+on after_initialization do
+  add_rule("Mangan", "Maneman", "\"Imitation Mangan\". If you copy any opponent's first five discards exactly, they will pay mangan if you win with less than mangan. Calls invalidate.", 105)
+end
+
+on after_start do
+  set_counter_all("maneman_k", 0)
+  set_counter_all("maneman_t", 0)
+  set_counter_all("maneman_s", 0)
+end
+if !calls_invalidate do
+  on after_call do
+    set_counter_all("maneman_k", -1)
+    set_counter_all("maneman_t", -1)
+    set_counter_all("maneman_s", -1)
+  end
+end
+
+define_play_effect any do
+  if kamicha_exists and maneman_k >= 0 do
+    if match(["tile", "kamicha_last_discard"], ~m"pair:1") do maneman_k += 1 else maneman_k = -1 end
+    if maneman_k >= !threshold do set_status("maneman_k") end
+    if !threshold_yakuman > 0 and maneman_k >= !threshold_yakuman do set_status("maneyakuman_k") end
+  end
+  if toimen_exists and maneman_t >= 0 do
+    if match(["tile", "toimen_last_discard"], ~m"pair:1") do maneman_t += 1 else maneman_t = -1 end
+    if maneman_t >= !threshold do set_status("maneman_t") end
+    if !threshold_yakuman > 0 and maneman_t >= !threshold_yakuman do set_status("maneyakuman_t") end
+  end
+  if shimocha_exists and maneman_s >= 0 do
+    if match(["tile", "shimocha_last_discard"], ~m"pair:1") do maneman_s += 1 else maneman_s = -1 end
+    if maneman_s >= !threshold do set_status("maneman_s") end
+    if !threshold_yakuman > 0 and maneman_s >= !threshold_yakuman do set_status("maneyakuman_s") end
+  end
+end
+
+apply append, "score_calculation.yaku_lists", "maneman"
+
+define_const maneman, not_status_missing("maneman_k", "maneman_t", "maneman_s")
+define_yaku maneman, "Maneman", [5, "Han"], not_has_points(5) and @maneman, ["yaku", "meta_yaku", "extra_yaku"]
+
+define_const maneyakuman, not_status_missing("maneyakuman_k", "maneyakuman_t", "maneyakuman_s")
+# make it kazoe, since it gives no chips
+define_yaku yakuman, "Maneyakuman", [13, "Han"], !threshold_yakuman > 0 and @maneyakuman, ["Maneman"]
+
+def setup_responsibilities, append: true do
+  if @maneman do
+    as everyone do clear_responsibilities end
+    if status("maneman_k") do make_responsible_for("kamicha", "all") end
+    if status("maneman_t") do make_responsible_for("toimen", "all") end
+    if status("maneman_s") do make_responsible_for("shimocha", "all") end
+    set_scoring_header("Maneshi Mangan")
+  else
+    if !threshold_yakuman > 0 and @maneyakuman do
+      as everyone do clear_responsibilities end
+      if status("maneyakuman_k") do make_responsible_for("kamicha", "all") end
+      if status("maneyakuman_t") do make_responsible_for("toimen", "all") end
+      if status("maneyakuman_s") do make_responsible_for("shimocha", "all") end
+      set_scoring_header("Maneshi Yakuman")
+    end
+  end
+end
+on after_win do
+  if has_existing_yaku("Maneman") do
+    set_scoring_header("Maneshi Mangan")
+  else
+    if !threshold_yakuman > 0 and has_existing_yaku("Maneyakuman") do
+      set_scoring_header("Maneshi Yakuman")
+    end
+  end
+end

@@ -329,4 +329,146 @@ defmodule RiichiAdvanced.YakuTest.AkaKinMechanicsTest do
     }, %{shuugi: [102, 98, 100, 100]}) # no yakuman chips
   end
 
+  test "aka kin - maneman" do
+    TestUtils.test_yaku_advanced("aka_kin", [], [], """
+    {
+      "starting_hand": {
+        "east": ["1m", "2m", "3m", "4m", "6m", "7m", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "south": ["1m", "2m", "3m", "5m", "6m", "7m", "0p", "6p", "7p", "4s", "0s", "6z", "6z"],
+        "west": ["1m", "2m", "3m", "4m", "6m", "7m", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "north": ["1m", "2m", "4m", "6m", "3p", "7p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"]
+      },
+      "starting_draws": [
+        "8m", "8m", "1s", "1s",
+        "9m", "9m", "1s", "1s",
+        "9m", "9m", "2s", "2s",
+        "3p", "3p", "2s", "2s",
+        "6p", "6p", "4s", "4s",
+        "8p", "8p", "6s"
+      ]
+    }
+    """, [
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "riichi"}, nil, nil, nil]},
+      %{"type" => "discard", "tile" => "8m", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "8m", "player" => 1, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "1s", "player" => 2, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "1s", "player" => 3, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "9m", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "9m", "player" => 1, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "1s", "player" => 2, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "1s", "player" => 3, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "9m", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "9m", "player" => 1, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "2s", "player" => 2, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "2s", "player" => 3, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "3p", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "3p", "player" => 1, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "2s", "player" => 2, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "2s", "player" => 3, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "6p", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "6p", "player" => 1, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "4s", "player" => 2, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "4s", "player" => 3, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "8p", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "8p", "player" => 1, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "6s", "player" => 2, "tsumogiri" => true},
+      %{"type" => "buttons_pressed", "buttons" => [nil, %{"button" => "ron"}, nil, nil]}
+    ], %{
+      south: %{
+        yaku: [{"Aka", [2, "⛀"]}, {"Maneman", [5, "Han"]}],
+        minipoints: 40,
+        score: 8000
+      }
+    }, %{
+      delta_scores: [-8000, 8000, 0, 0],
+      shuugi: [98, 102, 100, 100]
+    })
+  end
+
+  test "aka kin - maneyakuman" do
+    TestUtils.test_yaku_advanced("aka_kin", [], [], """
+    {
+      "starting_hand": {
+        "east": ["1m", "2m", "3m", "4m", "6m", "7m", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "south": ["1m", "2m", "3m", "5m", "6m", "7m", "0p", "6p", "7p", "4s", "0s", "6z", "6z"],
+        "west": ["1m", "2m", "3m", "4m", "6m", "7m", "1p", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "north": ["1m", "2m", "4m", "6m", "3p", "7p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"]
+      },
+      "starting_draws": [
+        "8m", "8m", "1s", "1s",
+        "9m", "9m", "1s", "1s",
+        "9m", "9m", "2s", "2s",
+        "3p", "3p", "2s", "2s",
+        "6p", "6p", "3s", "4s",
+        "8p", "8p", "4s", "4s",
+        "9p", "9p", "8s", "8s",
+        "9p", "9p", "8s", "8s",
+        "6z", "36z", "8m", "8m",
+        "7z", "7z", "7s", "37s",
+        "7s", "7s", "1p", "1p",
+        "5z", "5z", "6s"
+      ]
+    }
+    """, [
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "riichi"}, nil, nil, nil]},
+      %{"type" => "discard", "tile" => "8m", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "8m", "player" => 1, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "1s", "player" => 2, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "1s", "player" => 3, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "9m", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "9m", "player" => 1, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "1s", "player" => 2, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "1s", "player" => 3, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "9m", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "9m", "player" => 1, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "2s", "player" => 2, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "2s", "player" => 3, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "3p", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "3p", "player" => 1, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "2s", "player" => 2, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "2s", "player" => 3, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "6p", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "6p", "player" => 1, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "3s", "player" => 2, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "4s", "player" => 3, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "8p", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "8p", "player" => 1, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "4s", "player" => 2, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "4s", "player" => 3, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "9p", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "9p", "player" => 1, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "8s", "player" => 2, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "8s", "player" => 3, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "9p", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "9p", "player" => 1, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "8s", "player" => 2, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "8s", "player" => 3, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "6z", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "36z", "player" => 1, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "8m", "player" => 2, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "8m", "player" => 3, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "7z", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "7z", "player" => 1, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "7s", "player" => 2, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "37s", "player" => 3, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "7s", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "7s", "player" => 1, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "1p", "player" => 2, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "1p", "player" => 3, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "5z", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "5z", "player" => 1, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "6s", "player" => 2, "tsumogiri" => true},
+      %{"type" => "buttons_pressed", "buttons" => [nil, %{"button" => "ron"}, nil, nil]}
+    ], %{
+      south: %{
+        yaku: [{"Aka", [2, "⛀"]}, {"Maneyakuman", [13, "Han"]}],
+        minipoints: 40,
+        score: 32000
+      }
+    }, %{
+      delta_scores: [-32000, 32000, 0, 0],
+      shuugi: [98, 102, 100, 100]
+    })
+  end
+
 end
