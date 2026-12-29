@@ -1,0 +1,64 @@
+# kin 5 counts as yaku
+remove_yaku extra_yaku, "Kin"
+define_yaku yaku, "Kin", ["kin", "Han"], kin > 0
+
+# rename dora yaku
+set translations, %{
+  "Aka": "Red Five",
+  "Ao": "Blue Seven",
+  "Kin": "Gold Five",
+}
+
+# all stars yaku
+apply append, "score_calculation.yaku_lists", "all_stars" # goes after shuugi
+define_yaku all_stars, "Ultimate All-Stars", [1, "★"], aka == 3 and ao == 3 and kin == 1, [["Aka", ["Han"]], ["Ao", ["Han"]], ["Kin", ["Han"]]]
+
+# shiro pocchi rules text
+on after_initialization do
+  delete_rule("Tiles", "Shiro Pocchi")
+  add_rule("Tiles", "Shiro Pocchi", "One of the white dragons %{5z} and one of the red dragons %{7z} are replaced with shiro pocchi %{shiro_pocchi}. Shiro pocchi acts a joker tile when drawn while in riichi.", %{"5z": ~t"5z", "7z": ~t"7z", shiro_pocchi: ~T"9z 07z"}, -99)
+  add_rule("Tiles", "Shiro Pocchi", "One of the green dragons %{6z} is replaced with hatsu pocchi %{hatsu_pocchi}. Hatsu pocchi acts a joker tile when drawn with an open tenpai hand.", %{"6z": ~t"6z", hatsu_pocchi: ~T"56z@green"}, -99)
+end
+
+# pocchi wildcard logic
+def activate_shiro_pocchi, append: true do
+  # when drawing chun pocchi in riichi, it becomes a wildcard
+  if status("riichi") and match(["draw"], ~m"nojoker, 07z:1") do
+    set_status("shiro_pocchi")
+    save_tile_behavior("before_shiro_pocchi")
+    set_tile_alias(["07z"], ["any"])
+  end
+  # when drawing hatsu pocchi with an open hand, it becomes a wildcard
+  if has_call_named("chii", "pon", "daiminkan", "kakan") and match(["draw"], ~m"nojoker, 56z@green:1") do
+    set_status("shiro_pocchi")
+    save_tile_behavior("before_shiro_pocchi")
+    set_tile_alias(["56z@green"], ["any"])
+  end
+end
+
+# pocchi shuugi
+if defined("shuugi") do
+  on before_win do
+    pocchi = 0
+    if match(["hand", "calls", "winning_tile"], ~m"nojoker, 9z:1") do pocchi += 1 end
+    if match(["hand", "calls", "winning_tile"], ~m"nojoker, 07z:1") do pocchi += 1 end
+    if match(["hand", "calls", "winning_tile"], ~m"nojoker, 56z@green:1") do pocchi += 1 end
+  end
+  # each pocchi gives 1 chip, regardless of whether it's used as a wildcard
+  replace_yaku shuugi, "Shiro Pocchi", ["pocchi", "⛀"], pocchi > 0
+  def announce_shuugi_payment, prepend: true do
+    unset_status("shiro_pocchi") # ignore shiro pocchi mod's announcement
+  end
+  def announce_shuugi_payment, append: true do
+    if pocchi > 0 do
+      if won_by_draw do
+        push_system_message("Everyone pays 1 chip for shiro pocchi")
+      else
+        push_system_message("Discarder pays 1 chip for shiro pocchi")
+      end
+    end
+  end
+end
+
+# can't skip shiro pocchi in riichi in speed tonpuu
+apply append, "buttons.tsumo.unskippable", status("riichi", "shiro_pocchi")

@@ -1,8 +1,24 @@
 define_base_ruleset riichi
 set display_name, "Speed Tonpuu"
 set tutorial_link, "https://peterish.com/riichi-docs/speed-tonpuu-rules"
-require "speed_tonpuu_dora"
-require "speed_tonpuu_pocchi"
+
+# make ao 7 mod available
+define_mod ao7, order: 3, name: "Ao 7", category: "Dora", desc: "Adds ao sevens, worth 1 han each."
+config_mod ao7, name: "man", values: [0,1,2,3,4], default: 1
+config_mod ao7, name: "pin", values: [0,1,2,3,4], default: 1
+config_mod ao7, name: "sou", values: [0,1,2,3,4], default: 1
+
+# shiro pocchi is handled by shiro pocchi mod
+# chun pocchi
+replace 1, "wall", "7z", "07z"
+on after_start do set_tile_alias_all(["07z"], ["7z"]) end
+apply deep_merge, "dora_indicators", %{"07z": ["5z"]}
+# hatsu pocchi
+replace 1, "wall", "6z", "56z@green"
+on after_start do set_tile_alias_all(["56z@green"], ["6z"]) end
+apply deep_merge, "dora_indicators", %{"56z@green": ["7z"]}
+
+require_after "speed_tonpuu_fix_rules"
 require_after "speed_tonpuu_suukantsu"
 apply subtract, "constants.standard_riichi_yaku", [
   %{name: "lib/yaku/riichi", config: %{bet: 1000, double_value: 2, drawless: true}},
@@ -29,6 +45,8 @@ apply set_append, "default_mods", [
   "kiriage_mangan",
   "lib/double_round_wind",
   "lib/suukaikan",
+  %{name: "ao7", config: %{man: 1, pin: 1, sou: 1}},
+  %{name: "kin", config: %{man: 0, pin: 1, sou: 0}},
   %{name: "kandora", config: %{immediate: true}},
   "yaku/open_riichi",
   "kokushi_ankan_chankan",
@@ -52,9 +70,10 @@ apply set_append, "default_mods", [
   %{name: "shuugi/tobi", config: %{chips: 1}},
   %{name: "shuugi/called_game", config: %{chips: 1}},
   "shuugi/placement_only_battle",
+  %{name: "shiro_pocchi", config: %{ippatsu_only: false}},
 ]
 
-# kansai chiitoi is the only thing not covered by mods in @modpack (constants.ex)
+# speed tonpuu's kansai chiitoi is the only thing not covered by mods
 
 on after_initialization do
   add_rule("1 Han", "Kansai Chiitoitsu", "1 han if you win with seven pairs with a repeated pair. 2 han for two repeated pairs, yakuman for three.")
@@ -63,9 +82,3 @@ end
 define_yaku meta_yaku, "Kansai Chiitoitsu", [1, "Han"], has_existing_yaku("Chiitoitsu") and match(["hand", "calls", "winning_tile"], ~m"quad:1")
 define_yaku meta_yaku, "Kansai Chiitoitsu", [2, "Han"], has_existing_yaku("Chiitoitsu") and match(["hand", "calls", "winning_tile"], ~m"quad:2")
 define_yaku meta_yakuman, "Kansai Chiitoitsu", [1, "★"], has_existing_yaku("Chiitoitsu") and match(["hand", "calls", "winning_tile"], ~m"quad:3")
-
-set translations, %{
-  "Aka": "Red Five",
-  "Ao": "Blue Seven",
-  "Kin": "Gold Five",
-}
