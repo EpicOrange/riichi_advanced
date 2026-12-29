@@ -151,7 +151,7 @@ on before_scoring do
   if fu == 0 do calculate_fu end
 end
 
-def setup_responsibilities do
+def setup_responsibilities, prepend: true do
   if won_by_draw do
     make_responsible_for("others", "remaining")
   else

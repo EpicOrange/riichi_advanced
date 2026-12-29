@@ -26,22 +26,13 @@ def execute_shuugi_payment do
       end
     end
   else
-    cond do
-      won_by_draw ->
-        as others do
-          shuugi -= shuugi_payment
-          as prev_seat do shuugi += shuugi_payment end
+    as others do
+      as prev_seat do
+        if is_responsible_for("prev_seat") do
+          shuugi += shuugi_payment
+          as prev_seat do shuugi -= shuugi_payment end
         end
-      won_by_call ->
-        as last_caller do
-          shuugi -= shuugi_payment
-        end
-        shuugi += shuugi_payment
-      true ->
-        as last_discarder do
-          shuugi -= shuugi_payment
-        end
-        shuugi += shuugi_payment
+      end
     end
   end
 end

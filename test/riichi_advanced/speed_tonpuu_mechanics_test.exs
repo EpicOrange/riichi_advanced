@@ -231,12 +231,12 @@ defmodule RiichiAdvanced.YakuTest.SpeedTonpuuMechanics do
     TestUtils.test_yaku_advanced("speed_tonpuu", [], [], """
     {
       "starting_hand": {
-        "east": ["1z", "1z", "1z", "2z", "2z", "2z", "3z", "3z", "3z", "4z", "4z", "6m", "27p"],
-        "south": ["1m", "9m", "1p", "9p", "1s", "2s", "3s", "9s", "5z", "6z", "7z", "7z", "7z"],
+        "east": ["1s", "1s", "1s", "2z", "2z", "2z", "3z", "3z", "3z", "4z", "4z", "6m", "27p"],
+        "south": ["1m", "9m", "1p", "9p", "9p", "2s", "3s", "9s", "5z", "6z", "7z", "7z", "7z"],
         "west": ["1m", "4m", "7m", "2p", "4p", "8p", "3s", "4s", "5s", "6s", "7s", "8s", "9s"],
         "north": ["1m", "4m", "7m", "2p", "4p", "8p", "3s", "4s", "5s", "6s", "7s", "8s", "9s"]
       },
-      "starting_draws": ["1z", "2z", "3z", "4z", "2m", "3m", "4m", "4z"],
+      "starting_draws": ["1s", "2z", "3z", "4z", "2m", "3m", "4m", "4z"],
       "starting_dead_wall": ["3m", "3m", "3m", "7p"]
     }
     """, [
@@ -258,9 +258,9 @@ defmodule RiichiAdvanced.YakuTest.SpeedTonpuuMechanics do
       %{"type" => "buttons_pressed", "buttons" => [%{"button" => "tsumo"}, nil, nil, nil]}
     ], %{
       east: %{
-        yaku: [{"Blue Seven", [2, "⛀"]}, {"Daisuushii", [2, "★"]}, {"Suukantsu", [2, "★"]}]
+        yaku: [{"Blue Seven", [2, "⛀"]}, {"Suukantsu", [2, "★"]}]
       }
-    }, %{shuugi: [166, 78, 78, 78]})
+    }, %{shuugi: [136, 88, 88, 88]})
   end
 
   test "speed tonpuu - suukantsu rinshan miss is scored specially" do

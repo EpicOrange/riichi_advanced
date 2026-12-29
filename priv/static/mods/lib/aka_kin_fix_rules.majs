@@ -9,3 +9,9 @@ end
 on after_start do
   setup_aka_chun
 end
+
+# in aka-kin, shiro pocchi shuugi is just called aka, so we don't need this
+remove_yaku shuugi, "Shiro Pocchi"
+
+# maneman should override aka and kin han
+define_yaku_precedence "Maneman", [["Aka", ["Han"]], ["Kin", ["Han"]]]
