@@ -31,13 +31,13 @@ apply append, "default_mods", [
   %{name: "aka3", config: %{man: 1, pin: 1, sou: 1}},
   %{name: "kin", config: %{man: 1, pin: 1, sou: 1}},
   %{name: "kin7", config: %{man: 1, pin: 1, sou: 1}},
-  %{name: "shiro_pocchi", config: %{man: 3, pin: 3, sou: 3}},
   %{name: "lib/shuugi", config: %{worth: 2000, starting_shuugi: 100, pao_pays_all: true}},
   %{name: "shuugi/ippatsu", config: %{chips: 1}},
   %{name: "shuugi/ura", config: %{chips: 1}},
   %{name: "shuugi/yakuman", config: %{ron_chips: 10, tsumo_chips: 5, per_yakuman: false, allow_kazoe: false}},
   %{name: "shuugi/aka", config: %{chips: 1, closed_only: true}},
   %{name: "shuugi/kin", config: %{chips: 1, closed_only: false, open_only: true}},
+  %{name: "shiro_pocchi", config: %{ippatsu_only: false}},
   "yaku/open_riichi",
   # "yaku/maneman", # TODO make this work with chinitsu meta_yaku, and do one row/two rows distinction
 ]
@@ -49,7 +49,7 @@ apply append, "constants.standard_riichi_yaku", [
 ]
 
 # aka chun
-replace 1, "wall", "7z", ["57z", "orange"]
+replace 1, "wall", "7z", "57z@orange"
 apply set_append, "set_definitions.aka", ~s"57z@orange"
 def setup_aka_chun do
   save_tile_behavior("before_aka_chun")
@@ -147,7 +147,7 @@ on before_win do
 end
 
 # prismatic 5p
-replace 1, "wall", "5p", ["55p", "rainbow"]
+replace 1, "wall", "5p", "55p@rainbow"
 apply set_append, "set_definitions.aka", ~s"55p@rainbow"
 on after_initialization do
   add_rule("Tiles", "Prismatic Five", "(Aka-Kin) One of the 5 circles %{5p} is replaced with a prismatic five %{prismatic}. In an open hand with no other yaku, it counts as a 1 han yaku. In a closed hand, it is just an aka dora, worth one (non-yaku) han + one chip. This tile does not count towards any All Stars yaku.", %{"5p": ~t"5p", prismatic: ~T"55p@rainbow"}, -80)

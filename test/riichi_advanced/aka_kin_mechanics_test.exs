@@ -7,9 +7,9 @@ defmodule RiichiAdvanced.YakuTest.AkaKinMechanicsTest do
     {
       "starting_hand": {
         "east": ["1m", "2m", "3m", "0m", "6m", "7m", "0p", "6p", "7p", "4s", "0s", "6z", "6z"],
-        "south": ["1m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
-        "west": ["1m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
-        "north": ["1m", "3m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"]
+        "south": ["1m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
+        "west": ["1m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
+        "north": ["1m", "3m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"]
       },
       "starting_draws": ["2z", "6s"]
     }
@@ -29,9 +29,9 @@ defmodule RiichiAdvanced.YakuTest.AkaKinMechanicsTest do
     {
       "starting_hand": {
         "east": ["1m", "2m", "03m", "5m", "6m", "7m", "2p", "03p", "4p", "03s", "4s", "6z", "6z"],
-        "south": ["1m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
-        "west": ["1m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
-        "north": ["1m", "3m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"]
+        "south": ["1m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
+        "west": ["1m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
+        "north": ["1m", "3m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"]
       },
       "starting_draws": ["2z", "5s"]
     }
@@ -51,9 +51,9 @@ defmodule RiichiAdvanced.YakuTest.AkaKinMechanicsTest do
     {
       "starting_hand": {
         "east": ["1m", "2m", "3m", "35m", "6m", "7m", "35p", "6p", "7p", "4s", "35s", "4z", "4z"],
-        "south": ["1m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
-        "west": ["1m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
-        "north": ["1m", "3m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"]
+        "south": ["1m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
+        "west": ["1m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
+        "north": ["1m", "3m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"]
       },
       "starting_draws": ["2z", "6s"]
     }
@@ -73,9 +73,9 @@ defmodule RiichiAdvanced.YakuTest.AkaKinMechanicsTest do
     {
       "starting_hand": {
         "east": ["2m", "2m", "5m", "6m", "37m", "6p", "37p", "8p", "5s", "6s", "5z", "6z", "6z"],
-        "south": ["1m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
-        "west": ["1m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
-        "north": ["1m", "3m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"]
+        "south": ["1m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
+        "west": ["1m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
+        "north": ["1m", "3m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"]
       },
       "starting_draws": ["2z", "2m", "37s"]
     }
@@ -98,9 +98,9 @@ defmodule RiichiAdvanced.YakuTest.AkaKinMechanicsTest do
     {
       "starting_hand": {
         "east": ["35m", "6m", "37m", "0p", "35p", "6p", "37p", "8p", "35s", "6s", "5z", "6z", "6z"],
-        "south": ["1m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
-        "west": ["1m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
-        "north": ["1m", "3m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"]
+        "south": ["1m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
+        "west": ["1m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
+        "north": ["1m", "3m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"]
       },
       "starting_draws": ["2z", ["55p", "rainbow"], "37s"]
     }
@@ -123,9 +123,9 @@ defmodule RiichiAdvanced.YakuTest.AkaKinMechanicsTest do
     {
       "starting_hand": {
         "east": ["35m", "6m", "37m", "35p", "6p", "37p", "35s", "6s", "37s", "4z", "34z", "2m", "5z"],
-        "south": ["1m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
-        "west": ["1m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
-        "north": ["1m", "3m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"]
+        "south": ["1m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
+        "west": ["1m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
+        "north": ["1m", "3m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"]
       },
       "starting_draws": ["2z", "4z", "5z", "6z", "6z", "36z"]
     }
@@ -150,9 +150,9 @@ defmodule RiichiAdvanced.YakuTest.AkaKinMechanicsTest do
     {
       "starting_hand": {
         "east": ["03m", "4m", "0m", "03p", "4p", "0p", "03s", "4s", "0s", ["57z", "orange"], "6m", "7m", "4z"],
-        "south": ["1m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
-        "west": ["1m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
-        "north": ["1m", "3m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"]
+        "south": ["1m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
+        "west": ["1m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
+        "north": ["1m", "3m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"]
       },
       "starting_draws": ["2z", "6z", "6z", "6z", "9z"]
     }
@@ -175,9 +175,9 @@ defmodule RiichiAdvanced.YakuTest.AkaKinMechanicsTest do
     {
       "starting_hand": {
         "east": ["1m", "2m", "3m", "5m", "6m", "7m", "35p", "6p", "7p", "1m", "1z", "7z", "7z"],
-        "south": ["2m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "6z"],
-        "west": ["2m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "6z"],
-        "north": ["2m", "3m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "6z"]
+        "south": ["2m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "6z"],
+        "west": ["2m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "6z"],
+        "north": ["2m", "3m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "6z"]
       },
       "starting_draws": ["2z", ["57z", "orange"], "1m"]
     }
@@ -200,9 +200,9 @@ defmodule RiichiAdvanced.YakuTest.AkaKinMechanicsTest do
     {
       "starting_hand": {
         "east": ["1m", "2m", "3m", "5m", "6m", "7m", "35p", "6p", "7p", "1m", "1z", "5s", "35s"],
-        "south": ["2m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "6z"],
-        "west": ["2m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "6z"],
-        "north": ["2m", "3m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "6z"]
+        "south": ["2m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "6z"],
+        "west": ["2m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "6z"],
+        "north": ["2m", "3m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "6z"]
       },
       "starting_draws": ["2z", ["57z", "orange"], "1m"]
     }
@@ -217,9 +217,9 @@ defmodule RiichiAdvanced.YakuTest.AkaKinMechanicsTest do
     {
       "starting_hand": {
         "east": ["1m", "2m", "3m", "4m", "6m", "7m", "8m", "9m", "35p", "6p", "7p", "5s", "35s"],
-        "south": ["2m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "6z"],
-        "west": ["2m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "6z"],
-        "north": ["2m", "3m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "6z"]
+        "south": ["2m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "6z"],
+        "west": ["2m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "6z"],
+        "north": ["2m", "3m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "6z"]
       },
       "starting_draws": ["2z", ["57z", "orange"], "1m"]
     }
@@ -234,9 +234,9 @@ defmodule RiichiAdvanced.YakuTest.AkaKinMechanicsTest do
     {
       "starting_hand": {
         "east": ["1m", "2m", "3m", "0m", "6m", "7m", ["55p", "rainbow"], "6p", "7p", "4s", "0s", "4z", "4z"],
-        "south": ["2m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
-        "west": ["2m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
-        "north": ["2m", "3m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"]
+        "south": ["2m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
+        "west": ["2m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"],
+        "north": ["2m", "3m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "7z"]
       },
       "starting_draws": ["2z", "6s"]
     }
@@ -256,9 +256,9 @@ defmodule RiichiAdvanced.YakuTest.AkaKinMechanicsTest do
     {
       "starting_hand": {
         "east": ["3m", "03m", "35m", "6m", "7m", ["55p", "rainbow"], "6p", "7p", "5s", "35s", "2z", "34z", "4z"],
-        "south": ["2m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "5z", "6z", "7z"],
-        "west": ["2m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "5z", "6z", "7z"],
-        "north": ["2m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "5z", "6z", "7z"]
+        "south": ["2m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "5z", "6z", "7z"],
+        "west": ["2m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "5z", "6z", "7z"],
+        "north": ["2m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "5z", "6z", "7z"]
       },
       "starting_draws": ["2z", "3z", "4z", "3m"]
     }
@@ -282,9 +282,9 @@ defmodule RiichiAdvanced.YakuTest.AkaKinMechanicsTest do
     {
       "starting_hand": {
         "east": ["3m", "03m", "35m", "6m", "7m", ["55p", "rainbow"], "6p", "7p", "5s", "35s", "4z", "34z", "4z"],
-        "south": ["2m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "5z", "6z", "7z"],
-        "west": ["2m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "5z", "6z", "7z"],
-        "north": ["2m", "4m", "7m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "5z", "6z", "7z"]
+        "south": ["2m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "5z", "6z", "7z"],
+        "west": ["2m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "5z", "6z", "7z"],
+        "north": ["2m", "4m", "8m", "2p", "4p", "8p", "3s", "6s", "9s", "1z", "5z", "6z", "7z"]
       },
       "starting_draws": ["2z", "3z", "4z", "3m"],
       "starting_dead_wall": ["2z"]
