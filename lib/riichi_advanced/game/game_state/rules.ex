@@ -264,7 +264,12 @@ defmodule RiichiAdvanced.GameState.Rules do
     all_attrs = rules
     |> Enum.map(fn {_k, v} -> v end)
     |> List.flatten()
-    |> Utils.reduce_json(fn %{"attrs" => attrs}, acc -> attrs ++ acc; _, acc -> acc end)
+    |> Utils.reduce_json(fn
+      %{"attrs" => attrs}, acc -> attrs ++ acc
+      ["add_attr", _targets, attrs, _tag], acc -> attrs ++ acc
+      ["add_attr_tagged", _tag, attr], acc -> [attr | acc]
+      _, acc -> acc
+    end)
     |> MapSet.new()
 
     # get all attributes for tiles that appear in the wall (which uses a different notation)

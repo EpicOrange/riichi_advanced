@@ -138,6 +138,7 @@ end
 
 # prismatic 5p
 replace 1, "wall", "5p", ["55p", "rainbow"]
+apply set_append, "set_definitions.aka", ~s"55p@rainbow"
 on after_initialization do
   add_rule("Tiles", "Prismatic Five", "(Aka-Kin) One of the 5 circles %{5p} is replaced with a prismatic five %{prismatic}. In an open hand with no other yaku, it counts as a 1 han yaku. In a closed hand, it is just an aka dora, worth one (non-yaku) han + 1 chip. This tile does not count towards any All Stars yaku.", %{"5p": ~t"5p", prismatic: ~T"55p@rainbow"}, -80)
 end
@@ -147,8 +148,8 @@ end
 on before_win, prepend: true do
   if match(["hand", "call_tiles", "winning_tile"], ~m"nojoker, 55p@rainbow:1") do
     set_status("prismatic")
-    if @closed_hand do
-      aka += 1
+    unless @closed_hand do
+      aka -= 1 # don't count it as aka, if open hand
     end
   end
 end

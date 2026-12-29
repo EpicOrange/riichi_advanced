@@ -24,10 +24,6 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
     ]
   end
 
-  # TODO is it possible to not push diffs when a window is inactive?
-  # can't just use :if because we want to have an opacity transition in (but not out)
-  # or maybe we can have that transition when it instantiates?
-
   attr :lang, :any, required: true
   attr :client_settings, :any, required: true
   attr :timer, :any, required: true
@@ -179,9 +175,10 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
           {hand_ixs, []}
         value in ["aka", "ao", "kin"] or name == "Mondeikou" ->
           value = if name == "Mondeikou" do "aka" else value end
-          aka_tiles = Rules.get(state.rules_ref, "set_definitions", %{}) |> Map.get(value, []) |> Enum.map(&Utils.to_tile/1)
+          aka_tiles = Rules.get(state.rules_ref, "set_definitions", %{}) |> Map.get(value, []) |> List.flatten() |> Enum.map(&Utils.to_tile/1)
+          |> IO.inspect(label: "asdf", charlists: :as_lists, limit: :infinity)
           hand_ixs = Enum.with_index(Enum.drop(hand, -1) ++ Enum.flat_map(calls, &Utils.call_to_tiles/1) ++ [winning_tile])
-          |> Enum.reject(fn {tile, _i} -> Enum.any?(aka_tiles, &Utils.same_tile(tile, &1)) end)
+          |> Enum.reject(fn {tile, _i} -> Utils.has_matching_tile?([tile], aka_tiles) end)
           |> Enum.map(fn {_tile, i} -> i end)
           {hand_ixs, []}
         value == "galaxy_shuugi" ->

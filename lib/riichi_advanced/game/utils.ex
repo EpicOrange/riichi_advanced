@@ -684,7 +684,7 @@ defmodule RiichiAdvanced.Utils do
         {id, []} when length(id) > 1 -> "(#{serialize_tile(id, suit)})"
         {id, []} -> serialize_tile(id, suit)
         {id, attrs} when length(id) > 1 -> "#{serialize_tile(id, suit) |> String.replace_suffix(")", "")}@#{Enum.join(attrs, "&")})"
-        {id, attrs} -> "(#{serialize_tile(id, suit)}@#{Enum.join(attrs, "&")})"
+        {id, attrs} -> "(#{serialize_tile(id, suit) |> String.replace_prefix("(", "") |> String.replace_suffix(")", "")}@#{Enum.join(attrs, "&")})"
         id when length(id) > 1 -> "(#{serialize_tile(id, suit)})"
         id -> serialize_tile(id, suit)
       end) <> suit
