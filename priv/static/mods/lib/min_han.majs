@@ -1,5 +1,3 @@
-define_const min_points, !min
-
 on after_initialization do
   cond do
     equals(!min, "Mangan") -> add_rule("Rules", "Minimum Han", "Your hand must score at least mangan to win.", -10)
@@ -20,18 +18,22 @@ end
 
 cond do
   !min == "Yakuman" and defined("kazoe_yakuman_nashi") ->
+    define_const min_points, 13
     define_const min_han_check_discard, has_yaku_with_discard(1, "★")
   !min == "Yakuman" ->
+    define_const min_points, 13
     define_const min_han_check_discard,
          has_yaku_with_discard(13, !han)
       or has_yaku_with_discard(1, "★")
   !min == "Mangan" ->
+    define_const min_points, 3
     define_const min_han_check_discard,
          has_yaku_with_discard(3, !han, @mangan_3_han_fu)
       or has_yaku_with_discard(4, !han, @mangan_4_han_fu)
       or has_yaku_with_discard(5, !han)
       or has_yaku_with_discard(1, "★")
   true ->
+    define_const min_points, !min
     define_const min_han_check_discard,
          has_yaku_with_discard(!min, !han)
       or has_yaku_with_discard(1, "★")

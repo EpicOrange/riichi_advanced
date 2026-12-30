@@ -1,0 +1,23 @@
+on after_initialization do
+  add_rule("Yakuman", "Paarenchan", "The eighth consecutive dealer win is worth yakuman. Exhaustive and abortive draws break the streak.", 113)
+end
+
+# clear paarenchan if not dealer
+on after_start do
+  as not_east do paarenchan = 0 end
+end
+
+# increment paarenchan if dealer
+on before_win do
+  if seat_is("east") do paarenchan += 1 end
+end
+
+# clear paarenchan on draws
+on before_abortive_draw do set_counter_all("paarenchan", 0) end
+on before_exhaustive_draw do set_counter_all("paarenchan", 0) end
+
+# make paarenchan persistent
+apply set_append, "persistent_counters", ["paarenchan"]
+
+# add yakuman paarenchan
+define_yaku yakuman, "Paarenchan", [1, "★"], seat_is("east") and paarenchan >= 8

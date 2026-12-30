@@ -1,0 +1,33 @@
+default after_five, "honba"
+default min, 2
+
+if equals(!after_five, "honba") do
+  on after_initialization do
+    add_rule("Rules", "Ryanhan Shibari", "At 5 honba, the dealer's minimum han requirement becomes %{new_min} han. (Other players still only need %{old_min} han.)", %{old_min: @min_points, new_min: !min}, 113)
+  end
+  define_const min_han_check_discard, has_yaku_with_discard(@min_points, !han) or has_yaku_with_discard(1, "★") or
+    (has_yaku_with_discard(@min_points, !han) and (not_seat_is("east") or honba < 5))
+else
+  on after_initialization do
+    add_rule("Rules", "Ryanhan Shibari", "At 5 consecutive wins (not draws), the dealer's minimum han requirement becomes %{new_min} han. (Other players still only need %{old_min} han.)", %{old_min: @min_points, new_min: !min}, 113)
+  end
+  # clear ryanhan_shibari_count if not dealer
+  on after_start do
+    as not_east do ryanhan_shibari_count = 0 end
+  end
+  # increment ryanhan_shibari_count if dealer
+  on before_win do
+    if seat_is("east") do ryanhan_shibari_count += 1 end
+  end
+  apply set_append, "persistent_counters", ["ryanhan_shibari_count"]
+  define_const min_han_check_discard, has_yaku_with_discard(!min, !han) or has_yaku_with_discard(1, "★") or
+    (has_yaku_with_discard(@min_points, !han) and (not_seat_is("east") or ryanhan_shibari_count < 5))
+end
+
+define_const min_han_check_call, @min_han_check_discard
+replace all, "constants.min_han_check_call", "has_yaku_with_discard", "has_yaku_with_call"
+define_const min_han_check_hand, @min_han_check_discard
+replace all, "constants.min_han_check_hand", "has_yaku_with_discard", "has_yaku_with_hand"
+
+
+
