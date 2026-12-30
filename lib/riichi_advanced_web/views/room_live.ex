@@ -94,40 +94,40 @@ defmodule RiichiAdvancedWeb.RoomLive do
     ~H"""
     <div id="container" class="room" phx-hook="ClickListener">
       <header>
-        <div class="room-header-title"><%= dt(@lang, @state.display_name) %></div>
+        <div class="room-header-title"><%= dpt(@lang, "Name of a mahjong ruleset.", @state.display_name) %></div>
         <div class="room-header-bottom">
           <div class="room-code-container">
             <%= for tile <- String.split(@room_code, ",") do %>
               <div class={["tile", tile]}></div>
             <% end %>
-            <div class="room-code-text"><%= dt(@lang, "Room code") %></div>
+            <div class="room-code-text"><%= pt(@lang, "Label for a room code.", "Room code") %></div>
           </div>
           <div class="room-link-container">
             <% link = url(~p"/room/#{@ruleset}/#{@room_code}") %>
-            <button id="copy-room-link" phx-hook="CopyRoomLinkButton" data-url={link} data-ruleset={@ruleset} data-copied-text={t(@lang, "Copied!")}><%= dt(@lang, "Copy link") %></button>
+            <button id="copy-room-link" phx-hook="CopyRoomLinkButton" data-url={link} data-ruleset={@ruleset} data-copied-text={pt(@lang, "Label for a 'copy link' button.", "Copied!")}><%= pt(@lang, "Label for a 'copy link' button.", "Copy link") %></button>
             <span class="room-link"><%= link %></span>
           </div>
           <div class={["room-header-right", @lang]}>
             <div class="tutorial-container">
               <a class="rules-link" href={@state.tutorial_link} target="_blank" :if={@state.tutorial_link != nil}>
                 <%= if @ruleset == "custom" do %>
-                  <%= t(@lang, "Documentation") %>
+                  <%= pt(@lang, "Label for a link to game rules.", "Documentation") %>
                 <% else %>
-                  <%= t(@lang, "Rules") %>
+                  <%= pt(@lang, "Label for a link to game rules.", "Rules") %>
                 <% end %>
                 <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24">
                   <path stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v13H7a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h12M9 3v14m7 0v4"/>
                 </svg>
               </a>
               <a class="tutorials-link" href={~p"/tutorial/#{@ruleset}?nickname=#{@nickname}&lang=#{@lang}"} target="_blank" :if={@ruleset != "custom"}>
-                <%= t(@lang, "Tutorials") %>
+                <%= pt(@lang, "Label for a link to game tutorials.", "Tutorials") %>
                 <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24">
                   <path stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v13H7a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h12M9 3v14m7 0v4"/>
                 </svg>
               </a>
             </div>
             <label for="room-settings-toggle" class="room-settings-toggle">
-              <%= t(@lang, "Room settings") %>
+              <%= pt(@lang, "Label for a button that opens a menu when clicked.", "Room settings") %>
               <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24">
                 <path stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13v-2a1 1 0 0 0-1-1h-.757l-.707-1.707.535-.536a1 1 0 0 0 0-1.414l-1.414-1.414a1 1 0 0 0-1.414 0l-.536.535L14 4.757V4a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v.757l-1.707.707-.536-.535a1 1 0 0 0-1.414 0L4.929 6.343a1 1 0 0 0 0 1.414l.536.536L4.757 10H4a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h.757l.707 1.707-.535.536a1 1 0 0 0 0 1.414l1.414 1.414a1 1 0 0 0 1.414 0l.536-.535 1.707.707V20a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-.757l1.707-.708.536.536a1 1 0 0 0 1.414 0l1.414-1.414a1 1 0 0 0 0-1.414l-.535-.536.707-1.707H20a1 1 0 0 0 1-1Z"/>
                 <path stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
@@ -139,24 +139,24 @@ defmodule RiichiAdvancedWeb.RoomLive do
       <input id="room-settings-toggle" type="checkbox" phx-update="ignore" phx-click="room_settings_toggled">
       <div class="room-settings">
         <%= if @ruleset == "custom" do %>
-          <div class="mods-title"><%= t(@lang, "Ruleset") %></div>
+          <div class="mods-title"><%= pt(@lang, "Header for a textarea.", "Ruleset") %></div>
           <div class="custom-json">
             <.live_component module={RiichiAdvancedWeb.CollaborativeTextareaComponent} id="custom-json-textarea" ruleset={@ruleset} room_code={@room_code} room_state={@room_state} />
           </div>
         <% else %>
           <%= if Enum.empty?(@state.presets) do %>
             <input type="radio" id="presets-tab" name="room-settings-tab" phx-update="ignore">
-            <label for="presets-tab" class="room-tab-title"><%= t(@lang, "Rulesets") %></label>
+            <label for="presets-tab" class="room-tab-title"><%= pt(@lang, "Name of a tab in a game settings menu.", "Rulesets") %></label>
             <input type="radio" id="mods-tab" name="room-settings-tab" checked phx-update="ignore">
-            <label for="mods-tab" class="room-tab-title"><%= t(@lang, "Mods") %></label>
+            <label for="mods-tab" class="room-tab-title"><%= pt(@lang, "Name of a tab in a game settings menu.", "Mods") %></label>
           <% else %>
             <input type="radio" id="presets-tab" name="room-settings-tab" checked phx-update="ignore">
-            <label for="presets-tab" class="room-tab-title"><%= t(@lang, "Rulesets") %></label>
+            <label for="presets-tab" class="room-tab-title"><%= pt(@lang, "Name of a tab in a game settings menu.", "Rulesets") %></label>
             <input type="radio" id="mods-tab" name="room-settings-tab" phx-update="ignore">
-            <label for="mods-tab" class="room-tab-title"><%= t(@lang, "Mods") %></label>
+            <label for="mods-tab" class="room-tab-title"><%= pt(@lang, "Name of a tab in a game settings menu.", "Mods") %></label>
           <% end %>
           <input type="radio" id="config-tab" name="room-settings-tab" phx-update="ignore">
-          <label for="config-tab" class="room-tab-title"><%= t(@lang, "Config") %></label>
+          <label for="config-tab" class="room-tab-title"><%= pt(@lang, "Name of a tab in a game settings menu.", "Config") %></label>
           <div class="presets">
             <%= for {preset, i} <- Enum.with_index(@state.presets) do %>
               <%= if preset_selection_is?(@state, i) do %>
@@ -164,15 +164,15 @@ defmodule RiichiAdvancedWeb.RoomLive do
               <% else %>
                 <input type="radio" id={"preset-#{i}"} name="presets" phx-click="set_preset" phx-value-index={i}>
               <% end %>
-              <label for={"preset-#{i}"} class="presets-title"><%= dt(@lang, preset["display_name"]) %>
+              <label for={"preset-#{i}"} class="presets-title"><%= dpt(@lang, "Name of a game mod preset (a collection of mods describing a ruleset).", preset["display_name"]) %>
                 <%= if preset_selection_is?(@state, i) and not Enum.empty?(preset["subvariants"]) do %>
                   <form class="preset-dropdown" phx-change="set_preset" phx-value-index={i}>
                     <select name="preset_dropdown">
                       <%= for {subvariant, j} <- Enum.with_index(preset["subvariants"]) do %>
                         <%= if preset_selection_is?(@state, i, j) do %>
-                          <option value={j} selected><%= dt(@lang, to_string(subvariant["display_name"])) %></option>
+                          <option value={j} selected><%= dpt(@lang, "Name of a game mod preset (a collection of mods describing a ruleset).", to_string(subvariant["display_name"])) %></option>
                         <% else %>
-                          <option value={j}><%= dt(@lang, to_string(subvariant["display_name"])) %></option>
+                          <option value={j}><%= dpt(@lang, "Name of a game mod preset (a collection of mods describing a ruleset).", to_string(subvariant["display_name"])) %></option>
                         <% end %>
                       <% end %>
                     </select>
@@ -197,29 +197,29 @@ defmodule RiichiAdvancedWeb.RoomLive do
               <button class="player-slot-button" phx-cancellable-click="get_up">–</button>
             <% else %>
               <%= if @state.seats[seat].nickname == nil do %>
-                <div class="player-slot-name"><%= t(@lang, "&lt;disconnected&gt;") %></div>
+                <div class="player-slot-name"><%= pt(@lang, "Label appearing after a player name indicating that the player has disconnected.", "&lt;disconnected&gt;") %></div>
               <% else %>
                 <div class="player-slot-name"><%= @state.seats[seat].nickname %></div>
               <% end %>
             <% end %>
           <% else %>
-            <div class="player-slot-name empty" phx-cancellable-click="sit" phx-value-seat={seat}><%= t(@lang, "Empty") %></div>
+            <div class="player-slot-name empty" phx-cancellable-click="sit" phx-value-seat={seat}><%= pt(@lang, "Label for an empty seat in a game room.", "Empty") %></div>
           <% end %>
           </div>
         <% end %>
         <div class="room-toggles">
           <input id="shuffle-seats" type="checkbox" phx-click="shuffle_seats_toggled" phx-value-enabled={if @state.shuffle do "true" else "false" end} checked={@state.shuffle}>
-          <label for="shuffle-seats" class="shuffle-seats"><%= t(@lang, "Shuffle seats on start?") %></label>
+          <label for="shuffle-seats" class="shuffle-seats"><%= pt(@lang, "Button text for a toggleable setting in a game room.", "Shuffle seats on start?") %></label>
           <input id="private-toggle" type="checkbox" phx-click="private_toggled" phx-value-enabled={if @state.private do "true" else "false" end} checked={not @state.private}>
           <label for="private-toggle" class="private-toggle-label">
             <%= if @state.private do %>
-              <%= t(@lang, "Private") %>
+              <%= pt(@lang, "Button text for a toggleable setting in a game room.", "Private") %>
               &nbsp;
               <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24">
                 <path stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14v3m-3-6V7a3 3 0 1 1 6 0v4m-8 0h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/>
               </svg>
             <% else %>
-              <%= t(@lang, "Public") %>
+              <%= pt(@lang, "Button text for a toggleable setting in a game room.", "Public") %>
               &nbsp;
               <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24">
                 <path stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14v3m4-6V7a3 3 0 1 1 6 0v4M5 11h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/>
@@ -231,21 +231,21 @@ defmodule RiichiAdvancedWeb.RoomLive do
           <%= cond do %>
             <% @state.starting -> %>
               <button class="start-game-button">
-                <%= t(@lang, "Starting game...") %>
+                <%= pt(@lang, "Button text for entering a game.", "Starting game...") %>
               </button>
             <% @state.disabled and Enum.any?(@state.available_seats, fn seat -> get_in(@state.seats[seat].session_id) == @session_id end) -> %>
               <button class="start-game-button" phx-cancellable-click="start_game">
-                <%= t(@lang, "Join game in progress") %>
+                <%= pt(@lang, "Button text for entering a game.", "Join game in progress") %>
               </button>
             <% @state.disabled -> %>
               <button class="start-game-button" phx-cancellable-click="start_game">
-                <%= t(@lang, "View game in progress") %>
+                <%= pt(@lang, "Button text for entering a game.", "View game in progress") %>
               </button>
             <% true -> %>
               <button class="start-game-button" phx-cancellable-click="start_game">
-                <%= t(@lang, "Start game") %>
+                <%= pt(@lang, "Button text for entering a game.", "Start game") %>
                 <%= if nil in Map.values(@state.seats) do %>
-                <%= t(@lang, "(with AI)") %>
+                <%= pt(@lang, "Button text for entering a game.", "(with AI)") %>
                 <% end %>
               </button>
           <% end %>
@@ -259,7 +259,7 @@ defmodule RiichiAdvancedWeb.RoomLive do
       </div>
       <.live_component module={RiichiAdvancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
       <div class="ruleset">
-        <div class="ruleset-text"><%= t(@lang, "Ruleset:") %></div>
+        <div class="ruleset-text"><%= pt(@lang, "Header for a textarea.", "Ruleset:") %></div>
         <textarea readonly><%= @ruleset_json %></textarea>
       </div>
     </div>

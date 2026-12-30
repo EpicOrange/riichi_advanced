@@ -170,15 +170,15 @@ defmodule RiichiAdvancedWeb.GameComponents do
         visible_screen={@state.visible_screen} />
       <.error_window lang={@lang} error={@state.error} client_settings={@client_settings} :if={@state.error != nil}/>
       <%= if @viewer != :spectator do %>
-        <div class="buttons" data-waiting={t(@lang, "Waiting...")} :if={not @interaction_state.hide_buttons and @state.players[@seat].declared_yaku != []}>
+        <div class="buttons" data-waiting={pt(@lang, "Text for a button pending a response.", "Waiting...")} :if={not @interaction_state.hide_buttons and @state.players[@seat].declared_yaku != []}>
           <%= if @marking and not Enum.empty?(@state.marking[@seat]) do %>
-            <button phx-cancellable-click="confirm_marked_objects" :if={Keyword.has_key?(@state.marking[@seat], :needs_confirm)}><%= t(@lang, "Confirm") %></button>
-            <button phx-cancellable-click="clear_marked_objects" :if={Marking.num_objects_needed(@state.marking[@seat]) > 1}><%= t(@lang, "Clear") %></button>
-            <button phx-cancellable-click="cancel_marked_objects" :if={Keyword.get(@state.marking[@seat], :cancellable)}><%= t(@lang, "Cancel") %></button>
+            <button phx-cancellable-click="confirm_marked_objects" :if={Keyword.has_key?(@state.marking[@seat], :needs_confirm)}><%= pt(@lang, "Text on a choice button.", "Confirm") %></button>
+            <button phx-cancellable-click="clear_marked_objects" :if={Marking.num_objects_needed(@state.marking[@seat]) > 1}><%= pt(@lang, "Text on a choice button.", "Clear") %></button>
+            <button phx-cancellable-click="cancel_marked_objects" :if={Keyword.get(@state.marking[@seat], :cancellable)}><%= pt(@lang, "Text on a choice button.", "Cancel") %></button>
           <% else %>
             <%= if not Enum.empty?(@state.players[@seat].call_buttons) do %>
               <%= if Enum.all?(@state.players[@seat].call_buttons, fn {called_tile, _choices} -> called_tile != "saki" end) do %>
-                <button phx-cancellable-click="cancel_call_buttons"><%= t(@lang, "Cancel") %></button>
+                <button phx-cancellable-click="cancel_call_buttons"><%= pt(@lang, "Text on a choice button.", "Cancel") %></button>
               <% end %>
             <% else %>
               <%= for button <- @state.players[@seat].buttons, button_display_name <- [dt(@lang, get_button_name(@state.rules_ref, button))] do %>
@@ -255,7 +255,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
         viewer={@viewer}
         yakus={Rules.get(@state.rules_ref, "declarable_yaku", [])}
         :if={@state.players[@seat].declared_yaku == []} />
-      <div class="display-wall-hover game-bottom-element" :if={Rules.get(@state.rules_ref, "display_wall", false)} phx-click="noop"><%= t(@lang, "Show wall") %></div>
+      <div class="display-wall-hover game-bottom-element" :if={Rules.get(@state.rules_ref, "display_wall", false)} phx-click="noop"><%= pt(@lang, "Text for a hover element.", "Show wall") %></div>
       <.live_component module={RiichiAdvancedWeb.DisplayWallComponent}
         id="display-wall"
         game_state={@game_state}
@@ -275,14 +275,14 @@ defmodule RiichiAdvancedWeb.GameComponents do
         drawn_reserved_tiles={@state.drawn_reserved_tiles}
         available_seats={@state.available_seats}
         :if={Rules.get(@state.rules_ref, "display_wall", false)} />
-      <div class="big-text" :if={@loading}><%= t(@lang, "Loading...") %></div>
+      <div class="big-text" :if={@loading}><%= pt(@lang, "Text for a button pending a response.", "Loading...") %></div>
       <div class="auto-buttons game-bottom-element">
         <%= for {{name, desc, checked, _}, i} <- Enum.with_index(@state.players[@seat].auto_buttons) do %>
           <input id={"auto-button-" <> name} type="checkbox" class="auto-button" phx-click="auto_button_toggled" phx-value-name={name} phx-value-enabled={if checked do "true" else "false" end} checked={checked}>
-          <label for={"auto-button-" <> name} title={desc} data-name={t(@lang, get_auto_button_name(@state.rules_ref, name))} tabindex={i}><%= Rules.get(@state.rules_ref, "auto_buttons", %{})[name]["display_name"] %></label>
+          <label for={"auto-button-" <> name} title={desc} data-name={dt(@lang, get_auto_button_name(@state.rules_ref, name))} tabindex={i}><%= Rules.get(@state.rules_ref, "auto_buttons", %{})[name]["display_name"] %></label>
         <% end %>
       </div>
-      <div class="display-am-hand-hover game-bottom-element" :if={Rules.get(@state.rules_ref, "show_nearest_american_hand", false)}><%= t(@lang, "(nearest hands)") %></div>
+      <div class="display-am-hand-hover game-bottom-element" :if={Rules.get(@state.rules_ref, "show_nearest_american_hand", false)}><%= pt(@lang, "Text for a hover element.", "(nearest hands)") %></div>
       <div class={["display-am-hand-container", Utils.get_relative_seat(@seat, seat)]} :if={Rules.get(@state.rules_ref, "show_nearest_american_hand", false) and (@viewer == seat or @state.players[seat].hand_revealed or @state.log_seeking_mode)} :for={seat <- @state.available_seats}>
         <%= for %{am_match_definition: am_match_definition, arranged_hand: arranged_hand, difficulty: difficulty, yaku: yaku} <- @state.players[seat].cache.closest_american_hands do %>
           <div class="display-am-hand" :if={arranged_hand != nil}>
@@ -290,7 +290,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
               <div class={Utils.get_tile_class(tile)}></div>
             <% end %>
             <div class="display-am-hand-info">
-              <%= dt(@lang, yaku.display_name) %>
+              <%= dpt(@lang, "Name of a yaku.", yaku.display_name) %>
               (<%= yaku.value %> <span class="display-am-hand-type"><%= if yaku.concealed do %>c<% else %>x<% end %></span>)
             </div>
             <div class="display-am-hand-difficulty" :if={RiichiAdvanced.GameState.Debug.debug_am_difficulty() or Rules.get(@state.rules_ref, "debug_am_difficulty", false)}>
@@ -300,7 +300,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
         <% end %>
       </div>
       {render_slot(@log_control)}
-      <div class={["big-text"]} :if={@loading}><%= t(@lang, "Loading...") %></div>
+      <div class={["big-text"]} :if={@loading}><%= pt(@lang, "Text for a button pending a response.", "Loading...") %></div>
       <%= if RiichiAdvanced.GameState.Debug.debug_status() or Rules.get(@state.rules_ref, "debug_status", false) do %>
         <div class={["status-line", Utils.get_relative_seat(@seat, seat)]} :for={{seat, player} <- @state.players}>
           <div class="status-text" :for={status <- player.status}><%= status %></div>
@@ -335,7 +335,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
         </template>
         <template id="visible-waits-loading">
           <div class="visible-waits-loading">
-            <%= t(@lang, "Calculating waits...") %>
+            <%= pt(@lang, "Loading text in a popup container.", "Calculating waits...") %>
           </div>
         </template>
         <div id="show-waits" class="visible-waits" phx-hook="ShowWaits" phx-update="ignore"></div>
@@ -364,7 +364,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
       <.live_component module={RiichiAdvancedWeb.RulesPopoverComponent} id="rules-popover" rules_text={@state.rules_text} rules_text_order={@state.rules_text_order} lang={@lang} />
       <.live_component module={RiichiAdvancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
       <div class="ruleset">
-        <div class="ruleset-text"><%= t(@lang, "Ruleset:") %></div>
+        <div class="ruleset-text"><%= pt(@lang, "Header for a textarea.", "Ruleset:") %></div>
         <textarea readonly><%= Rules.get(@state.rules_ref, :ruleset_json) %></textarea>
       </div>
     </div>
@@ -400,13 +400,13 @@ defmodule RiichiAdvancedWeb.GameComponents do
       <div class="mods-inner-container">
         <%= for {category, mods} <- Enum.group_by(@mods, fn {_name, mod} -> mod.category end) |> Enum.sort_by(fn {category, _mods} -> Enum.find_index(@categories, & &1 == category) end) do %>
           <div class="mod-category" :if={category}>
-            <%= dt(@lang, category) %>
-            <button class="mod-menu-button" phx-cancellable-click="toggle_category" phx-value-category={category}><%= t(@lang, "Toggle all") %></button>
+            <%= dpt(@lang, "Name of a game mod category.", category) %>
+            <button class="mod-menu-button" phx-cancellable-click="toggle_category" phx-value-category={category}><%= pt(@lang, "Mod selection button text.", "Toggle all") %></button>
           </div>
           <%= for {mod_id, mod} <- Enum.sort_by(mods, fn {_mod_name, mod} -> mod.index end) do %>
             <input id={mod_id} type="checkbox" phx-click="toggle_mod" phx-value-mod={mod_id} phx-value-enabled={if @mods[mod_id].enabled do "true" else "false" end} checked={@mods[mod_id].enabled}>
-            <label for={mod_id} title={dt(@lang, mod.desc)} data-name={dt(@lang, mod.name)} tabindex={mod.index} class={["mod", mod.class]}>
-              <%= dt(@lang, mod.name) %>
+            <label for={mod_id} title={dpt(@lang, "Description of a game mod.", mod.desc)} data-name={dpt(@lang, "Name of a game mod.", mod.name)} tabindex={mod.index} class={["mod", mod.class]}>
+              <%= dpt(@lang, "Name of a game mod.", mod.name) %>
               <%= if mod.enabled and Enum.any?(mod.config, fn {_, config} -> length(config["values"]) >= 2 end) do %>
                 |
                 <%= for {config_name, config} <- mod.config do %>
@@ -417,20 +417,20 @@ defmodule RiichiAdvancedWeb.GameComponents do
                     <% _ when num_values == 1 -> %>
                       <input type="hidden" name={config_name} value={Enum.at(config["values"], 0)}>
                     <% "dropdown" -> %>
-                      <span class="mod-config-name"><%= dt(@lang, String.replace_prefix(config_name, "_", "")) %>:</span>
+                      <span class="mod-config-name"><%= dpt(@lang, "Display name of a mod config variable.", config_name) |> String.replace_prefix("_", "") %>:</span>
                       <form class="mod-config-dropdown" phx-change="change_mod_config" phx-value-mod={mod_id} phx-value-name={config_name}>
                         <select name={config_name}>
                           <%= for {value, i} <- Enum.with_index(config["values"]) do %>
                             <%= if value == config.value do %>
-                              <option value={i} selected><%= dt(@lang, to_string(value)) %></option>
+                              <option value={i} selected><%= dpt(@lang, "Display name of a possible value for a mod config variable.", to_string(value)) %></option>
                             <% else %>
-                              <option value={i}><%= dt(@lang, to_string(value)) %></option>
+                              <option value={i}><%= dpt(@lang, "Display name of a possible value for a mod config variable.", to_string(value)) %></option>
                             <% end %>
                           <% end %>
                         </select>
                       </form>
                     <% "slider" -> %>
-                      <span class="mod-config-name"><%= dt(@lang, String.replace_prefix(config_name, "_", "")) %>:</span>
+                      <span class="mod-config-name"><%= dpt(@lang, "Display name of a mod config variable.", config_name) |> String.replace_prefix("_", "") %>:</span>
                       <form class="mod-config-slider" phx-change="change_mod_config" phx-value-mod={mod_id} phx-value-name={config_name}>
                         <input type="range" name={config_name} list={"#{mod_id}-#{config_name}-list"} min="0" max={length(config["values"])-1}>
                         <datalist id={"#{mod_id}-#{config_name}-list"}>
@@ -446,14 +446,14 @@ defmodule RiichiAdvancedWeb.GameComponents do
           <div class="mod-category-spacer"></div>
         <% end %>
         <div class="mods-bottom-buttons">
-          <button class="mod-menu-button" id="save-mods-button" phx-hook="SaveModsButton" data-ruleset={@ruleset} data-saving-text={t(@lang, "Saving mods in browser...")} data-saved-text={t(@lang, "Saved mods in browser!")}><%= t(@lang, "Save mods in browser") %></button>
-          <button class="mod-menu-button" id="load-mods-button" phx-hook="LoadModsButton" data-ruleset={@ruleset} data-loading-text={t(@lang, "Loading mods from browser...")} data-loaded-text={t(@lang, "Loaded mods from browser!")}><%= t(@lang, "Load mods from browser") %></button>
+          <button class="mod-menu-button" id="save-mods-button" phx-hook="SaveModsButton" data-ruleset={@ruleset} data-saving-text={pt(@lang, "Mod selection button text.", "Saving mods in browser...")} data-saved-text={pt(@lang, "Mod selection button text.", "Saved mods in browser!")}><%= pt(@lang, "Mod selection button text.", "Save mods in browser") %></button>
+          <button class="mod-menu-button" id="load-mods-button" phx-hook="LoadModsButton" data-ruleset={@ruleset} data-loading-text={pt(@lang, "Mod selection button text.", "Loading mods from browser...")} data-loaded-text={pt(@lang, "Mod selection button text.", "Loaded mods from browser!")}><%= pt(@lang, "Mod selection button text.", "Load mods from browser") %></button>
           <br/>
-          <button class="mod-menu-button" id="export-mods-button" phx-hook="ExportModsButton" data-ruleset={@ruleset} data-saving-text={t(@lang, "Exporting mods to clipboard...")} data-saved-text={t(@lang, "Exported mods to clipboard!")}><%= t(@lang, "Export mods to clipboard") %></button>
-          <button class="mod-menu-button" id="import-mods-button" phx-hook="ImportModsButton" data-ruleset={@ruleset} data-loading-text={t(@lang, "Importing mods from clipboard...")} data-loaded-text={t(@lang, "Imported mods from clipboard!")}><%= t(@lang, "Import mods from clipboard") %></button>
+          <button class="mod-menu-button" id="export-mods-button" phx-hook="ExportModsButton" data-ruleset={@ruleset} data-saving-text={pt(@lang, "Mod selection button text.", "Exporting mods to clipboard...")} data-saved-text={pt(@lang, "Mod selection button text.", "Exported mods to clipboard!")}><%= pt(@lang, "Mod selection button text.", "Export mods to clipboard") %></button>
+          <button class="mod-menu-button" id="import-mods-button" phx-hook="ImportModsButton" data-ruleset={@ruleset} data-loading-text={pt(@lang, "Mod selection button text.", "Importing mods from clipboard...")} data-loaded-text={pt(@lang, "Mod selection button text.", "Imported mods from clipboard!")}><%= pt(@lang, "Mod selection button text.", "Import mods from clipboard") %></button>
           <br/>
-          <button class="mod-menu-button" phx-cancellable-click="reset_mods_to_default"><%= t(@lang, "Reset mods to default") %></button>
-          <button class="mod-menu-button" phx-cancellable-click="randomize_mods"><%= t(@lang, "Randomize mods") %></button>
+          <button class="mod-menu-button" phx-cancellable-click="reset_mods_to_default"><%= pt(@lang, "Mod selection button text.", "Reset mods to default") %></button>
+          <button class="mod-menu-button" phx-cancellable-click="randomize_mods"><%= pt(@lang, "Mod selection button text.", "Randomize mods") %></button>
         </div>
       </div>
     </div>
@@ -486,33 +486,33 @@ defmodule RiichiAdvancedWeb.GameComponents do
       </label>
       <div class="client-settings-container" id="client-settings" phx-hook="RAClientSettings">
         <form class="client-settings" phx-change="change_client_settings">
-          <%= t(@lang, "Color") %>:
+          <%= pt(@lang, "Label for a color dropdown.", "Color") %>:
           <select name="tile_back">
             <%= for {name, color, _color2} <- Constants.tile_colors() do %>
               <%= if color == Map.get(@client_settings, "tile_back_color") do %>
-                <option value={color} selected><%= dt(@lang, name) %></option>
+                <option value={color} selected><%= dpt(@lang, "Display name of a color in a dropdown.", name) %></option>
               <% else %>
-                <option value={color}><%= dt(@lang, name) %></option>
+                <option value={color}><%= dpt(@lang, "Display name of a color in a dropdown.", name) %></option>
               <% end %>
             <% end %>
           </select>
           <br>
-          <%= t(@lang, "Table") %>:
+          <%= pt(@lang, "Label for a color dropdown.", "Table") %>:
           <select name="tablecloth">
             <%= for {name, color, _} <- Constants.tablecloth_colors() do %>
               <%= if color == Map.get(@client_settings, "tablecloth_color") do %>
-                <option value={color} selected><%= dt(@lang, name) %></option>
+                <option value={color} selected><%= dpt(@lang, "Display name of a color in a dropdown.", name) %></option>
               <% else %>
-                <option value={color}><%= dt(@lang, name) %></option>
+                <option value={color}><%= dpt(@lang, "Display name of a color in a dropdown.", name) %></option>
               <% end %>
             <% end %>
           </select>
           <select name="tablecloth_2">
             <%= for {name, _, color} <- Constants.tablecloth_colors() do %>
               <%= if color == Map.get(@client_settings, "tablecloth_color_2") do %>
-                <option value={color} selected><%= dt(@lang, name) %></option>
+                <option value={color} selected><%= dpt(@lang, "Display name of a color in a dropdown.", name) %></option>
               <% else %>
-                <option value={color}><%= dt(@lang, name) %></option>
+                <option value={color}><%= dpt(@lang, "Display name of a color in a dropdown.", name) %></option>
               <% end %>
             <% end %>
           </select>
@@ -540,13 +540,13 @@ defmodule RiichiAdvancedWeb.GameComponents do
       </button>
       <%= if @back_button do %>
         <%= if is_binary(@back_button) do %>
-          <label for={@back_button} class={["button", "back-button", @back_button]} id="back-button" class="back-button" phx-click={JS.set_attribute({"pressed", ""})} data-back-text={t(@lang, "Back")} data-pressed-text={t(@lang, "Loading")}></label>
+          <label for={@back_button} class={["button", "back-button", @back_button]} id="back-button" class="back-button" phx-click={JS.set_attribute({"pressed", ""})} data-back-text={pt(@lang, "Menu bar button text.", "Back")} data-pressed-text={pt(@lang, "Text for a button pending a response.", "Loading")}></label>
         <% else %>
-          <button phx-cancellable-click="back" id="back-button" class="back-button" phx-click={JS.set_attribute({"pressed", ""})} data-back-text={t(@lang, "Back")} data-pressed-text={t(@lang, "Loading")}></button>
+          <button phx-cancellable-click="back" id="back-button" class="back-button" phx-click={JS.set_attribute({"pressed", ""})} data-back-text={pt(@lang, "Menu bar button text.", "Back")} data-pressed-text={pt(@lang, "Text for a button pending a response.", "Loading")}></button>
         <% end %>
       <% end %>
       <%= if @log_button do %>
-        <button class="log" phx-cancellable-click="log"><%= t(@lang, "Copy log") %></button>
+        <button class="log" phx-cancellable-click="log"><%= pt(@lang, "Menu bar button text.", "Copy log") %></button>
       <% end %>
     </div>
     """

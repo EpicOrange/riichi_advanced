@@ -63,9 +63,9 @@ defmodule RiichiAdvancedWeb.TutorialCreatorLive do
           <select name="ruleset" class="ruleset-dropdown">
             <%= for {ruleset, name, _desc} <- Constants.available_rulesets() do %>
               <%= if ruleset == @ruleset do %>
-                <option value={ruleset} selected><%= name %></option>
+                <option value={ruleset} selected><%= dpt(@lang, "Name of a mahjong ruleset.", name) %></option>
               <% else %>
-                <option value={ruleset}><%= name %></option>
+                <option value={ruleset}><%= dpt(@lang, "Name of a mahjong ruleset.", name) %></option>
               <% end %>
             <% end %>
           </select>
@@ -76,7 +76,7 @@ defmodule RiichiAdvancedWeb.TutorialCreatorLive do
         </header>
         <textarea name="sequence_json"><%= @sequence_json %></textarea>
         <button type="submit">
-          <%= if @loading do %><%= t(@lang, "Loading...") %><% else %><%= t(@lang, "Play") %><% end %>
+          <%= if @loading do %><%= pt(@lang, "Loading text for a button for entering a game room.", "Loading...") %><% else %><%= pt(@lang, "Button for entering a game room.", "Play") %><% end %>
         </button>
       </form>
       <div class="top-right-container">

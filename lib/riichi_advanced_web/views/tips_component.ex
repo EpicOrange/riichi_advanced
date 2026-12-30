@@ -46,7 +46,8 @@ defmodule RiichiAdvancedWeb.TipsComponent do
     ~H"""
     <div class="tips-component" phx-cancellable-click="tips_clicked" phx-target={@myself}>
       <%= if @root_pid != nil do %>
-        <%= dt(@lang, "Tip") %> <%= Integer.to_string(@index + 1) %>: <%= dt(@lang, Enum.at(@tips, @index)) %>
+        <%= pt(@lang, "Label of a game tip, will be followed by text of a game tip (e.g. Tip 1: tip text).", "Tip") %>
+        <%= Integer.to_string(@index + 1) %>: <%= dpt(@lang, "Text of a game tip.", Enum.at(@tips, @index)) %>
       <% end %>
     </div>
     """

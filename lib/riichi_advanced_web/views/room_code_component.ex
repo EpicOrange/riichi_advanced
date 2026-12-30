@@ -12,14 +12,14 @@ defmodule RiichiAdvancedWeb.RoomCodeComponent do
     ~H"""
     <div class="room-code-modal">
       <div class="room-code-display">
-        <%= t(@lang, "Enter room code:") %>
+        <%= pt(@lang, "Label for buttons in a room code entry menu.", "Enter room code:") %>
         <div class={["tile", Enum.at(@room_code, 0) || "1x"]}></div>
         <div class={["tile", Enum.at(@room_code, 1) || "1x"]}></div>
         <div class={["tile", Enum.at(@room_code, 2) || "1x"]}></div>
         <span class="room-code-error-display" :if={@room_code_error != nil}>
           <%= case @room_code_error do %>
-          <%   :room_loading -> %><%= t(@lang, "Loading...") %>
-          <%   :room_not_found -> %><%= t(@lang, "Room not found!") %>
+          <%   :room_loading -> %><%= pt(@lang, "Loading text for entering a game room.", "Loading...") %>
+          <%   :room_not_found -> %><%= pt(@lang, "Error message when entering a game room.", "Room not found!") %>
           <%   _ -> %>
           <% end %>
         </span>

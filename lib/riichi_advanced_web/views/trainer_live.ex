@@ -108,7 +108,7 @@ defmodule RiichiAdvancedWeb.TrainerLive do
         <input id="show-config" name="scoringtest-header" type="radio" phx-update="ignore">
         <input id="show-none" name="scoringtest-header" type="radio" phx-update="ignore">
         <header>
-          <div><%= t(@lang, "Ruleset") %></div>
+          <div><%= pt(@lang, "Label for a ruleset dropdown.", "Ruleset") %></div>
           <form>
             <select name="ruleset" class="ruleset-dropdown" phx-change="switch_ruleset">
               <%= for {ruleset, name, _desc} <- Constants.available_rulesets(), ruleset != "custom" do %>
@@ -120,12 +120,12 @@ defmodule RiichiAdvancedWeb.TrainerLive do
               <% end %>
             </select>
           </form>
-          <label for="show-mods"><%= t(@lang, "Mods") %></label>
-          <label for="show-config"><%= t(@lang, "Config") %></label>
-          <label for="show-none"><%= t(@lang, "None") %></label>
+          <label for="show-mods"><%= pt(@lang, "Name of a tab in the game configuration settings.", "Mods") %></label>
+          <label for="show-config"><%= pt(@lang, "Name of a tab in the game configuration settings.", "Config") %></label>
+          <label for="show-none"><%= pt(@lang, "Name of a tab in the game configuration settings.", "None") %></label>
         </header>
         <div class="trainer-hand-outer-container">
-          <div class="seat-display"><%= t(@lang, "Seat:") %> <%= dt(@lang, Atom.to_string(@seat)) %></div>
+          <div class="seat-display"><%= pt(@lang, "Label to be followed by the display name of a directional player seat position.", "Seat:") %> <%= dpt(@lang, "Display name of a directional player seat position.", Atom.to_string(@seat)) %></div>
           <div class="trainer-hand-container hand winning-hand">
             <%= for {tile, i} <- Enum.with_index(@hand) |> Enum.take(@hand_length) do %>
               <div class={tile |> Utils.to_tile() |> Utils.get_tile_class(-1, %{}, [])}></div>
@@ -148,9 +148,9 @@ defmodule RiichiAdvancedWeb.TrainerLive do
             <% end %>
           </div>
           <%= if @win_source == :draw do %>
-            <div class="win-source-display"><%= dt(@lang, Rules.get(@rules_ref, "score_calculation", %{}) |> Map.get("tsumo_name", "Tsumo")) %></div>
+            <div class="win-source-display"><%= dpt(@lang, "Text describing a win.", Rules.get(@rules_ref, "score_calculation", %{}) |> Map.get("tsumo_name", "Tsumo")) %></div>
           <% else %>
-            <div class="win-source-display"><%= dt(@lang, Rules.get(@rules_ref, "score_calculation", %{}) |> Map.get("ron_name", "Ron")) %></div>
+            <div class="win-source-display"><%= dpt(@lang, "Text describing a win.", Rules.get(@rules_ref, "score_calculation", %{}) |> Map.get("ron_name", "Ron")) %></div>
           <% end %>
         </div>
         <div class="yaku-outer-container">
@@ -177,16 +177,16 @@ defmodule RiichiAdvancedWeb.TrainerLive do
           <input type="text" name="hand_str" value={@hand_str} readonly>
           <%= cond do %>
             <% @loading -> %>
-              <button><%= t(@lang, "Checking...") %></button>
+              <button><%= pt(@lang, "Text for a button pending a response.", "Checking...") %></button>
             <% @generating -> %>
-              <button><%= t(@lang, "Generating...") %></button>
+              <button><%= pt(@lang, "Text for a button pending a response.", "Generating...") %></button>
             <% @correct and @state.visible_screen != nil -> %>
-              <button><%= t(@lang, "Correct!") %></button>
+              <button><%= pt(@lang, "Button text for a hand scoring button.", "Correct!") %></button>
             <% @state.visible_screen != nil -> %>
-              <button><%= t(@lang, "Incorrect!") %></button>
+              <button><%= pt(@lang, "Button text for a hand scoring button.", "Incorrect!") %></button>
             <% true -> %>
-              <button name="new_hand" class="shrink" type="submit"><%= t(@lang, "New Hand") %></button>
-              <button name="check" type="submit" :if={@hand != []}><%= t(@lang, "Check") %></button>
+              <button name="new_hand" class="shrink" type="submit"><%= pt(@lang, "Button text for a hand generating button.", "New Hand") %></button>
+              <button name="check" type="submit" :if={@hand != []}><%= pt(@lang, "Button text for a hand scoring button.", "Check") %></button>
           <% end %>
         </form>
         <.win_window
@@ -221,7 +221,7 @@ defmodule RiichiAdvancedWeb.TrainerLive do
       </div>
       <.live_component module={RiichiAdvancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
       <div class="ruleset">
-        <div class="ruleset-text"><%= t(@lang, "Ruleset:") %></div>
+        <div class="ruleset-text"><%= pt(@lang, "Header for a textarea.", "Ruleset:") %></div>
         <textarea readonly><%= @ruleset_json %></textarea>
       </div>
     </div>
@@ -259,7 +259,7 @@ defmodule RiichiAdvancedWeb.TrainerLive do
       Rules.get(rules_ref, list_name, [])
       |> Enum.map(fn yaku = %{"display_name" => name, "value" => value} -> %{
         name: name,
-        desc: Map.get(yaku, "desc", ""),
+        desc: Map.get(yaku, "desc", ""), # note: this is not a thing that is defined for any yaku rn
         value: if is_list(value) do Enum.at(value, 0) else value end,
         list_name: list_name,
         value_name: Map.get(point_names, list_name, if is_list(value) do Enum.at(value, 1) else "" end),

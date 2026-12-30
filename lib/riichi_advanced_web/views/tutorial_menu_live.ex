@@ -76,26 +76,26 @@ defmodule RiichiAdvancedWeb.TutorialMenuLive do
     ~H"""
     <div id="container" phx-hook="ClickListener">
       <header class="tutorial-menu-header">
-        <h3><%= t(@lang, "Tutorials for ruleset:") %> <b><%= dt(@lang, @display_name) %></b></h3>
+        <h3><%= pt(@lang, "Header title for a list of tutorials.", "Tutorials for ruleset:") %> <b><%= dpt(@lang, "Name of a mahjong ruleset.", @display_name) %></b></h3>
       </header>
       <div class="tutorial-menu-container">
         <%= if Enum.empty?(@available_tutorials) do %>
-          <%= t(@lang, "Sorry, there are currently no tutorials for this ruleset!") %>
+          <%= pt(@lang, "Text for a tutorial listing.", "Sorry, there are currently no tutorials for this ruleset!") %>
           <br/>
-          <%= t(@lang, "Hit the back button to return to the main menu.") %>
+          <%= pt(@lang, "Text for a tutorial listing.", "Hit the back button to return to the main menu.") %>
           <div class="tutorial-menu-buttons">
             <button phx-cancellable-click="create_tutorial">
-              <%= t(@lang, "Create your own tutorial!") %>
+              <%= pt(@lang, "Text for a button to enter a custom tutorial menu.", "Create your own tutorial!") %>
             </button>
           </div>
         <% else %>
           <div class="tutorial-menu-buttons">
             <button phx-cancellable-click="goto_tutorial" phx-value-index={i} phx-value-sequence={sequence} phx-value-seat={seat} :for={{{sequence, name, seat}, i} <- Enum.with_index(@available_tutorials)}>
-              <%= t(@lang, "Tutorial") %> <%= i + 1 %>:
-              <%= if @clicked_index == Integer.to_string(i) do %> <%= t(@lang, "Loading...") %> <% else %> <%= dt(@lang, name) %> <% end %>
+              <%= pt(@lang, "Clickable button text for a tutorial.", "Tutorial") %> <%= i + 1 %>:
+              <%= if @clicked_index == Integer.to_string(i) do %> <%= pt(@lang, "Text for a button pending a response.", "Loading...") %> <% else %> <%= dpt(@lang, "Display name of a tutorial.", name) %> <% end %>
             </button>
             <button phx-cancellable-click="create_tutorial">
-              <%= t(@lang, "Create your own tutorial!") %>
+              <%= pt(@lang, "Clickable button text for a tutorial.", "Create your own tutorial!") %>
             </button>
           </div>
         <% end %>
@@ -103,7 +103,7 @@ defmodule RiichiAdvancedWeb.TutorialMenuLive do
       </div>
       <footer class="tutorial-menu-footer">
         <button phx-cancellable-click="play_game">
-          <%= t(@lang, "Play") %> <%= dt(@lang, @display_name) %>!
+          <%= pt(@lang, "Button text that is followed by the name of a mahjong ruleset.", "Play") %> <%= dpt(@lang, "Name of a mahjong ruleset", @display_name) %>!
         </button>
       </footer>
       <div class="top-right-container">
@@ -111,7 +111,7 @@ defmodule RiichiAdvancedWeb.TutorialMenuLive do
       </div>
       <.live_component module={RiichiAdvancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
       <div class="ruleset">
-        <div class="ruleset-text"><%= t(@lang, "Ruleset:") %></div>
+        <div class="ruleset-text"><%= pt(@lang, "Header for a textarea.", "Ruleset:") %></div>
         <textarea readonly><%= Rules.get(@rules_ref, :ruleset_json) %></textarea>
       </div>
     </div>

@@ -112,22 +112,22 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
         <input id="show-config" name="scoringtest-header" type="radio" phx-update="ignore">
         <input id="show-none" name="scoringtest-header" type="radio" phx-update="ignore" phx-click="autosave_mods">
         <header>
-          <div><%= t(@lang, "Ruleset") %></div>
+          <div><%= pt(@lang, "Label for a ruleset dropdown.", "Ruleset") %></div>
           <form>
             <select name="ruleset" class="ruleset-dropdown" phx-change="switch_ruleset">
               <%= for {ruleset, name, _desc} <- Constants.available_rulesets(), ruleset not in excluded_rulesets do %>
                 <%= if ruleset == @ruleset do %>
-                  <option value={ruleset} selected><%= dt(@lang, name) %></option>
+                  <option value={ruleset} selected><%= dpt(@lang, "Name of a mahjong ruleset.", name) %></option>
                 <% else %>
-                  <option value={ruleset}><%= dt(@lang, name) %></option>
+                  <option value={ruleset}><%= dpt(@lang, "Name of a mahjong ruleset.", name) %></option>
                 <% end %>
               <% end %>
             </select>
           </form>
-          <label for="show-yaku"><%= t(@lang, "Vars") %></label>
-          <label for="show-mods"><%= t(@lang, "Mods") %></label>
-          <label for="show-config"><%= t(@lang, "Config") %></label>
-          <label for="show-none"><%= t(@lang, "None") %></label>
+          <label for="show-yaku"><%= pt(@lang, "Name of a tab in the game configuration settings.", "Vars") %></label>
+          <label for="show-mods"><%= pt(@lang, "Name of a tab in the game configuration settings.", "Mods") %></label>
+          <label for="show-config"><%= pt(@lang, "Name of a tab in the game configuration settings.", "Config") %></label>
+          <label for="show-none"><%= pt(@lang, "Name of a tab in the game configuration settings.", "None") %></label>
         </header>
         <div class="hand-outer-container">
           <.live_component module={RiichiAdvancedWeb.HandSelectionComponent}
@@ -171,16 +171,16 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
         <form phx-submit="submit_hand" phx-change="submit_hand" class="scoring-test-bottom-buttons">
           <input type="text" name="hand_str" value={@hand_str}>
           <%= if @generating do %>
-            <button><%= t(@lang, "Generating...") %></button>
+            <button><%= pt(@lang, "Text for a button pending a response.", "Generating...") %></button>
           <% else %>
-            <button name="generate" type="submit" class="shrink"><%= t(@lang, "Generate") %></button>
-            <button name="clear" type="submit" class="shrink"><%= t(@lang, "Clear") %></button>
+            <button name="generate" type="submit" class="shrink"><%= pt(@lang, "Button text for generating a hand.", "Generate") %></button>
+            <button name="clear" type="submit" class="shrink"><%= pt(@lang, "Button text for clearing a hand entry.", "Clear") %></button>
           <% end %>
           <%= if @loading do %>
-            <button><%= t(@lang, "Scoring...") %></button>
+            <button><%= pt(@lang, "Text for a button pending a response.", "Scoring...") %></button>
           <% else %>
-            <button name="ron" type="submit"><%= t(@lang, "Ron") %></button>
-            <button name="tsumo" type="submit"><%= t(@lang, "Tsumo") %></button>
+            <button name="ron" type="submit"><%= pt(@lang, "Button text for scoring a hand.", "Ron") %></button>
+            <button name="tsumo" type="submit"><%= pt(@lang, "Button text for scoring a hand.", "Tsumo") %></button>
           <% end %>
         </form>
         <.win_window
@@ -215,7 +215,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
       </div>
       <.live_component module={RiichiAdvancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
       <div class="ruleset">
-        <div class="ruleset-text"><%= t(@lang, "Ruleset:") %></div>
+        <div class="ruleset-text"><%= pt(@lang, "Header for a textarea.", "Ruleset:") %></div>
         <textarea readonly><%= @ruleset_json %></textarea>
       </div>
     </div>

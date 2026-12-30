@@ -9,7 +9,7 @@ defmodule RiichiAdvancedWeb.BigTextComponent do
 
   def render(assigns) do
     ~H"""
-    <div class={["big-text", @relative_seat]} style={"--big-text-length: #{@length}"}><%= dt(@lang, @big_text) %></div>
+    <div class={["big-text", @relative_seat]} style={"--big-text-length: #{@length}"}><%= dpt(@lang, "Text displayed large on screen, usually announcing a call.", @big_text) %></div>
     """
   end
 

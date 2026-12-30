@@ -47,7 +47,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
               <% end %>
               <div class="winning-tile-container call">
                 <div class={Utils.get_tile_class(@winner.winning_tile, nil, %{}, ["winning-tile"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(@winner.winning_tile) %></div>
-                <div class="winning-tile-text"><%= dt(@lang, @winner.winning_tile_text) %></div>
+                <div class="winning-tile-text"><%= dpt(@lang, "Text describing a win.", @winner.winning_tile_text) %></div>
               </div>
             </div>
             <div class="hand winning-hand separated-hand">
@@ -55,7 +55,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
                 <%= if Utils.has_attr?(tile, ["am_winning_tile"]) do %>
                   <div class="winning-tile-container">
                     <div class={Utils.get_tile_class(tile, i, %{}, [@yaku_hover_info && i in @yaku_hover_info.hand_ixs && "inactive"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
-                    <div class="winning-tile-text"><%= dt(@lang, @winner.winning_tile_text) %></div>
+                    <div class="winning-tile-text"><%= dpt(@lang, "Text describing a win.", @winner.winning_tile_text) %></div>
                   </div>
                 <% else %>
                   <div class={Utils.get_tile_class(tile, i, %{}, [@yaku_hover_info && i in @yaku_hover_info.hand_ixs && "inactive"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(tile) %></div>
@@ -71,7 +71,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
                 <% i = @winner.hand_tile_count %>
                 <div class="winning-tile-container call">
                   <div class={Utils.get_tile_class(@winner.winning_tile, i, %{}, ["winning-tile", @yaku_hover_info && i in @yaku_hover_info.hand_ixs && "inactive"])}><%= Phoenix.HTML.raw RiichiAdvancedWeb.HandComponent.debug_tile(@winner.winning_tile) %></div>
-                  <div class="winning-tile-text"><%= dt(@lang, @winner.winning_tile_text) %></div>
+                  <div class="winning-tile-text"><%= dpt(@lang, "Text describing a win.", @winner.winning_tile_text) %></div>
                 </div>
               <% end %>
             </div>
@@ -79,8 +79,8 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
           <div class="yakus">
             <%= for {name, points} <- @winner.yaku do %>
               <div class="yaku" phx-hover="yaku_hover" phx-hover-off="yaku_hover_off" phx-value-name={name}>
-                <% translated_name = dt(@lang, name) %>
-                <div class={["yaku-text", String.length(translated_name) >= 12 && "small", String.length(translated_name) >= 20 && "tiny"]}><%= dt(@lang, name) %></div>
+                <% translated_name = dpt(@lang, "Name of a yaku.", name) %>
+                <div class={["yaku-text", String.length(translated_name) >= 12 && "small", String.length(translated_name) >= 20 && "tiny"]}><%= translated_name %></div>
                 <div class="han-counter"><%= display_points(@lang, points) %></div>
               </div>
             <% end %>
@@ -90,30 +90,30 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
               <div class="rules-popover">
                 <div class={["rules-popover-rule", "full-width"]}>
                   <div class="rules-popover-title"><%= dt(@lang, @yaku_hover_info.display_name, @yaku_hover_info.desc_vars) %></div>
-                  <div class="rules-popover-text"><%= Phoenix.HTML.raw Enum.map_join(@yaku_hover_info.desc, "\n", &dt(@lang, &1, @yaku_hover_info.desc_vars)) %></div>
+                  <div class="rules-popover-text"><%= Phoenix.HTML.raw Enum.map_join(@yaku_hover_info.desc, "\n", &dpt(@lang, "Text of a game rule.", &1, @yaku_hover_info.desc_vars)) %></div>
                 </div>
               </div>
             </div>
           <% end %>
           <div class="score-display">
             <%= if Map.has_key?(@winner, :total_points) do %>
-              <%= for [amt, type] <- Enum.chunk_every(Enum.take(@winner.total_points, 4), 2) do %>
-                <div class="total-points-display"><%= Utils.try_integer(amt) %> <%= dt(@lang, type) %></div>
+              <%= for [amt, denomination] <- Enum.chunk_every(Enum.take(@winner.total_points, 4), 2) do %>
+                <div class="total-points-display"><%= Utils.try_integer(amt) %> <%= dpt(@lang, "Name of a score denomination.", denomination) %></div>
               <% end %>
             <% else %>
-              <div class="total-points-display"><%= Utils.try_integer(@winner.points) %> <%= dt(@lang, @winner.point_name) %></div>
+              <div class="total-points-display"><%= Utils.try_integer(@winner.points) %> <%= dpt(@lang, "Name of a score denomination.", @winner.point_name) %></div>
             <% end %>
-            <div class="total-points-display" :if={@winner.right_display != nil}><%= @winner.right_display %> <%= dt(@lang, @winner.right_display_name) %></div>
-            <div class={["total-score-display", String.length("#{@winner.score} #{@winner.score_denomination}") >= 12 && "small"]}><%= @winner.displayed_score %> <%= dt(@lang, @winner.score_denomination) %></div>
-            <div class={["total-score-name-display", String.length("#{@winner.score_name}") >= 12 && "small"]} :if={Map.has_key?(@winner, :score_name) and @winner.score_name != nil}><%= dt(@lang, @winner.score_name) %></div>
+            <div class="total-points-display" :if={@winner.right_display != nil}><%= @winner.right_display %> <%= dpt(@lang, "Name of a score denomination.", @winner.right_display_name) %></div>
+            <div class={["total-score-display", String.length("#{@winner.score} #{@winner.score_denomination}") >= 12 && "small"]}><%= @winner.displayed_score %> <%= dpt(@lang, "Name of a score denomination.", @winner.score_denomination) %></div>
+            <div class={["total-score-name-display", String.length("#{@winner.score_name}") >= 12 && "small"]} :if={Map.has_key?(@winner, :score_name) and @winner.score_name != nil}><%= dpt(@lang, "Text describing a win.", @winner.score_name) %></div>
           </div>
         <% end %>
       </div>
       <div class="timer" phx-cancellable-click="ready_for_next_round">
         <%= cond do %>
-          <% @timer == -1 -> %> <%= dt(@lang, "Dismiss") %>
-          <% @waiting_on_timer -> %> <%= dt(@lang, "Waiting... ") %> (<%= @timer %>)
-          <% true -> %> <%= dt(@lang, "Skip") %> (<%= @timer %>)
+          <% @timer == -1 -> %> <%= pt(@lang, "Text on an interactable timer element.", "Dismiss") %>
+          <% @waiting_on_timer -> %> <%= pt(@lang, "Text on an interactable timer element.", "Waiting... ") %> (<%= @timer %>)
+          <% true -> %> <%= pt(@lang, "Text on an interactable timer element.", "Skip") %> (<%= @timer %>)
         <% end %>
       </div>
     </div>
@@ -122,7 +122,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
 
   defp display_points(lang, points) do
     if is_list(points) do
-      Enum.map_join(points, " ", &"#{if is_number(&1) do &1 else dt(lang, &1) end}")
+      Enum.map_join(points, " ", &"#{if is_number(&1) do &1 else dpt(lang, "Name of a score denomination.", &1) end}")
     else
       Utils.try_integer(round(points * 100) / 100)
     end
@@ -268,7 +268,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
       <% end %>
       <div class="hline"></div>
       <div class="player-name"><%= if @name == "" do "Player" else @name end %></div>
-      <div class="placement"><div class="placement-place"><%= dt(@lang, @placement) %></div></div>
+      <div class="placement"><div class="placement-place"><%= dpt(@lang, "Text describing a player's overall placement.", @placement) %></div></div>
     </div>
     """
   end
@@ -315,7 +315,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
         <svg class="curve t2s" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="t2s" style="--xscale: -1; --yscale: -1; --xpos: 8.75; --ypos: 1.5;"><use href="#curve2"/></svg>
         <svg class="curve t2k" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="t2k" style="--xscale: 1; --yscale: -1; --xpos: 2.25; --ypos: 1.5;"><use href="#curve2"/></svg>
         <%= if not Enum.empty?(@delta_scores) do %>
-          <div class="delta-score-reason" style={"--width: #{String.length(@delta_scores_reason)}"} :if={@delta_scores_reason}><%= dt(@lang, @delta_scores_reason) %></div>
+          <div class="delta-score-reason" style={"--width: #{String.length(@delta_scores_reason)}"} :if={@delta_scores_reason}><%= dpt(@lang, "Text describing a win.", @delta_scores_reason) %></div>
           <% placements = calculate_placements(@players, @delta_scores) %>
           <%= for dir <- [:self, :shimocha, :toimen, :kamicha], Utils.get_seat(@seat, dir) in @available_seats do %>
             <.score_badge
@@ -350,7 +350,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
                     <td class="score-ledger-amount"><%= if amount != nil do Utils.try_integer(round(amount * 100) / 100) else "" end %></td>
                     <td><%= if op != nil do "=" else "" end %></td>
                     <td class="score-ledger-result"><%= if result != nil do Utils.try_integer(round(result * 100) / 100) else "" end %></td>
-                    <td class="score-ledger-reason"><%= dt(@lang, reason) %></td>
+                    <td class="score-ledger-reason"><%= dpt(@lang, "Text describing a line item of a transaction.", reason) %></td>
                   </tr>
                 <% end %>
               </tbody>
@@ -362,21 +362,21 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
         <input id="renchan-choice" type="checkbox" phx-cancellable-click="toggle_next_dealer" checked={@renchan}>
         <label for="renchan-choice" class="renchan-choice">
           <%= if "renchan" in @players[@seat].status do %>
-            <%= t(@lang, "Keeping dealership") %>
+            <%= pt(@lang, "Text on an end-of-round toggle button.", "Keeping dealership") %>
           <% else %>
             <%= if @is_last_round do %>
-              <%= t(@lang, "Ending game") %>
+              <%= pt(@lang, "Text on an end-of-round toggle button.", "Ending game") %>
             <% else %>
-              <%= t(@lang, "Passing dealership") %>
+              <%= pt(@lang, "Text on an end-of-round toggle button.", "Passing dealership") %>
             <% end %>
           <% end %>
         </label>
       </div>
       <div class="timer" phx-cancellable-click="ready_for_next_round">
         <%= cond do %>
-          <% @timer == -1 -> %> <%= t(@lang, "Dismiss") %>
-          <% @waiting_on_timer -> %> <%= t(@lang, "Waiting... ") %> (<%= @timer %>)
-          <% true -> %> <%= t(@lang, "Skip") %> (<%= @timer %>)
+          <% @timer == -1 -> %> <%= pt(@lang, "Text on an interactable timer element.", "Dismiss") %>
+          <% @waiting_on_timer -> %> <%= pt(@lang, "Text on an interactable timer element.", "Waiting... ") %> (<%= @timer %>)
+          <% true -> %> <%= pt(@lang, "Text on an interactable timer element.", "Skip") %> (<%= @timer %>)
         <% end %>
       </div>
       <svg>
@@ -607,10 +607,10 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
     <div class={["game-modal-container", @visible_screen != :game_end && "inactive"]}>
       <div class="game-modal game-modal-hide">
         <div class="scoreboard">
-          <%= for {{name, score}, place} <- calculate_end_placements(@players) do %>
+          <%= for {{nickname, score}, place} <- calculate_end_placements(@players) do %>
             <div class="placement">
-              <div class="placement-place"><%= dt(@lang, place) %></div>
-              <div class="placement-name"><%= name %>: <span class="placement-score"><%= score %></span></div>
+              <div class="placement-place"><%= dpt(@lang, "Text describing a player's overall placement.", place) %></div>
+              <div class="placement-name"><%= nickname %>: <span class="placement-score"><%= score %></span></div>
             </div>
           <% end %>
         </div>
@@ -645,8 +645,8 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
     <div class={["game-modal-container", @error == nil && "inactive"]}>
       <div class="game-modal error-window">
         <%= if @error != nil do %>
-          <h1><%= t(@lang, "Error") %>!</h1>
-          <textarea class="error" readonly><%= dt(@lang, @error) %></textarea>
+          <h1><%= pt(@lang, "Error message header label.", "Error") %>!</h1>
+          <textarea class="error" readonly><%= dpt(@lang, "Error message.", @error) %></textarea>
           <button class="dismiss-error" phx-click="dismiss_error">Dismiss</button>
         <% end %>
       </div>

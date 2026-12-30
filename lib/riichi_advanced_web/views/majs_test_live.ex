@@ -34,9 +34,9 @@ defmodule RiichiAdvancedWeb.MajsTestLive do
     ~H"""
     <div id="container" phx-hook="ClickListener">
       <div class="majstest-container">
-        <div><%= t(@lang, "Base ruleset") %></div>
+        <div><%= pt(@lang, "Label for a ruleset dropdown.", "Base ruleset") %></div>
         <input id="show-mods" type="checkbox" phx-update="ignore">
-        <label for="show-mods"><%= t(@lang, "Mods") %></label>
+        <label for="show-mods"><%= pt(@lang, "Label for a button that opens a menu when clicked.", "Mods") %></label>
         <div class="mods-container">
           <.mod_selection lang={@lang} ruleset={@ruleset} mods={@room_state.mods} categories={@room_state.categories} />
         </div>
@@ -54,9 +54,9 @@ defmodule RiichiAdvancedWeb.MajsTestLive do
           .majs:
           <textarea name="config"><%= @config %></textarea>
           <%= if @loading do %>
-            <button><%= t(@lang, "Processing...") %></button>
+            <button><%=pt(@lang, "Loading text for a button.", "Processing...") %></button>
           <% else %>
-            <button type="submit"><%= t(@lang, "Apply majs") %></button>
+            <button type="submit"><%= pt(@lang, "Button text.", "Apply majs") %></button>
           <% end %>
           .json:
           <textarea><%= @result %></textarea>

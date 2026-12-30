@@ -72,8 +72,8 @@ defmodule RiichiAdvancedWeb.LobbyLive do
     ~H"""
     <div id="container" class="lobby" phx-hook="ClickListener">
       <header>
-        <h1><%= t(@lang, "Lobby") %></h1>
-        <div class="variant"><%= t(@lang, "Variant:") %>&nbsp;<b><%= @display_name %></b></div>
+        <h1><%= pt(@lang, "Header text for a lobby.", "Lobby") %></h1>
+        <div><%= pt(@lang, "Label for a lobby, will be followed by the name of the lobby's ruleset.", "Ruleset:") %>&nbsp;<b><%= pt(@lang, "Name of a mahjong ruleset.", @display_name) %></b></div>
       </header>
       <div class="rooms">
         <div class="lobby-room" :for={{room_name, room} <- @state.rooms} :if={not room.private}>
@@ -87,9 +87,9 @@ defmodule RiichiAdvancedWeb.LobbyLive do
               <div class="room-mod">
                 <%= case mod do %>
                 <% %{name: name} -> %>
-                  <%= dt(@lang, name) %>
+                  <%= dpt(@lang, "Name of a game mod.", name) %>
                 <% name when is_binary(name) -> %>
-                  <%= dt(@lang, name) %>
+                  <%= dpt(@lang, "Name of a game mod.", name) %>
                 <% _ -> %>
                 <% end %>
               </div>
@@ -97,7 +97,7 @@ defmodule RiichiAdvancedWeb.LobbyLive do
           </div>
           <div class="room-players">
             <div class="room-player-count"><%= Map.values(room.players) |> Enum.count(& &1 != nil) %>/<%= map_size(room.players) %></div>
-            <div class="room-started" :if={room.started}><%= t(@lang, "(ongoing)") %></div>
+            <div class="room-started" :if={room.started}><%= pt(@lang, "Label describing the state of a game.", "(ongoing)") %></div>
           </div>
         </div>
       </div>
@@ -107,16 +107,16 @@ defmodule RiichiAdvancedWeb.LobbyLive do
       <div class="enter-buttons">
         <button class="create-room" phx-cancellable-click="create_room">
           <%= if @show_room_code_buttons do %>
-            <%= t(@lang, "Enter") %>
+            <%= pt(@lang, "Button text on a lobby screen.", "Enter") %>
           <% else %>
-            <%= t(@lang, "Create a room") %>
+            <%= pt(@lang, "Button text on a lobby screen.", "Create a room") %>
           <% end %>
         </button>
         <button phx-cancellable-click="toggle_show_room_code">
           <%= if @show_room_code_buttons do %>
-            <%= t(@lang, "Close") %>
+            <%= pt(@lang, "Button text on a lobby screen.", "Close") %>
           <% else %>
-            <%= t(@lang, "Join private room") %>
+            <%= pt(@lang, "Button text on a lobby screen.", "Join private room") %>
           <% end %>
         </button>
       </div>
@@ -126,7 +126,7 @@ defmodule RiichiAdvancedWeb.LobbyLive do
       </div>
       <.live_component module={RiichiAdvancedWeb.MessagesComponent} id="messages" messages={@messages} messages_state={@messages_state} lang={@lang} />
       <div class="ruleset">
-        <div class="ruleset-text"><%= t(@lang, "Ruleset:") %></div>
+        <div class="ruleset-text"><%= pt(@lang, "Header for a textarea.", "Ruleset:") %></div>
         <textarea readonly><%= @state.ruleset_json %></textarea>
       </div>
     </div>

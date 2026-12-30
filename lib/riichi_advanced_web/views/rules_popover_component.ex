@@ -21,7 +21,7 @@ defmodule RiichiAdvancedWeb.RulesPopoverComponent do
             <%= for {title, {text, vars, priority}} <- Enum.sort_by(@rules_text[rules_text_name], fn {_title, {text, _vars, priority}} -> {priority, text |> Enum.join("\n") |> String.length()} end) do %>
               <div class={["rules-popover-rule", priority < 0 && "full-width"]}>
                 <div class="rules-popover-title"><%= dt(@lang, title, vars) %></div>
-                <div class="rules-popover-text"><%= raw Enum.map_join(text, "\n", &dt(@lang, &1, vars)) %></div>
+                <div class="rules-popover-text"><%= raw Enum.map_join(text, "\n", &dpt(@lang, "Text of a game rule.", &1, vars)) %></div>
               </div>
             <% end %>
           </div>
