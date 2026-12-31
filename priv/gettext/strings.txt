@@ -124,8 +124,8 @@ Yakitori (AI)|Name of an AI player.
 Yakuless (AI)|Name of an AI player.
 Yamagoshi (AI)|Name of an AI player.
 Yasume (AI)|Name of an AI player.
-If the AI is stuck or missing, clicking the center compass will try to unstuck them.|Text of a game tip.
-Clicking on the center compass will briefly have it show score differences relative to each opponent.|Text of a game tip.
+If the AI is stuck or missing, clicking the center compass will attempt to unstuck them.|Text of a game tip.
+Clicking on the center compass will briefly show score differences relative to each opponent.|Text of a game tip.
 After someone calls a win, hover over the winning hand to see how it breaks into sets. (On mobile: tap the winning hand.)|Text of a game tip.
 Public rooms show up in the lobby screen. The lobby screen only exists if there is at least one public room, otherwise the Play button just drops you directly in a new room.|Text of a game tip.
 To join a private room, press "Join private room" in the main menu and enter the room code of the room you want to join. Then hit Play.|Text of a game tip.
@@ -137,7 +137,7 @@ After a win, you can hover over (or tap) players and arrows in the point exchang
 Click/tap the rules tabs on the left to view the current rules in play.|Text of a game tip.
 When viewing the rules on the tabs on the left, you can hover/tap any tile to enlarge it.|Text of a game tip.
 You may apply any custom modifications to the ruleset by typing them in the Config tab of Game Settings. See the documentation link in the Custom gamemode for more details.|Text of a game tip.
-The AI players for most variants, including Riichi, simply discards towards the closest win condition.|Text of a game tip.
+The AI players for most variants, including Riichi, simply discards towards their closest win condition.|Text of a game tip.
 The AI players for some variants will try to call tiles every opportunity they get. These variants are Fuzhou, Vietnamese, Filipino, and Shenyang.|Text of a game tip.
 The AI players for Minefield, American, and Chinitsu Challenge are specialized for those rulesets.|Text of a game tip.
 Choosing a ruleset (in the Room Settings menu) simply applies a preset set of mods in the Mods tab.|Text of a game tip.
@@ -147,6 +147,7 @@ If you want to play with every player showing their hands, enable the "Open Hand
 If the AI is too fast or too slow, try toggling the "Change AI Speed" mod in Room Settings.|Text of a game tip.
 The endgame screen takes 30 seconds to advance. If you want it to take longer, toggle the "Win Timer" mod in Room Settings.|Text of a game tip.
 With the Show Waits mod on, you can hover over any revealed tenpai hand to see all the tiles it's waiting on. (On mobile: tap the opponent's hand.)|Text of a game tip.
+On the win screen, you can check which part of your hand contributes to each awarded yaku (win pattern) by hovering over the yaku name. (On mobile: tap the yaku name.)|Text of a game tip.
 To be implemented:|Header for a list of mahjong variants.
 Nickname (optional)|Placeholder text for an input field.
 Play|Main menu button text.
@@ -173,6 +174,10 @@ Source|Main menu button text.
 Discord|Main menu button text.
 Scorer|Main menu button text.
 Back|Main menu button text.
+Tip|Label of a game tip, will be followed by text of a game tip (e.g. Tip 1: tip text).
+Enter room code:|Label for a room code entry menu, followed by the currently entered code.
+Loading...|Loading text for entering a game room.
+Room not found!|Error message when entering a game room.
 Waiting...|Text for a button pending a response.
 Confirm|Text on a choice button.
 Clear|Text on a choice button.
@@ -234,14 +239,13 @@ Base ruleset|Label for a ruleset dropdown.
 Mods|Label for a button that opens a menu when clicked.
 Processing...|Loading text for a button.
 Apply majs|Button text.
-Tip|Label of a game tip, will be followed by text of a game tip (e.g. Tip 1: tip text).
 Lobby|Header text for a lobby.
 Ruleset:|Label for a lobby, will be followed by the name of the lobby's ruleset.
 (ongoing)|Label describing the state of a game.
-Enter|Button text on a lobby screen.
-Create a room|Button text on a lobby screen.
-Close|Button text on a lobby screen.
-Join private room|Button text on a lobby screen.
+Enter|Main menu button text.
+Create a room|Main menu button text.
+Close|Main menu button text.
+Join private room|Main menu button text.
 Ruleset:|Header for a textarea.
 Loading...|Loading text for a button for entering a game room.
 Play|Button for entering a game room.
@@ -278,9 +282,6 @@ Incorrect!|Button text for a hand scoring button.
 New Hand|Button text for a hand generating button.
 Check|Button text for a hand scoring button.
 Ruleset:|Header for a textarea.
-Enter room code:|Label for buttons in a room code entry menu.
-Loading...|Loading text for entering a game room.
-Room not found!|Error message when entering a game room.
 Ruleset|Label for a ruleset dropdown.
 Vars|Name of a tab in the game configuration settings.
 Mods|Name of a tab in the game configuration settings.
@@ -7944,7 +7945,7 @@ There are 8 jokers in the game: %{jokers}.|Text of a game rule.
 - %{pinzu} can represent any circle tile.|Text of a game rule.
 - %{souzu} can represent any bamboo tile.|Text of a game rule.
 - %{manzu} can represent any character tile.|Text of a game rule.
-You can also replace jokers in hand with a replacement tile during your turn. Each joker declared this way earns 1 Faan.|Text of a game rule.
+On your turn, you can replace any jokers in hand with a tile from the wall, setting the joker aside. This is identical to declaring a flower tile in other variants. Each joker declared this way earns 1 Faan.|Text of a game rule.
 You can replace jokers in hand %{jokers} with a replacement tile during your turn. Each joker declared this way earns 1 Faan. Jokers declared in this manner cannot be robbed for a win.|Text of a game rule.
 Note that if you are waiting for a pair with the any-tile joker %{any} or the number-tile joker %{suit}, then you cannot win on a discard; you can only win by self-draw.|Text of a game rule.
 You cannot sheung a discarded joker.|Text of a game rule.

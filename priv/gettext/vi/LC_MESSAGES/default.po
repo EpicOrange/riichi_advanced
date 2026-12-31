@@ -6005,7 +6005,7 @@ msgid "Click/tap the rules tabs on the left to view the current rules in play."
 msgstr ""
 
 msgctxt "Text of a game tip."
-msgid "Clicking on the center compass will briefly have it show score differences relative to each opponent."
+msgid "Clicking on the center compass will briefly show score differences relative to each opponent."
 msgstr ""
 
 msgid "Closed Straight"
@@ -6021,10 +6021,6 @@ msgstr ""
 msgctxt "Name of a yaku."
 msgid "Closed Wait"
 msgstr "Đợi Khảm"
-
-msgctxt "Button text on a lobby screen."
-msgid "Close"
-msgstr ""
 
 msgctxt "Main menu button text."
 msgid "Close"
@@ -6204,7 +6200,7 @@ msgctxt "Name of a game mod."
 msgid "Crazy Cherry (unimplemented)"
 msgstr ""
 
-msgctxt "Button text on a lobby screen."
+msgctxt "Main menu button text."
 msgid "Create a room"
 msgstr ""
 
@@ -7320,7 +7316,7 @@ msgctxt "Name of a game mod."
 msgid "English Yaku Names"
 msgstr ""
 
-msgctxt "Label for buttons in a room code entry menu."
+msgctxt "Label for a room code entry menu, followed by the currently entered code."
 msgid "Enter room code:"
 msgstr ""
 
@@ -7336,7 +7332,7 @@ msgstr ""
 msgid "Entered room %{room_code} for variant %{ruleset}"
 msgstr ""
 
-msgctxt "Button text on a lobby screen."
+msgctxt "Main menu button text."
 msgid "Enter"
 msgstr ""
 
@@ -8878,7 +8874,7 @@ msgid "If someone's exposed melds indicate that they have no possible winning ha
 msgstr "Nếu bộ lộ của ai đó cho thấy họ không thể có bài thắng (v.d. họ chỉ có thể thắng nếu có một đôi %{tile}%{tile} trong tay, nhưng ba %{tile} đã lộ công khai), bạn có thể nhấn nút đầu lâu cho người chơi đó để tuyên bố bài của họ chết. Nếu tuyên bố đúng, người chơi mục tiêu có \"bài chết\" và không thể rút hoặc đánh nữa, và phải ngồi ngoài phần còn lại của vòng. Nếu tuyên bố sai, thì bài của chính bạn bị tuyên bố chết."
 
 msgctxt "Text of a game tip."
-msgid "If the AI is stuck or missing, clicking the center compass will try to unstuck them."
+msgid "If the AI is stuck or missing, clicking the center compass will attempt to unstuck them."
 msgstr ""
 
 msgctxt "Text of a game tip."
@@ -9421,10 +9417,6 @@ msgstr ""
 
 msgctxt "Button text for entering a game."
 msgid "Join game in progress"
-msgstr ""
-
-msgctxt "Button text on a lobby screen."
-msgid "Join private room"
 msgstr ""
 
 msgctxt "Main menu button text."
@@ -11737,8 +11729,16 @@ msgctxt "Text of a game rule."
 msgid "On self-draw, players only receive payments from opponents who haven't yet won."
 msgstr "Khi tự rút, người chơi chỉ nhận thanh toán từ đối thủ chưa thắng."
 
+msgctxt "Text of a game tip."
+msgid "On the win screen, you can check which part of your hand contributes to each awarded yaku (win pattern) by hovering over the yaku name. (On mobile: tap the yaku name.)"
+msgstr ""
+
 msgid "On top of our mixed straight, we get our two flower tiles, plus All Chows (all sequences plus non-honor pair), totalling 12 points."
 msgstr "Ngoài tạp long của chúng ta, chúng ta có hai quân hoa, cộng Phình (toàn thuận cộng đôi không chữ), tổng cộng 12 điểm."
+
+msgctxt "Text of a game rule."
+msgid "On your turn, you can replace any jokers in hand with a tile from the wall, setting the joker aside. This is identical to declaring a flower tile in other variants. Each joker declared this way earns 1 Faan."
+msgstr ""
 
 msgid "One Flower"
 msgstr ""
@@ -14747,7 +14747,7 @@ msgid "The AI players for Minefield, American, and Chinitsu Challenge are specia
 msgstr ""
 
 msgctxt "Text of a game tip."
-msgid "The AI players for most variants, including Riichi, simply discards towards the closest win condition."
+msgid "The AI players for most variants, including Riichi, simply discards towards their closest win condition."
 msgstr ""
 
 msgctxt "Text of a game tip."
@@ -16549,10 +16549,6 @@ msgstr "Bạn đã gọi kan bằng quân thay thế kan và thắng trên _chí
 
 msgid "You can Kong this tile! As usual, calling kong gives you a replacement tile draw, and then it becomes your turn to discard. In Tianjin it is almost always beneficial to call Kong."
 msgstr ""
-
-msgctxt "Text of a game rule."
-msgid "You can also replace jokers in hand with a replacement tile during your turn. Each joker declared this way earns 1 Faan."
-msgstr "Bạn cũng có thể thay joker trong tay bằng quân thay thế trong lượt của mình. Mỗi joker được tuyên bố theo cách này kiếm 1 Faan."
 
 msgid "You can continue playing (with the bots) if you wish. To exit, click Back on the top right."
 msgstr "Bạn có thể tiếp tục chơi (với bot) nếu muốn. Để thoát, nhấp Quay Lại ở góc trên bên phải."

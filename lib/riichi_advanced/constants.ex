@@ -641,7 +641,6 @@ defmodule RiichiAdvanced.Constants do
     {"日本語", "ja"},
     {"简体中文", "zh_CN"},
     {"繁體中文", "zh_TW"},
-    {"Tiếng Việt", "vi"},
   ]
   def langs, do: @langs
 
