@@ -585,7 +585,6 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     end
   end
 
-  @ignored_attrs ["discard", "draw", "winning_tile", "terminal", "yaochuu", "jihai", "not_yakuhai", "tanyao", "ron", "tsumo"]
   defp load_pregenerated_hand(socket) when not socket.assigns.generating, do: socket
   defp load_pregenerated_hand(socket) do
     # IO.puts("loading pregenerated hand")
@@ -598,9 +597,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
         socket = assign(socket, result)
         socket = assign(socket, :generating, false)
         socket = assign(socket, :visible_screen, nil)
-        hand = Utils.remove_attr(result.hand, @ignored_attrs)
-        calls = Enum.map(result.calls, fn {name, call} -> {name, Utils.remove_attr(call, @ignored_attrs)} end)
-        assign(socket, :hand_str, Utils.serialize_hand(Enum.drop(hand, -1), calls, Enum.at(hand, -1)))
+        assign(socket, :hand_str, Utils.serialize_hand(Enum.drop(result.hand, -1), result.calls, Enum.at(result.hand, -1)))
     end
   end
   defp store_generated_hand(socket, result) when not is_map_key(result, :hand), do: socket

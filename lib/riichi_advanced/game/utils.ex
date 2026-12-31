@@ -655,9 +655,11 @@ defmodule RiichiAdvanced.Utils do
     else call_choice end
   end
 
+  @ignored_attrs ["discard", "draw", "winning_tile", "terminal", "yaochuu", "jihai", "not_yakuhai", "tanyao", "ron", "tsumo"]
   def serialize_hand(hand, calls \\ [], winning_tile \\ nil) do
     hand = hand
     |> Enum.map(&to_tile/1)
+    |> remove_attr(@ignored_attrs)
     |> sort_tiles()
     |> _serialize_hand()
     calls = calls
@@ -670,7 +672,7 @@ defmodule RiichiAdvanced.Utils do
         3 -> ">"
         _ -> ":"
       end
-      " " <> name <> dir <> _serialize_hand(remove_attr(call, ["_facedown", "_sideways"]))
+      " " <> name <> dir <> _serialize_hand(call |> remove_attr(["_facedown", "_sideways" | @ignored_attrs]))
     end)
     winning_tile = if winning_tile != nil do
       " " <> _serialize_hand([to_tile(winning_tile)])
