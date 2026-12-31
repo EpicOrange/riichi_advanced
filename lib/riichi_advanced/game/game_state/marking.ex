@@ -71,6 +71,10 @@ defmodule RiichiAdvanced.GameState.Marking do
     not Enum.any?(marked_objects, fn {source, mark_info} -> (source not in @special_keys) and length(mark_info.marked) < mark_info.needed end)
   end
 
+  def has_marked_any?(marked_objects) do
+    Enum.any?(marked_objects, fn {source, mark_info} -> (source not in @special_keys) and length(mark_info.marked) > 0 end)
+  end
+
   def has_marked_enough?(state, seat) do
     marked_enough_objects?(state.marking[seat])
   end

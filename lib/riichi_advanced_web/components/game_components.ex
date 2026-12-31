@@ -173,7 +173,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
         <div class="buttons" data-waiting={pt(@lang, "Text for a button pending a response.", "Waiting...")} :if={not @interaction_state.hide_buttons and @state.players[@seat].declared_yaku != []}>
           <%= if @marking and not Enum.empty?(@state.marking[@seat]) do %>
             <button phx-cancellable-click="confirm_marked_objects" :if={Keyword.has_key?(@state.marking[@seat], :needs_confirm)}><%= pt(@lang, "Text on a choice button.", "Confirm") %></button>
-            <button phx-cancellable-click="clear_marked_objects" :if={Marking.num_objects_needed(@state.marking[@seat]) > 1}><%= pt(@lang, "Text on a choice button.", "Clear") %></button>
+            <button phx-cancellable-click="clear_marked_objects" :if={Marking.num_objects_needed(@state.marking[@seat]) > 1 and Marking.has_marked_any?(@state.marking[@seat])}><%= pt(@lang, "Text on a choice button.", "Clear") %></button>
             <button phx-cancellable-click="cancel_marked_objects" :if={Keyword.get(@state.marking[@seat], :cancellable)}><%= pt(@lang, "Text on a choice button.", "Cancel") %></button>
           <% else %>
             <%= if not Enum.empty?(@state.players[@seat].call_buttons) do %>

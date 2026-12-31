@@ -165,7 +165,7 @@ Hooks.ShowWaits = {
             // console.log(`case 2: key ${key} is pending`);
             this.el.appendChild(document.importNode(document.getElementById("visible-waits-loading").content, true));
             break;
-          case null: case []:
+          case null:
             // console.log(`case 3: key ${key} is not a wait`);
             this.waitsByKey[e.detail.seat] = null;
             break;
@@ -305,9 +305,11 @@ function addCancellableClickListeners() {
         // if a button was clicked, unset ignoreDoubleClick and unselect tile
         window.ignoreDoubleClick = false;
         window.dispatchEvent(new CustomEvent("phx:clear-selection", {}));
-        document.querySelector("div.buttons").setAttribute("pressed", "");
-        // undo the pressed attribute in 3 seconds if necessary
-        window.setTimeout(() => {document.querySelector("div.buttons").removeAttribute("pressed");}, 3000)
+        if (target.parentElement.hasAttribute("data-waiting")) {
+          target.parentElement.setAttribute("pressed", "");
+          // undo the pressed attribute in 3 seconds if necessary
+          window.setTimeout(() => {e.parentElement.removeAttribute("pressed");}, 3000)
+        }
       }
     }
   });
