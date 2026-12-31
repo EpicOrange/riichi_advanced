@@ -176,7 +176,6 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
         value in ["aka", "ao", "kin"] or name == "Mondeikou" ->
           value = if name == "Mondeikou" do "aka" else value end
           aka_tiles = Rules.get(state.rules_ref, "set_definitions", %{}) |> Map.get(value, []) |> List.flatten() |> Enum.map(&Utils.to_tile/1)
-          |> IO.inspect(label: "asdf", charlists: :as_lists, limit: :infinity)
           hand_ixs = Enum.with_index(Enum.drop(hand, -1) ++ Enum.flat_map(calls, &Utils.call_to_tiles/1) ++ [winning_tile])
           |> Enum.reject(fn {tile, _i} -> Utils.has_matching_tile?([tile], aka_tiles) end)
           |> Enum.map(fn {_tile, i} -> i end)

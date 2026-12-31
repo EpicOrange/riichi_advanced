@@ -412,7 +412,7 @@ defmodule RiichiAdvanced.Compiler do
     # validate_json will treat actions/conditions as raw JSON
     # compile_cnf_condition defaults to a single condition
     with {:ok, value} <- Parser.parse_sigils(value),
-         {:error, _} <- Validator.validate_expression(value),
+         {:error, _} <- Validator.validate_variable_value(value),
          {:error, _} <- Validator.validate_json(value),
          {:error, _} <- compile_condition_list(value, line, column),
          {:error, _} <- compile_action(value, line, column),
@@ -1257,15 +1257,14 @@ defmodule RiichiAdvanced.Compiler do
           end
         end
       {"require_after", [line: line, column: column], args} -> {:error, "Compiler.compile: at line #{line}:#{column}, require_after command expects a library name optionally followed by a map of configs %{var: \"value\"}, got: #{inspect(args)}`"}
-      {"default", _pos, [{name, _, nil}, default]} ->
-        with {:ok, %Variable{name: name}} <- Validator.validate_variable(name),
-             {:ok, default} <- Validator.validate_variable_value(name, default) do
+      {"default", [line: line, column: column], [{name, _, nil}, default]} ->
+        with {:ok, default} <- Validator.validate_variable_value(default) do
           if Map.has_key?(defs.globals, name) do
             {:ok, {".", defs}}
           else
             {:ok, {".", update_in(defs.vars, &[{name, default} | &1])}}
           end
-        end
+        end |> add_error_cxt("while compiling default variable value at line #{line}:#{column} (expected boolean, number, string, variable, or constexpr, got #{inspect(default)})")
       {"default", [line: line, column: column], args} -> {:error, "Compiler.compile: at line #{line}:#{column}, default command expects a variable name followed by a default value (boolean, number, string, or variable), got: #{inspect(args)}`"}
       {"define_global", _pos, [{name, _, nil}, value]} ->
         with {:ok, %Variable{name: name}} <- Validator.validate_variable(name),

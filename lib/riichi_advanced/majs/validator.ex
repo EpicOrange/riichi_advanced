@@ -36,8 +36,8 @@ defmodule RiichiAdvanced.Validator do
   def validate_json({:+, _, [{:@, _, [{name, _, nil}]}]}) when is_binary(name), do: validate_constant(sanitize_string(name), true)
   def validate_json({:@, _, [{name, _, nil}]}) when is_binary(name), do: validate_constant(sanitize_string(name))
   def validate_json({:!, _, [{name, _, nil}]}) when is_binary(name), do: validate_variable(sanitize_string(name))
-  def validate_json({op, _,} = ast) when op in @unops, do: validate_expression(ast)
-  def validate_json({op, _, _} = ast) when op in @binops, do: validate_expression(ast)
+  def validate_json({op, _,} = ast) when op in @unops, do: validate_variable_value(ast)
+  def validate_json({op, _, _} = ast) when op in @binops, do: validate_variable_value(ast)
   # def validate_json(%RiichiAdvanced.Compiler.Constant{name: name}), do: validate_constant(sanitize_string(name))
   # def validate_json(%RiichiAdvanced.Compiler.Variable{name: name}), do: validate_variable(sanitize_string(name))
   # def validate_json(ast) when is_map(ast), do: validate_map(ast) # this matches structs...
@@ -48,21 +48,21 @@ defmodule RiichiAdvanced.Validator do
     {:error, "invalid JSON: #{inspect(not_json)}"}
   end
 
-  # numeric expressions can only contain numeric expressions, not JSON
-  def validate_expression(ast) when is_number(ast), do: {:ok, ast}
-  def validate_expression({:!, _, [{name, _, nil}]}), do: validate_variable(name)
-  def validate_expression({op, _, [r]}) when op in @unops, do: validate_unop(op, r)
-  def validate_expression({op, _, [l, r]}) when op in @binops, do: validate_binop(op, l, r)
-  def validate_expression({amount, _, nil}) when is_binary(amount), do: {:ok, sanitize_string(amount)}
-  def validate_expression(ast), do: {:error, "non-numeric node in expression: #{inspect(ast)}"}
+  # variable values can only be expressions, booleans, strings, or variables (not JSON)
+  def validate_variable_value(ast) when is_boolean(ast) or is_number(ast) or is_binary(ast), do: {:ok, ast}
+  def validate_variable_value({:!, _, [{name, _, nil}]}), do: validate_variable(name)
+  def validate_variable_value({op, _, [r]}) when op in @unops, do: validate_unop(op, r)
+  def validate_variable_value({op, _, [l, r]}) when op in @binops, do: validate_binop(op, l, r)
+  def validate_variable_value({amount, _, nil}) when is_binary(amount), do: {:ok, sanitize_string(amount)}
+  def validate_variable_value(ast), do: {:error, "non-numeric node in variable_value: #{inspect(ast)}"}
   def validate_unop(op, r) when op in @unops do
-    with {:ok, r} <- validate_expression(r) do
+    with {:ok, r} <- validate_variable_value(r) do
       {:ok, %RiichiAdvanced.Compiler.Expression{op: op, l: nil, r: r}}
     end
   end
   def validate_binop(op, l, r) when op in @binops do
-    with {:ok, l} <- validate_expression(l),
-         {:ok, r} <- validate_expression(r) do
+    with {:ok, l} <- validate_variable_value(l),
+         {:ok, r} <- validate_variable_value(r) do
       {:ok, %RiichiAdvanced.Compiler.Expression{op: op, l: l, r: r}}
     end
   end
@@ -194,5 +194,11 @@ defmodule RiichiAdvanced.Validator do
 
   def is_variable?(%RiichiAdvanced.Compiler.Variable{}), do: true
   def is_variable?(_), do: false
+
+  def is_constexpr?(v) when is_boolean(v) or is_number(v) or is_binary(v), do: true
+  def is_constexpr?(%RiichiAdvanced.Compiler.Variable{}), do: true
+  def is_constexpr?(%RiichiAdvanced.Compiler.Expression{op: op, l: nil, r: r}) when op in @unops, do: is_constexpr?(r)
+  def is_constexpr?(%RiichiAdvanced.Compiler.Expression{op: op, l: l, r: r}) when op in @binops, do: is_constexpr?(r) and is_constexpr?(l)
+  def is_constexpr?(_), do: false
 
 end

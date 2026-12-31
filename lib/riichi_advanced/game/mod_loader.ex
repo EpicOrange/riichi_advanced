@@ -409,20 +409,22 @@ defmodule RiichiAdvanced.ModLoader.ModState do
           IO.puts("Cache miss for mod #{inspect(mod)} using defs #{inspect(defs, limit: :infinity)}")
         end
         {name, config} = ModLoader.get_mod_name_config(mod)
-        config = Map.new(config, fn {key, val} -> {if is_atom(key) do Atom.to_string(key) else key end, val} end)
+        config = Enum.map(config, fn {name, val} -> {if is_atom(name) do Atom.to_string(name) else name end, val} end)
+        config_names = MapSet.new(config, fn {name, _val} -> name end)
         {mod_contents, defs} = read_mod_jq_defs(name, %{defs | libs: MapSet.new()})
-        defaults = Map.new(Enum.reverse(defs.vars))
-        vars = Map.merge(defaults, config, fn _k, l, nil -> l; _k, _l, r -> r end)
-        config_queries = for {key, val} <- vars,
-                             is_number(val) or is_boolean(val) or is_binary(val) or Validator.is_variable?(val),
-                             ModLoader.is_jq_var?(key), do: "($v + {#{key}: #{Jason.encode!(val)}}) as $v\n|\n"
+        defaults = defs.vars
+        |> Enum.reject(fn {name, _val} -> name in config_names end)
+        |> Enum.reverse()
+        config_queries = for {name, val} <- config ++ defaults,
+                             Validator.is_constexpr?(val),
+                             ModLoader.is_jq_var?(name), do: "($v + {#{name}: #{Jason.encode!(val)}}) as $v\n|\n"
         jq = Enum.join(config_queries) <> "(" <> mod_contents <> ")"
         if name in Debug.debug_specific_mods() do
           IO.puts("Debugging mod #{name}")
           IO.inspect(defs.defines, label: "Defines are", limit: :infinity)
           IO.inspect(defs.globals, label: "Globals are", limit: :infinity)
           IO.inspect(config, label: "Config is", limit: :infinity)
-          IO.inspect(vars, label: "Defaults are", limit: :infinity)
+          IO.inspect(defaults, label: "Defaults are", limit: :infinity)
           IO.puts("jq emitted is:")
           IO.puts(jq)
         end
