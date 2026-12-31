@@ -1,0 +1,6 @@
+on after_initialization do
+  # for flower mod
+  rename_rule_tab("1 pts", "Patterns")
+  rename_rule_tab("2 pts", "Patterns")
+  rename_rule_tab("4 pts", "Patterns")
+end

@@ -8,6 +8,7 @@ define_global pon_name, "Pong"
 define_global ron_name, "Hu"
 define_global tsumo_name, "Zimo"
 define_global chii_name, "Chow"
+define_global flower_name, "Flower"
 require "base"
 require "standard_wall"
 require "framed_5z"
@@ -53,6 +54,7 @@ require "yaku/chankan", %{name: "Robbing a Kong", value: 10, scoring_key: "win"}
 require "yaku/tenhou", %{chiihou_name: "Blessing of Earth", chiihou_value: 155, tenhou_name: "Blessing of Heaven", tenhou_value: 155}
 require "yaku/chiitoitsu", %{name: "Seven Pairs", value: 30}
 require "yaku/kokushi", %{name: "Thirteen Terminals", value: 160}
+require_after "zj_fix_rules_tabs"
 
 on after_initialization do
   add_rule_tab("Patterns")
@@ -240,8 +242,18 @@ define_play_effect any do
 end
 
 define_mod_category "Rules"
-define_mod "zungjung/zj_flowers", name: "Bonus Tiles", desc: "Adds flower tiles to the game. Declaring flowers that match your seat is worth 4 points each, otherwise it's 2 points each. Completing a full set (1234) of either the flowers or the searcons is worth 10 points."
-config_mod "zungjung/zj_flowers", name: "flower_value", values: [1, 2], default: 2
-define_mod "zungjung/zj_five_point_minimum", name: "Five Point Minimum", desc: "Adds a requirement of having 5 points in hand in order to win."
+define_mod "lib/default_flowers", name: "Bonus Tiles", desc: "Adds flower tiles to the game. Declaring flowers that match your seat is worth 4 points each, otherwise it's 2 points each. Completing a full set (1234) of either the flowers or the seasons is worth 10 points (4+2+2+2). Any bonus tile makes you ineligible for chicken hand."
+config_mod "lib/default_flowers", name: "value", values: [1, 2], default: 2
+config_mod "lib/default_flowers", name: "matching_flower_name", values: ["Proper Flower"]
+config_mod "lib/default_flowers", name: "matching_season_name", values: ["Proper Season"]
+config_mod "lib/default_flowers", name: "nonmatching_flower_name", values: ["Improper Flower"]
+config_mod "lib/default_flowers", name: "nonmatching_season_name", values: ["Improper Season"]
+config_mod "lib/default_flowers", name: "four_flowers_name", values: ["Four Flowers"]
+config_mod "lib/default_flowers", name: "four_seasons_name", values: ["Four Seasons"]
+config_mod "lib/default_flowers", name: "auto_flower_by_default", values: [true]
+config_mod "lib/default_flowers", name: "flower_declaration_round", values: [false]
+
+define_mod "lib/min_han", name: "Minimum Points", desc: "Only allow wins worth 5 points or more (default). Flowers count towards this minimum."
+config_mod "lib/min_han", name: "min", values: [0,1,2,3,4,5,6,7,8,9,10,20,40,80,160,320], default: 5
 
 # <TODO: Check if the yaku_precedence list satisfies the "Freedom of Count" entry at https://www.zj-mahjong.info/book_en/1.1%20Misc%20Rules.html .>

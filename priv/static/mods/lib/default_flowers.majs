@@ -4,10 +4,33 @@ default undiscardable, false
 default must_discard, false
 default replace_from_dead_wall, true
 default shift_dead_wall, false
-default matching_flower_value, 0
+default flower_declaration_round, true
+
+default value, 0
+default matching_flower_name, "Seat Flower"
+default matching_season_name, "Seat Season"
+default matching_flower_value, 2 * !value
 default matching_flower_han, !han
-default four_flowers_value, 0
+default nonmatching_flower_name, "Flower"
+default nonmatching_season_name, "Season"
+default nonmatching_flower_value, !value
+default nonmatching_flower_han, !han
+default four_flowers_name, "All Flowers"
+default four_seasons_name, "All Seasons"
+default four_flowers_value, !matching_flower_value + 3 * !nonmatching_flower_value
 default four_flowers_han, !han
+
+define_const east_flowers, ~t"1f1g"
+define_const south_flowers, ~t"2f2g"
+define_const west_flowers, ~t"3f3g"
+define_const north_flowers, ~t"4f4g"
+define_const non_east_flowers, ~t"234f234g"
+define_const non_south_flowers, ~t"134f134g"
+define_const non_west_flowers, ~t"124f124g"
+define_const non_north_flowers, ~t"123f123g"
+define_const all_flowers, ~t"1234f1234g"
+apply append, "wall", +@all_flowers
+apply set_append, "constants.disable_button_statuses", ["initial_flowers"]
 
 on after_initialization do
   add_rule("Rules", "Flowers",
@@ -21,10 +44,19 @@ on after_initialization do
   if !matching_flower_value > 0 do
     add_rule("Rules", "Flowers", "- A flower tile is worth %{value} %{han} if its number matches your seat (1=east, 2=south, 3=west, 4=north).")
     cond do
-      seat_is("east") -> add_rule("$value $han", "Flowers", "%{value} %{han} for each flower tile whose number matches your seat. Since your current seat is East, that would be the following flowers: %{flowers}", %{all_flowers: @all_flowers, value: !matching_flower_value, han: !matching_flower_han, flowers: @east_flowers})
-      seat_is("south") -> add_rule("$value $han", "Flowers", "%{value} %{han} for each flower tile whose number matches your seat. Since your current seat is South, that would be the following flowers: %{flowers}", %{all_flowers: @all_flowers, value: !matching_flower_value, han: !matching_flower_han, flowers: @south_flowers})
-      seat_is("west") -> add_rule("$value $han", "Flowers", "%{value} %{han} for each flower tile whose number matches your seat. Since your current seat is West, that would be the following flowers: %{flowers}", %{all_flowers: @all_flowers, value: !matching_flower_value, han: !matching_flower_han, flowers: @west_flowers})
-      seat_is("north") -> add_rule("$value $han", "Flowers", "%{value} %{han} for each flower tile whose number matches your seat. Since your current seat is North, that would be the following flowers: %{flowers}", %{all_flowers: @all_flowers, value: !matching_flower_value, han: !matching_flower_han, flowers: @north_flowers})
+      seat_is("east") -> add_rule("$value $han", !matching_flower_name, "%{value} %{han} for each flower tile whose number matches your seat. Since your current seat is East, that would be the following flowers: %{flowers}", %{all_flowers: @all_flowers, value: !matching_flower_value, han: !matching_flower_han, flowers: @east_flowers})
+      seat_is("south") -> add_rule("$value $han", !matching_flower_name, "%{value} %{han} for each flower tile whose number matches your seat. Since your current seat is South, that would be the following flowers: %{flowers}", %{all_flowers: @all_flowers, value: !matching_flower_value, han: !matching_flower_han, flowers: @south_flowers})
+      seat_is("west") -> add_rule("$value $han", !matching_flower_name, "%{value} %{han} for each flower tile whose number matches your seat. Since your current seat is West, that would be the following flowers: %{flowers}", %{all_flowers: @all_flowers, value: !matching_flower_value, han: !matching_flower_han, flowers: @west_flowers})
+      seat_is("north") -> add_rule("$value $han", !matching_flower_name, "%{value} %{han} for each flower tile whose number matches your seat. Since your current seat is North, that would be the following flowers: %{flowers}", %{all_flowers: @all_flowers, value: !matching_flower_value, han: !matching_flower_han, flowers: @north_flowers})
+    end
+  end
+  if !nonmatching_flower_value > 0 do
+    add_rule("Rules", "Flowers", "- A flower tile is worth %{value} %{han} if its number does not match your seat (1=east, 2=south, 3=west, 4=north).")
+    cond do
+      seat_is("east") -> add_rule("$value $han", !nonmatching_flower_name, "%{value} %{han} for each flower tile whose number does not match your seat. Since your current seat is East, that would be the following flowers: %{flowers}", %{all_flowers: @all_flowers, value: !nonmatching_flower_value, han: !nonmatching_flower_han, flowers: @non_east_flowers})
+      seat_is("south") -> add_rule("$value $han", !nonmatching_flower_name, "%{value} %{han} for each flower tile whose number does not match your seat. Since your current seat is South, that would be the following flowers: %{flowers}", %{all_flowers: @all_flowers, value: !nonmatching_flower_value, han: !nonmatching_flower_han, flowers: @non_south_flowers})
+      seat_is("west") -> add_rule("$value $han", !nonmatching_flower_name, "%{value} %{han} for each flower tile whose number does not match your seat. Since your current seat is West, that would be the following flowers: %{flowers}", %{all_flowers: @all_flowers, value: !nonmatching_flower_value, han: !nonmatching_flower_han, flowers: @non_west_flowers})
+      seat_is("north") -> add_rule("$value $han", !nonmatching_flower_name, "%{value} %{han} for each flower tile whose number does not match your seat. Since your current seat is North, that would be the following flowers: %{flowers}", %{all_flowers: @all_flowers, value: !nonmatching_flower_value, han: !nonmatching_flower_han, flowers: @non_north_flowers})
     end
   end
   if !four_flowers_value > 0 do
@@ -32,31 +64,34 @@ on after_initialization do
   end
 end
 
-define_const all_flowers, ~t"1234f1234g"
-define_const east_flowers, ~t"1f1g"
-define_const south_flowers, ~t"2f2g"
-define_const west_flowers, ~t"3f3g"
-define_const north_flowers, ~t"4f4g"
-apply append, "wall", +@all_flowers
-apply set_append, "constants.disable_button_statuses", ["initial_flowers"]
-
 on before_scoring do
+  add_attr(["flowers"], ["guest"], ["flower"])
   cond do
-    seat_is("east")  -> add_attr(["flowers"], ["seat"], ["1f"]); add_attr(["flowers"], ["seat"], ["1g"])
-    seat_is("south") -> add_attr(["flowers"], ["seat"], ["2f"]); add_attr(["flowers"], ["seat"], ["2g"])
-    seat_is("west")  -> add_attr(["flowers"], ["seat"], ["3f"]); add_attr(["flowers"], ["seat"], ["3g"])
-    seat_is("north") -> add_attr(["flowers"], ["seat"], ["4f"]); add_attr(["flowers"], ["seat"], ["4g"])
+    seat_is("east")  -> add_attr(["flowers"], ["seat"], ["1f"]); add_attr(["flowers"], ["seat"], ["1g"]); remove_attr(["flowers"], ["guest"], ["1f"]); remove_attr(["flowers"], ["guest"], ["1g"])
+    seat_is("south") -> add_attr(["flowers"], ["seat"], ["2f"]); add_attr(["flowers"], ["seat"], ["2g"]); remove_attr(["flowers"], ["guest"], ["2f"]); remove_attr(["flowers"], ["guest"], ["2g"])
+    seat_is("west")  -> add_attr(["flowers"], ["seat"], ["3f"]); add_attr(["flowers"], ["seat"], ["3g"]); remove_attr(["flowers"], ["guest"], ["3f"]); remove_attr(["flowers"], ["guest"], ["3g"])
+    seat_is("north") -> add_attr(["flowers"], ["seat"], ["4f"]); add_attr(["flowers"], ["seat"], ["4g"]); remove_attr(["flowers"], ["guest"], ["4f"]); remove_attr(["flowers"], ["guest"], ["4g"])
   end
 end
 if !matching_flower_value > 0 do
   define_set seat_flower, ~s"1f@seat|2f@seat|3f@seat|4f@seat"
   define_set seat_season, ~s"1g@seat|2g@seat|3g@seat|4g@seat"
-  define_yaku yaku, "Seat Flower", [!matching_flower_value, !matching_flower_han], match(["flowers"], ~m"seat_flower:1")
-  define_yaku yaku, "Seat Season", [!matching_flower_value, !matching_flower_han], match(["flowers"], ~m"seat_season:1")
+  define_yaku yaku, !matching_flower_name, [!matching_flower_value, !matching_flower_han], match(["flowers"], ~m"seat_flower:1")
+  define_yaku yaku, !matching_season_name, [!matching_flower_value, !matching_flower_han], match(["flowers"], ~m"seat_season:1")
+end
+if !nonmatching_flower_value > 0 do
+  define_set guest_flower, ~s"1f@guest|2f@guest|3f@guest|4f@guest"
+  define_set guest_season, ~s"1g@guest|2g@guest|3g@guest|4g@guest"
+  define_yaku yaku, !nonmatching_flower_name, [!nonmatching_flower_value, !nonmatching_flower_han], match(["flowers"], ~m"guest_flower:1")
+  define_yaku yaku, !nonmatching_flower_name, [!nonmatching_flower_value, !nonmatching_flower_han], match(["flowers"], ~m"guest_flower:2")
+  define_yaku yaku, !nonmatching_flower_name, [!nonmatching_flower_value, !nonmatching_flower_han], match(["flowers"], ~m"guest_flower:3")
+  define_yaku yaku, !nonmatching_season_name, [!nonmatching_flower_value, !nonmatching_flower_han], match(["flowers"], ~m"guest_season:1")
+  define_yaku yaku, !nonmatching_season_name, [!nonmatching_flower_value, !nonmatching_flower_han], match(["flowers"], ~m"guest_season:2")
+  define_yaku yaku, !nonmatching_season_name, [!nonmatching_flower_value, !nonmatching_flower_han], match(["flowers"], ~m"guest_season:3")
 end
 if !four_flowers_value > 0 do
-  define_yaku yaku, "All Flowers", [!four_flowers_value, !four_flowers_han], match(["flowers"], ~m"1f:1, 2f:1, 3f:1, 4f:1"), ["Seat Flower"]
-  define_yaku yaku, "All Seasons", [!four_flowers_value, !four_flowers_han], match(["flowers"], ~m"1g:1, 2g:1, 3g:1, 4g:1"), ["Seat Season"]
+  define_yaku yaku, !four_flowers_name, [!four_flowers_value, !four_flowers_han], match(["flowers"], ~m"1f:1, 2f:1, 3f:1, 4f:1"), [!matching_flower_name, !nonmatching_flower_name]
+  define_yaku yaku, !four_seasons_name, [!four_flowers_value, !four_flowers_han], match(["flowers"], ~m"1g:1, 2g:1, 3g:1, 4g:1"), [!matching_season_name, !nonmatching_season_name]
 end
 
 define_set any_flower, ~s"1f|2f|3f|4f|1g|2g|3g|4g"
@@ -139,7 +174,9 @@ define_auto_button _5_auto_flower,
   end
 
 on after_start do
-  set_status_all("initial_flowers")
+  if !flower_declaration_round do
+    set_status_all("initial_flowers")
+  end
   if !draw_after_flower_phase do
     uninterruptible_draw(-1) # un-draw
   end
