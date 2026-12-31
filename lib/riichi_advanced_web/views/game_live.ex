@@ -644,7 +644,6 @@ defmodule RiichiAdvancedWeb.GameLive do
     player = socket.assigns.state.players[seat]
     viewer = socket.assigns.viewer
     curr_hand = if seat == viewer do player.hand ++ player.draw else player.hand end
-    socket = if curr_hand !== hand do push_event(socket, "clear-waits", %{seats: [seat]}) else socket end
     # look at every index that has the same tile
     ixs = if tile != nil do
       hand
