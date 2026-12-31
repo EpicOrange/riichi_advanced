@@ -168,8 +168,9 @@ defmodule RiichiAdvanced.GameState.Kyoku do
             :kamicha  -> 3
             :self     -> 0
           end
-          state = Map.put(state, :kyoku, kyoku)
-          initialize_new_round(state)
+          state
+          |> Map.put(:kyoku, kyoku)
+          |> initialize_new_round()
         else
           if not state.log_loading_mode do
             # seek to the next round

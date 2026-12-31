@@ -328,6 +328,7 @@ defmodule RiichiAdvanced.Utils do
     dora4 = has_attr?(tile, ["dora4"])
     dora5 = has_attr?(tile, ["dora5"])
     shadow = has_attr?(tile, ["shadow"])
+    fortune = has_attr?(tile, ["fortune"])
     highlight = has_attr?(tile, ["highlight"])
     reversed = transparent and id == :"1x"
     id = if reversed do strip_attrs(tile) else id end
@@ -371,6 +372,7 @@ defmodule RiichiAdvanced.Utils do
       (dora4 and not shadow) && "dora dora4",
       (dora5 and not shadow) && "dora dora5",
       (shadow and not dora) && "dora shadow",
+      fortune && "fortune",
       highlight && "highlight",
       reversed && "reversed",
       anim && "anim",

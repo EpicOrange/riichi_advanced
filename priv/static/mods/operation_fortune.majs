@@ -1,0 +1,32 @@
+on after_initialization do
+  add_rule("Rules", "Operation Fortune", "Four tiles in your starting hand are highlighted yellow and made visible to all. %{fortune} If N of these 'fortune' tiles remain in your final hand (including calls), your score is multiplied by x(N+1) (initially x5). Discarded fortune tiles have no effect, and any discarded fortune tiles become normal tiles when called.", %{fortune: ~T"1p@fortune 8p@fortune 3s@fortune 7z@fortune"})
+  add_rule("Tiles", "Fortune Tiles", "Four tiles in your starting hand are highlighted yellow and made visible to all. %{fortune} If N of these 'fortune' tiles remain in your final hand (including calls), your score is multiplied by x(N+1) (initially x5). Discarded fortune tiles have no effect, and any discarded fortune tiles become normal tiles when called.", %{fortune: ~T"1p@fortune 8p@fortune 3s@fortune 7z@fortune"})
+end
+
+on before_start do
+  add_attr([0, 1, 2, 3], ["fortune", "revealed"])
+  add_attr([13, 14, 15, 16], ["fortune", "revealed"])
+  add_attr([26, 27, 28, 29], ["fortune", "revealed"])
+  add_attr([39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51], ["fortune", "revealed"])
+end
+
+on before_win do
+  add_counter("fortune", "count_matches", ["hand", "calls"], ~m"any@fortune:1")
+end
+
+def finalize_score, prepend: true do
+  as winner do
+    if fortune > 1 do
+      # since multiple winners might have diff fortune value, use a diff var
+      fortune_mult = fortune + 1
+      set_counter_all("fortune_mult", "fortune_mult")
+      as prev_seat do
+        total *= fortune_mult :: "Fortune tiles"
+      end
+    end
+  end
+end
+
+on before_call do
+  remove_attr("last_discard", "fortune")
+end

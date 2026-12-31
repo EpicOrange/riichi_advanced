@@ -454,6 +454,7 @@ config_mod washizu, name: "blood", values: [false, true], default: true
 define_mod "lib/fixed_fu", name: "Fixed Fu", desc: "Fix fu at a constant value for every hand."
 config_mod "lib/fixed_fu", name: "fu", values: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110], default: 30
 define_mod yami, name: "Yami", desc: "You may bet 1000 points to discard facedown. Others can bet 2000 points to force it faceup, but you can bet a further 4000 points to keep it facedown."
+define_mod operation_fortune, name: "Operation Fortune", desc: "Your first four drawn tiles are made visible to all. If N of these 'fortune' tiles remain in your final hand, your score is multiplied by x(N+1) (initially x5)."
 define_mod "lib/bloody_end", name: "Bloody End", desc: "Each round only ends after three winners. If the wall is exhausted, it counts as a draw, and noten players pay tenpai players 1000 points."
 config_mod "lib/bloody_end", name: "hide_winning_hands", values: [false, true], default: true
 config_mod "lib/bloody_end", name: "noten_payment", values: [1000], default: 1000

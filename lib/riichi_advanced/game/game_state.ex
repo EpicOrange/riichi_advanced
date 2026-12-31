@@ -490,9 +490,6 @@ defmodule RiichiAdvanced.GameState do
           session_id = Enum.at(opts, 0, nil)
           log = Enum.at(opts, 1, nil)
 
-          # run before_start actions
-          state = Actions.trigger_event(state, "before_start", %{seat: state.turn})
-
           state = initialize_new_round(state, log)
 
           state = if log == nil do
@@ -554,99 +551,114 @@ defmodule RiichiAdvanced.GameState do
 
   @log_nicknames ["A", "B", "C", "D"]
 
+  def initialize_wall(state) do
+    starting_tiles = Rules.get(state.rules_ref, "starting_tiles", 0)
+    wall_tiles = Enum.map(Rules.get(state.rules_ref, "wall", []), &Utils.to_tile(&1))
+    wall_index = starting_tiles * length(state.available_seats)
+
+    # check that there are no nil tiles
+    state = wall_tiles
+    |> Enum.zip(Rules.get(state.rules_ref, "wall", []))
+    |> Enum.filter(fn {result, _orig} -> result == nil end)
+    |> Enum.reduce(state, fn {_result, orig}, state -> show_error(state, "#{inspect(orig)} is not a valid wall tile!") end)
+
+    # shuffle wall
+    wall = Enum.shuffle(wall_tiles)
+
+    # rig the wall as the gods command
+    wall = if Debug.debug() do Debug.set_wall(wall) else wall end
+
+    # "starting_hand" debug key
+    rig_starting_hand = case Rules.get(state.rules_ref, "starting_hand") do
+      nil -> []
+      starting_hands ->
+        for {seat, starting_hand} <- starting_hands, reduce: [] do
+          rig_starting_hand ->
+            start_index = case seat do
+              "east"  -> 0
+              "south" -> starting_tiles
+              "west"  -> if length(state.available_seats) == 2 do starting_tiles else starting_tiles * 2 end
+              "north" -> starting_tiles * 3
+              _       -> nil
+            end
+            rig = if seat != nil do
+              starting_hand
+              |> Enum.map(&Utils.to_tile/1)
+              |> Enum.with_index()
+              |> Enum.map(fn {tile, i} -> {start_index + i, tile} end)
+            else [] end
+            rig ++ rig_starting_hand
+        end
+    end
+
+    # "starting_draws" debug key
+    rig_starting_draws = case Rules.get(state.rules_ref, "starting_draws") do
+      nil -> []
+      starting_draws ->
+        starting_draws
+        |> Enum.map(&Utils.to_tile/1)
+        |> Enum.with_index()
+        |> Enum.map(fn {tile, i} -> {wall_index + i, tile} end)
+    end
+
+    # "starting_dead_wall" debug key
+    rig_dead_wall = case Rules.get(state.rules_ref, "starting_dead_wall") do
+      nil -> []
+      starting_dead_wall ->
+        starting_dead_wall
+        |> Enum.map(&Utils.to_tile/1)
+        |> Enum.with_index()
+        |> Enum.map(fn {tile, i} ->
+          reverse_parity = if rem(i, 2) == 0 do -1 else 1 end
+          {length(wall) - i - 1 + reverse_parity, tile}
+        end)
+    end
+
+    # swap tiles so that the specified tiles are at the specified indices
+    rig_spec = rig_starting_hand ++ rig_starting_draws ++ rig_dead_wall
+    wall = if not Enum.empty?(rig_spec) do
+      rig_spec = Map.new(rig_spec)
+      {wall, _tiles} =  for i <- length(wall)-1..0//-1, reduce: {[], Enum.shuffle(wall -- Map.values(rig_spec))} do
+        {wall, tiles} -> cond do
+          Map.has_key?(rig_spec, i) -> {[rig_spec[i] | wall], tiles}
+          not Enum.empty?(tiles) -> with [tile | tiles] <- tiles, do: {[tile | wall], tiles}
+          true -> {wall, []}
+        end
+      end
+      wall
+    else wall end
+
+    # wall is now built
+    if Enum.frequencies(wall) != Enum.frequencies(wall_tiles) do
+      missing = wall_tiles -- wall
+      extra = wall -- wall_tiles
+      if length(missing) < 20 or length(extra) < 20 do
+        IO.puts("Warning: rigged wall:\n- is missing these tiles: #{inspect(missing)}\n- is extra these tiles: #{inspect(extra)}")
+      end
+    end
+
+    state
+    |> Map.put(:wall, wall)
+    |> Map.put(:wall_index, wall_index)
+  end
+
   def initialize_new_round(state, kyoku_log \\ nil) do
+    state
+    |> initialize_wall()
+    # run before_start actions
+    |> Actions.trigger_event("before_start", %{seat: state.turn})
+    |> _initialize_new_round(kyoku_log)
+  end
+  defp _initialize_new_round(state, kyoku_log \\ nil) do
     # t = System.os_time(:millisecond)
     {state, hands, scores} = if kyoku_log == nil do
-
-      # initialize wall
-      wall_tiles = Enum.map(Rules.get(state.rules_ref, "wall", []), &Utils.to_tile(&1))
-
-      # check that there are no nil tiles
-      state = wall_tiles
-      |> Enum.zip(Rules.get(state.rules_ref, "wall", []))
-      |> Enum.filter(fn {result, _orig} -> result == nil end)
-      |> Enum.reduce(state, fn {_result, orig}, state -> show_error(state, "#{inspect(orig)} is not a valid wall tile!") end)
-
-      # shuffle wall
-      wall = Enum.shuffle(wall_tiles)
-      starting_tiles = Rules.get(state.rules_ref, "starting_tiles", 0)
-      # wall_index = Map.values(hands) |> Enum.map(&Kernel.length/1) |> Enum.sum()
-      wall_index = starting_tiles * length(state.available_seats)
-
-      # rig the wall as the gods command
-      wall = if Debug.debug() do Debug.set_wall(wall) else wall end
-
-      # "starting_hand" debug key
-      rig_starting_hand = case Rules.get(state.rules_ref, "starting_hand") do
-        nil -> []
-        starting_hands ->
-          for {seat, starting_hand} <- starting_hands, reduce: [] do
-            rig_starting_hand ->
-              start_index = case seat do
-                "east"  -> 0
-                "south" -> starting_tiles
-                "west"  -> if length(state.available_seats) == 2 do starting_tiles else starting_tiles * 2 end
-                "north" -> starting_tiles * 3
-                _       -> nil
-              end
-              rig = if seat != nil do
-                starting_hand
-                |> Enum.map(&Utils.to_tile/1)
-                |> Enum.with_index()
-                |> Enum.map(fn {tile, i} -> {start_index + i, tile} end)
-              else [] end
-              rig ++ rig_starting_hand
-          end
-      end
-
-      # "starting_draws" debug key
-      rig_starting_draws = case Rules.get(state.rules_ref, "starting_draws") do
-        nil -> []
-        starting_draws ->
-          starting_draws
-          |> Enum.map(&Utils.to_tile/1)
-          |> Enum.with_index()
-          |> Enum.map(fn {tile, i} -> {wall_index + i, tile} end)
-      end
-
-      # "starting_dead_wall" debug key
-      rig_dead_wall = case Rules.get(state.rules_ref, "starting_dead_wall") do
-        nil -> []
-        starting_dead_wall ->
-          starting_dead_wall
-          |> Enum.map(&Utils.to_tile/1)
-          |> Enum.with_index()
-          |> Enum.map(fn {tile, i} ->
-            reverse_parity = if rem(i, 2) == 0 do -1 else 1 end
-            {length(wall) - i - 1 + reverse_parity, tile}
-          end)
-      end
-
-      # swap tiles so that the specified tiles are at the specified indices
-      rig_spec = rig_starting_hand ++ rig_starting_draws ++ rig_dead_wall
-      wall = if not Enum.empty?(rig_spec) do
-        rig_spec = Map.new(rig_spec)
-        {wall, _tiles} =  for i <- length(wall)-1..0//-1, reduce: {[], Enum.shuffle(wall -- Map.values(rig_spec))} do
-          {wall, tiles} -> cond do
-            Map.has_key?(rig_spec, i) -> {[rig_spec[i] | wall], tiles}
-            not Enum.empty?(tiles) -> with [tile | tiles] <- tiles, do: {[tile | wall], tiles}
-            true -> {wall, []}
-          end
-        end
-        wall
-      else wall end
-
-      # wall is now built
-      if Enum.frequencies(wall) != Enum.frequencies(wall_tiles) do
-        missing = wall_tiles -- wall
-        extra = wall -- wall_tiles
-        if length(missing) < 20 or length(extra) < 20 do
-          IO.puts("Warning: rigged wall:\n- is missing these tiles: #{inspect(missing)}\n- is extra these tiles: #{inspect(extra)}")
-        end
-      end
+      # wall should already be built
+      wall = state.wall
+      wall_index = state.wall_index
 
       # distribute haipai
       hands = Map.new([:east, :south, :west, :north], &{&1, []})
+      starting_tiles = Rules.get(state.rules_ref, "starting_tiles", 0)
       hands = if Debug.debug() do Debug.set_starting_hand(wall) else
         if starting_tiles > 0 do
           tiles = [
@@ -996,6 +1008,18 @@ defmodule RiichiAdvanced.GameState do
     end
   end
 
+  def get_last_discard(state) do
+    # take the last discarder's last discarded tile, or nil if there is none
+    # (don't use last_discarder_action.tile, since that lacks attrs)
+    last_discarder_action = get_last_discard_action(state)
+    last_discarder = if last_discarder_action != nil do
+      last_discarder_action.seat
+    else
+      Utils.get_prev_player_turn(state.turn, state.available_seats)
+    end
+    Enum.at(state.players[last_discarder].discards, -1)
+  end
+
   def get_winning_tile(state, seat, :draw) do
     if get_last_discard_action(state) == nil
         and Enum.empty?(state.players[seat].calls)
@@ -1008,15 +1032,7 @@ defmodule RiichiAdvanced.GameState do
     end
   end
   def get_winning_tile(state, _seat, :discard) do
-    # take the last discarder's last discarded tile, or nil if there is none
-    # (don't use last_discarder_action.tile, since that lacks attrs)
-    last_discarder_action = get_last_discard_action(state)
-    last_discarder = if last_discarder_action != nil do
-      last_discarder_action.seat
-    else
-      Utils.get_prev_player_turn(state.turn, state.available_seats)
-    end
-    Enum.at(state.players[last_discarder].discards, -1)
+    get_last_discard(state)
   end
   def get_winning_tile(state, _seat, :second_discard) do
     # take the last discarder's last discarded tile, or nil if there is none
@@ -1606,14 +1622,13 @@ defmodule RiichiAdvanced.GameState do
   end
 
   def handle_cast({:initialize_game, log}, state) do
-    # run before_start actions
-    state = Actions.trigger_event(state, "before_start", %{seat: state.turn})
-
     state = initialize_new_round(state, log)
     {:noreply, state}
   end
 
   def handle_cast(:initialize_test, state) do
+    state = initialize_wall(state)
+
     # run before_start actions
     state = Actions.trigger_event(state, "before_start", %{seat: state.turn})
 
@@ -1622,7 +1637,7 @@ defmodule RiichiAdvanced.GameState do
     state = Map.put(state, :kyoku, Rules.get(state.rules_ref, "starting_round", 0))
     state = Map.put(state, :honba, Rules.get(state.rules_ref, "starting_honba", 0))
 
-    state = initialize_new_round(state)
+    state = _initialize_new_round(state)
     {:noreply, state}
   end
 

@@ -208,13 +208,13 @@ defmodule RiichiAdvancedWeb.GameComponents do
               <div class="call-buttons">
                 <%= if called_tile != "saki" do %>
                   <%= if called_tile != nil do %>
-                    <div class={["tile", Utils.strip_attrs(called_tile)]}></div>
+                    <div class={Utils.get_tile_class(called_tile)}></div>
                     <div class="call-button-separator"></div>
                   <% end %>
                   <%= for choice <- choices do %>
                     <button class="call-button" phx-cancellable-click="call_button_clicked" phx-value-tile={Utils.strip_attrs(called_tile)} phx-value-choice={Enum.join(Utils.strip_attrs(choice), ",")}>
                     <%= for tile <- choice do %>
-                      <div class={["tile", Utils.strip_attrs(tile)]}></div>
+                      <div class={Utils.get_tile_class(tile)}></div>
                     <% end %>
                     </button>
                   <% end %>

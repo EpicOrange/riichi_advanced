@@ -369,7 +369,7 @@ defmodule RiichiAdvanced.GameState.Actions do
   def trigger_call(state, seat, button_name, call_choice, called_tile, call_source, silent \\ false) do
     # get the actual called tile (with attrs)
     called_tile = case call_source do
-      :discards -> get_last_discard_action(state).tile
+      :discards -> get_last_discard(state)
       :hand     -> called_tile
       :draw     -> called_tile
       :call     -> get_last_call_action(state).called_tile
@@ -1849,9 +1849,9 @@ defmodule RiichiAdvanced.GameState.Actions do
             player
           end)
         "add_attr" ->
-          targets = Enum.at(opts, 0, [])
+          targets = List.wrap(Enum.at(opts, 0, []))
           attrs = List.wrap(Enum.at(opts, 1, []))
-          tile_specs = Enum.at(opts, 2, [])
+          tile_specs = List.wrap(Enum.at(opts, 2, []))
           tile_behavior = state.players[context.seat].tile_behavior
           for target <- targets, reduce: state do
             state ->
@@ -1865,16 +1865,17 @@ defmodule RiichiAdvanced.GameState.Actions do
                 "last_called_tile" -> update_winning_tile(state, context.seat, :call, fn tile -> add_attr_matching([tile], attrs, tile_specs, tile_behavior) |> Enum.at(0) end)
                 "last_call" -> update_in(state.players[context.seat].calls, fn calls -> List.update_at(calls, -1, fn {name, call} -> {name, add_attr_matching(call, attrs, tile_specs, tile_behavior)} end) end)
                 "winning_tile" -> update_winning_tile(state, context.seat, Map.get(context, :win_source, nil), fn tile -> add_attr_matching([tile], attrs, tile_specs, tile_behavior) |> Enum.at(0) end)
-                _ when is_integer(target) -> update_in(state.dead_wall, fn dead_wall -> List.update_at(dead_wall, target, &add_attr_matching([&1], attrs, tile_specs, tile_behavior) |> Enum.at(0)) end)
+                _ when is_integer(target) and target < 0 -> update_in(state.dead_wall, fn dead_wall -> List.update_at(dead_wall, target, &add_attr_matching([&1], attrs, tile_specs, tile_behavior) |> Enum.at(0)) end)
+                _ when is_integer(target) -> update_in(state.wall, fn wall -> List.update_at(wall, target, &add_attr_matching([&1], attrs, tile_specs, tile_behavior) |> Enum.at(0)) end)
                 _      ->
                   IO.inspect("Unhandled add_attr target #{inspect(target)}")
                   state
               end
           end
         "remove_attr" ->
-          targets = Enum.at(opts, 0, [])
+          targets = List.wrap(Enum.at(opts, 0, []))
           attrs = List.wrap(Enum.at(opts, 1, []))
-          tile_specs = Enum.at(opts, 2, [])
+          tile_specs = List.wrap(Enum.at(opts, 2, []))
           tile_behavior = state.players[context.seat].tile_behavior
           for target <- targets, reduce: state do
             state ->
@@ -1887,7 +1888,8 @@ defmodule RiichiAdvanced.GameState.Actions do
                 "last_discard" -> update_winning_tile(state, context.seat, :discard, fn tile -> remove_attr_matching([tile], attrs, tile_specs, tile_behavior) |> Enum.at(0) end)
                 "last_called_tile" -> update_winning_tile(state, context.seat, :call, fn tile -> remove_attr_matching([tile], attrs, tile_specs, tile_behavior) |> Enum.at(0) end)
                 "winning_tile" -> update_winning_tile(state, context.seat, Map.get(context, :win_source, nil), fn tile -> remove_attr_matching([tile], attrs, tile_specs, tile_behavior) |> Enum.at(0) end)
-                _ when is_integer(target) -> update_in(state.dead_wall, fn dead_wall -> List.update_at(dead_wall, target, &remove_attr_matching([&1], attrs, tile_specs, tile_behavior) |> Enum.at(0)) end)
+                _ when is_integer(target) and target < 0-> update_in(state.dead_wall, fn dead_wall -> List.update_at(dead_wall, target, &remove_attr_matching([&1], attrs, tile_specs, tile_behavior) |> Enum.at(0)) end)
+                _ when is_integer(target) -> update_in(state.wall, fn wall -> List.update_at(wall, target, &remove_attr_matching([&1], attrs, tile_specs, tile_behavior) |> Enum.at(0)) end)
                 _      ->
                   IO.inspect("Unhandled remove_attr target #{inspect(target)}")
                   state
@@ -2016,7 +2018,7 @@ defmodule RiichiAdvanced.GameState.Actions do
           state
         "convert_last_discard"  ->
           last_discarder = get_last_discard_action(state).seat
-          tile = Utils.to_tile(Enum.at(opts, 0, "0m"))
+          tile = from_named_tile(state, context, Enum.at(opts, 0, "0m"))
           state = update_in(state.players[last_discarder].pond, fn pond -> List.replace_at(pond, -1, tile) end)
           state = update_in(state.players[last_discarder].discards, &List.replace_at(&1, -1, tile))
           state = update_action(state, last_discarder, :discard, %{tile: tile})
@@ -2487,12 +2489,12 @@ defmodule RiichiAdvanced.GameState.Actions do
 
               # run before_call actions
               callee = state.turn
-              state = trigger_event(state, "before_call", %{seat: state.turn, callee: callee, caller: seat, choice: choice})
+              state = trigger_event(state, "before_call", %{seat: state.turn, callee: callee, caller: seat, choice: choice, tile: choice.chosen_called_tile})
 
               state = run_actions(state, actions, %{seat: seat, choice: choice})
 
               # run after_call actions
-              state = trigger_event(state, "after_call", %{seat: state.turn, callee: callee, caller: seat, choice: choice})
+              state = trigger_event(state, "after_call", %{seat: state.turn, callee: callee, caller: seat, choice: choice, tile: choice.chosen_called_tile})
 
               state
             {:mark, mark_spec, pre_actions, post_actions, cancel_actions} ->

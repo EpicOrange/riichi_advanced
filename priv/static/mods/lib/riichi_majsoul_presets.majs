@@ -92,6 +92,14 @@ define_preset "Mahjong Soul", "Limitless Asura", [
   %{name: "lib/yaku/riichi_renhou", config: %{is: "Yakuman"}},
   %{name: "shouhai", config: %{joker: "visible"}},
 ]
+define_preset "Mahjong Soul", "Operation Fortune", [
+  +@standard_riichi_yaku,
+  +@majsoul_mods,
+  %{name: "starting_score", config: %{points: 50000}},
+  %{name: "honba", config: %{value: 100}},
+  "lib/pao_standard",
+  "operation_fortune",
+]
 define_preset "Mahjong Soul", "Dora Eclipse", [
   +@standard_riichi_yaku,
   +@majsoul_mods,
