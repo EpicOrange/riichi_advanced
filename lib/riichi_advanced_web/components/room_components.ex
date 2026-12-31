@@ -1,7 +1,6 @@
 defmodule RiichiAdvancedWeb.RoomComponents do
   use Phoenix.Component
   use Gettext, backend: RiichiAdvancedWeb.Gettext
-  import Phoenix.LiveView
   import RiichiAdvancedWeb.Translations
 
   @tips [
@@ -38,14 +37,87 @@ defmodule RiichiAdvancedWeb.RoomComponents do
 
   attr :lang, :any, required: true
   def tips_component(assigns) do
-    tips = @tips
+    assigns = assign(assigns, :tips, @tips)
     ~H"""
     <div id="tips-component" class="tips-component" phx-hook="TipsComponent">
       <%= pt(@lang, "Label of a game tip, will be followed by text of a game tip (e.g. Tip 1: tip text).", "Tip") %>
       <span></span>:
-      <span class="hidden" :for={tip <- tips}><%= dpt(@lang, "Text of a game tip.", tip) %></span>
+      <span class="hidden" :for={tip <- @tips}><%= dpt(@lang, "Text of a game tip.", tip) %></span>
     </div>
     """
   end
+
+
+  attr :lang, :any, required: true
+  attr :room_code_error, :any, required: true
+  attr :show_room_code_buttons, :any, required: true
+  def room_code_component(assigns) do
+    ~H"""
+    <div id="room-code-component" class={["room-code-modal", not @show_room_code_buttons && "hidden"]} phx-hook="RoomCodeComponent">
+      <span id="room-code-display" class="room-code-display" phx-update="ignore">
+        <%= pt(@lang, "Label for a room code entry menu, followed by the currently entered code.", "Enter room code:") %>
+        <div class="tile 1x"></div>
+        <div class="tile 1x"></div>
+        <div class="tile 1x"></div>
+      </span>
+      <span class="room-code-error-display" :if={@room_code_error != nil}>
+        <%= case @room_code_error do %>
+        <%   :room_loading -> %><%= pt(@lang, "Loading text for entering a game room.", "Loading...") %>
+        <%   :room_not_found -> %><%= pt(@lang, "Error message when entering a game room.", "Room not found!") %>
+        <%   _ -> %>
+        <% end %>
+      </span>
+      <br>
+      <div id="room-code-buttons" class="room-code-buttons" phx-update="ignore">
+        <button type="button" data-tile="1m"><div class="tile flat 1m"></div></button>
+        <button type="button" data-tile="2m"><div class="tile flat 2m"></div></button>
+        <button type="button" data-tile="3m"><div class="tile flat 3m"></div></button>
+        <button type="button" data-tile="4m"><div class="tile flat 4m"></div></button>
+        <button type="button" data-tile="5m"><div class="tile flat 5m"></div></button>
+        <button type="button" data-tile="6m"><div class="tile flat 6m"></div></button>
+        <button type="button" data-tile="7m"><div class="tile flat 7m"></div></button>
+        <button type="button" data-tile="8m"><div class="tile flat 8m"></div></button>
+        <button type="button" data-tile="9m"><div class="tile flat 9m"></div></button>
+        <br/>
+        <button type="button" data-tile="1p"><div class="tile flat 1p"></div></button>
+        <button type="button" data-tile="2p"><div class="tile flat 2p"></div></button>
+        <button type="button" data-tile="3p"><div class="tile flat 3p"></div></button>
+        <button type="button" data-tile="4p"><div class="tile flat 4p"></div></button>
+        <button type="button" data-tile="5p"><div class="tile flat 5p"></div></button>
+        <button type="button" data-tile="6p"><div class="tile flat 6p"></div></button>
+        <button type="button" data-tile="7p"><div class="tile flat 7p"></div></button>
+        <button type="button" data-tile="8p"><div class="tile flat 8p"></div></button>
+        <button type="button" data-tile="9p"><div class="tile flat 9p"></div></button>
+        <br/>
+        <button type="button" data-tile="1s"><div class="tile flat 1s"></div></button>
+        <button type="button" data-tile="2s"><div class="tile flat 2s"></div></button>
+        <button type="button" data-tile="3s"><div class="tile flat 3s"></div></button>
+        <button type="button" data-tile="4s"><div class="tile flat 4s"></div></button>
+        <button type="button" data-tile="5s"><div class="tile flat 5s"></div></button>
+        <button type="button" data-tile="6s"><div class="tile flat 6s"></div></button>
+        <button type="button" data-tile="7s"><div class="tile flat 7s"></div></button>
+        <button type="button" data-tile="8s"><div class="tile flat 8s"></div></button>
+        <button type="button" data-tile="9s"><div class="tile flat 9s"></div></button>
+        <br/>
+        <button type="button" data-tile="1z"><div class="tile flat 1z"></div></button>
+        <button type="button" data-tile="2z"><div class="tile flat 2z"></div></button>
+        <button type="button" data-tile="3z"><div class="tile flat 3z"></div></button>
+        <button type="button" data-tile="4z"><div class="tile flat 4z"></div></button>
+        <button type="button" data-tile="5z"><div class="tile flat 5z"></div></button>
+        <button type="button" data-tile="6z"><div class="tile flat 6z"></div></button>
+        <button type="button" data-tile="7z"><div class="tile flat 7z"></div></button>
+        <button type="button"><div class="tile flat 2x"></div></button>
+        <button type="button"><div class="tile flat 1t"></div></button>
+      </div>
+      <input type="hidden" id="room-code" name="room-code" phx-update="ignore"/>
+    </div>
+    """
+  end
+
+  # def handle_room_event("asdf", _assigns, socket) do
+  #   {:halt, socket}
+  # end
+
+  def handle_room_event(_event, _assigns, socket), do: {:cont, socket}
 
 end

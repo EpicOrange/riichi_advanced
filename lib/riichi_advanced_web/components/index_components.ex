@@ -1,8 +1,12 @@
 defmodule RiichiAdvancedWeb.IndexComponents do
   alias Phoenix.LiveView.JS
   alias RiichiAdvanced.Constants
+  alias RiichiAdvanced.Utils
   use Phoenix.Component
   use Gettext, backend: RiichiAdvancedWeb.Gettext
+  use RiichiAdvancedWeb, :verified_routes
+  import Phoenix.LiveView
+  import RiichiAdvancedWeb.RoomComponents
   import RiichiAdvancedWeb.Translations
 
   attr :lang, :any, required: true
@@ -10,6 +14,7 @@ defmodule RiichiAdvancedWeb.IndexComponents do
   attr :nickname, :any, required: true
   attr :ruleset, :any, required: true
   attr :show_room_code_buttons, :any, required: true
+  attr :room_code_error, :any, required: true
   attr :version, :any, required: true
   def index_page(assigns) do
     ~H"""
@@ -55,10 +60,8 @@ defmodule RiichiAdvancedWeb.IndexComponents do
           <% end %>
         </button>
       </div>
+      <.room_code_component lang={@lang} room_code_error={@room_code_error} show_room_code_buttons={@show_room_code_buttons} />
     </form>
-    <%= if @show_room_code_buttons do %>
-      <.live_component module={RiichiAdvancedWeb.RoomCodeComponent} id="room-code" lang={@lang} ruleset={@ruleset} set_room_code={&send(self(), {:set_room_code, &1})} />
-    <% end %>
     <div class="index-version"><a href="https://github.com/EpicOrange/riichi_advanced/blob/main/CHANGELOG.md"><%= @version %></a></div>
     <div class="index-bottom-buttons">
       <button phx-click={JS.hide(to: "#index-page") |> JS.show(to: "#about-page")}><%= pt(@lang, "Main menu button text.", "About") %></button>
@@ -69,6 +72,29 @@ defmodule RiichiAdvancedWeb.IndexComponents do
     </div>
     """
   end
+
+  def goto_room_code(socket, %{"ruleset" => ruleset, "nickname" => nickname, "room-code" => room_code} = assigns) do
+    if length(String.split(room_code, ",")) == 3 do
+      # enter private room, or create a new room
+      case Registry.lookup(:game_registry, Utils.to_registry_name("room", ruleset, room_code)) do
+        [_ | _] -> push_navigate(socket, to: ~p"/room/#{ruleset}/#{room_code}?nickname=#{nickname}&from=#{Map.get(assigns, :from, "home")}")
+        _ ->
+          # try every ruleset
+          ruleset = Constants.available_rulesets()
+          |> Enum.map(&elem(&1, 0))
+          |> Enum.find(&not Enum.empty?(Registry.lookup(:game_registry, Utils.to_registry_name("room", &1, room_code))))
+          if ruleset != nil do
+            socket = assign(socket, :room_code_error, :room_loading)
+            socket = push_navigate(socket, to: ~p"/room/#{ruleset}/#{room_code}?nickname=#{nickname}&from=#{Map.get(assigns, :from, "home")}")
+            socket
+          else
+            socket = assign(socket, :room_code_error, :room_not_found)
+            socket
+          end
+      end
+    else socket end
+  end
+
 
 
   @beta_testers [
@@ -162,5 +188,11 @@ defmodule RiichiAdvancedWeb.IndexComponents do
     </div>
     """
   end
-  
+
+  def handle_index_event("toggle_show_room_code", _assigns, socket) do
+    socket = assign(socket, :show_room_code_buttons, not socket.assigns.show_room_code_buttons)
+    {:halt, socket}
+  end
+
+  def handle_index_event(_event, _assigns, socket), do: {:cont, socket}
 end

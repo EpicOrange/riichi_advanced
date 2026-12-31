@@ -16,8 +16,8 @@ defmodule RiichiAdvancedWeb.IndexLive do
     |> assign(:ruleset, Map.get(params, "ruleset", "riichi"))
     |> assign(:messages, [])
     |> assign(:messages_state, nil)
+    |> assign(:room_code_error, nil)
     |> assign(:show_room_code_buttons, false)
-    |> assign(:room_code, [])
     |> assign(:version, Constants.version())
     |> assign(:log_id, "")
     |> assign(:error_message, nil)
@@ -43,6 +43,7 @@ defmodule RiichiAdvancedWeb.IndexLive do
           nickname={@nickname}
           ruleset={@ruleset}
           show_room_code_buttons={@show_room_code_buttons}
+          room_code_error={@room_code_error}
           version={@version} />
       </div>
       <div id="about-page" style="display: none">
@@ -81,33 +82,10 @@ defmodule RiichiAdvancedWeb.IndexLive do
     {:noreply, socket}
   end
 
-  def handle_event("toggle_show_room_code", _assigns, socket) do
-    socket = assign(socket, :show_room_code_buttons, not socket.assigns.show_room_code_buttons)
-    {:noreply, socket}
-  end
-
-  def handle_event("redirect", %{"ruleset" => ruleset, "nickname" => nickname} = params, socket) do
-    if Map.has_key?(params, "play") do
+  def handle_event("redirect", %{"ruleset" => ruleset, "nickname" => nickname} = assigns, socket) do
+    if Map.has_key?(assigns, "play") do
       if socket.assigns.show_room_code_buttons do
-        socket = if length(socket.assigns.room_code) == 3 do
-          # enter private room, or create a new room
-          room_code = Enum.join(socket.assigns.room_code, ",")
-          case Registry.lookup(:game_registry, Utils.to_registry_name("room", ruleset, room_code)) do
-            [_ | _] -> push_navigate(socket, to: ~p"/room/#{ruleset}/#{room_code}?nickname=#{nickname}&from=home")
-            _ ->
-              # try every ruleset
-              ruleset = Constants.available_rulesets()
-              |> Enum.map(&elem(&1, 0))
-              |> Enum.find(&not Enum.empty?(Registry.lookup(:game_registry, Utils.to_registry_name("room", &1, room_code))))
-              if ruleset != nil do
-                send_update(RiichiAdvancedWeb.RoomCodeComponent, id: "room-code", room_code_error: :room_loading)
-                push_navigate(socket, to: ~p"/room/#{ruleset}/#{room_code}?nickname=#{nickname}&from=home")
-              else
-                send_update(RiichiAdvancedWeb.RoomCodeComponent, id: "room-code", room_code_error: :room_not_found)
-                socket
-              end
-          end
-        else socket end
+        socket = goto_room_code(socket, assigns)
         {:noreply, socket}
       else
         # get all running session ids for this ruleset
@@ -126,7 +104,7 @@ defmodule RiichiAdvancedWeb.IndexLive do
           push_navigate(socket, to: ~p"/lobby/#{ruleset}?nickname=#{nickname}&lang=#{socket.assigns.lang}")
         else
           {:ok, _, room_code} = LobbyState.create_room(%Lobby{ruleset: ruleset})
-          push_navigate(socket, to: ~p"/room/#{ruleset}/#{room_code}?nickname=#{nickname}&from=home&lang=#{socket.assigns.lang}")
+          push_navigate(socket, to: ~p"/room/#{ruleset}/#{room_code}?nickname=#{nickname}&lang=#{socket.assigns.lang}&from=home")
         end
         {:noreply, socket}
       end

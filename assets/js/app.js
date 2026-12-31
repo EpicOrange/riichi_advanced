@@ -639,6 +639,28 @@ Hooks.TipsComponent = {
   }
 };
 
+Hooks.RoomCodeComponent = {
+  mounted() {
+    this.display = [...this.el.querySelector(".room-code-display").children];
+    this.roomCode = [];
+    this.roomCodeInput = this.el.querySelector("input[name=\"room-code\"]");
+    for (const button of this.el.querySelector(".room-code-buttons").children) {
+      button.addEventListener("click", () => {
+        if (!button.dataset.tile) {
+          if (this.roomCode.length <= 0) return;
+          const tile = this.roomCode.pop();
+          this.display[this.roomCode.length].classList.replace(tile, "1x");
+        } else if (this.roomCode.length < 3) {
+          const tile = button.dataset.tile;
+          this.display[this.roomCode.length].classList.replace("1x", tile);
+          this.roomCode.push(tile);
+        }
+        this.roomCodeInput.value = this.roomCode.join(",");
+      });
+    }
+  }
+};
+
 Hooks.RAClientSettings = {
   mounted() {
     this.pushEvent("load_client_settings", localStorage.getItem("ra_client_settings_v1"));

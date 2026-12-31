@@ -10,18 +10,25 @@ defmodule RiichiAdvancedWeb.GameComponents do
   use Gettext, backend: RiichiAdvancedWeb.Gettext
   import Phoenix.LiveView
   import RiichiAdvancedWeb.GameModalComponents
+  import RiichiAdvancedWeb.IndexComponents
+  import RiichiAdvancedWeb.RoomComponents
   import RiichiAdvancedWeb.Translations
 
   def on_mount(:default, assigns, _session, socket) do
     socket = socket
     |> attach_hook(__MODULE__, :handle_event, &handle_event/3)
     |> attach_hook(RiichiAdvancedWeb.GameModalComponents, :handle_event, &handle_modal_event/3)
+    |> attach_hook(RiichiAdvancedWeb.IndexComponents, :handle_event, &handle_index_event/3)
+    |> attach_hook(RiichiAdvancedWeb.RoomComponents, :handle_event, &handle_room_event/3)
     |> assign(:lang, Map.get(assigns, "lang", "en"))
     |> assign(:client_settings, %{})
     # for <.score_window>
     |> assign(:waiting_on_timer, false)
     |> assign(:arrow_hovered, nil)
     |> assign(:yaku_hover_info, %RiichiAdvancedWeb.GameModalComponents.YakuHoverInfo{})
+    # for use by <.room_code_component>
+    |> assign(:room_code_error, nil)
+    |> assign(:show_room_code_buttons, false)
     {:cont, socket}
   end
 

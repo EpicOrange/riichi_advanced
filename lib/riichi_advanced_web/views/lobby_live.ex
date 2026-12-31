@@ -1,9 +1,11 @@
 defmodule RiichiAdvancedWeb.LobbyLive do
-  alias RiichiAdvanced.LobbyState.Lobby, as: Lobby
-  alias RiichiAdvanced.Utils, as: Utils
+  alias RiichiAdvanced.LobbyState.Lobby
+  alias RiichiAdvanced.Utils
   use RiichiAdvancedWeb, :live_view
   import RiichiAdvancedWeb.GameComponents
   import RiichiAdvancedWeb.GameModalComponents
+  import RiichiAdvancedWeb.IndexComponents
+  import RiichiAdvancedWeb.RoomComponents
   import RiichiAdvancedWeb.Translations
 
   def mount(params, session, socket) do
@@ -17,7 +19,6 @@ defmodule RiichiAdvancedWeb.LobbyLive do
     |> assign(:messages_state, nil)
     |> assign(:state, %Lobby{})
     |> assign(:show_room_code_buttons, false)
-    |> assign(:room_code, [])
     if socket.root_pid != nil do
       # subscribe to state updates
       Phoenix.PubSub.subscribe(RiichiAdvanced.PubSub, "lobby:" <> socket.assigns.ruleset)
@@ -101,25 +102,27 @@ defmodule RiichiAdvancedWeb.LobbyLive do
           </div>
         </div>
       </div>
-      <%= if @show_room_code_buttons do %>
-        <.live_component module={RiichiAdvancedWeb.RoomCodeComponent} id="room-code" lang={@lang} set_room_code={&send(self(), {:set_room_code, &1})} />
-      <% end %>
-      <div class="enter-buttons">
-        <button class="create-room" phx-cancellable-click="create_room">
-          <%= if @show_room_code_buttons do %>
-            <%= pt(@lang, "Button text on a lobby screen.", "Enter") %>
-          <% else %>
-            <%= pt(@lang, "Button text on a lobby screen.", "Create a room") %>
-          <% end %>
-        </button>
-        <button phx-cancellable-click="toggle_show_room_code">
-          <%= if @show_room_code_buttons do %>
-            <%= pt(@lang, "Button text on a lobby screen.", "Close") %>
-          <% else %>
-            <%= pt(@lang, "Button text on a lobby screen.", "Join private room") %>
-          <% end %>
-        </button>
-      </div>
+      <form phx-submit="create_room">
+        <div class="enter-buttons">
+          <button type="submit">
+            <%= if @show_room_code_buttons do %>
+              <%= pt(@lang, "Main menu button text.", "Enter") %>
+            <% else %>
+              <%= pt(@lang, "Main menu button text.", "Create a room") %>
+            <% end %>
+          </button>
+          <button type="button" phx-cancellable-click="toggle_show_room_code">
+            <%= if @show_room_code_buttons do %>
+              <%= pt(@lang, "Main menu button text.", "Close") %>
+            <% else %>
+              <%= pt(@lang, "Main menu button text.", "Join private room") %>
+            <% end %>
+          </button>
+        </div>
+        <input type="hidden" name="ruleset" value={@ruleset} />
+        <input type="hidden" name="nickname" value={@nickname} />
+        <.room_code_component lang={@lang} room_code_error={@room_code_error} show_room_code_buttons={@show_room_code_buttons} />
+      </form>
       <.error_window lang={@lang} error={@state.error} client_settings={@client_settings} :if={@state.error != nil}/>
       <div class="top-right-container">
         <.menu_buttons lang={@lang} back_button={true} client_settings={@client_settings}/>
@@ -146,23 +149,14 @@ defmodule RiichiAdvancedWeb.LobbyLive do
     {:noreply, socket}
   end
 
-  def handle_event("toggle_show_room_code", _assigns, socket) do
-    socket = assign(socket, :show_room_code_buttons, not socket.assigns.show_room_code_buttons)
-    {:noreply, socket}
-  end
-
   def handle_event("join_room", %{"name" => room_code}, socket) do
     socket = push_navigate(socket, to: ~p"/room/#{socket.assigns.ruleset}/#{room_code}?nickname=#{socket.assigns.nickname}&lang=#{socket.assigns.lang}&from=lobby")
     {:noreply, socket}
   end
 
-  def handle_event("create_room", _assigns, socket) do
+  def handle_event("create_room", assigns, socket) do
     if socket.assigns.show_room_code_buttons do
-      socket = if length(socket.assigns.room_code) == 3 do
-        # enter private room, or create a new room
-        room_code = Enum.join(socket.assigns.room_code, ",")
-        push_navigate(socket, to: ~p"/room/#{socket.assigns.ruleset}/#{room_code}?nickname=#{socket.assigns.nickname}&lang=#{socket.assigns.lang}&from=lobby")
-      else socket end
+      socket = goto_room_code(socket, Map.put(assigns, :from, "lobby"))
       {:noreply, socket}
     else
       case GenServer.call(socket.assigns.lobby_state, :create_room) do
@@ -174,10 +168,7 @@ defmodule RiichiAdvancedWeb.LobbyLive do
     end
   end
 
-
-  def handle_event(_event, _assigns, socket) do
-    {:noreply, socket}
-  end
+  def handle_event(_event, _assigns, socket), do: {:noreply, socket}
 
   def handle_info(%{topic: topic, event: "state_updated", payload: %{"state" => state}}, socket) do
     if topic == ("lobby:" <> socket.assigns.ruleset) do

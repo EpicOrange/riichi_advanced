@@ -641,7 +641,7 @@ defmodule RiichiAdvancedWeb.GameLive do
   # waits is something like [{:"0s", 2, "Self-Draw"}, {:"5s", 0, "Self-Draw"}, {:"35s", 1, nil}]
   def handle_info({:set_visible_waits, %{seat: seat, hand: hand, tile: tile, waits: waits}}, socket) do
     # handle the case where we get the results of an outdated hand
-    player = socket.assigns.state.players[seat]
+    # player = socket.assigns.state.players[seat]
     viewer = socket.assigns.viewer
     # curr_hand = if seat == viewer do player.hand ++ player.draw else player.hand end
     # look at every index that has the same tile
