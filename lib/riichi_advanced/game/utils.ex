@@ -393,7 +393,7 @@ defmodule RiichiAdvanced.Utils do
   end
 
   # get the principal tile from a meld consisting of all one tile and jokers
-  def _get_joker_meld_tile(tiles, joker_tiles, tile_behavior) do
+  def _get_joker_meld_tile(tiles, joker_tiles, tile_behavior, min_nonjokers \\ 1) do
     if tile_behavior.aliases |> Map.get(:"1f", %{}) |> Map.get([], MapSet.new()) |> Enum.to_list() |> has_matching_tile?(tiles) do
       # special case for amerijong, where you meld flowers treating them all the same
       :"1f"
@@ -402,8 +402,10 @@ defmodule RiichiAdvanced.Utils do
       # so that we only get exact matches for the joker tile
       non_joker_tiles = Enum.reject(tiles, &has_matching_tile?(joker_tiles, [&1]))
       has_joker = length(non_joker_tiles) < length(tiles)
-      has_nonjoker = length(non_joker_tiles) > 0
-      default_tile = Enum.at(non_joker_tiles, -1, Enum.at(tiles, 0))
+      has_nonjoker = length(non_joker_tiles) >= min_nonjokers
+      default_tile = if min_nonjokers == 1 do
+        Enum.at(non_joker_tiles, -1, Enum.at(tiles, 0))
+      else nil end
       if has_joker and has_nonjoker do
         [tile | rest] = non_joker_tiles
         tile = strip_attrs(tile)

@@ -643,7 +643,7 @@ defmodule RiichiAdvancedWeb.GameLive do
     # handle the case where we get the results of an outdated hand
     player = socket.assigns.state.players[seat]
     viewer = socket.assigns.viewer
-    curr_hand = if seat == viewer do player.hand ++ player.draw else player.hand end
+    # curr_hand = if seat == viewer do player.hand ++ player.draw else player.hand end
     # look at every index that has the same tile
     ixs = if tile != nil do
       hand

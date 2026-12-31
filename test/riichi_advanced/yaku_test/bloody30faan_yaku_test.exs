@@ -448,6 +448,28 @@ defmodule RiichiAdvanced.YakuTest.Bloody30FaanYaku do
     })
   end
 
+  test "b30fj - seven pairs with jokers works" do
+    TestUtils.test_yaku_advanced("bloody30faan", [], [], """
+    {
+      "starting_hand": {
+        "east": ["1p", "1p", "3p", "3p", "4s", "4s", "5s", "4z", "10j", "6z", "14j", "7z", "7z"],
+        "south": ["1m", "4m", "7m", "2p", "5p", "8p", "2s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "west": ["1m", "4m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"],
+        "north": ["1m", "3m", "7m", "2p", "6p", "8p", "3s", "6s", "9s", "1z", "2z", "3z", "4z"]
+      },
+      "starting_draws": ["2m", "5s", "8s"]
+    }
+    """, [
+      %{"type" => "discard", "tile" => "2m", "player" => 0, "tsumogiri" => true},
+      %{"type" => "discard", "tile" => "5s", "player" => 1, "tsumogiri" => true},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "ron"}, nil, nil, nil]}
+    ], %{
+      east: %{
+        yaku: [{"Seven Pairs", [5, "Faan"]}, @closed, @seven],
+      }
+    })
+  end
+
   test "b30fj - three duplicate pairs" do
     TestUtils.test_yaku_advanced("bloody30faan", [], [], """
     {

@@ -20,7 +20,23 @@ defmodule RiichiAdvanced.GameState.JokerSolver do
   end
   # get an assignment for the obvious jokers (the ones with only one assignable value)
   def get_obvious_joker_assignment(tile_behavior, smt_hand, smt_calls) do
-    # first get a map [single-value joker => the tile it maps to]
+    # first, for each call with 2+ nonjokers and 1+ jokers,
+    # use the identity of the nonjokers to determine the identity of the jokers
+    joker_tiles = Map.keys(tile_behavior.mappings)
+    {smt_calls, call_joker_map, _j} = for call <- smt_calls, reduce: {[], %{}, length(smt_hand)} do
+      {smt_calls, call_joker_map, j} ->
+        case Utils._get_joker_meld_tile(call, joker_tiles, tile_behavior, 2) do
+          nil  -> {[call | smt_calls], call_joker_map, j + length(call)}
+          tile ->
+            call_joker_map = for {joker, i} <- Enum.with_index(call), Utils.has_matching_tile?(joker_tiles, [joker]), reduce: call_joker_map do
+              call_joker_map -> Map.put(call_joker_map, j+i, tile)
+            end
+            {[call | smt_calls], call_joker_map, j + length(call)}
+        end
+    end
+    smt_calls = Enum.reverse(smt_calls)
+
+    # then get a map [single-value joker => the tile it maps to]
     obvious_joker_map = tile_behavior.mappings
     |> Enum.flat_map(fn {joker, assigns} ->
       case MapSet.to_list(assigns) do
@@ -43,6 +59,7 @@ defmodule RiichiAdvanced.GameState.JokerSolver do
       end
     end)
     |> Map.new()
+    |> Map.merge(call_joker_map)
   end
   def replace_obvious_jokers({smt_hand, smt_calls}, obvious_joker_assignment) do
       # replace smt hand/calls with obvious jokers (the ones that map only to one value, basically red fives)

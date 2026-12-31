@@ -897,7 +897,20 @@ defmodule RiichiAdvanced.SMT do
       else "" end
     end
 
-    optimizations = [optimization_call_jokers] ++ optimization_symmetry_breaking ++ optimization_pairwise_symmetry_breaking #optimization1 ++ optimization2 #++ optimization3
+    # since we already filter out jokers from the query if they are in a pon with at least 2 nonjoker tiles,
+    # we can assume that any two jokers within the same call must have distinct values
+    # 2777p222678s annobekan:88j32m 2p
+    {optimization_calls_distinct, _ix} = for {call, _i} <- calls, reduce: {[], length(hand)} do
+      {acc, ix} ->
+        n = length(call)
+        call_joker_ixs = Enum.filter(joker_ixs, & &1 >= ix && &1 < ix + n)
+        if length(call_joker_ixs) >= 2 do
+          distinct = "(assert (distinct #{Enum.map_join(call_joker_ixs, " ", &"joker#{&1}")}))"
+          {[distinct | acc], ix + n}
+        else {acc, ix + n} end
+    end
+
+    optimizations = [optimization_call_jokers] ++ optimization_symmetry_breaking ++ optimization_pairwise_symmetry_breaking ++ optimization_calls_distinct #optimization1 ++ optimization2 #++ optimization3
 
     match_assertions = "(assert (or#{Enum.reverse(match_assertions)}))\n"
 

@@ -406,11 +406,11 @@ defmodule RiichiAdvanced.RiichiMechanicsTest do
     })
   end
 
-  test "riichi - nobekan with joker scores tanyao" do
+  test "riichi - nobekan with two joker ends scores tanyao and not sanankou" do
     TestUtils.test_yaku_advanced("riichi", ["jokers/vietnamese", "nobekan"], [], """
     {
       "starting_hand": {
-        "east": ["1m", "2m", "3m", "8j", "7s", "8s", "6s", "7p", "7p", "7p", "2s", "2s", "2s"],
+        "east": ["8j", "2m", "3m", "8j", "6s", "7s", "8s", "7p", "7p", "7p", "2s", "2s", "2s"],
         "south": ["1m", "4m", "7m", "3p", "5p", "8p", "3s", "6s", "9s", "2z", "4z", "6z", "7z"],
         "west": ["2m", "4m", "7m", "3p", "5p", "8p", "3s", "6s", "9s", "2z", "4z", "6z", "7z"],
         "north": ["2m", "4m", "7m", "3p", "5p", "8p", "3s", "6s", "9s", "2z", "4z", "6z", "7z"]
@@ -423,6 +423,27 @@ defmodule RiichiAdvanced.RiichiMechanicsTest do
     ], %{
       east: %{
         yaku: [{"Rinshan", [1, "Han"]}, {"Tsumo", [1, "Han"]}, {"Tanyao", [1, "Han"]}],
+      }
+    })
+  end
+
+  test "riichi - nobekan with two joker ends scores chanta and not sanankou" do
+    TestUtils.test_yaku_advanced("riichi", ["jokers/vietnamese", "nobekan"], [], """
+    {
+      "starting_hand": {
+        "east": ["8j", "2m", "3m", "8j", "7s", "8s", "9s", "9p", "9p", "9p", "1s", "1s", "1s"],
+        "south": ["1m", "4m", "7m", "3p", "5p", "8p", "3s", "6s", "9s", "2z", "4z", "6z", "7z"],
+        "west": ["2m", "4m", "7m", "3p", "5p", "8p", "3s", "6s", "9s", "2z", "4z", "6z", "7z"],
+        "north": ["2m", "4m", "7m", "3p", "5p", "8p", "3s", "6s", "9s", "2z", "4z", "6z", "7z"]
+      },
+      "starting_draws": ["1z", "1z"]
+    }
+    """, [
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "annobekan"}, nil, nil, nil]},
+      %{"type" => "buttons_pressed", "buttons" => [%{"button" => "tsumo"}, nil, nil, nil]},
+    ], %{
+      east: %{
+        yaku: [{"Rinshan", [1, "Han"]}, {"Tsumo", [1, "Han"]}, {"Chanta", [2, "Han"]}],
       }
     })
   end
