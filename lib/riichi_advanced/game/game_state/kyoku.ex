@@ -197,8 +197,8 @@ defmodule RiichiAdvanced.GameState.Kyoku do
     state
   end
 
-  @spec win(any(), :east | :south | :west | :north, :discard | :draw | :call | :second_discard, binary() | nil) :: any()
-  def win(state, seat, win_source, scoring_key) do
+  @spec win(any(), :east | :south | :west | :north, :discard | :draw | :call | :second_discard, binary() | nil, list()) :: any()
+  def win(state, seat, win_source, scoring_key, additional_yaku \\ []) do
     state = Map.put(state, :round_result, :win)
 
     # reset animation (and allow discarding again, in bloody end rules)
@@ -209,7 +209,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
     state = Map.put(state, :next_dealer, Utils.get_next_player_turn(dealer, state.available_seats))
 
     # populate state.winners
-    state = calculate_winner_details_v2(state, seat, win_source, scoring_key)
+    state = calculate_winner_details_v2(state, seat, win_source, scoring_key, additional_yaku)
 
     hand = (state.players[seat].hand ++ Enum.flat_map(state.players[seat].calls, &Utils.call_to_tiles/1))
     |> Utils.sort_tiles()
@@ -382,8 +382,8 @@ defmodule RiichiAdvanced.GameState.Kyoku do
     else orig_hand end
   end
 
-  @spec calculate_winner_details_v2(any(), seat(), :call | :discard | :draw | :second_discard | :worst_discard, binary() | nil) :: any()
-  def calculate_winner_details_v2(state, seat, win_source, scoring_key) do
+  @spec calculate_winner_details_v2(any(), seat(), :call | :discard | :draw | :second_discard | :worst_discard, binary() | nil, list()) :: any()
+  def calculate_winner_details_v2(state, seat, win_source, scoring_key, additional_yaku \\ []) do
     # 3 step plan:
     # - calculate all possible joker assignments. for each assignment:
     #   - calculate yaku
@@ -424,6 +424,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
 
     {state, cxt} = Scoring.lazy_map_state_cxts(state, seat, winning_tiles, win_source, fn state, cxt ->
       {state, cxt} = try do
+        cxt = Map.put(cxt, :additional_yaku, additional_yaku)
         Scoring.evaluate_state_cxt(state, cxt)
       rescue
         err -> Logger.error(Exception.format(:error, err, __STACKTRACE__))

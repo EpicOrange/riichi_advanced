@@ -302,11 +302,13 @@ defmodule RiichiAdvanced.GameState.Scoring do
       win_source: win_source,
       winning_tile: winning_tile,
       assigned_winning_tile: assigned_winning_tile,
+      additional_yaku: additional_yaku,
     } = cxt
     score_rules = Rules.get(state.rules_ref, "score_calculation", %{})
 
     # obtain yaku and minipoints from this state
     {yaku, minipoints} = get_yaku(state, seat, assigned_winning_tile, win_source)
+    yaku = dedup_yaku(yaku ++ additional_yaku)
     if Debug.print_wins() do
       assigned_winning_hand = state.players[seat].cache.winning_hand
       IO.puts("checking assignment, hand: #{inspect(assigned_winning_hand)}, tile: #{inspect(winning_tile)}, yaku: #{inspect(yaku)}")

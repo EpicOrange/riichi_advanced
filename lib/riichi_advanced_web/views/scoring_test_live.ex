@@ -342,11 +342,9 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
     end
     # add manually selected fu
     state = if minipoints > 0 do update_in(state.players[seat].counters, &Map.put(&1, "fu", minipoints)) else state end
-    # score using this fu
-    state = Kyoku.win(state, seat, win_source, scoring_key)
+    # score after adding manually selected yaku and usng manually selected fu
+    state = Kyoku.win(state, seat, win_source, scoring_key, selected_yaku)
     state = Map.put(state, :timer, -1)
-    # add manually selected yaku
-    state = update_in(state.winners[seat].yaku, & &1 ++ selected_yaku)
     # calculate delta_scores
     winner = state.winners[seat]
     state = Actions.trigger_event(state, "after_win", winner)
