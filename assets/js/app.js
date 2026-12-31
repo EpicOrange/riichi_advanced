@@ -81,7 +81,7 @@ const playTileCallback = playedTile => () => {
 Hooks.Hand = {
   mounted() {
     // play and discard tiles
-    this.el.addEventListener('mouseup', e => {
+    this.el.addEventListener("mouseup", e => {
       if (window.dragging) return;
       let target = getHoveredTileElement(e.target);
       if (target === null) return;
@@ -275,7 +275,7 @@ function doDoubleOrRightClick(e, eventName) {
   }
 }
 function addCancellableClickListeners() {
-  this.el.addEventListener('mousedown', e => {
+  this.el.addEventListener("mousedown", e => {
     var target = getCancellableClickTarget(e.target);
     if (target !== null && !target.disabled) {
       window.mouseDownElement = target;
@@ -283,7 +283,7 @@ function addCancellableClickListeners() {
     // prevent double click if the first click was on a button
     window.ignoreDoubleClick = isButtonElement(e.target);
   });
-  this.el.addEventListener('mouseup', e => {
+  this.el.addEventListener("mouseup", e => {
     var target = getCancellableClickTarget(e.target);
     if (target !== null && !target.disabled) {
       if (window.mouseDownElement == target) {
@@ -313,17 +313,17 @@ function addCancellableClickListeners() {
       }
     }
   });
-  this.el.addEventListener('dblclick', e => {
+  this.el.addEventListener("dblclick", e => {
     e.preventDefault();
     if (!window.ignoreDoubleClick) {
       doDoubleOrRightClick.bind(this)(e, "double_clicked");
     }
   });
-  this.el.addEventListener('contextmenu', e => {
+  this.el.addEventListener("contextmenu", e => {
     e.preventDefault();
     doDoubleOrRightClick.bind(this)(e, "right_clicked");
   });
-  this.el.addEventListener('mousemove', e => {
+  this.el.addEventListener("mousemove", e => {
     const old_target = window.hoverElement;
     const target = getHoverTarget(e.target);
     const target_changed = old_target !== target;
@@ -432,9 +432,9 @@ Hooks.CollaborativeTextarea = {
         if (!no_poll) this.pushEventTo(this.el.getAttribute("phx-target"), "poll_deltas", {"version": window.server_version});
       }
     }
-    this.el.addEventListener('focus', () => debounced(update).bind(this)(false));
-    this.el.addEventListener('blur', () => debounced(update).bind(this)(false));
-    this.el.addEventListener('keyup', (e) => {
+    this.el.addEventListener("focus", () => debounced(update).bind(this)(false));
+    this.el.addEventListener("blur", () => debounced(update).bind(this)(false));
+    this.el.addEventListener("keyup", (e) => {
       debounced(update).bind(this)(false);
     });
 
@@ -615,6 +615,30 @@ Hooks.ImportModsButton = {
   }
 };
 
+Hooks.TipsComponent = {
+  mounted() {
+    this.tips = [...this.el.children];
+    this.numberElem = this.tips.shift();
+    this.ix = Math.floor(this.tips.length * Math.random());
+    this.tips[this.ix].classList.remove("hidden");
+    this.numberElem.textContent = this.ix;
+    this.el.addEventListener("click", () => {
+      this.tips[this.ix].classList.add("hidden");
+      this.ix += 1;
+      if (this.ix >= this.tips.length) this.ix = 0;
+      this.numberElem.textContent = this.ix + 1;
+      this.tips[this.ix].classList.remove("hidden");
+    });
+    this.el.addEventListener("contextmenu", () => {
+      this.tips[this.ix].classList.add("hidden");
+      this.ix -= 1;
+      if (this.ix < 0) this.ix = this.tips.length - 1;
+      this.numberElem.textContent = this.ix + 1;
+      this.tips[this.ix].classList.remove("hidden");
+    });
+  }
+};
+
 Hooks.RAClientSettings = {
   mounted() {
     this.pushEvent("load_client_settings", localStorage.getItem("ra_client_settings_v1"));
@@ -627,7 +651,6 @@ window.addEventListener("phx:set-style", e => {
   let css = e.detail.css.trim();
   if (css != "") document.getElementById("custom-style-head").innerHTML += css;
 });
-
 
 Hooks.CopyRoomLinkButton = {
   mounted() {

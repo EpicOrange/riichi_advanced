@@ -1,10 +1,12 @@
-defmodule RiichiAdvancedWeb.TipsComponent do
-  use RiichiAdvancedWeb, :live_component
+defmodule RiichiAdvancedWeb.RoomComponents do
+  use Phoenix.Component
+  use Gettext, backend: RiichiAdvancedWeb.Gettext
+  import Phoenix.LiveView
   import RiichiAdvancedWeb.Translations
 
   @tips [
-    "If the AI is stuck or missing, clicking the center compass will try to unstuck them.",
-    "Clicking on the center compass will briefly have it show score differences relative to each opponent.",
+    "If the AI is stuck or missing, clicking the center compass will attempt to unstuck them.",
+    "Clicking on the center compass will briefly show score differences relative to each opponent.",
     "After someone calls a win, hover over the winning hand to see how it breaks into sets. (On mobile: tap the winning hand.)",
     "Public rooms show up in the lobby screen. The lobby screen only exists if there is at least one public room, otherwise the Play button just drops you directly in a new room.",
     "To join a private room, press \"Join private room\" in the main menu and enter the room code of the room you want to join. Then hit Play.",
@@ -16,7 +18,7 @@ defmodule RiichiAdvancedWeb.TipsComponent do
     "Click/tap the rules tabs on the left to view the current rules in play.",
     "When viewing the rules on the tabs on the left, you can hover/tap any tile to enlarge it.",
     "You may apply any custom modifications to the ruleset by typing them in the Config tab of Game Settings. See the documentation link in the Custom gamemode for more details.",
-    "The AI players for most variants, including Riichi, simply discards towards the closest win condition.",
+    "The AI players for most variants, including Riichi, simply discards towards their closest win condition.",
     "The AI players for some variants will try to call tiles every opportunity they get. These variants are Fuzhou, Vietnamese, Filipino, and Shenyang.",
     "The AI players for Minefield, American, and Chinitsu Challenge are specialized for those rulesets.",
     "Choosing a ruleset (in the Room Settings menu) simply applies a preset set of mods in the Mods tab.",
@@ -26,6 +28,7 @@ defmodule RiichiAdvancedWeb.TipsComponent do
     "If the AI is too fast or too slow, try toggling the \"Change AI Speed\" mod in Room Settings.",
     "The endgame screen takes 30 seconds to advance. If you want it to take longer, toggle the \"Win Timer\" mod in Room Settings.",
     "With the Show Waits mod on, you can hover over any revealed tenpai hand to see all the tiles it's waiting on. (On mobile: tap the opponent's hand.)",
+    "On the win screen, you can check which part of your hand contributes to each awarded yaku (win pattern) by hovering over the yaku name. (On mobile: tap the yaku name.)"
 
     # can also add tips about specific rulesets
     # e.g. "In Space Mahjong, any three different winds form a sequence."
@@ -33,30 +36,16 @@ defmodule RiichiAdvancedWeb.TipsComponent do
   ]
   def tips, do: @tips
 
-  def mount(socket) do
-    n = Enum.count(@tips)
-    socket = socket
-    |> assign(:tips, @tips)
-    |> assign(:num_tips, n)
-    |> assign(:index, :rand.uniform(n) - 1)
-    {:ok, socket}
-  end
-
-  def render(assigns) do
+  attr :lang, :any, required: true
+  def tips_component(assigns) do
+    tips = @tips
     ~H"""
-    <div class="tips-component" phx-cancellable-click="tips_clicked" phx-target={@myself}>
-      <%= if @root_pid != nil do %>
-        <%= pt(@lang, "Label of a game tip, will be followed by text of a game tip (e.g. Tip 1: tip text).", "Tip") %>
-        <%= Integer.to_string(@index + 1) %>: <%= dpt(@lang, "Text of a game tip.", Enum.at(@tips, @index)) %>
-      <% end %>
+    <div id="tips-component" class="tips-component" phx-hook="TipsComponent">
+      <%= pt(@lang, "Label of a game tip, will be followed by text of a game tip (e.g. Tip 1: tip text).", "Tip") %>
+      <span></span>:
+      <span class="hidden" :for={tip <- tips}><%= dpt(@lang, "Text of a game tip.", tip) %></span>
     </div>
     """
   end
 
-  def handle_event("tips_clicked", _assigns, socket) do
-    new_index = socket.assigns.index + 1;
-    new_index = if new_index >= socket.assigns.num_tips do 0 else new_index end
-    socket = assign(socket, :index, new_index)
-    {:noreply, socket}
-  end
 end

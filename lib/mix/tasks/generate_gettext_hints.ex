@@ -10,7 +10,7 @@ defmodule Mix.Tasks.GenerateGettextHints do
     tile_colors = for {name, _, _} <- Constants.tile_colors(), do: [name <> "|Display name of a color in a dropdown."]
     tablecloth_colors = for {name, _, _} <- Constants.tablecloth_colors(), do: [name <> "|Display name of a color in a dropdown."]
     ai_names = Constants.ai_names() |> Enum.map(fn name -> name <> "|Name of an AI player." end)
-    tips = RiichiAdvancedWeb.TipsComponent.tips() |> Enum.map(fn name -> name <> "|Text of a game tip." end)
+    tips = RiichiAdvancedWeb.RoomComponents.tips() |> Enum.map(fn name -> name <> "|Text of a game tip." end)
     out = List.flatten([rulesets, unimplemented_rulesets, tutorials, theme_colors, tile_colors, tablecloth_colors, ai_names, tips, ""]) |> Enum.join("\n")
     File.write!("priv/gettext/strings.txt", out)
   end

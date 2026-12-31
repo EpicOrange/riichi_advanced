@@ -5,6 +5,7 @@ defmodule RiichiAdvancedWeb.RoomLive do
   use RiichiAdvancedWeb, :live_view
   import RiichiAdvancedWeb.GameComponents
   import RiichiAdvancedWeb.GameModalComponents
+  import RiichiAdvancedWeb.RoomComponents
   import RiichiAdvancedWeb.Translations
 
   def mount(params, session, socket) do
@@ -251,7 +252,7 @@ defmodule RiichiAdvancedWeb.RoomLive do
           <% end %>
         <% end %>
       </div>
-      <.live_component module={RiichiAdvancedWeb.TipsComponent} id="tips-component" lang={@lang} root_pid={@root_pid} />
+      <.tips_component lang={@lang} />
       <.live_component module={RiichiAdvancedWeb.RulesPopoverComponent} id="rules-popover" rules_text={@state.rules_text} rules_text_order={@state.rules_text_order} lang={@lang} />
       <.error_window lang={@lang} error={@state.error} client_settings={@client_settings} :if={@state.error != nil}/>
       <div class="top-right-container">
