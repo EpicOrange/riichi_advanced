@@ -2,18 +2,35 @@ require "aka_base"
 apply set_append, "set_definitions.aka", ~s"01z|02z|03z|04z|05z|06z|07z"
 
 default num, 1
+default num_1z, !num
+default num_2z, !num
+default num_3z, !num
+default num_4z, !num
+default num_5z, !num
+default num_6z, !num
+default num_7z, !num
 
 on after_initialization do
-  add_rule("Tiles", "Aka", "%{num} of each honor tile is replaced with a red \"aka dora\" honor tile %{aka_honors} that are worth one extra han each.", %{num: !num, aka_honors: ~T"01z 02z 03z 04z 05z 06z 07z"}, -99)
+  if !num > 0 do
+    add_rule("Tiles", "Aka", "%{num} of each honor tile is replaced with a red \"aka dora\" honor tile %{aka_honors} that are worth one extra han each.", %{num: !num, aka_honors: ~T"01z 02z 03z 04z 05z 06z 07z"}, -99)
+  else
+    if !num_1z > 0 do add_rule("Tiles", "Aka", "%{num} of the east winds is replaced with a red \"aka dora\" east wind %{aka_1z} that are worth one extra han each.", %{num: !num_1z, aka_1z: ~T"01z"}, -99) end
+    if !num_2z > 0 do add_rule("Tiles", "Aka", "%{num} of the south winds is replaced with a red \"aka dora\" south wind %{aka_2z} that are worth one extra han each.", %{num: !num_2z, aka_2z: ~T"02z"}, -99) end
+    if !num_3z > 0 do add_rule("Tiles", "Aka", "%{num} of the west winds is replaced with a red \"aka dora\" west wind %{aka_3z} that are worth one extra han each.", %{num: !num_3z, aka_3z: ~T"03z"}, -99) end
+    if !num_4z > 0 do add_rule("Tiles", "Aka", "%{num} of the north winds is replaced with a red \"aka dora\" north wind %{aka_4z} that are worth one extra han each.", %{num: !num_4z, aka_4z: ~T"04z"}, -99) end
+    if !num_5z > 0 do add_rule("Tiles", "Aka", "%{num} of the white dragons is replaced with a red \"aka dora\" white dragon %{aka_5z} that are worth one extra han each.", %{num: !num_5z, aka_5z: ~T"05z"}, -99) end
+    if !num_6z > 0 do add_rule("Tiles", "Aka", "%{num} of the green dragons is replaced with a red \"aka dora\" green dragon %{aka_6z} that are worth one extra han each.", %{num: !num_6z, aka_6z: ~T"06z"}, -99) end
+    if !num_7z > 0 do add_rule("Tiles", "Aka", "%{num} of the red dragons is replaced with a red \"aka dora\" red dragon %{aka_7z} that are worth one extra han each.", %{num: !num_7z, aka_7z: ~T"07z"}, -99) end
+  end
 end
 
-replace !num, "wall", "1z", "01z"
-replace !num, "wall", "2z", "02z"
-replace !num, "wall", "3z", "03z"
-replace !num, "wall", "4z", "04z"
-replace !num, "wall", "5z", "05z"
-replace !num, "wall", "6z", "06z"
-replace !num, "wall", "7z", "07z"
+replace !num_1z, "wall", "1z", "01z"
+replace !num_2z, "wall", "2z", "02z"
+replace !num_3z, "wall", "3z", "03z"
+replace !num_4z, "wall", "4z", "04z"
+replace !num_5z, "wall", "5z", "05z"
+replace !num_6z, "wall", "6z", "06z"
+replace !num_7z, "wall", "7z", "07z"
 
 on after_start do
   set_tile_alias_all(["01z"], ["1z"])

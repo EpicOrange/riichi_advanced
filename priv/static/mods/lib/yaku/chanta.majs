@@ -14,12 +14,13 @@ default hand_size, 14
 if !chanta_value > 0 do
   on after_initialization do
     if !closed_bonus > 0 do
-      add_rule("$value $han", !chanta_name, "%{value} %{han} if every set/pair in your hand contains at least one terminal or honor tile. +%{bonus} %{han} if closed.", %{value: !chanta_value, han: !chanta_han, bonus: !closed_bonus})
+      add_rule("$value $han", !chanta_name, "%{value} %{han} if every set in your hand contains at least one terminal or honor tile. +%{bonus} %{han} if closed.", %{value: !chanta_value, han: !chanta_han, bonus: !closed_bonus})
     else
-      add_rule("$value $han", !chanta_name, "%{value} %{han} if every set/pair in your hand contains at least one terminal or honor tile.", %{value: !chanta_value, han: !chanta_han})
+      add_rule("$value $han", !chanta_name, "%{value} %{han} if every set in your hand contains at least one terminal or honor tile.", %{value: !chanta_value, han: !chanta_han})
     end
     cond do
       !hand_size == 5 -> update_rule("$value $han", !chanta_name, "%{example_hand}", %{value: !chanta_value, han: !chanta_han, example_hand: ~t"79p77z 8p"})
+      !hand_size == 6 -> update_rule("$value $han", !chanta_name, "%{example_hand}", %{value: !chanta_value, han: !chanta_han, example_hand: ~t"11179s 8s"})
       !hand_size == 8 -> update_rule("$value $han", !chanta_name, "%{example_hand}", %{value: !chanta_value, han: !chanta_han, example_hand: ~t"79p77z 111p 8p"})
       !hand_size == 11 -> update_rule("$value $han", !chanta_name, "%{example_hand}", %{value: !chanta_value, han: !chanta_han, example_hand: ~t"79p789s77z 111p 8p"})
       !hand_size == 14 -> update_rule("$value $han", !chanta_name, "%{example_hand}", %{value: !chanta_value, han: !chanta_han, example_hand: ~t"123m79p789s77z 111p 8p"})
@@ -29,6 +30,7 @@ if !chanta_value > 0 do
   # we have to do it this way because of nobekan, which can ignore yaochuuhai on either side
   cond do
     !hand_size == 5 -> define_match chanta, ~m"exhaustive, (yaochuu_l yaochuu_r yaochuu_t):1, yaochuu_pair:1"
+    !hand_size == 6 -> define_match chanta, ~m"exhaustive, (yaochuu_l yaochuu_r yaochuu_t):2"
     !hand_size == 8 -> define_match chanta, ~m"exhaustive, (yaochuu_l yaochuu_r yaochuu_t):2, yaochuu_pair:1"
     !hand_size == 11 -> define_match chanta, ~m"exhaustive, (yaochuu_l yaochuu_r yaochuu_t):3, yaochuu_pair:1"
     !hand_size == 14 -> define_match chanta, ~m"exhaustive, (yaochuu_l yaochuu_r yaochuu_t):4, yaochuu_pair:1"
@@ -40,12 +42,13 @@ end
 if !junchan_value > 0 do
   on after_initialization do
     if !closed_bonus > 0 do
-      add_rule("$value $han", !junchan_name, "%{value} %{han} if every set/pair in your hand contains at least one terminal tile. +%{bonus} %{han} if closed.", %{value: !junchan_value, han: !junchan_han, bonus: !closed_bonus})
+      add_rule("$value $han", !junchan_name, "%{value} %{han} if every set in your hand contains at least one terminal tile. +%{bonus} %{han} if closed.", %{value: !junchan_value, han: !junchan_han, bonus: !closed_bonus})
     else
-      add_rule("$value $han", !junchan_name, "%{value} %{han} if every set/pair in your hand contains at least one terminal tile.", %{value: !junchan_value, han: !junchan_han})
+      add_rule("$value $han", !junchan_name, "%{value} %{han} if every set in your hand contains at least one terminal tile.", %{value: !junchan_value, han: !junchan_han})
     end
     cond do
       !hand_size == 5 -> update_rule("$value $han", !junchan_name, "%{example_hand}", %{value: !junchan_value, han: !junchan_han, example_hand: ~t"7999p 8p"})
+      !hand_size == 6 -> update_rule("$value $han", !junchan_name, "%{example_hand}", %{value: !junchan_value, han: !junchan_han, example_hand: ~t"11179s 8s"})
       !hand_size == 8 -> update_rule("$value $han", !junchan_name, "%{example_hand}", %{value: !junchan_value, han: !junchan_han, example_hand: ~t"7999p 111m 8p"})
       !hand_size == 11 -> update_rule("$value $han", !junchan_name, "%{example_hand}", %{value: !junchan_value, han: !junchan_han, example_hand: ~t"7999p789s 111m 8p"})
       !hand_size == 14 -> update_rule("$value $han", !junchan_name, "%{example_hand}", %{value: !junchan_value, han: !junchan_han, example_hand: ~t"123m7999p789s 111p 8p"})
@@ -55,6 +58,7 @@ if !junchan_value > 0 do
   # we have to do it this way because of nobekan, which can ignore yaochuuhai on either side
   cond do
     !hand_size == 5 -> define_match junchan,  ~m"exhaustive, (terminal_l terminal_r terminal_t):1, terminal_pair:1"
+    !hand_size == 6 -> define_match junchan, ~m"exhaustive, (terminal_l terminal_r terminal_t):2"
     !hand_size == 8 -> define_match junchan, ~m"exhaustive, (terminal_l terminal_r terminal_t):2, terminal_pair:1"
     !hand_size == 11 -> define_match junchan, ~m"exhaustive, (terminal_l terminal_r terminal_t):3, terminal_pair:1"
     !hand_size == 14 -> define_match junchan, ~m"exhaustive, (terminal_l terminal_r terminal_t):4, terminal_pair:1"

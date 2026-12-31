@@ -21,7 +21,7 @@ define_const majsoul_mods, [
   "ura",
   "kandora",
   "show_waits",
-  %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
+  %{name: "lib/min_han", config: %{min: 1}},
   "cancellable_riichi",
   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
   "shiny_dora",

@@ -534,7 +534,7 @@ set default_mods, [
   "ura",
   %{name: "kandora", config: %{immediate: false}},
   +@standard_riichi_yaku,
-  %{name: "lib/min_han", config: %{han: "Han", min: 1}},
+  %{name: "lib/min_han", config: %{min: 1}},
   "cancellable_riichi",
   "shiny_dora",
   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},

@@ -141,36 +141,37 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
 
   @decorate cacheable(cache: RiichiAdvanced.Cache.Memo, key: {:get_yaku_hover_info, state, name}, opts: [ttl: :timer.seconds(30)])
   defp get_yaku_hover_info(state, name) do
-    yaku_hints = Rules.get(state.rules_ref, :yaku_hints, %YakuHoverInfo{}) |> Map.get(name, nil)
-    if yaku_hints != nil do
+    with %{value: value, split_defns: split_defns, targets: targets} = yaku_hint <- Rules.get(state.rules_ref, :yaku_hints, %YakuHoverInfo{}) |> Map.get(name, nil) do
+      yaku_hint|> IO.inspect(label: "asdf", charlists: :as_lists, limit: :infinity)
       seat = Enum.at(state.winner_seats, state.winner_index)
       winner = Map.get(state.winners, seat, nil)
       tile_behavior = winner.player.tile_behavior
       score_rules = Rules.get(state.rules_ref, "score_calculation")
-      value = Utils.get_from_points_list(yaku_hints.value, score_rules["point_name"])
-      value = if value == 0 do Utils.get_from_points_list(yaku_hints.value, score_rules["shuugi_name"]) else value end
+      value = Utils.get_from_points_list(value, score_rules["point_name"])
+      value = if value == 0 do Utils.get_from_points_list(value, score_rules["shuugi_name"]) else value end
       winning_tile = winner.arranged_winning_tile
       hand = Utils.to_salient_attrs(Enum.reject(winner.separated_hand, & &1 == :"7x") ++ [winning_tile])
       hand_length = length(hand) - 1
       calls = process_calls(winner.separated_calls, hand_length) |> Enum.map(fn {name, call, _i, _j} -> {name, Utils.to_salient_attrs(call)} end)
-
       {hand_ixs, call_ixs} = cond do
-        value in ~w"dora ura shadow_dora shadow_ura" ->
+        value in ~w"suzume_dora dora ura shadow_dora shadow_ura" ->
           indicators = case value do
+            "suzume_dora" -> [-1] |> Enum.map(&GameState.from_named_tile(state, &1))
             "dora" -> Enum.filter(-6..-36//-2, & &1 in state.revealed_tiles) |> Enum.map(&GameState.from_named_tile(state, &1))
             "ura" -> Enum.filter(-5..-35//-2, & &1 in state.revealed_tiles) |> Enum.map(&GameState.from_named_tile(state, &1))
             "shadow_dora" -> Enum.filter(-6..-36//-2, & &1 in state.revealed_tiles) |> Enum.map(&GameState.from_named_tile(state, &1))
             "shadow_ura" -> Enum.filter(-5..-35//-2, & &1 in state.revealed_tiles) |> Enum.map(&GameState.from_named_tile(state, &1))
           end
           |> Enum.reject(&is_nil/1)
-          |> Utils.strip_attrs()
-          state.revealed_tiles
           dora_tiles = if value in ~w"dora ura" do
             indicator_map = Rules.get(state.rules_ref, :dora_indicators, %{})
-            Enum.flat_map(indicators, fn indicator -> Map.get(indicator_map, indicator, []) end)
-          else indicators end
+            Enum.flat_map(indicators|> Utils.strip_attrs(), fn indicator -> Map.get(indicator_map, indicator, []) end)
+          else
+            # take the values they alias to, if any
+            indicators ++ [indicators |> Utils.apply_tile_aliases(tile_behavior)]
+          end
           hand_ixs = Enum.with_index(Enum.drop(hand, -1) ++ Enum.flat_map(calls, &Utils.call_to_tiles/1) ++ [winning_tile])
-          |> Enum.reject(fn {tile, _i} -> Enum.any?(dora_tiles, &Utils.same_tile(tile, &1, tile_behavior)) end)
+          |> Enum.reject(fn {tile, _i} -> Utils.has_matching_tile?([tile], dora_tiles, tile_behavior) end)
           |> Enum.map(fn {_tile, i} -> i end)
           {hand_ixs, []}
         value in ["aka", "ao", "kin"] or name == "Mondeikou" ->
@@ -212,10 +213,10 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
           |> Enum.map(fn {_tile, i} -> hand_length + i end)
           winning_tile_ix = hand_length + length(Enum.flat_map(calls, &Utils.call_to_tiles/1))
           {[winning_tile_ix | hand_ixs] ++ flower_ixs, call_ixs}
-        not Enum.empty?(yaku_hints.targets) and not Enum.empty?(yaku_hints.split_defns) ->
-          {standard_targets, other_targets} = Enum.split_with(yaku_hints.targets, & &1 in ~w"hand calls winning_tile flowers last_discard last_called_tile draw")
+        not Enum.empty?(targets) and not Enum.empty?(split_defns) ->
+          {standard_targets, other_targets} = Enum.split_with(targets, & &1 in ~w"hand calls winning_tile flowers last_discard last_called_tile draw")
           {other_hand, other_calls} = Conditions.get_hand_calls_spec(state, winner, other_targets) |> Enum.at(0, {[], []})
-          Utils.get_hovered_yaku_highlights(winner, yaku_hints.split_defns, standard_targets, other_hand, other_calls)
+          Utils.get_hovered_yaku_highlights(winner, split_defns, standard_targets, other_hand, other_calls)
         true -> {[], []}
       end
       # special case yakuhai and ura
@@ -234,13 +235,13 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
         {_title, {text, vars, _priority}} -> {text, vars}
         _ -> {"", %{}}
       end
-      %{yaku_hints |
+      %{yaku_hint |
         hand_ixs: hand_ixs,
         call_ixs: call_ixs,
         desc: desc,
         desc_vars: desc_vars,
       }
-    else nil end
+    end
   end
 
 

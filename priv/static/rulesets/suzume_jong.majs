@@ -1,0 +1,210 @@
+set display_name, "Suzume Mahjong"
+set tutorial_link, "https://github.com/EpicOrange/riichi_advanced/issues/115"
+
+define_global ron_name, "Ron"
+define_global tsumo_name, "Tsumo"
+define_global han, "Han"
+define_global hand_size, 6
+
+define "no_calls"
+
+require "base"
+require "global_mods"
+require "value_honors"
+require "standard_sets"
+require "default_auto_buttons"
+require "ron", %{scoring_key: "ron"}
+require "tsumo", %{scoring_key: "tsumo"}
+
+set wall, ["1s", "1s", "1s", "1s",
+           "2s", "2s", "2s", "2s",
+           "3s", "3s", "3s", "3s",
+           "4s", "4s", "4s", "4s",
+           "5s", "5s", "5s", "5s",
+           "6s", "6s", "6s", "6s",
+           "7s", "7s", "7s", "7s",
+           "8s", "8s", "8s", "8s",
+           "9s", "9s", "9s", "9s",
+           "6z", "6z", "6z", "6z",
+           "7z", "7z", "7z", "7z"]
+
+set max_rounds, 4
+set starting_tiles, 5
+set initial_dead_wall_length, 1
+set display_wall, true
+
+# dora
+on after_initialization do
+  add_rule("Rules", "Dora", "At the beginning of the game, a dora indicator is revealed in the dead wall.", -10)
+  update_rule("Rules", "Dora", "The other 3 copies of the dora indicator are considered dora, and each copy of dora in hand is worth 1 extra han.")
+end
+apply set_append, "revealed_tiles", -1
+
+def calculate_dora, append: true do
+  suzume_dora = 0
+  add_counter("suzume_dora", "count_matching_ways", ["hand_any", -1], ~m"pair:1")
+  add_counter("suzume_dora", "count_matching_ways", ["call_tiles_any", -1], ~m"pair:1")
+  add_counter("suzume_dora", "count_matching_ways", ["winning_tile", -1], ~m"pair:1")
+end
+on before_win do calculate_dora end
+on before_scoring do calculate_dora end
+define_yaku yaku, "Dora", ["suzume_dora", "Han"], suzume_dora >= 1
+on after_start do tag_dora(-1, "dora") end
+
+
+
+# win condition
+on after_initialization do
+  add_rule("Rules", "Win Condition", "You may win with one of the following:", -100)
+  update_rule("Rules", "Win Condition", "- Two sets (sequences or triplets).", -100)
+end
+define_match standard_tenpai, ~m"exhaustive, mentsu:1, taatsu:1"
+define_match standard_win, ~m"exhaustive, mentsu:2"
+apply set_append, "tenpai_definition", ["standard_tenpai"]
+apply set_append, "win_definition", ["standard_win"]
+
+
+
+# yaku
+on after_initialization do
+  add_rule("$value $han", "Dealer Bonus", "%{value} %{han} for being the dealer. This does not count towards minimum points required to win a hand.", %{value: 2, han: !han})
+  add_rule("$value $han", "Sequence", "%{value} %{han} for each sequence in your winning hand. (e.g. %{sequence})", %{sequence: ~t"234s", value: 1, han: !han})
+  add_rule("$value $han", "Triplet", "%{value} %{han} for each triplet in your winning hand. (e.g. %{triplet})", %{triplet: ~t"222s", value: 2, han: !han})
+  add_rule("$value $han", "Chinyao", "%{value} %{han} if your hand only consists of %{tiles}.", %{tiles: ~T"1s9s6z07z", value: 15, han: !han})
+  add_rule("$value $han", "Super Red", "%{value} %{han} if your hand only consists of %{tiles} (red tiles).", %{tiles: ~T"01s02s03s04s0s06s07s08s09s07z", value: 20, han: !han})
+end
+define_yaku dealer_bonus, "Dealer Bonus", [2, !han], seat_is("east")
+define_yaku base_yaku, "Sequence", [1, !han], match(["hand", "winning_tile"], ~m"exhaustive, shuntsu:1, mentsu:1")
+define_yaku base_yaku, "Sequence", [1, !han], match(["hand", "winning_tile"], ~m"exhaustive, shuntsu:2")
+define_yaku base_yaku, "Triplet", [1, !han], match(["hand", "winning_tile"], ~m"exhaustive, koutsu:1, mentsu:1")
+define_yaku base_yaku, "Triplet", [1, !han], match(["hand", "winning_tile"], ~m"exhaustive, koutsu:2")
+# aka is added by aka mods
+require "yaku/tanyao", %{name: "Tanyao", value: 1, closed_only: true}
+require "yaku/chanta", %{chanta_name: "Chanta", chanta_value: 2}
+require "yaku/ryuuiisou", %{list: "yakuman", name: "Ryuuiisou", value: 10}
+define_yaku_precedence "Aka", ["Ryuuiisou"]
+define_yaku yakuman, "Chinyao", [15, !han], winning_hand_consists_of("1s","9s","6z","7z")
+define_yaku yakuman, "Super Red", [20, !han], winning_hand_consists_of("01s", "02s", "03s", "04s", "0s", "06s", "07s", "08s", "09s", "07z")
+on after_initialization do
+  rename_rule_tab("10 Han", "Yakuman")
+  rename_rule_tab("15 Han", "Yakuman")
+  rename_rule_tab("20 Han", "Yakuman")
+end
+
+
+# payment
+on after_initialization do
+  add_rule("Rules", "Dealer Bonus", "The dealer (east player) automatically has +2 points. These points don't count towards the minimum required to win a hand.")
+  add_rule("Rules", "Payments", "If you win by discard, the discarder pays for all points. If you win by self-draw, every player pays points/3 rounded up.")
+end
+on before_win do
+  cond do
+    won_by_draw -> make_responsible_for("others")
+    won_by_discard ->
+      make_responsible_for("last_discarder")
+      as last_discarder do
+        available_points = current_score
+      end
+  end
+end
+
+define_scoring ron do
+  total = points :: "Han"
+  # for a multiple ron, keep track of how much we've paid
+  if total > available_points do
+    total = available_points # silently pay only as much as we have
+  end
+  available_points -= total
+end
+define_scoring tsumo do
+  total = points :: "Han"
+  total /= 3 :: "Self-Draw"
+  total = round_up(total, 1) :: "Round up"
+  if total > current_score do
+    total = current_score # silently pay only as much as we have
+  end
+end
+
+set score_calculation, %{
+  yaku_lists: ["dealer_bonus", "base_yaku", "yaku", "extra_yaku", "yakuman"],
+  extra_yaku_lists: ["dealer_bonus"],
+  point_name: "Han",
+  point2_name: "★",
+  win_by_discard_label: "Ron",
+  win_by_draw_label: "Tsumo",
+  win_by_discard_name: "Ron",
+  win_by_discard_name_2: "Double Ron",
+  win_by_discard_name_3: "Triple Ron",
+  win_by_draw_name: "Tsumo",
+  triple_win_draw_name: "Sanchahou",
+  exhaustive_draw_name: "Ryuukyoku"
+}
+define_yaku_precedence "yakuman", ["yaku", "extra_yaku"]
+
+set default_mods, [
+  "show_waits",
+  "lib/discard_furiten",
+  %{name: "starting_score", config: %{points: 40}},
+  %{name: "lib/min_han", config: %{min: 5}},
+  %{name: "aka1", config: %{man: 0, pin: 0, sou: 1}},
+  %{name: "aka2", config: %{man: 0, pin: 0, sou: 1}},
+  %{name: "aka3", config: %{man: 0, pin: 0, sou: 1}},
+  %{name: "aka4", config: %{man: 0, pin: 0, sou: 1}},
+  %{name: "aka",  config: %{man: 0, pin: 0, sou: 1}},
+  %{name: "aka6", config: %{man: 0, pin: 0, sou: 1}},
+  %{name: "aka7", config: %{man: 0, pin: 0, sou: 1}},
+  %{name: "aka8", config: %{man: 0, pin: 0, sou: 1}},
+  %{name: "aka9", config: %{man: 0, pin: 0, sou: 1}},
+  %{name: "aka_honors", config: %{num: 0, num_7z: 4}},
+  "shiny_dora",
+]
+
+define_mod_category "Suzume-Jong"
+define_mod starting_score, order: -2, name: "Starting Points", desc: "Number of points each player starts with."
+config_mod starting_score, name: "points", values: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100], default: 40
+define_mod discard_furiten, order: 3, name: "Furiten", desc: "You cannot win on a tile you have previously discarded."
+define_mod "lib/min_han", order: 1, name: "Minimum Points", desc: "Your hand must score a minimum number of points to win.)"
+config_mod "lib/min_han", name: "min", values: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], default: 5
+
+define_mod_category "Dora"
+define_mod aka, order: 3, name: "Aka", desc: "Enables aka dora (red fives), worth 1 han each."
+config_mod aka, name: "man", values: [0]
+config_mod aka, name: "pin", values: [0]
+config_mod aka, name: "sou", values: [0,1,2,3,4], default: 1
+define_mod aka1, order: 3, name: "Aka 1", desc: "Adds aka ones, worth 1 han each."
+config_mod aka1, name: "man", values: [0]
+config_mod aka1, name: "pin", values: [0]
+config_mod aka1, name: "sou", values: [0,1,2,3,4], default: 1
+define_mod aka2, order: 3, name: "Aka 2", desc: "Adds aka twos, worth 1 han each."
+config_mod aka2, name: "man", values: [0]
+config_mod aka2, name: "pin", values: [0]
+config_mod aka2, name: "sou", values: [0,1,2,3,4], default: 1
+define_mod aka3, order: 3, name: "Aka 3", desc: "Adds aka threes, worth 1 han each."
+config_mod aka3, name: "man", values: [0]
+config_mod aka3, name: "pin", values: [0]
+config_mod aka3, name: "sou", values: [0,1,2,3,4], default: 1
+define_mod aka4, order: 3, name: "Aka 4", desc: "Adds aka fours, worth 1 han each."
+config_mod aka4, name: "man", values: [0]
+config_mod aka4, name: "pin", values: [0]
+config_mod aka4, name: "sou", values: [0,1,2,3,4], default: 1
+define_mod aka6, order: 3, name: "Aka 6", desc: "Adds aka sixes, worth 1 han each."
+config_mod aka6, name: "man", values: [0]
+config_mod aka6, name: "pin", values: [0]
+config_mod aka6, name: "sou", values: [0,1,2,3,4], default: 1
+define_mod aka7, order: 3, name: "Aka 7", desc: "Adds aka sevens, worth 1 han each."
+config_mod aka7, name: "man", values: [0]
+config_mod aka7, name: "pin", values: [0]
+config_mod aka7, name: "sou", values: [0,1,2,3,4], default: 1
+define_mod aka8, order: 3, name: "Aka 8", desc: "Adds aka eights, worth 1 han each."
+config_mod aka8, name: "man", values: [0]
+config_mod aka8, name: "pin", values: [0]
+config_mod aka8, name: "sou", values: [0,1,2,3,4], default: 1
+define_mod aka9, order: 3, name: "Aka 9", desc: "Adds aka nines, worth 1 han each."
+config_mod aka9, name: "man", values: [0]
+config_mod aka9, name: "pin", values: [0]
+config_mod aka9, name: "sou", values: [0,1,2,3,4], default: 1
+define_mod aka_honors, order: 3, name: "Aka Honors", desc: "Makes chun count as aka, worth 1 han each."
+config_mod aka_honors, name: "num", values: [0]
+config_mod aka_honors, name: "num_7z", values: [0,1,2,3,4], default: 4
+define_mod shiny_dora, order: 4, name: "Shiny Dora", desc: "Make dora display shiny."
+define_mod shinier_dora, order: 4, deps: ["shiny_dora"], name: "Shinier Dora", desc: "Make double dora shinier than normal dora."

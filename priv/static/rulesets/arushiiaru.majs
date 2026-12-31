@@ -51,7 +51,7 @@ apply subtract, "default_mods", [
   %{name: "uma", config: %{_1st: 10, _2nd: 5, _3rd: -5, _4th: -10}},
   "lib/kuikae_nashi",
   "lib/riichi_furiten",
-  %{name: "lib/min_han", config: %{han: "Han", min: 1}},
+  %{name: "lib/min_han", config: %{min: 1}},
   %{name: "suufon_renda", config: %{name: "Suufon Renda"}},
   "suucha_riichi",
   "lib/suukaikan",

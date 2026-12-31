@@ -50,7 +50,7 @@ apply subtract, "default_mods", [
   %{name: "lib/tobi", config: %{below: 0}},
   "lib/kuikae_nashi",
   "lib/riichi_furiten",
-  %{name: "lib/min_han", config: %{han: "Han", min: 1}},
+  %{name: "lib/min_han", config: %{min: 1}},
   %{name: "suufon_renda", config: %{name: "Suufon Renda"}},
   "suucha_riichi",
   "lib/pao_standard", # already preapplied

@@ -778,12 +778,13 @@ defmodule RiichiAdvanced.Utils do
 
   def get_hovered_yaku_highlights(winner, split_defns, standard_targets, other_hand, other_calls) do
     # add "displayed" attribute to all tiles we're displaying
-    smt_hand = winner.smt_hand |> to_salient_attrs() |> add_attr("displayed")
-    {orig_hand, [winning_tile]} = smt_hand |> add_attr("displayed") |> Enum.split(-1)
-    orig_calls = winner.nonflower_calls |> Enum.map(fn {name, call} -> {name, call |> add_attr("displayed")} end)
-    orig_flowers = winner.flowers |> Enum.map(fn {name, call} -> {name, call |> add_attr("displayed")} end)
+    # and remove @ignored_attrs
+    smt_hand = winner.smt_hand |> to_salient_attrs() |> add_attr("displayed") |> remove_attr(@ignored_attrs)
+    {orig_hand, [winning_tile]} = smt_hand |> add_attr("displayed") |> remove_attr(@ignored_attrs) |> Enum.split(-1)
+    orig_calls = winner.nonflower_calls |> Enum.map(fn {name, call} -> {name, call |> add_attr("displayed") |> remove_attr(@ignored_attrs)} end)
+    orig_flowers = winner.flowers |> Enum.map(fn {name, call} -> {name, call |> add_attr("displayed") |> remove_attr(@ignored_attrs)} end)
     orig_flowers_calls = orig_flowers ++ orig_calls
-    winning_tile = winning_tile |> add_attr("displayed")
+    winning_tile = winning_tile |> add_attr("displayed") |> remove_attr(@ignored_attrs)
     tile_behavior = winner.player.tile_behavior
     tile_behavior = update_in(tile_behavior.attrs, &MapSet.put(&1, "displayed"))
 
@@ -803,7 +804,7 @@ defmodule RiichiAdvanced.Utils do
     
     # construct a map that lets us go from winning hand indices to separated hand indices
     # |> IO.inspect(label: "smt_hand", charlists: :as_lists, limit: :infinity)
-    separated_hand = (Enum.reject(winner.separated_hand, & &1 == :"7x") ++ [winner.arranged_winning_tile]) |> to_salient_attrs() |> add_attr("displayed")
+    separated_hand = (Enum.reject(winner.separated_hand, & &1 == :"7x") ++ [winner.arranged_winning_tile]) |> to_salient_attrs() |> add_attr("displayed") |> remove_attr(@ignored_attrs)
     # |> IO.inspect(label: "separated_hand", charlists: :as_lists, limit: :infinity)
     {_, separate_map} = for {tile, i} <- Enum.with_index(smt_hand), reduce: {separated_hand, %{}} do
       {separated_hand, acc} ->

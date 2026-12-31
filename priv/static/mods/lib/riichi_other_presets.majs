@@ -26,7 +26,7 @@ define_preset "tenhou.net", [
   "ura",
   "kandora",
   "show_waits",
-  %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
+  %{name: "lib/min_han", config: %{min: 1}},
   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
   "shiny_dora",
   "first_gets_riichi_sticks"
@@ -58,7 +58,7 @@ define_preset "Riichi City", [
   "ura",
   "kandora",
   "show_waits",
-  %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
+  %{name: "lib/min_han", config: %{min: 1}},
   "cancellable_riichi",
   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
   "shiny_dora",
@@ -90,7 +90,7 @@ define_preset "Amatsuki Mahjong", [
   "ura",
   "kandora",
   "show_waits",
-  %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
+  %{name: "lib/min_han", config: %{min: 1}},
   "cancellable_riichi",
   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}},
   "shiny_dora",
@@ -116,7 +116,7 @@ define_preset "WRC 2022", [
   "kandora",
   %{name: "lib/yaku/riichi_renhou", config: %{is: "Mangan"}},
   "show_waits",
-  %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
+  %{name: "lib/min_han", config: %{min: 1}},
   "cancellable_riichi",
   %{name: "starting_score", config: %{points: 30000}}
 ]
@@ -140,7 +140,7 @@ define_preset "WRC 2025", [
   "kandora",
   %{name: "lib/yaku/riichi_renhou", config: %{is: "Mangan"}},
   "show_waits",
-  %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
+  %{name: "lib/min_han", config: %{min: 1}},
   "cancellable_riichi",
   %{name: "starting_score", config: %{points: 30000}}
 ]
@@ -163,7 +163,7 @@ define_preset "ARML", [
   "kandora",
   %{name: "lib/yaku/riichi_renhou", config: %{is: "Mangan"}},
   "show_waits",
-  %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
+  %{name: "lib/min_han", config: %{min: 1}},
   "cancellable_riichi",
   %{name: "starting_score", config: %{points: 30000}}
 ]
@@ -189,7 +189,7 @@ define_preset "M.League", [
   "ura",
   %{name: "kandora", config: %{immediate: true}},
   "show_waits",
-  %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
+  %{name: "lib/min_han", config: %{min: 1}},
   "cancellable_riichi",
   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}}
 ]
@@ -215,7 +215,7 @@ define_preset "Washizu", [
   "ura",
   %{name: "kandora", config: %{immediate: true}},
   "show_waits",
-  %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
+  %{name: "lib/min_han", config: %{min: 1}},
   "cancellable_riichi",
   %{name: "washizu", config: %{transparents: 3, blood: true}},
   %{name: "aka", config: %{man: 1, pin: 1, sou: 1}}
@@ -370,7 +370,7 @@ define_preset "Just Like Modded Minecraft", [
   "shuugi/uma",
   "shuugi/arisu",
   %{name: "shuugi/golden_chun", config: %{chips: 2}},
-  %{name: "lib/min_han", config: %{min: 1, han: "Han"}},
+  %{name: "lib/min_han", config: %{min: 1}},
   "cancellable_riichi",
   "yes_riichi_ankan",
   "yaku/nippatsu",

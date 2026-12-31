@@ -860,17 +860,17 @@ defmodule RiichiAdvanced.GameState.Actions do
     Utils.try_integer(round(l / to) * to)
   end
   def eval_expression(state, context, ["round_up", [l, r]]) do
-    l = eval_expression(state, context, l) |> trunc()
+    l = eval_expression(state, context, l)
     r = eval_expression(state, context, r)
     to = if r == 0 do 1 else r end
-    remainder = rem(l, to)
-    if remainder == 0 do l else l - remainder + to end
+    remainder = rem(trunc(l), to)
+    if remainder == 0 do l else l - remainder + to end |> trunc()
   end
   def eval_expression(state, context, ["round_down", [l, r]]) do
     l = eval_expression(state, context, l)
     r = eval_expression(state, context, r)
     to = if r == 0 do 1 else r end
-    l - rem(l, to)
+    (l - rem(l, to)) |> trunc()
   end
   def eval_expression(state, context, ["floor_div", [l, r]]) do
     l = eval_expression(state, context, l)
