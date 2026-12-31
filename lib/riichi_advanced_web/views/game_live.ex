@@ -601,6 +601,7 @@ defmodule RiichiAdvancedWeb.GameLive do
       keys = [:hand, :calls, :draw]
       to_update = 
         for {seat, player} <- socket.assigns.state.players,
+            seat in state.available_seats,
             Map.take(player, keys) !== Map.take(state.players[seat], keys),
             do: seat
       socket = if not Enum.empty?(to_update) do
