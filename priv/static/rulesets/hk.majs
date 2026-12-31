@@ -167,6 +167,7 @@ config_mod "lib/yaku/sanshoku", name: "value", values: [3]
 define_mod "lib/yaku/iipeikou", name: "Two Identical Sequences", desc: "Adds the 1 fan hand Two Identical Sequences where you have the same sequence twice (same numbers, same suit)."
 config_mod "lib/yaku/iipeikou", name: "ii_name", values: ["Two Identical Sequences"]
 config_mod "lib/yaku/iipeikou", name: "ii_value", values: [1]
+config_mod "lib/yaku/iipeikou", name: "closed_only", values: [false]
 define_mod "lib/yaku/isshoku_sanjun", name: "Three Identical Sequences", desc: "Adds the 3 fan hand Three Identical Sequences where you have the same sequence three times (same numbers, same suit). Also adds Four Identical Sequences, which is a limit hand (13 fan)."
 config_mod "lib/yaku/isshoku_sanjun", name: "san_name", values: ["Three Identical Sequences"]
 config_mod "lib/yaku/isshoku_sanjun", name: "san_value", values: [3]
