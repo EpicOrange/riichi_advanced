@@ -7,7 +7,7 @@ on before_start do
   add_attr([0, 1, 2, 3], ["fortune", "revealed"])
   add_attr([13, 14, 15, 16], ["fortune", "revealed"])
   add_attr([26, 27, 28, 29], ["fortune", "revealed"])
-  add_attr([39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51], ["fortune", "revealed"])
+  add_attr([39, 40, 41, 42], ["fortune", "revealed"])
 end
 
 on before_win do
