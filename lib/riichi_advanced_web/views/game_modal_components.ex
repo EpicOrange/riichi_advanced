@@ -1,4 +1,5 @@
 defmodule RiichiAdvancedWeb.GameModalComponents do
+  alias Phoenix.LiveView.JS
   alias RiichiAdvanced.GameState
   alias RiichiAdvanced.GameState.Conditions
   alias RiichiAdvanced.GameState.Payment
@@ -327,7 +328,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
               placement={placements[Utils.get_seat(@seat, dir)]} />
           <% end %>
         <% end %>
-        <div id="score-ledger-container" class="score-ledger-container">
+        <div id="score-ledger-container" class="score-ledger-container" phx-mounted={JS.ignore_attributes(["class"])}>
           <%= for {key, _total, line_items} <- format_txns(@txns, @seat, @players) do %>
             <table class={["score-ledger", key]} >
               <thead><tr>
