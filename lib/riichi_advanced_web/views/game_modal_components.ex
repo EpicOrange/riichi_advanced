@@ -678,9 +678,13 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
       {:halt, socket}
     else
       socket = if socket.assigns.state.visible_screen == :winner do
-        assign(socket, :state, %{socket.assigns.state | visible_screen: :scores})
+        socket
+        |> assign(:state, %{socket.assigns.state | visible_screen: :scores})
+        |> assign(:visible_screen, :scores)
       else
-        assign(socket, :state, %{socket.assigns.state | visible_screen: nil})
+        socket
+        |> assign(:state, %{socket.assigns.state | visible_screen: nil})
+        |> assign(:visible_screen, nil)
       end
       {:halt, socket}
     end

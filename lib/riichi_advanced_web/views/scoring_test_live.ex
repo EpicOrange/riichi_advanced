@@ -493,10 +493,12 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
                 else waits end
             end
           else
-            # IO.inspect(state.ruleset, label: "ruleset")
-            # IO.inspect(shanten, label: "shanten")
-            defn = Enum.at(defns, shanten, Enum.at(defns, 0, []))
-            Match.get_waits(hand, [], defn, tile_behavior)
+            if shanten != :infinity do
+              # IO.inspect(state.ruleset, label: "ruleset")
+              # IO.inspect(shanten, label: "shanten")
+              defn = Enum.at(defns, shanten, Enum.at(defns, 0, []))
+              Match.get_waits(hand, [], defn, tile_behavior)
+            else [] end
           end
           case waits do
             [] ->
@@ -894,6 +896,7 @@ defmodule RiichiAdvancedWeb.ScoringTestLive do
   def handle_async(:put_state, {:ok, state}, socket) do
     socket = socket
     |> assign(:state, state)
+    |> assign(:visible_screen, state.visible_screen)
     |> assign(:loading, false)
     {:noreply, socket}
   end
