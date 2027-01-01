@@ -64,7 +64,7 @@ on after_initialization do
   add_rule("Rules", "Win Condition", "You cannot win on a discarded joker.")
   add_rule("Rules", "Scoring", "Only one hand can be scored for each win. Typically all hands are disjoint (you can't have more than one) but in the event that the winning hand is ambiguous, Riichi Advanced picks the highest-scoring one.")
   add_rule("Rules", "Scoring", "If you win by discard, everyone pays you the hand value but the discarder's payment is doubled. If you win by self-draw, all players pay double the hand value.")
-  add_rule("Rules", "Jokers", "There are by default 8 jokers %{joker} in the wall. Any amount of jokers can be used to call tiles. By default, calls that don't use any non-joker tiles are automatically skipped, but you can deactivate this behavior by toggling off the JC button on the bottom-left (you only need to do this once).", %{joker: ~t"11111111j"})
+  add_rule("Rules", "Jokers", "There are by default 8 jokers %{joker} in the wall. Any amount of jokers can be used to call discarded non-joker tiles. By default, calls that don't use any non-joker tiles are automatically skipped, but you can deactivate this behavior by toggling off the JC button on the bottom-left (you only need to do this once).", %{joker: ~t"11111111j"})
   add_rule("Rules", "Jokers", "Joker tiles cannot be called (to form a meld, or to win).")
   add_rule("Rules", "Calls", "You may call Pung/Kong/Quint if a just-discarded tile (not a joker!) matches 2/3/4 of the same tile in hand. You may use any amount of joker tiles for this. Pairs cannot be called. After calling, the involved tiles are shown to all players and cannot be modified. Note that there are no 'replacement tiles' in American mahjong, so in every case you will have to immediately discard from hand after calling. There is no way to 'add' to an existing called meld.")
   add_rule("Rules", "Calls", "(Joker Swapping) During any player's turn, they can replace a tile in hand if it matches an existing meld on the table (not just their own melds!) that contains a joker. This action swaps the tile in hand with the meld's joker.")
@@ -125,7 +125,6 @@ define_mod "american/am_card_ATeacherFirst", name: "ATF Card", desc: "Play with 
 define_mod "american/am_card_MahjLife", name: "MahjLife Card", desc: "Play with the free MahjLife Card.", conflicts: ["Card"]
 # define_mod "american/WIP_am_card_MahjForAll_Evergreen", name: "MahjForAll Evergreen Card (beta)", desc: "Play with the free MahjForAll Evergreen Card. Six hands are not yet implemented.", conflicts: ["Card"]
 define_mod "american/BETA_am_card_AMJForEveryone", name: "AMJFE Card (beta)", desc: "Play with the free American Mah Jongg for Everyone Card. The 75-point hand is not yet implemented.", conflicts: ["Card"]
-define_mod "american/am_card_free", name: "Card-Free (beta)", desc: "Play with card-free rules: your hand must consist of two types of melds only, and these melds must match one of the following patterns: Any Like Numbers, NEWS, NS, EW, 369, 2468, 135, 357, 579, or Consecutive Run.", conflicts: ["Card"]
 define_mod_category "Other"
 define_mod "american/show_nearest_american_hand", name: "Show Nearest Hands", desc: "Add some UI that shows nearest hands."
 

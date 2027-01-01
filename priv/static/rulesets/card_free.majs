@@ -1,0 +1,223 @@
+# TODO
+# - Since we can't use the joker solver, we don't benefit from knowing the identities of jokers
+# - Therefore there's not really a way to assert a hand shape to score by
+# - This only matters because of jokers
+# - For example 222255m2255p1111j can be either:
+#   + 2222m 55m 22p 55p 11j 11j: scores pair bonus
+#   + 2222m1j 55m1j 22p1j 55p1j: scores quints
+# - Currently, we'll score both pair bonus and quints for this
+
+define_base_ruleset american
+set display_name, "Card-Free American Mahjong"
+set tutorial_link, "https://cardfreemahj.com/rules/"
+
+# remove cards
+remove_mod "american/am_card_nmjl"
+remove_mod "american/am_card_press_2026"
+remove_mod "american/BETA_am_card_TML_Big_2026"
+remove_mod "american/am_card_OMM_International_2026"
+remove_mod "american/am_card_AMJS_2026"
+remove_mod "american/BETA_am_card_Shari_Vegas"
+remove_mod "american/am_card_ILoveMahj"
+remove_mod "american/am_card_ATeacherFirst"
+remove_mod "american/am_card_MahjLife"
+remove_mod "american/BETA_am_card_AMJForEveryone"
+# no nearest hand
+remove_mod "american/show_nearest_american_hand"
+# no dead hand declaring
+apply delete_key, "buttons", "declare_dead_0_shimocha"
+apply delete_key, "buttons", "declare_dead_0_toimen"
+apply delete_key, "buttons", "declare_dead_0_kamicha"
+apply delete_key, "buttons", "declare_dead_1_cancel"
+apply delete_key, "auto_buttons", "_5_auto_no_dead_call"
+# don't use the alternate win screen display, since we don't have concrete yaku
+apply set, "score_calculation.arrange_american_yaku", false
+
+on after_initialization do
+  delete_rule("Rules", "Win Condition")
+  delete_rule("Rules", "Scoring")
+  delete_rule("Rules", "Dead Hand")
+  add_rule("Rules", "Win Condition", "A winning hand consists of a 14-tile shape ('pattern') whose tiles match a theme ('category'). A pattern consists of exactly 2 block types (pair, pung, kong, quint) that make up a hand of 14 tiles.  Jokers can be used in pungs, kongs, and quints, but not pairs. Examples:", -100)
+  add_rule("Rules", "Win Condition", "- %{ex1} Pungs and kongs.", %{ex1: ~t"2222m6x2222p6x33m6x333s 3s"})
+  add_rule("Rules", "Win Condition", "- %{ex2} Pairs and kongs.", %{ex2: ~t"22m6x22p6x22s6x333m6x3333s 3m"})
+  add_rule("Rules", "Win Condition", "- %{ex3} Pungs and quints.", %{ex3: ~t"222m6x222p6x22s6x3333s1j 2s"})
+  add_rule("Rules", "Win Condition", "Your blocks also must match one of the six categories, which are:")
+  add_rule("Rules", "Win Condition", "- Any Like Numbers: You have three blocks of the same number tile, all different suits.")
+  add_rule("Rules", "Win Condition", "- Winds: You have four wind blocks (one of each wind) OR two wind blocks (opposite winds).")
+  add_rule("Rules", "Win Condition", "- Consecutive Run: You have three blocks of adjacent number tiles like 333 444 555. Suit is irrelevant.")
+  add_rule("Rules", "Win Condition", "- Consecutive Odds (13579): You have three blocks of adjacent odd number tiles like 333 555 777. Suit is irrelevant.")
+  add_rule("Rules", "Win Condition", "- Consecutive Evens (2468): You have three blocks of adjacent even number tiles like 222 444 666. Suit is irrelevant.")
+  add_rule("Rules", "Win Condition", "- Multiples of Three (369): You have three blocks: one is 3, one is 6, one is 9. Suit is irrelevant.")
+  add_rule("Rules", "Win Condition", "There is no bonus for matching two categories at once.")
+  add_rule("Rules", "Win Condition", "Card-Free also allows for four special hands. See the section below.")
+
+  add_rule("Rules", "Special Hands", "Instead of a standard hand with two shapes matching a category, you may form one of the following instead:", -90)
+  add_rule("Rules", "Special Hands", "- Seven Pairs (+10 points). Your hand still has to match a category, but you'll have 7 blocks to do that.")
+  add_rule("Rules", "Special Hands", "- Dragon's Love (flat 50 points): Two dragon kongs and two flower pungs. %{love}", %{love: ~t"0000z6x7777z6x13f6x134 2f"})
+  add_rule("Rules", "Special Hands", "- Dragon's Wings (flat 50 points): Three dragon kongs and a pair of 1 bamboo. %{wings}", %{wings: ~t"0000z6x666z6x7777z6x11s 6z"})
+  add_rule("Rules", "Special Hands", "- Dragon's Breath (flat 100 points): Seven pairs, one of each dragon and wind. %{breath}", %{breath: ~t"00z6x66z6x77z6x4z6x11z6x33z6x22z 4z"})
+  add_rule("Rules", "Other Blocks", "You can form a limited number of special blocks. They don't count towards any category, but you score more for having them.")
+  add_rule("Rules", "Other Blocks", "- Any two flowers may be used as a pair %{flowers}. You can only have at most one flower pair. Like with all pairs, jokers cannot be used. Flowers cannot form pungs, kongs, or quints.", %{flowers: ~t"1f3g"})
+  add_rule("Rules", "Other Blocks", "- Your hand may include blocks of dragon tiles %{dragons}. You can only have at most one block for each dragon.", %{dragons: ~t"666z"})
+  add_rule("Rules", "Other Blocks", "- One of each wind %{news} can be used as a kong. You can only have one NEWS block. You cannot use jokers to form NEWS, and you cannot meld a NEWS kong, but you can declare Mah Jongg to finish a NEWS kong.", %{news: ~t"4132z"})
+
+  add_rule("Rules", "Scoring", "Scoring is additive and consists of the following.", -80)
+  add_rule("Rules", "Scoring", "- (Base Points) +25 points for winning.")
+  add_rule("Rules", "Scoring", "- (Seven Pairs) +10 points for having seven pairs.")
+  add_rule("Rules", "Scoring", "- (Pairs Bonus) +5 points for having 3-5 pairs.")
+  add_rule("Rules", "Scoring", "- (Quints Bonus) +5 points per quint.")
+  add_rule("Rules", "Scoring", "- (Set Bonus) +5 points if only number tiles used.")
+  add_rule("Rules", "Scoring", "- (also Set Bonus) +5 points if only wind tiles used.")
+  add_rule("Rules", "Scoring", "- (Suit Bonus) +5 points if your hand consists of only one suit (number tiles and dragon tiles). %{white} is dots, %{green} is bams, %{red} is craks.", %{white: ~t"0z", green: ~t"6z", red: ~t"7z"})
+  add_rule("Rules", "Scoring", "- (Concealed Bonus) +10 points for having no exposures.")
+  add_rule("Rules", "Scoring", "- (Self-Drawn) x2 points for self-drawing your winning tile.")
+  add_rule("Rules", "Scoring", "- (Jokerless) x2 points for not using any jokers.")
+  add_rule("Rules", "Scoring", "Special hands are scored as stated above. Note that none of the bonuses above apply to special hands; you will not earn x2 for self-drawn and no jokers.")
+end
+
+define_set am_pung, ~s"0 0 0"
+define_set am_kong, ~s"0 0 0 0|1z 2z 3z 4z"
+define_set am_quint, ~s"0 0 0 0 0"
+
+# category
+define_match any_like_numbers_true, ~a"X0a X0b X0c"
+define_match any_like_numbers_false, ~a"NN|EE|WW|SS", ~a"X0 X1|X0 X2|X0 X3|X0 X4|X0 X5|X0 X6|X0 X7|X0 X8"
+define_match winds_news_true, ~a"NN EE WW SS"
+define_match winds_news_false, ~a"X0"
+define_match winds_ns_true, ~a"NN SS"
+define_match winds_ns_false, ~a"X0", ~a"EE|WW"
+define_match winds_ew_true, ~a"EE WW"
+define_match winds_ew_false, ~a"X0", ~a"NN|SS"
+define_match num_369_true, ~a"3 6 9"
+define_match num_369_false, ~a"1|2|4|5|7|8|NN|EE|WW|SS"
+define_match num_2468_true, ~a"2 4 6", ~a"4 6 8"
+define_match num_2468_false, ~a"1|3|5|7|9|NN|EE|WW|SS"
+define_match num_135_true, ~a"1 3 5"
+define_match num_135_false, ~a"2|4|6|8|9|NN|EE|WW|SS"
+define_match num_579_true, ~a"5 7 9"
+define_match num_579_false, ~a"2|4|6|8|1|NN|EE|WW|SS"
+define_match num_357_true, ~a"3 5 7"
+define_match num_357_false, ~a"2|4|6|8|1|9|NN|EE|WW|SS"
+define_match consecutive_run_34_true, ~a"X0 X1 X2"
+define_match consecutive_run_34_false, ~a"X0 X4|X0 X5|X0 X6|X0 X7|X0 X8", ~a"NN|EE|WW|SS"
+define_match consecutive_run_56_true, ~a"X0 X1 X2 X3 X4"
+define_match consecutive_run_56_false, ~a"X0 X6|X0 X7|X0 X8", ~a"NN|EE|WW|SS"
+
+# block pattern
+# 3 unique blocks
+define_match blocks_7, ~m"exhaustive, am_quint:1, am_pung:2"
+define_match blocks_8, ~m"exhaustive, am_quint:2, am_kong:1"
+# 4 unique blocks
+define_match blocks_1, ~m"exhaustive, am_kong:3, nojoker, pair:1"
+define_match blocks_6, ~m"exhaustive, am_quint:2, nojoker, pair:2"
+define_match blocks_9, ~m"exhaustive, am_kong:2, am_pung:2"
+# 5 unique blocks
+define_match blocks_2, ~m"exhaustive, am_kong:2, nojoker, pair:3"
+define_match blocks_4, ~m"exhaustive, am_pung:4, nojoker, pair:1"
+# 6 unique blocks
+define_match blocks_3, ~m"exhaustive, am_kong:1, nojoker, pair:5"
+define_match blocks_5, ~m"exhaustive, am_pung:2, nojoker, pair:4"
+# 7 unique blocks
+define_match blocks_10, ~m"exhaustive, nojoker, pair:7"
+
+define_match am_dragons_love, ~a"DDDDa DDDDb FFF FFF"
+define_set am_dragons_wings, ~s"1s 1s 0z 0z 0z 0z 6z 6z 6z 6z 7z 7z 7z 7z"
+define_match am_dragons_wings, ~m"am_dragons_wings:1"
+define_match am_dragons_breath, ~a"NN EE WW SS RR GG 00"
+define_match dragon_hand_win, "am_dragons_love", "am_dragons_wings", "am_dragons_breath"
+
+define_set unique_tile, ~s"""
+    1m | 2m | 3m | 4m | 5m | 6m | 7m | 8m | 9m
+  | 1p | 2p | 3p | 4p | 5p | 6p | 7p | 8p | 9p
+  | 1s | 2s | 3s | 4s | 5s | 6s | 7s | 8s | 9s
+  | 1z | 2z | 3z | 4z | 0z | 6z | 7z | 1f
+  """
+define_match unique_3, ~m"(unique unique_tile):3"
+define_match unique_4, ~m"(unique unique_tile):4"
+define_match unique_5, ~m"(unique unique_tile):5"
+define_match unique_6, ~m"(unique unique_tile):6"
+
+apply set_prepend, "score_calculation.yaku_lists", ["base_yaku"]
+
+define_yaku base_yaku, "Any Like Numbers", [25, "Pts"],
+  match(["hand", "call_tiles", "winning_tile"], ["any_like_numbers_true"])
+    and not_match(["hand", "call_tiles", "winning_tile"], ["any_like_numbers_false"])
+define_yaku base_yaku, "Winds", [25, "Pts"],
+  match(["hand", "call_tiles", "winning_tile"], ["winds_news_true"])
+    and not_match(["hand", "call_tiles", "winning_tile"], ["winds_news_false"])
+  or match(["hand", "call_tiles", "winning_tile"], ["winds_ns_true"])
+    and not_match(["hand", "call_tiles", "winning_tile"], ["winds_ns_false"])
+  or match(["hand", "call_tiles", "winning_tile"], ["winds_ew_true"])
+    and not_match(["hand", "call_tiles", "winning_tile"], ["winds_ew_false"])
+define_yaku base_yaku, "369", [25, "Pts"],
+  match(["hand", "call_tiles", "winning_tile"], ["num_369_true"])
+    and not_match(["hand", "call_tiles", "winning_tile"], ["num_369_false"])
+define_yaku base_yaku, "2468", [25, "Pts"],
+  match(["hand", "call_tiles", "winning_tile"], ["num_2468_true"])
+    and not_match(["hand", "call_tiles", "winning_tile"], ["num_2468_false"])
+define_yaku base_yaku, "13579", [25, "Pts"],
+  match(["hand", "call_tiles", "winning_tile"], ["num_135_true"])
+    and not_match(["hand", "call_tiles", "winning_tile"], ["num_135_false"])
+  or match(["hand", "call_tiles", "winning_tile"], ["num_357_true"])
+    and not_match(["hand", "call_tiles", "winning_tile"], ["num_579_false"])
+  or match(["hand", "call_tiles", "winning_tile"], ["num_357_true"])
+    and not_match(["hand", "call_tiles", "winning_tile"], ["num_579_false"])
+define_yaku base_yaku, "Consecutive Run", [25, "Pts"],
+  match(["hand", "call_tiles", "winning_tile"], ["consecutive_run_34_true"])
+    and not_match(["hand", "call_tiles", "winning_tile"], ["consecutive_run_34_false"])
+  or match(["hand", "call_tiles", "winning_tile"], ["consecutive_run_56_true"])
+    and not_match(["hand", "call_tiles", "winning_tile"], ["consecutive_run_56_false"])
+define_yaku_precedence "Any Like Numbers", ["Winds"]
+define_yaku_precedence "Winds", ["369"]
+define_yaku_precedence "369", ["2468"]
+define_yaku_precedence "2468", ["13579"]
+define_yaku_precedence "13579", ["Consecutive Run"]
+
+define_yaku yaku, "Pairs Bonus", [5, "Pts"], match(["hand", "call_tiles", "winning_tile"], ["blocks_2", "blocks_3", "blocks_5"])
+define_yaku yaku, "Seven Pairs", [10, "Pts"], match(["hand", "call_tiles", "winning_tile"], ["blocks_10"]), ["Pairs Bonus"]
+define_yaku yaku, "Quints", [5, "Pts"], match(["hand", "call_tiles", "winning_tile"], ["blocks_7"])
+define_yaku yaku, "Quints", [10, "Pts"], match(["hand", "call_tiles", "winning_tile"], ["blocks_8", "blocks_6"])
+define_yaku yaku, "Set Bonus", [5, "Pts"], not_match(["hand", "call_tiles", "winning_tile"], ~m"(1z 2z 3z 4z 0z 6z 7z 1f):1")
+define_yaku yaku, "Set Bonus", [5, "Pts"], winning_hand_consists_of(~t"1234067z")
+define_yaku yaku, "Suit Bonus", [5, "Pts"],
+     winning_hand_consists_of(~t"123456789m7z")
+  or winning_hand_consists_of(~t"123456789p0z")
+  or winning_hand_consists_of(~t"123456789s6z")
+define_yaku yaku, "Concealed", [10, "Pts"], has_no_call_named("am_pung", "am_kong", "am_quint")
+define_yaku extra_yaku, "Self-Drawn", [2, "×"], won_by_draw
+# jokerless is in base amerijong
+remove_yaku extra_yaku, "Heavenly"
+remove_yaku extra_yaku, "Earthly"
+
+define_yaku yaku, "Dragon's Love", [50, "Pts"], match(["hand", "call_tiles", "winning_tile"], ~m"am_dragons_love:1")
+define_yaku yaku, "Dragon's Wings", [50, "Pts"], match(["hand", "call_tiles", "winning_tile"], ~m"am_dragons_wings:1")
+define_yaku yaku, "Dragon's Breath", [100, "Pts"], match(["hand", "call_tiles", "winning_tile"], ~m"am_dragons_breath:1")
+define_yaku_precedence "Dragon's Love", ["base_yaku"]
+define_yaku_precedence "Dragon's Wings", ["base_yaku"]
+define_yaku_precedence "Dragon's Breath", ["base_yaku"]
+
+define_const win_con_draw, match(["hand", "call_tiles", "draw"], ["dragon_hand_win"])
+    or ((
+       (match(["hand", "call_tiles", "draw"], ["unique_3"]) and match(["hand", "call_tiles", "draw"], ["blocks_7", "blocks_8"]))
+    or (match(["hand", "call_tiles", "draw"], ["unique_4"]) and match(["hand", "call_tiles", "draw"], ["blocks_1", "blocks_6", "blocks_9"]))
+    or (match(["hand", "call_tiles", "draw"], ["unique_5"]) and match(["hand", "call_tiles", "draw"], ["blocks_2", "blocks_4"]))
+    or (match(["hand", "call_tiles", "draw"], ["unique_6"]) and match(["hand", "call_tiles", "draw"], ["blocks_3", "blocks_5"]))
+    ) and (
+       (match(["hand", "call_tiles", "draw"], ["any_like_numbers_true"]) and not_match(["hand", "call_tiles", "draw"], ["any_like_numbers_false"]))
+    or (match(["hand", "call_tiles", "draw"], ["winds_news_true"]) and not_match(["hand", "call_tiles", "draw"], ["winds_news_false"]))
+    or (match(["hand", "call_tiles", "draw"], ["winds_ns_true"]) and not_match(["hand", "call_tiles", "draw"], ["winds_ns_false"]))
+    or (match(["hand", "call_tiles", "draw"], ["winds_ew_true"]) and not_match(["hand", "call_tiles", "draw"], ["winds_ew_false"]))
+    or (match(["hand", "call_tiles", "draw"], ["num_369_true"]) and not_match(["hand", "call_tiles", "draw"], ["num_369_false"]))
+    or (match(["hand", "call_tiles", "draw"], ["num_2468_true"]) and not_match(["hand", "call_tiles", "draw"], ["num_2468_false"]))
+    or (match(["hand", "call_tiles", "draw"], ["num_135_true"]) and not_match(["hand", "call_tiles", "draw"], ["num_135_false"]))
+    or (match(["hand", "call_tiles", "draw"], ["num_579_true"]) and not_match(["hand", "call_tiles", "draw"], ["num_579_false"]))
+    or (match(["hand", "call_tiles", "draw"], ["num_357_true"]) and not_match(["hand", "call_tiles", "draw"], ["num_357_false"]))
+    or (match(["hand", "call_tiles", "draw"], ["consecutive_run_34_true"]) and not_match(["hand", "call_tiles", "draw"], ["consecutive_run_34_false"]))
+    or (match(["hand", "call_tiles", "draw"], ["consecutive_run_56_true"]) and not_match(["hand", "call_tiles", "draw"], ["consecutive_run_56_false"]))
+  ))
+
+define_const win_con_discard, @win_con_draw
+replace all, "constants.win_con_discard", "draw", "last_discard"
+
+apply append, "buttons.mahjong_draw.show_when", +@win_con_draw
+apply append, "buttons.mahjong_discard.show_when", +@win_con_discard

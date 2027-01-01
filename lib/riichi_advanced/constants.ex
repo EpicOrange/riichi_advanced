@@ -504,6 +504,7 @@ defmodule RiichiAdvanced.Constants do
     {"taiwanese",    "Taiwanese", "16-tile mahjong with riichi mechanics."},
     {"bloody30faan", "Bloody 30-Faan Jokers", "Bloody end rules mahjong, with Vietnamese jokers, and somehow more yaku than MCR."},
     {"american",     "American (NMJL)", "American Mah-Jongg. Assemble hands with jokers, and declare other players' hands dead. Rules are slightly different from MJME 2024 (see rules page)."},
+    {"card_free",    "American (Card-Free)", "Card-Free American Mah-Jongg. Adapt your hand to the nearest category based on vibes, instead of a card. This is in beta since it's buggy and the AI doesn't know how to play."},
     {"vietnamese",   "Vietnamese", "Mahjong with eight differently powerful joker tiles."},
     {"malaysian",    "Malaysian", "Three-player mahjong with 16 flowers, a unique joker tile, and instant payouts."},
     {"singaporean",  "Singaporean", "Mahjong with various instant payouts and various unique ways to get penalized by pao."},

@@ -182,7 +182,7 @@ defmodule RiichiAdvanced.GameState.American do
   end
 
   def is_american_match_definition?(match_definition) do
-    is_binary(match_definition) and String.contains?(match_definition, " ")
+    is_binary(match_definition) and (String.contains?(match_definition, " ") or String.contains?(match_definition, "|"))
   end
 
   @decorate cacheable(cache: RiichiAdvanced.Cache.Memo, key: {:translate_american_match_definitions, am_match_definitions}, opts: [ttl: :timer.seconds(10)])

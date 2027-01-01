@@ -2264,27 +2264,22 @@ defmodule RiichiAdvanced.GameState do
   end
 
   def handle_cast({:calculate_closest_american_hands, seats}, state) do
-    win_definition = Rules.get(state.rules_ref, "win_definition", [])
-    # the am_card_free mod sets win_definition to the empty one, because it uses an alternate wincon
-    # in which case we don't calculate closest hands
-    if win_definition != [[]] do
-      if state.calculate_closest_american_hands_pid do
-        Process.exit(state.calculate_closest_american_hands_pid, :kill)
+    if state.calculate_closest_american_hands_pid do
+      Process.exit(state.calculate_closest_american_hands_pid, :kill)
+    end
+    self = self()
+    {:ok, pid} = Task.start(fn ->
+      for seat <- seats do
+        # player = state.players[seat]
+        use_difficulty? = true # "match_start" not in player.status
+        closest_american_hands = American.calculate_closest_american_hands(state, seat, 5, use_difficulty?)
+        GenServer.cast(self, {:set_closest_american_hands, seat, closest_american_hands})
+        # IO.inspect(closest_american_hands |> Enum.map(& &1.pairing_r), label: "#{inspect(player.hand)} #{inspect(player.draw)}\n#{inspect(player.calls)}\ndone calculating closest american hands for seat #{seat}")
       end
-      self = self()
-      {:ok, pid} = Task.start(fn ->
-        for seat <- seats do
-          # player = state.players[seat]
-          use_difficulty? = true # "match_start" not in player.status
-          closest_american_hands = American.calculate_closest_american_hands(state, seat, 5, use_difficulty?)
-          GenServer.cast(self, {:set_closest_american_hands, seat, closest_american_hands})
-          # IO.inspect(closest_american_hands |> Enum.map(& &1.pairing_r), label: "#{inspect(player.hand)} #{inspect(player.draw)}\n#{inspect(player.calls)}\ndone calculating closest american hands for seat #{seat}")
-        end
-      end)
-      state = state
-      |> Map.put(:calculate_closest_american_hands_pid, pid)
-      {:noreply, state}
-    else {:noreply, state} end
+    end)
+    state = state
+    |> Map.put(:calculate_closest_american_hands_pid, pid)
+    {:noreply, state}
   end
 
   def handle_cast({:set_playable_indices, seat, hand_hash, playable_indices}, state) do
