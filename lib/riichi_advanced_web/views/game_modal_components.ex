@@ -147,7 +147,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
       tile_behavior = winner.player.tile_behavior
       score_rules = Rules.get(state.rules_ref, "score_calculation")
       value = Utils.get_from_points_list(value, score_rules["point_name"])
-      value = if value == 0 do Utils.get_from_points_list(value, score_rules["shuugi_name"]) else value end
+      value = if value == 0 do Utils.get_from_points_list(yaku_hint.value, score_rules["shuugi_name"]) else value end
       winning_tile = winner.arranged_winning_tile
       hand = Utils.to_salient_attrs(Enum.reject(winner.separated_hand, & &1 == :"7x") ++ [winning_tile])
       hand_length = length(hand) - 1
