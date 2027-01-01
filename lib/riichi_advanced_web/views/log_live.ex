@@ -34,6 +34,8 @@ defmodule RiichiAdvancedWeb.LogLive do
     |> assign(:marking, false)
     |> assign(:revealed_tiles, nil)
     |> assign(:waiting_on_timer, false)
+    |> assign(:visible_screen, nil)
+    |> assign(:timer, 0)
     |> assign(:prev_timer, 0)
     |> assign(:tutorial_state, nil)
     |> assign(:interaction_state, %InteractionState{})
@@ -130,6 +132,8 @@ defmodule RiichiAdvancedWeb.LogLive do
       client_settings={@client_settings}
       display_riichi_sticks={@display_riichi_sticks}
       display_honba={@display_honba}
+      timer={@timer}
+      visible_screen={@visible_screen}
       waiting_on_timer={@waiting_on_timer}
       arrow_hovered={@arrow_hovered}
       yaku_hover_info={@yaku_hover_info}
@@ -349,6 +353,21 @@ defmodule RiichiAdvancedWeb.LogLive do
     else
       {:noreply, socket}
     end
+  end
+
+  def handle_info(%{topic: topic, event: "timer_updated", payload: %{"timer" => timer}}, socket) do
+    if topic == (socket.assigns.ruleset <> ":" <> socket.assigns.room_code) do
+      socket = assign(socket, :timer, timer)
+
+      # reset waiting_on_timer to false if timer hits 0 or is not lower than last timer
+      socket = if timer == 0 or timer >= socket.assigns.prev_timer do
+        socket
+        |> assign(:waiting_on_timer, false)
+        |> assign(:prev_timer, timer)
+      else socket end
+
+      {:noreply, socket}
+    else {:noreply, socket} end
   end
 
   def handle_info(%{topic: topic, event: "play_sound", payload: %{"seat" => seat, "path" => path}}, socket) do

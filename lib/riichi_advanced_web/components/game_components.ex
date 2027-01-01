@@ -23,6 +23,9 @@ defmodule RiichiAdvancedWeb.GameComponents do
     |> assign(:lang, Map.get(assigns, "lang", "en"))
     |> assign(:client_settings, %{})
     # for <.score_window>
+    |> assign(:visible_screen, nil)
+    |> assign(:timer, 0)
+    |> assign(:prev_timer, 0)
     |> assign(:waiting_on_timer, false)
     |> assign(:arrow_hovered, nil)
     |> assign(:yaku_hover_info, %RiichiAdvancedWeb.GameModalComponents.YakuHoverInfo{})
@@ -41,6 +44,8 @@ defmodule RiichiAdvancedWeb.GameComponents do
   attr :client_settings, :any, required: true
   attr :display_riichi_sticks, :any, required: true
   attr :display_honba, :any, required: true
+  attr :timer, :any, required: true
+  attr :visible_screen, :any, required: true
   attr :waiting_on_timer, :any, required: true
   attr :arrow_hovered, :any, required: true
   attr :yaku_hover_info, :any, required: true
@@ -148,9 +153,9 @@ defmodule RiichiAdvancedWeb.GameComponents do
       <.win_window
         lang={@lang}
         client_settings={@client_settings}
-        timer={@state.timer}
+        timer={@timer}
         waiting_on_timer={@waiting_on_timer}
-        visible_screen={@state.visible_screen}
+        visible_screen={@visible_screen}
         winner={Map.get(@state.winners, Enum.at(@state.winner_seats, @state.winner_index), nil)}
         yaku_hover_info={@yaku_hover_info} />
       <.score_window
@@ -161,10 +166,10 @@ defmodule RiichiAdvancedWeb.GameComponents do
         winners={@state.winners}
         delta_scores={@state.delta_scores}
         delta_scores_reason={@state.delta_scores_reason}
-        timer={@state.timer}
+        timer={@timer}
         arrow_hovered={@arrow_hovered}
         waiting_on_timer={@waiting_on_timer}
-        visible_screen={@state.visible_screen}
+        visible_screen={@visible_screen}
         available_seats={@state.available_seats}
         txns={@state.txns}
         kyoku={@state.kyoku}
@@ -174,7 +179,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
         lang={@lang}
         client_settings={@client_settings}
         players={@state.players}
-        visible_screen={@state.visible_screen} />
+        visible_screen={@visible_screen} />
       <.error_window lang={@lang} error={@state.error} client_settings={@client_settings} :if={@state.error != nil}/>
       <%= if @viewer != :spectator do %>
         <div class="buttons" data-waiting={pt(@lang, "Text for a button pending a response.", "Waiting...")} :if={not @interaction_state.hide_buttons and @state.players[@seat].declared_yaku != []}>

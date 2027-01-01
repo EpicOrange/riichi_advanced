@@ -144,6 +144,9 @@ defmodule RiichiAdvancedWeb.GameLive do
     |> assign(:loading, true)
     |> assign(:marking, false)
     |> assign(:revealed_tiles, nil)
+    |> assign(:waiting_on_timer, false)
+    |> assign(:visible_screen, nil)
+    |> assign(:timer, 0)
     |> assign(:prev_timer, 0)
     |> assign(:tutorial_state, nil)
     |> assign(:interaction_state, %InteractionState{})
@@ -245,6 +248,8 @@ defmodule RiichiAdvancedWeb.GameLive do
       client_settings={@client_settings}
       display_riichi_sticks={@display_riichi_sticks}
       display_honba={@display_honba}
+      timer={@timer}
+      visible_screen={@visible_screen}
       waiting_on_timer={@waiting_on_timer}
       arrow_hovered={@arrow_hovered}
       yaku_hover_info={@yaku_hover_info}
@@ -582,11 +587,6 @@ defmodule RiichiAdvancedWeb.GameLive do
         update_tutorial_state(socket, &Tutorial.receive_update(&1, state.last_event))
       else socket end
 
-      # reset waiting_on_timer to false if timer hits 0 or is higher than last timer
-      socket = if state.timer == 0 or state.timer >= socket.assigns.prev_timer do
-        assign(socket, :waiting_on_timer, false)
-      else socket end
-
       # reset anims if visible screen changed to nil
       socket = if socket.assigns.state.visible_screen != nil and state.visible_screen == nil do
         push_event(socket, "new-round", %{})
@@ -614,9 +614,21 @@ defmodule RiichiAdvancedWeb.GameLive do
       |> assign(:revealed_tiles, RiichiAdvanced.GameState.get_revealed_tiles(state))
       |> assign(:marking, RiichiAdvanced.GameState.Marking.needs_marking?(state, socket.assigns.seat))
       {:noreply, socket}
-    else
+    else {:noreply, socket} end
+  end
+
+  def handle_info(%{topic: topic, event: "timer_updated", payload: %{"timer" => timer, "visible_screen" => visible_screen}}, socket) do
+    if topic == (socket.assigns.ruleset <> ":" <> socket.assigns.room_code) do
+      socket = assign(socket, :timer, timer)
+      socket = assign(socket, :visible_screen, visible_screen)
+
+      # reset waiting_on_timer to false if timer hits 0 or is not lower than last timer
+      socket = if timer == 0 or timer >= socket.assigns.prev_timer do
+        assign(socket, :waiting_on_timer, false)
+      else socket end
+
       {:noreply, socket}
-    end
+    else {:noreply, socket} end
   end
 
   def handle_info(%{topic: topic, event: "play_sound", payload: %{"seat" => seat, "path" => path}}, socket) do

@@ -1283,6 +1283,13 @@ defmodule RiichiAdvanced.GameState do
     state
   end
 
+  def broadcast_timer(state) do
+    if not state.log_loading_mode do
+      RiichiAdvancedWeb.Endpoint.broadcast(state.ruleset <> ":" <> state.room_code, "timer_updated", %{"timer" => state.timer, "visible_screen" => state.visible_screen})
+    end
+    state
+  end
+
   def play_sound(state, path, seat \\ nil) do
     if not state.log_loading_mode do
       RiichiAdvancedWeb.Endpoint.broadcast(state.ruleset <> ":" <> state.room_code, "play_sound", %{"seat" => seat, "path" => path})
@@ -2123,8 +2130,7 @@ defmodule RiichiAdvanced.GameState do
         state = Map.put(state, :timer, state.timer - 1)
         state
     end
-    # TODO shouldn't have to broadcast whole state just for timer ticks
-    state = broadcast_state_change(state)
+    state = broadcast_timer(state)
     {:noreply, state}
   end
 

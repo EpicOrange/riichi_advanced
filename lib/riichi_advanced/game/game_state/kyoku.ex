@@ -20,6 +20,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
   defp start_timer(state) do
     state = Map.put(state, :timer, Rules.get(state.rules_ref, "win_timer", 30))
     state = update_all_players(state, fn seat, player -> %{ player | ready: is_pid(Map.get(state, seat)) } end)
+    state = broadcast_timer(state)
     
     state = cond do
       state.log_loading_mode ->
@@ -118,6 +119,7 @@ defmodule RiichiAdvanced.GameState.Kyoku do
   def finish_viewing_score_screen(state) when not state.log_seeking_mode and state.winner_index < length(state.winners) do
     # need to view yaku, go to winner screen
     state = Map.put(state, :visible_screen, :winner)
+    state = broadcast_timer(state)
     state
   end
   def finish_viewing_score_screen(state) do

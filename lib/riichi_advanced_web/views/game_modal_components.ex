@@ -327,7 +327,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
               placement={placements[Utils.get_seat(@seat, dir)]} />
           <% end %>
         <% end %>
-        <div id="score-ledger-container" class="score-ledger-container" :if={@txns != nil and @players != nil}>
+        <div id="score-ledger-container" class="score-ledger-container">
           <%= for {key, _total, line_items} <- format_txns(@txns, @seat, @players) do %>
             <table class={["score-ledger", key]} >
               <thead><tr>
@@ -434,6 +434,9 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
     end
   end
 
+  def format_txns(nil, _seat, _players), do: []
+  def format_txns(_txns, nil, _players), do: []
+  def format_txns(_txns, _seat, nil), do: []
   def format_txns(txns, seat, _players) do
     # first make ledger for arrows
     ret = for txn = %{from: from, to: to, line_items: line_items} <- txns, from != nil, reduce: [] do

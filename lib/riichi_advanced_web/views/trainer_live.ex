@@ -180,9 +180,9 @@ defmodule RiichiAdvancedWeb.TrainerLive do
               <button><%= pt(@lang, "Text for a button pending a response.", "Checking...") %></button>
             <% @generating -> %>
               <button><%= pt(@lang, "Text for a button pending a response.", "Generating...") %></button>
-            <% @correct and @state.visible_screen != nil -> %>
+            <% @correct and @visible_screen != nil -> %>
               <button><%= pt(@lang, "Button text for a hand scoring button.", "Correct!") %></button>
-            <% @state.visible_screen != nil -> %>
+            <% @visible_screen != nil -> %>
               <button><%= pt(@lang, "Button text for a hand scoring button.", "Incorrect!") %></button>
             <% true -> %>
               <button name="new_hand" class="shrink" type="submit"><%= pt(@lang, "Button text for a hand generating button.", "New Hand") %></button>
@@ -192,9 +192,9 @@ defmodule RiichiAdvancedWeb.TrainerLive do
         <.win_window
           lang={@lang}
           client_settings={@client_settings}
-          timer={@state.timer}
+          timer={@timer}
           waiting_on_timer={@waiting_on_timer}
-          visible_screen={@state.visible_screen}
+          visible_screen={@visible_screen}
           winner={Map.get(@state.winners, Enum.at(@state.winner_seats, @state.winner_index), nil)}
           yaku_hover_info={@yaku_hover_info} />
         <.score_window
@@ -205,10 +205,10 @@ defmodule RiichiAdvancedWeb.TrainerLive do
           winners={@state.winners}
           delta_scores={@state.delta_scores}
           delta_scores_reason={@state.delta_scores_reason}
-          timer={@state.timer}
+          timer={@timer}
           arrow_hovered={@arrow_hovered}
           waiting_on_timer={@waiting_on_timer}
-          visible_screen={@state.visible_screen}
+          visible_screen={@visible_screen}
           available_seats={@state.available_seats}
           txns={@state.txns}
           kyoku={@state.kyoku}
