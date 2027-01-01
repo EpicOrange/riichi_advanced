@@ -36,7 +36,7 @@ define_yaku yaku, "Linear Logic #6", [75, "Pts"], @uniq and @concealed and match
 define_yaku yaku, "Repeating #1", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"XXX0a XXX0b XXX0c ZZ DDDa")
 define_yaku yaku, "Repeating #2", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FF XXX0a DDDa XXX0b DDDb")
 define_yaku yaku, "Repeating #3", [30, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FF XXXX0a XXXX0b XXXX0c")
-define_yaku yaku, "Repeating #4", [40, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"XXXXX0a XXXXX0a DDDDc")
+define_yaku yaku, "Repeating #4", [40, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"XXXXX0a XXXXX0b DDDDc")
 define_yaku yaku, "Repeating #5", [40, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FFF XXX0a Da FFF XXX0b Db")
 define_yaku yaku, "Pop Culture #1: Ode to Dolly", [40, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"9999a 222a 5555a DDDa")
 define_yaku yaku, "Pop Culture #2: Mahj-Maxxing", [50, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"XXXXXX0a XXXXXX0b XX0c")
