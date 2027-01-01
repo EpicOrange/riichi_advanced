@@ -118,7 +118,7 @@ config_mod "american/am_card_nmjl", name: "year", values: [2026, 2025, 2024, 202
 define_mod "american/am_card_press_2026", name: "Press 2026 Card", desc: "Play with the Mahjong Press 2026 Card.", conflicts: ["Card"]
 define_mod "american/BETA_am_card_TML_Big_2026", name: "TML 2026 Big Card (beta)", desc: "Play with The Mahjong Line's 2026 Big Card.", conflicts: ["Card"]
 define_mod "american/am_card_OMM_International_2026", name: "OMM International 2026 Card", desc: "Play with the OMM International 2026 Card.", conflicts: ["Card"]
-define_mod "american/am_card_AMJS", name: "AMJS 2026 Card", desc: "Play with the AMJS Card of the year of your choice.", conflicts: ["Card"]
+define_mod "american/am_card_AMJS", name: "AMJS Card", desc: "Play with the AMJS Card of the year of your choice.", conflicts: ["Card"]
 config_mod "american/am_card_AMJS", name: "year", values: [2027, 2026], default: 2027
 define_mod "american/BETA_am_card_Shari_Vegas", name: "ShariUniqueCreations Vegas Card (beta)", desc: "Play with the ShariUniqueCreations Vegas Card. May contain bugs.", conflicts: ["Card"]
 define_mod "american/am_card_ILoveMahj", name: "ILM Card", desc: "Play with the free ILoveMahj Card.", conflicts: ["Card"]
