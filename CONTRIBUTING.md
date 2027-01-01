@@ -20,11 +20,9 @@ We have a number of existing rulesets without an implementation in JSON. You can
 
 There's also [`priv/static/mods/`](priv/static/mods/) -- if you want to create a mod, here are the steps:
 
-- All mods are written in [`jq`](https://jqlang.org/), a language for editing JSON. Therefore you'll need some knowledge of `jq`.
+- Almost every ruleset and mod is written using [MahjongScript](documentation/mahjongscript.md). Older mods are written in [`jq`](https://jqlang.org/), a language for editing JSON. (In fact MahjongScript compiles down to `jq` under the hood.)
 - Check out some existing mods in [`priv/static/mods/`](priv/static/mods/).
-- Look at the top of [`priv/static/rulesets/riichi.json`](priv/static/rulesets/riichi.json) to see how to make mods available for a given ruleset.
-
-Currently some rulesets are actually modpacks, modded derivatives of existing rulesets (mostly Riichi), and those can be found [here](lib/riichi_advanced/game/mod_loader.ex#L48). The location of these modpack definitions may change in the future.
+- Look at the bottom part of [`priv/static/rulesets/riichi.majs`](priv/static/rulesets/riichi.json) to see how to make mods available for a given ruleset.
 
 ## Issues
 
