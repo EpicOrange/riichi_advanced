@@ -1,0 +1,75 @@
+define_yaku yaku, "Honor The Legacy #1", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"NNN EEE WWW SSS DDa")
+define_yaku yaku, "Honor The Legacy #2", [30, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"NNNN EEEE SSS WWW", ~a"NNN EEE SSSS WWWW"])
+define_yaku yaku, "Honor The Legacy #3", [30, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"DDDa DDDb DDDc NNN EE|WW|SS", ~a"DDDa DDDb DDDc EEE NN|WW|SS", ~a"DDDa DDDb DDDc WWW NN|EE|SS", ~a"DDDa DDDb DDDc SSS NN|EE|WW"])
+define_yaku yaku, "Honor The Legacy #4", [30, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FF NNN EEE WWW SSS")
+define_yaku yaku, "Honor The Legacy #5", [35, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"EEEE XXX0a WWWW XXX0b")
+define_yaku yaku, "Honor The Legacy #6", [40, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FFFFF DDDa DDDb DDDc")
+# Note: Yes, this is apparently genuinely an octet hand.
+define_yaku yaku, "Honor The Legacy #7", [50, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FFFFFFFF DDDa DDDb")
+define_yaku yaku, "Honor The Legacy #8", [75, "Pts"], @uniq and @concealed and match(["hand", "call_tiles", "winning_tile"], ~a"FF NN EE SS WW DDa DDb")
+define_yaku yaku, "Palindrome #1", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"Da XXX0a XXX1a XXX1b XXX0b Db")
+define_yaku yaku, "Palindrome #2", [30, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"111a 999a FF 999b 111b")
+define_yaku yaku, "Palindrome #3", [30, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"222a 444a Da Db 444b 222b")
+define_yaku yaku, "Palindrome #4", [35, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"XXX0a XX1a FFFF XX1b XXX0b")
+define_yaku yaku, "Palindrome #5", [60, "Pts"], @uniq and @concealed and match(["hand", "call_tiles", "winning_tile"], ~a"XXX0a NEWS SWEN XXX0b")
+define_yaku yaku, "Palindrome #6", [75, "Pts"], @uniq and @concealed and match(["hand", "call_tiles", "winning_tile"], ~a"XX0a XX1a XX2a XX3b XX2c XX1c XX0c")
+define_yaku yaku, "A Little Odd #1", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"111a 333a 55a 777a 999a", ~a"111a 333a 55a 777b 999b"])
+define_yaku yaku, "A Little Odd #2", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"FFF 111a 333b 555c DDa", ~a"FFF 555a 777b 999c DDa"])
+define_yaku yaku, "A Little Odd #3", [35, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"111a 33b 555c 77c 9999a")
+define_yaku yaku, "A Little Odd #4", [35, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"11a 333a 55a 777a 9999a", ~a"11a 333a 55b 777b 9999b"])
+define_yaku yaku, "A Little Odd #5", [45, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"1111a 3b 5b 7777c NEWS")
+define_yaku yaku, "A Little Odd #6", [50, "Pts"], @uniq and @concealed and match(["hand", "call_tiles", "winning_tile"], ~a"111a Da 333b Db 555c Dc ZZ")
+define_yaku yaku, "Evens #1", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"222a 4444a 666a 8888a", ~a"222a 4444a 666b 8888c"])
+define_yaku yaku, "Evens #2", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FF 222a 444b 666a DDDb")
+define_yaku yaku, "Evens #3", [30, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"222a 444b 666a 888b ZZ")
+define_yaku yaku, "Evens #4", [40, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"FFFF 2222a 4a 6666a 8a", ~a"FFFF 2222a 4b 6666a 8b"])
+define_yaku yaku, "Evens #5", [60, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], [~a"FF 22468a 22b 22468c", ~a"FF 24468a 44b 24468c", ~a"FF 24668a 66b 24668c", ~a"24688a 88b 24688c"])
+define_yaku yaku, "Lucky Sevens #1", [35, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FFF 777a 777b 777c DD")
+define_yaku yaku, "Lucky Sevens #2", [35, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FFFF 7777a 777b 777c")
+define_yaku yaku, "Lucky Sevens #3", [50, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"777a DDa 777b DDb 2027c")
+define_yaku yaku, "Linear Logic #1", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"XXX0a XXX1b XXXX2b XXXX3c")
+define_yaku yaku, "Linear Logic #2", [30, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FFF XXX0a XX1a XXXX2a DDb")
+define_yaku yaku, "Linear Logic #3", [35, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"XX0a XXX1b XXXX2a XXXXX3c")
+define_yaku yaku, "Linear Logic #4", [40, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"XXX0a XXX1a XX2a XX3a XX4a XX5a")
+define_yaku yaku, "Linear Logic #5", [40, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"XX0a XXXX1b XXX2c XXXX3a X4a")
+define_yaku yaku, "Linear Logic #6", [75, "Pts"], @uniq and @concealed and match(["hand", "call_tiles", "winning_tile"], ~a"XX0a XX1b XX2c XX3b XX4c NEWS")
+define_yaku yaku, "Repeating #1", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"XXX0a XXX0b XXX0c ZZ DDDa")
+define_yaku yaku, "Repeating #2", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FF XXX0a DDDa XXX0b DDDb")
+define_yaku yaku, "Repeating #3", [30, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FF XXXX0a XXXX0b XXXX0c")
+define_yaku yaku, "Repeating #4", [40, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"XXXXX0a XXXXX0a DDDDc")
+define_yaku yaku, "Repeating #5", [40, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FFF XXX0a Da FFF XXX0b Db")
+define_yaku yaku, "Pop Culture #1: Ode to Dolly", [40, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"9999a 222a 5555a DDDa")
+define_yaku yaku, "Pop Culture #2: Mahj-Maxxing", [50, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"XXXXXX0a XXXXXX0b XX0c")
+define_yaku yaku, "Pop Culture #3: Star Wars", [50, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"4444a 4444b 50a 2027a")
+
+define_button "4_am_sextet",
+  display_name: "Sextet",
+  show_when: status_missing("match_start", "dead_hand") and not_our_turn and not_no_tiles_remaining and someone_else_just_discarded and call_available,
+  precedence_over: ["1_am_pung", "2_am_kong", "3_am_quint", "4_am_sextet", "6_am_octet"],
+  call: [[0, 0, 0, 0, 0], ["1f", "1f", "1f", "1f", "1f"]],
+  call_name: "am_sextet",
+  call_conditions: hand_length_at_least(6)
+    and not_called_tile_contains(@jokers, 1)
+    and (call_contains([+@flowers, +@jokers], 6) or not_call_contains([+@flowers], 1))
+  do
+    big_text("Sextet")
+    call
+    change_turn("self")
+    recalculate_buttons
+  end
+
+define_button "6_am_octet",
+  display_name: "Octet",
+  show_when: status_missing("match_start", "dead_hand") and not_our_turn and not_no_tiles_remaining and someone_else_just_discarded and call_available,
+  precedence_over: ["1_am_pung", "2_am_kong", "3_am_quint", "4_am_sextet", "6_am_octet"],
+  call: [[0, 0, 0, 0, 0, 0, 0], ["1f", "1f", "1f", "1f", "1f", "1f", "1f"]],
+  call_name: "am_octet",
+  call_conditions: hand_length_at_least(7)
+    and not_called_tile_contains(@jokers, 1)
+    and (call_contains([+@flowers, +@jokers], 8) or not_call_contains([+@flowers], 1))
+  do
+    big_text("Octet")
+    call
+    change_turn("self")
+    recalculate_buttons
+  end

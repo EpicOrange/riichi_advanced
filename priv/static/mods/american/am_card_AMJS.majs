@@ -1,0 +1,7 @@
+default year, 2027
+
+cond do
+  !year == 2027 -> require "american/am_card_AMJS_2027"
+  !year == 2026 -> require "american/am_card_AMJS_2026"
+  true          -> require "american/am_card_AMJS_2027"
+end

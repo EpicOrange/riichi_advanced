@@ -118,7 +118,8 @@ config_mod "american/am_card_nmjl", name: "year", values: [2026, 2025, 2024, 202
 define_mod "american/am_card_press_2026", name: "Press 2026 Card", desc: "Play with the Mahjong Press 2026 Card.", conflicts: ["Card"]
 define_mod "american/BETA_am_card_TML_Big_2026", name: "TML 2026 Big Card (beta)", desc: "Play with The Mahjong Line's 2026 Big Card.", conflicts: ["Card"]
 define_mod "american/am_card_OMM_International_2026", name: "OMM International 2026 Card", desc: "Play with the OMM International 2026 Card.", conflicts: ["Card"]
-define_mod "american/am_card_AMJS_2026", name: "AMJS 2026 Card", desc: "Play with the AMJS 2026 Card.", conflicts: ["Card"]
+define_mod "american/am_card_AMJS", name: "AMJS 2026 Card", desc: "Play with the AMJS Card of the year of your choice.", conflicts: ["Card"]
+config_mod "american/am_card_AMJS", name: "year", values: [2027, 2026], default: 2027
 define_mod "american/BETA_am_card_Shari_Vegas", name: "ShariUniqueCreations Vegas Card (beta)", desc: "Play with the ShariUniqueCreations Vegas Card. May contain bugs.", conflicts: ["Card"]
 define_mod "american/am_card_ILoveMahj", name: "ILM Card", desc: "Play with the free ILoveMahj Card.", conflicts: ["Card"]
 define_mod "american/am_card_ATeacherFirst", name: "ATF Card", desc: "Play with the free ATeacherFirst Card.", conflicts: ["Card"]
@@ -542,7 +543,7 @@ define_const flowers, ["1f", "2f", "3f", "4f", "1g", "2g", "3g", "4g"]
 define_button "1_am_pung",
   display_name: "Pung",
   show_when: status_missing("match_start", "dead_hand") and not_our_turn and not_no_tiles_remaining and someone_else_just_discarded and call_available,
-  precedence_over: ["1_am_pung", "2_am_kong", "3_am_quint", "4_am_sextet"],
+  precedence_over: ["1_am_pung", "2_am_kong", "3_am_quint", "4_am_sextet", "5_am_septet", "6_am_octet", "7_am_nonet"],
   call: [[0, 0], ["1f", "1f"]],
   call_name: "am_pung",
   call_conditions: hand_length_at_least(3)
@@ -558,7 +559,7 @@ define_button "1_am_pung",
 define_button "2_am_kong",
   display_name: "Kong",
   show_when: status_missing("match_start", "dead_hand") and not_our_turn and not_no_tiles_remaining and someone_else_just_discarded and call_available,
-  precedence_over: ["1_am_pung", "2_am_kong", "3_am_quint", "4_am_sextet"],
+  precedence_over: ["1_am_pung", "2_am_kong", "3_am_quint", "4_am_sextet", "5_am_septet", "6_am_octet", "7_am_nonet"],
   call: [[0, 0, 0], ["1f", "1f", "1f"]],
   call_name: "am_kong",
   call_conditions: hand_length_at_least(4)
@@ -574,7 +575,7 @@ define_button "2_am_kong",
 define_button "3_am_quint",
   display_name: "Quint",
   show_when: status_missing("match_start", "dead_hand") and not_our_turn and not_no_tiles_remaining and someone_else_just_discarded and call_available,
-  precedence_over: ["1_am_pung", "2_am_kong", "3_am_quint", "4_am_sextet"],
+  precedence_over: ["1_am_pung", "2_am_kong", "3_am_quint", "4_am_sextet", "5_am_septet", "6_am_octet", "7_am_nonet"],
   call: [[0, 0, 0, 0], ["1f", "1f", "1f", "1f"]],
   call_name: "am_quint",
   call_conditions: hand_length_at_least(5)
@@ -605,7 +606,7 @@ define_button mahjong_draw,
       seat_is("east") and (status("heavenly_available") or status("earthly_available"))
     ))
     and has_yaku_with_hand,
-  precedence_over: ["1_am_pung", "2_am_kong", "3_am_quint", "4_am_sextet", "abort_during_charleston"],
+  precedence_over: ["1_am_pung", "2_am_kong", "3_am_quint", "4_am_sextet", "5_am_septet", "6_am_octet", "7_am_nonet", "abort_during_charleston"],
   unskippable: status("heavenly_available") or status("earthly_available")
   do
     big_text("Mah Jongg")
@@ -619,7 +620,7 @@ define_button mahjong_discard,
   show_when: status_missing("match_start", "dead_hand") and not_our_turn and someone_else_just_discarded
       and not_match(["last_discard"], ~m"nojoker, any_joker:1")
       and has_yaku_with_discard,
-  precedence_over: ["1_am_pung", "2_am_kong", "3_am_quint", "4_am_sextet", "mahjong_discard"]
+  precedence_over: ["1_am_pung", "2_am_kong", "3_am_quint", "4_am_sextet", "5_am_septet", "6_am_octet", "7_am_nonet", "mahjong_discard"]
   do
     big_text("Mah Jongg")
     pause(1000)

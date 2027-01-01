@@ -43,7 +43,7 @@ define_yaku yaku, "Repeating #2", [25, "Pts"], @uniq and match(["hand", "call_ti
 define_yaku yaku, "Repeating #3", [30, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FFF XXXX0a XXX0b XX0c DDa")
 define_yaku yaku, "Repeating #4", [35, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"XXX0a XXX1a ZZ XXX0b XXX1b")
 define_yaku yaku, "Repeating #5", [40, "Pts"], @uniq and @concealed and match(["hand", "call_tiles", "winning_tile"], ~a"FF 123a 789a 123b 789b")
-define_yaku yaku, "Repeating #5", [50, "Pts"], @uniq and @concealed and match(["hand", "call_tiles", "winning_tile"], ~a"XX0a XX0b XX0c DDc ZZ XX0b XX0a")
+define_yaku yaku, "Repeating #6", [50, "Pts"], @uniq and @concealed and match(["hand", "call_tiles", "winning_tile"], ~a"XX0a XX0b XX0c DDc ZZ XX0b XX0a")
 define_yaku yaku, "Pop Culture #1: TS - Eras", [45, "Pts"], @uniq and @concealed and match(["hand", "call_tiles", "winning_tile"], ~a"13a 13b 13c 87a NEWS DDa")
 define_yaku yaku, "Pop Culture #2: Queen Bey", [45, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"ZZZZ FFFF 1234a 22a")
 define_yaku yaku, "Pop Culture #3: Slang", [45, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"6666a 7777a 6b 7b NEWS")
