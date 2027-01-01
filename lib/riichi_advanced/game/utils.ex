@@ -675,7 +675,7 @@ defmodule RiichiAdvanced.Utils do
       " " <> name <> dir <> _serialize_hand(call |> remove_attr(["_facedown", "_sideways" | @ignored_attrs]))
     end)
     winning_tile = if winning_tile != nil do
-      " " <> _serialize_hand([to_tile(winning_tile)])
+      " " <> _serialize_hand([to_tile(winning_tile) |> remove_attr(@ignored_attrs)])
     else "" end
     hand <> calls <> winning_tile
   end

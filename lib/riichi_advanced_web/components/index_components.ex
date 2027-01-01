@@ -125,12 +125,6 @@ defmodule RiichiAdvancedWeb.IndexComponents do
     "JustKidding",
   ]
   def beta_testers, do: @beta_testers
-  @recent_updates [
-    "(31 Dec 2026) Added Suzume-Jong.",
-    "(30 Dec 2026) Added Operation Fortune preset for Mahjong Soul.",
-    "(29 Dec 2026) Added Ryanhan Shibari mod.",
-  ]
-  def recent_updates, do: @recent_updates
 
   attr :client_settings, :any, required: true
   attr :lang, :any, required: true
@@ -138,7 +132,6 @@ defmodule RiichiAdvancedWeb.IndexComponents do
   def about_page(assigns) do
     assigns = assigns
     |> assign(:beta_testers, @beta_testers)
-    |> assign(:recent_updates, @recent_updates)
     ~H"""
     <div class="title">
       <div class="title-riichi">Riichi</div>
@@ -152,7 +145,7 @@ defmodule RiichiAdvancedWeb.IndexComponents do
       <hr/>
       <b><%= pt(@lang, "Body text of the 'about' page.", "Most recent updates:") %></b>
       <ul class="recent_updates">
-        <li :for={text <- recent_updates()}><%= text %></li>
+        <li :for={text <- Constants.recent_updates()}><%= text %></li>
       </ul>
       <hr/>
       <%= pt(@lang, "Body text of the 'about' page.", "Special thanks to our beta testers:") %>

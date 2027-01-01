@@ -244,8 +244,9 @@ defmodule RiichiAdvanced.RoomState do
     state = for %{"name" => mod_name, "config" => mod_config} <- enabled_mods, Map.has_key?(state.mods, mod_name), reduce: state do
       state -> 
         state = toggle_mod(state, mod_name, true)
-        for {config_name, config} <- state.mods[mod_name].config, reduce: state do
-          state -> change_mod_config(state, mod_name, config_name, Enum.find_index(config["values"], & &1 == Map.get(mod_config, config_name, config["default"])))
+        state = update_in(state.mods[mod_name].config, &Map.reject(&1, fn {_name, config} -> Map.has_key?(config, :override) end))
+        for {config_name, config_value} <- mod_config, reduce: state do
+          state -> change_mod_config(state, mod_name, config_name, {:value, config_value})
         end
     end
 
@@ -290,7 +291,16 @@ defmodule RiichiAdvanced.RoomState do
     end
   end
 
-  def change_mod_config(state, mod_name, name, ix) do
+  def change_mod_config(state, mod_name, name, ix_or_value)
+  def change_mod_config(state, mod_name, name, {:value, value}) do
+    # this case is only used when loading a preset, which can set values beyond allowed ranges
+    if is_map(get_in(state.mods[mod_name].config[name])) do
+      put_in(state.mods[mod_name].config[name].value, value)
+    else
+      put_in(state.mods[mod_name].config[name], %{:value => value, "values" => [value]})
+    end
+  end
+  def change_mod_config(state, mod_name, name, ix) when is_integer(ix) do
     state = Map.put(state, :selected_preset_ix, nil)
     values = state.mods[mod_name].config[name]["values"]
     # verify input
@@ -312,20 +322,28 @@ defmodule RiichiAdvanced.RoomState do
       state ->
         case Enum.find(mods, fn mod -> mod == mod_name or (is_map(mod) and Map.get(mod, :name, Map.get(mod, "name")) == mod_name) end) do
           nil                           ->
+            # we're not loading this mod, so give each config the default value
             state = put_in(state.mods[mod_name].enabled, false)
             state = update_in(state.mods[mod_name].config, &Map.new(&1, fn {config_name, config} -> {config_name, Map.put(config, :value, Map.get(config, "default", Enum.at(config["values"], 0)))} end))
             state
-          %{"name" => _name, "config" => default_config} ->
-            state = put_in(state.mods[mod_name].enabled, true)
-            state = update_in(state.mods[mod_name].config, &Map.new(&1, fn {config_name, config} -> {config_name, Map.put(config, :value, Map.get(default_config, config_name, Enum.at(config["values"], 0)))} end))
-            state
-          %{name: _name, config: default_config} ->
-            state = put_in(state.mods[mod_name].enabled, true)
-            state = update_in(state.mods[mod_name].config, &Map.new(&1, fn {config_name, config} -> {config_name, Map.put(config, :value, Map.get(default_config, config_name, Enum.at(config["values"], 0)))} end))
-            state
-          name when is_binary(name)     ->
+          mod_name_to_load when is_binary(mod_name_to_load) ->
+            # we're not changing the config for this mod, so give each config the default value
             state = put_in(state.mods[mod_name].enabled, true)
             state = update_in(state.mods[mod_name].config, &Map.new(&1, fn {config_name, config} -> {config_name, Map.put(config, :value, Map.get(config, "default", Enum.at(config["values"], 0)))} end))
+            state
+          %{"name" => _mod_name_to_load, "config" => config_to_load} ->
+            # we're setting the config for this mod, so first delete all
+            # :override configs (those come from default mods, set in rules.ex)
+            # and then write config_to_load
+            state = put_in(state.mods[mod_name].enabled, true)
+            state = update_in(state.mods[mod_name].config, &Map.reject(&1, fn {_config_name, config} -> Map.has_key?(config, :override) end))
+            state = update_in(state.mods[mod_name].config, &Map.new(config_to_load, fn {config_name, config_value} -> {config_name, Map.get(&1, config_name, %{"values" => [config_value], override: true}) |> Map.put(:value, config_value)} end))
+            state
+          %{name: _mod_name_to_load, config: config_to_load} ->
+            # same as above
+            state = put_in(state.mods[mod_name].enabled, true)
+            state = update_in(state.mods[mod_name].config, &Map.reject(&1, fn {_config_name, config} -> Map.has_key?(config, :override) end))
+            state = update_in(state.mods[mod_name].config, &Map.new(config_to_load, fn {config_name, config_value} -> {config_name, Map.get(&1, config_name, %{"values" => [config_value], override: true}) |> Map.put(:value, config_value)} end))
             state
         end
     end

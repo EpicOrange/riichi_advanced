@@ -26,7 +26,7 @@ apply subtract, "constants.standard_riichi_yaku", [
   %{name: "lib/yaku/sanshoku_doujun", config: %{closed_bonus: 1, value: 1} },
   %{name: "lib/yaku/sanshoku_doukou", config: %{value: 2}},
   %{name: "lib/yaku/sankantsu", config: %{value: 2}},
-  %{name: "lib/yaku/ryuuiisou", config: %{list: "yakuman", han: "★"}},
+  %{name: "lib/yaku/ryuuiisou", config: %{list: "yakuman", han: "★", value: 1}},
   %{name: "lib/yaku/suukantsu", config: %{list: "yakuman", han: "★", value: 1}},
   # we'll replace these
   %{name: "lib/yaku/honitsu", config: %{chin_value: 5, closed_bonus: 1, hon_value: 2} },

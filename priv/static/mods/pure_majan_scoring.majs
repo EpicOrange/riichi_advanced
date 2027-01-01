@@ -1,0 +1,65 @@
+define "pure_majan"
+
+on after_initialization do
+  delete_rule("Rules", "Fu")
+  delete_rule("Rules", "Honba")
+  delete_rule("Rules", "Tenpai Payments")
+  update_rule("Rules", "Furiten", "(Pure Majan) If you are furiten tenpai for 13-wait kokushi musou, you may still ron on tiles you have not discarded yourself.")
+  rename_rule_tab("10 Han", "Small Yakuman")
+  rename_rule_tab("1 ★", "Big Yakuman")
+end
+
+set max_rounds, 12
+set initial_dead_wall_length, 0 # no dead wall
+define_yaku_precedence "Shousangen", ["Haku", "Hatsu", "Chun"] # shousangen is 4 han and overrides these
+
+def calculate_base_score do
+  cond do
+    total > 0 -> noop
+    points2 > 0 ->
+      total = 10000 :: "Big Yakuman base"
+      modify_winner("score_name", "Big Yakuman")
+    points >= 10 ->
+      total = 9000 :: "Small Yakuman base"
+      modify_winner("points", 10) # 10 han cap on scoring
+      modify_winner("score_name", "Small Yakuman")
+    points == 1 ->
+      total = 500 :: "1 Han"
+    points <= 0 ->
+      total = 300 :: "0 Han"
+    true ->
+      total = 1000 :: "Base points"
+      han_mult = points - 1
+      total *= han_mult :: "Han mult."
+  end
+  base_score = total # save base_score for mods to use
+end
+def apply_ron_scoring do total *= 3 :: "Ron" end # no honba
+def apply_tsumo_scoring do end # no honba
+def finalize_score do
+  set_counter_for("winner", "total", "total")
+  as winner do display_total += total end
+  # no honba
+end
+def setup_noten_payments do end # no noten payments
+define_scoring ryuukyoku do end # no noten payments
+
+# fu is abolished, don't display it (still need to calculate it for pinfu though)
+apply merge, "score_calculation", %{right_display: ""}
+
+# kan is abolished
+apply delete_key, "buttons", "daiminkan"
+apply delete_key, "buttons", "kakan"
+apply delete_key, "buttons", "ankan"
+apply delete_key, "buttons", "chankan"
+
+# kokushi tenpai must be 13-sided
+define_match kokushi_tenpai, ~m"unique, dismantle_calls, orphans_any:13"
+# kokushi can ignore furiten, but only for tiles you haven't discarded
+define_play_effect yaochuuhai do
+  as others do
+    if status("tenpai", "furiten") and match(["hand"], ["kokushi_tenpai"]) and not_match(["last_discard", "any_discard"], ~m"pair:1") do
+      unset_status("furiten");
+    end
+  end
+end

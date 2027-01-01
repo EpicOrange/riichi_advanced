@@ -1,7 +1,14 @@
 defmodule RiichiAdvanced.Constants do
   @version "v1.6.0." <> (System.cmd("git", ["rev-parse", "--short", "HEAD"]) |> elem(0) |> String.trim())
-
   def version, do: @version
+  
+  @recent_updates [
+    "(31 Dec 2026) Added Pure Majan riichi preset and scoring mod.",
+    "(31 Dec 2026) Added Suzume-Jong.",
+    "(30 Dec 2026) Added Operation Fortune riichi preset for Mahjong Soul.",
+    "(29 Dec 2026) Added Ryanhan Shibari riichi mod.",
+  ]
+  def recent_updates, do: @recent_updates
 
   @to_tile %{"1m"=>:"1m", "2m"=>:"2m", "3m"=>:"3m", "4m"=>:"4m", "5m"=>:"5m", "6m"=>:"6m", "7m"=>:"7m", "8m"=>:"8m", "9m"=>:"9m", "10m"=>:"10m", "0m"=>:"0m",
              "1p"=>:"1p", "2p"=>:"2p", "3p"=>:"3p", "4p"=>:"4p", "5p"=>:"5p", "6p"=>:"6p", "7p"=>:"7p", "8p"=>:"8p", "9p"=>:"9p", "10p"=>:"10p", "0p"=>:"0p",

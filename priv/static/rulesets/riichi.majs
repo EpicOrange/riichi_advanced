@@ -419,8 +419,9 @@ define_mod "shuugi/arisu", order: 5, name: "Arisu", deps: ["lib/shuugi", "dora"]
 define_mod "shuugi/golden_chun", order: 6, name: "Golden Chun", deps: ["lib/shuugi", "golden_chun"], desc: "Modifies the shuugi values of aka hatsu and golden chun in the Golden Chun mod."
 config_mod "shuugi/golden_chun", name: "golden_chun_shuugi", values: [0, 1, 2, 3, 4, 5], default: 2
 
-define_mod_category "Alternative Yaku"
-define_mod sichuan_scoring, name: "Sichuan Scoring", desc: "Adds all the Sichuan yaku."
+define_mod_category "Scoring"
+define_mod sichuan_scoring, conflicts: ["Scoring"], order: 10, name: "Sichuan Scoring", desc: "Adds all the Sichuan yaku and adopts its scoring system."
+define_mod pure_majan_scoring, conflicts: ["Scoring", "honba"], order: 10, name: "Pure Majan Scoring", desc: "Abolishes fu, kan, honba, and noten payments, and caps hands at 10 han. Score is now 3000(han-1) for ron, or 1000(han-1) all for tsumo."
 
 define_mod_category "Touhou Gensou Mahjong"
 define_mod "touhou/hakurei_shrine", order: -1, deps: ["dora"], name: "Hakurei Shrine", desc: "Red dragon is always dora."
@@ -504,8 +505,8 @@ define_const standard_riichi_yaku, [
   %{name: "lib/yaku/honroutou", config: %{chin_han: "★", chin_list: "yakuman", chin_value: 1, hon_value: 2}},
   %{name: "lib/yaku/honitsu", config: %{chin_value: 5, closed_bonus: 1, hon_value: 2}},
   %{name: "lib/yaku/tenhou", config: %{chiihou_han: "★", chiihou_is_tsumo: true, chiihou_list: "yakuman", chiihou_value: 1, tenhou_han: "★", tenhou_list: "yakuman", tenhou_value: 1}},
-  %{name: "lib/yaku/tsuuiisou", config: %{list: "yakuman", han: "★"}},
-  %{name: "lib/yaku/ryuuiisou", config: %{list: "yakuman", han: "★"}},
+  %{name: "lib/yaku/tsuuiisou", config: %{list: "yakuman", han: "★", value: 1}},
+  %{name: "lib/yaku/ryuuiisou", config: %{list: "yakuman", han: "★", value: 1}},
   %{name: "lib/yaku/chuurenpoutou", config: %{han: "★", junsei_han: "★", junsei_list: "yakuman", junsei_value: 2, list: "yakuman", value: 1}},
   %{name: "lib/yaku/kokushi", config: %{han: "★", juusan_han: "★", juusan_list: "yakuman", juusan_value: 2, list: "yakuman", value: 1}},
   %{name: "lib/yaku/shousuushii", config: %{dai_han: "★", dai_list: "yakuman", dai_value: 2, shou_han: "★", shou_list: "yakuman", shou_value: 1}},

@@ -1,9 +1,12 @@
+require "value_honors"
+
 default list, "yaku"
 default name, "Pinfu"
 default value, 0
 default pinfu_ron, 30
 default pinfu_tsumo, 20
 default hand_size, 14
+default allow_honors, true
 
 apply initialize, "constants.closed_hand", has_no_call_named("chii", "pon", "daiminkan", "kakan")
 apply initialize, "constants.closed_tsumo_20_fu", true
@@ -31,3 +34,4 @@ def calculate_fu, append: true do pinfu_fu = fu end
 define_yaku !list, !name, [!value, !han], (@open_pinfu or @closed_hand)
   and match(["hand", "calls", "winning_tile"], ["standard_win"])
   and ((won_by_draw and pinfu_fu == !pinfu_tsumo) or (not_won_by_draw and pinfu_fu == !pinfu_ron))
+  and (!allow_honors or not_match(["hand", "calls", "winning_tile"], ~m"jihai:1"))
