@@ -127,7 +127,7 @@ defmodule RiichiAdvanced.TestUtils do
         end
         for {seat, expected_winner} <- expected_winners do
           if not Enum.all?(state.players, fn {_seat, player} -> Enum.empty?(player.buttons) end) do
-            IO.puts("note: final buttons are #{inspect(Map.new(state.players, fn {seat, player} -> {seat, player.buttons} end))}")
+            IO.puts("note: final buttons are #{inspect(Map.new(state.players, fn {seat, player} -> {seat, player.buttons} end))}, ruleset is #{ruleset}")
           end
           assert seat in state.winner_seats
           errs = Enum.map(List.wrap(expected_winner), &check_winner.(seat, &1))

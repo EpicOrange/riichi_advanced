@@ -49,7 +49,7 @@ end
 on before_win do calculate_dora end
 on before_scoring do calculate_dora end
 define_yaku yaku, "Dora", ["suzume_dora", "Han"], suzume_dora >= 1
-on after_start do tag_dora(-1, "dora") end
+on after_start do tag_dora("dora", -1) end
 
 
 

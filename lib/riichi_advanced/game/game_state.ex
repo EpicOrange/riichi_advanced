@@ -956,7 +956,7 @@ defmodule RiichiAdvanced.GameState do
       is_integer(tile_name) -> Enum.at(state.dead_wall, tile_name, Enum.at(state.wall, tile_name + state.dead_wall_length))
       is_atom(tile_name) -> tile_name
       true ->
-        IO.puts("Unknown tile name #{inspect(tile_name)}")
+        IO.puts("Unknown tile name #{inspect(tile_name)} (ruleset: #{state.ruleset})")
         tile_name
     end
   end
