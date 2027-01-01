@@ -4,7 +4,7 @@ define_yaku yaku, "Honor The Legacy #3", [30, "Pts"], @uniq and match(["hand", "
 define_yaku yaku, "Honor The Legacy #4", [30, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FF NNN EEE WWW SSS")
 define_yaku yaku, "Honor The Legacy #5", [35, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"EEEE XXX0a WWWW XXX0b")
 define_yaku yaku, "Honor The Legacy #6", [40, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FFFFF DDDa DDDb DDDc")
-# TODO: figure out whether you need to add an "octet" call
+# Note: Yes, this is apparently genuinely an octet hand.
 define_yaku yaku, "Honor The Legacy #7", [50, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"FFFFFFFF DDDa DDDb")
 define_yaku yaku, "Honor The Legacy #8", [75, "Pts"], @uniq and @concealed and match(["hand", "call_tiles", "winning_tile"], ~a"FF NN EE SS WW DDa DDb")
 define_yaku yaku, "Palindrome #1", [25, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"Da XXX0a XXX1a XXX1b XXX0b Db")
@@ -42,5 +42,34 @@ define_yaku yaku, "Pop Culture #1: Ode to Dolly", [40, "Pts"], @uniq and match([
 define_yaku yaku, "Pop Culture #2: Mahj-Maxxing", [50, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"XXXXXX0a XXXXXX0b XX0c")
 define_yaku yaku, "Pop Culture #3: Star Wars", [50, "Pts"], @uniq and match(["hand", "call_tiles", "winning_tile"], ~a"4444a 4444b 50a 2027a")
 
-# TODO: Add call buttons for Sextets and Octets (pending feedback from AMJS)
+define_button "4_am_sextet",
+  display_name: "Sextet",
+  show_when: status_missing("match_start", "dead_hand") and not_our_turn and not_no_tiles_remaining and someone_else_just_discarded and call_available,
+  precedence_over: ["1_am_pung", "2_am_kong", "3_am_quint", "4_am_sextet", "6_am_octet"],
+  call: [[0, 0, 0, 0, 0], ["1f", "1f", "1f", "1f", "1f"]],
+  call_name: "am_sextet",
+  call_conditions: hand_length_at_least(6)
+    and not_called_tile_contains(@jokers, 1)
+    and (call_contains([+@flowers, +@jokers], 6) or not_call_contains([+@flowers], 1))
+  do
+    big_text("Sextet")
+    call
+    change_turn("self")
+    recalculate_buttons
+  end
 
+define_button "6_am_octet",
+  display_name: "Octet",
+  show_when: status_missing("match_start", "dead_hand") and not_our_turn and not_no_tiles_remaining and someone_else_just_discarded and call_available,
+  precedence_over: ["1_am_pung", "2_am_kong", "3_am_quint", "4_am_sextet", "6_am_octet"],
+  call: [[0, 0, 0, 0, 0, 0, 0], ["1f", "1f", "1f", "1f", "1f", "1f", "1f"]],
+  call_name: "am_octet",
+  call_conditions: hand_length_at_least(7)
+    and not_called_tile_contains(@jokers, 1)
+    and (call_contains([+@flowers, +@jokers], 8) or not_call_contains([+@flowers], 1))
+  do
+    big_text("Octet")
+    call
+    change_turn("self")
+    recalculate_buttons
+  end
