@@ -3954,7 +3954,7 @@ div:is(#index-page, #about-page, #log-menu-page) {
 }
 div:is(#index-page, #about-page, #log-menu-page) > form {
   position: absolute;
-  width: 100%;
+  width: calc(16 * var(--tile-size));
   height: calc(7.5 * var(--tile-size));
   padding: calc(0.5 * var(--tile-size));
   top: calc(50% - 1.75 * var(--tile-size));
@@ -3970,18 +3970,19 @@ div:is(#index-page, #about-page, #log-menu-page) > form {
 }
 div:is(#index-page, #about-page, #log-menu-page) > form::before {
   content: "";
-  position: absolute;
-  width: calc(16.5 * var(--tile-size));
+  position: fixed;
+  width: calc(16 * var(--tile-size));
   height: calc(8.5 * var(--tile-size));
-  top: 0;
-  left: calc(0.25 * var(--tile-size));
+  top: calc(50% - 1.75 * var(--tile-size));
+  left: 0;
   border-radius: calc(0.25 * var(--tile-size));
   z-index: -1;
   background: var(--bg-color-light);
+  pointer-events: none;
 }
 div#index-page > form {
   height: calc(8.25 * var(--tile-size));
-  padding: calc(0.125 * var(--tile-size));
+  padding: calc(0.25 * var(--tile-size));
 }
 div#index-page > form input, div#index-page > form button {
   font-size: calc(0.75 * var(--tile-size));
@@ -3991,14 +3992,14 @@ div#index-page > form > div.form-error {
   color: white;
 }
 div#index-page > form > input.nickname-input {
-  width: calc(15.375 * var(--tile-size));
+  width: calc(100% - 0.75 * var(--tile-size));
   margin-left: calc(0.5 * var(--tile-size));
   font-size: calc(0.75 * var(--tile-size));
   height: 1.5em;
 }
 /* enter buttons for index and lobby */
 div#container div.enter-buttons {
-  width: calc(15.75 * var(--tile-size));
+  width: calc(100% - 0.5 * var(--tile-size));
   margin: calc(0.25 * var(--tile-size));
   margin-left: calc(0.5 * var(--tile-size));
   margin-bottom: calc(0.25 * var(--tile-size));
@@ -4031,7 +4032,7 @@ div#index-page > form > div.ruleset-selection {
   padding: 0 calc(0.25 * var(--tile-size));
   scrollbar-color: var(--bg-color) transparent;
   scrollbar-gutter: stable;
-  width: 100%;
+  width: calc(100% - 0.5 * var(--tile-size));
   column-gap: 1%;
   & > div.ruleset-box {
     display: flex;
@@ -4073,18 +4074,43 @@ div#log-menu-page > form > input {
   font-size: 150%;
 }
 /* about page */
-div#about-page > form > ul.beta-testers {
-  display: flex;
-  flex-flow: row wrap;
-  justify-content: space-around;
-  box-sizing: border-box;
-  list-style-type: none;
-  padding: 0;
-  margin: 0.5em;
-  user-select: text;
+div#about-page > form {
+  width: calc(15.5 * var(--tile-size));
+  height: calc(8 * var(--tile-size));
+  padding: calc(0.25 * var(--tile-size)) calc(0.75 * var(--tile-size));
+  padding-right: calc(0.75 * var(--tile-size));
+  overflow: hidden scroll;
+  scrollbar-color: var(--bg-color-light) transparent;
+  pointer-events: all;
+  background: rgb(0 0 0 / 0.01);
+  &::before {
+    z-index: -100;
+  }
+  & > hr {
+    width: calc(15.5 * var(--tile-size));
+    color: white;
+    margin: calc(0.5 * var(--tile-size)) 0;
+    pointer-events: none;
+    overflow: visible;
+    position: relative;
+  }
+  & > ul.recent_updates {
+    padding-left: calc(0.5 * var(--tile-size));
+    margin: 0;
+    margin-right: calc(-0.75 * var(--tile-size));
+  }
+  & > ul.beta-testers {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-around;
+    box-sizing: border-box;
+    list-style-type: none;
+    padding: 0;
+    margin: 0.5em;
+  }
+  & > ul.beta-testers > li { padding: 0.1em 0.25em; }
+  & > ul.beta-testers > li:nth-child(2n) { transform: translateY(-0.25em); }
 }
-div#about-page > form > ul.beta-testers > li { padding: 0.1em 0.25em; }
-div#about-page > form > ul.beta-testers > li:nth-child(2n) { transform: translateY(-0.25em); }
 
 /* room code modal */
 div.room-code-modal {
@@ -4591,9 +4617,10 @@ div#index-page > div.custom-json {
   &::before { transition: width 0.5s, height 0.5s, top 0.5s, left 0.5s; }
 }
 div#index-page > input.expand-checkbox:checked ~ form {
-  height: calc(14.75 * var(--tile-size));
-  top: calc(50% - 8.25 * var(--tile-size));
+  top: 0;
+  height: calc(14.5 * var(--tile-size));
   &::before {
+    top: calc(-0.25 * var(--tile-size));
     height: calc(15 * var(--tile-size));
   }
 }
