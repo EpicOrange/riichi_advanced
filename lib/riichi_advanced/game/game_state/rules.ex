@@ -179,9 +179,9 @@ defmodule RiichiAdvanced.GameState.Rules do
     rules
   end
 
-  @nojoker_scaling   %{"1" => 8, "2" => 32}
-  @concealed_scaling %{"1" => 2, "2" => 8, "3" => 18, "4" => 32, "5" => 50, "6" => 72}
-  @exposable_scaling %{"1" => 1, "2" => 4, "3" => 9, "4" => 16, "5" => 25, "6" => 36}
+  @nojoker_scaling   %{"1" => 8, "2" => 32, "3" => 72, "4" => 128, "5" => 200}
+  @concealed_scaling %{"1" => 2, "2" => 8, "3" => 18, "4" => 32, "5" => 50, "6" => 72, "7" => 98, "8" => 128, "9" => 161}
+  @exposable_scaling %{"1" => 1, "2" => 4, "3" => 9, "4" => 16, "5" => 25, "6" => 36, "7" => 49, "8" => 64, "9" => 81}
 
   defp preprocess_rules(rules_ref, rules) do
     # toposort all yaku by precedence
