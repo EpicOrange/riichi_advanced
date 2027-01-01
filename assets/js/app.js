@@ -236,6 +236,15 @@ Hooks.ShowWaits = {
   }
 };
 
+Hooks.LedgerHover = {
+  mounted() {
+    const key = this.el.dataset.key;
+    console.log(this.el.dataset, key);
+    this.el.addEventListener("mouseenter", e => { document.getElementById("score-ledger-container").classList.add(key); });
+    this.el.addEventListener("mouseleave", e => { document.getElementById("score-ledger-container").classList.remove(key); });
+  }
+};
+
 function getCancellableClickTarget(elem) {
   if (!elem) return null;
   if (elem.attributes.hasOwnProperty("phx-cancellable-click")) return elem;

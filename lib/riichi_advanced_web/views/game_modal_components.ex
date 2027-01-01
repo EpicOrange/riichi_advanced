@@ -142,7 +142,6 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
   @decorate cacheable(cache: RiichiAdvanced.Cache.Memo, key: {:get_yaku_hover_info, state, name}, opts: [ttl: :timer.seconds(30)])
   defp get_yaku_hover_info(state, name) do
     with %{value: value, split_defns: split_defns, targets: targets} = yaku_hint <- Rules.get(state.rules_ref, :yaku_hints, %YakuHoverInfo{}) |> Map.get(name, nil) do
-      yaku_hint|> IO.inspect(label: "asdf", charlists: :as_lists, limit: :infinity)
       seat = Enum.at(state.winner_seats, state.winner_index)
       winner = Map.get(state.winners, seat, nil)
       tile_behavior = winner.player.tile_behavior
@@ -258,7 +257,7 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
   attr :placement, :any, required: true
   def score_badge(assigns) do
     ~H"""
-    <div class={["score-badge", @dir]}>
+    <div id={"score-badge #{@dir}"} class={["score-badge", @dir]} phx-hook="LedgerHover" data-key={@dir}>
       <div class="initial-score"><%= @score %></div>
       <%= if @delta_score != 0 do %>
         <div class={["delta-score", if @delta_score >= 0 do "positive" else "negative" end]}>
@@ -272,7 +271,6 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
     </div>
     """
   end
-
 
 
 
@@ -302,18 +300,18 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
     ~H"""
     <div class={["game-modal-container", @visible_screen != :scores && "inactive"]}>
       <div class={["game-modal", "game-modal-hide"] ++ get_arrow_classes(@seat, @txns)}>
-        <svg class="arrow t2u" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="t2u" style="--xpos: 6.875; --ypos: 3; --rotate: 90; --length: 7.5;"><use href="#arrow"/></svg>
-        <svg class="arrow u2t" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="u2t" style="--xpos: 6.875; --ypos: 10.5; --rotate: -90; --length: 7.5;"><use href="#arrow"/></svg>
-        <svg class="arrow k2s" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="k2s" style="--xpos: 4.5; --ypos: 6.625; --rotate: 0; --length: 5;"><use href="#arrow"/></svg>
-        <svg class="arrow s2k" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="s2k" style="--xpos: 9.25; --ypos: 6.625; --rotate: 180; --length: 5;"><use href="#arrow"/></svg>
-        <svg class="curve k2u" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="k2u" style="--xscale: 1; --yscale: 1; --xpos: 2.25; --ypos: 8;"><use href="#curve"/></svg>
-        <svg class="curve s2u" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="s2u" style="--xscale: -1; --yscale: 1; --xpos: 8.75; --ypos: 8;"><use href="#curve"/></svg>
-        <svg class="curve s2t" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="s2t" style="--xscale: -1; --yscale: -1; --xpos: 8.75; --ypos: 1.5;"><use href="#curve"/></svg>
-        <svg class="curve k2t" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="k2t" style="--xscale: 1; --yscale: -1; --xpos: 2.25; --ypos: 1.5;"><use href="#curve"/></svg>
-        <svg class="curve u2k" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="u2k" style="--xscale: 1; --yscale: 1; --xpos: 2.25; --ypos: 8;"><use href="#curve2"/></svg>
-        <svg class="curve u2s" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="u2s" style="--xscale: -1; --yscale: 1; --xpos: 8.75; --ypos: 8;"><use href="#curve2"/></svg>
-        <svg class="curve t2s" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="t2s" style="--xscale: -1; --yscale: -1; --xpos: 8.75; --ypos: 1.5;"><use href="#curve2"/></svg>
-        <svg class="curve t2k" phx-hover="arrow_hover" phx-focus="arrow_hover" phx-hover-off="arrow_hover_off" phx-blur="arrow_hover_off" phx-value-key="t2k" style="--xscale: 1; --yscale: -1; --xpos: 2.25; --ypos: 1.5;"><use href="#curve2"/></svg>
+        <svg id="arrow t2u" class="arrow t2u" phx-hook="LedgerHover" data-key="t2u" style="--xpos: 6.875; --ypos: 3; --rotate: 90; --length: 7.5;"><use href="#arrow"/></svg>
+        <svg id="arrow u2t" class="arrow u2t" phx-hook="LedgerHover" data-key="u2t" style="--xpos: 6.875; --ypos: 10.5; --rotate: -90; --length: 7.5;"><use href="#arrow"/></svg>
+        <svg id="arrow k2s" class="arrow k2s" phx-hook="LedgerHover" data-key="k2s" style="--xpos: 4.5; --ypos: 6.625; --rotate: 0; --length: 5;"><use href="#arrow"/></svg>
+        <svg id="arrow s2k" class="arrow s2k" phx-hook="LedgerHover" data-key="s2k" style="--xpos: 9.25; --ypos: 6.625; --rotate: 180; --length: 5;"><use href="#arrow"/></svg>
+        <svg id="curve k2u" class="curve k2u" phx-hook="LedgerHover" data-key="k2u" style="--xscale: 1; --yscale: 1; --xpos: 2.25; --ypos: 8;"><use href="#curve"/></svg>
+        <svg id="curve s2u" class="curve s2u" phx-hook="LedgerHover" data-key="s2u" style="--xscale: -1; --yscale: 1; --xpos: 8.75; --ypos: 8;"><use href="#curve"/></svg>
+        <svg id="curve s2t" class="curve s2t" phx-hook="LedgerHover" data-key="s2t" style="--xscale: -1; --yscale: -1; --xpos: 8.75; --ypos: 1.5;"><use href="#curve"/></svg>
+        <svg id="curve k2t" class="curve k2t" phx-hook="LedgerHover" data-key="k2t" style="--xscale: 1; --yscale: -1; --xpos: 2.25; --ypos: 1.5;"><use href="#curve"/></svg>
+        <svg id="curve u2k" class="curve u2k" phx-hook="LedgerHover" data-key="u2k" style="--xscale: 1; --yscale: 1; --xpos: 2.25; --ypos: 8;"><use href="#curve2"/></svg>
+        <svg id="curve u2s" class="curve u2s" phx-hook="LedgerHover" data-key="u2s" style="--xscale: -1; --yscale: 1; --xpos: 8.75; --ypos: 8;"><use href="#curve2"/></svg>
+        <svg id="curve t2s" class="curve t2s" phx-hook="LedgerHover" data-key="t2s" style="--xscale: -1; --yscale: -1; --xpos: 8.75; --ypos: 1.5;"><use href="#curve2"/></svg>
+        <svg id="curve t2k" class="curve t2k" phx-hook="LedgerHover" data-key="t2k" style="--xscale: 1; --yscale: -1; --xpos: 2.25; --ypos: 1.5;"><use href="#curve2"/></svg>
         <%= if not Enum.empty?(@delta_scores) do %>
           <div class="delta-score-reason" style={"--width: #{String.length(@delta_scores_reason)}"} :if={@delta_scores_reason}><%= dpt(@lang, "Text describing a win.", @delta_scores_reason) %></div>
           <% placements = calculate_placements(@players, @delta_scores) %>
@@ -329,9 +327,9 @@ defmodule RiichiAdvancedWeb.GameModalComponents do
               placement={placements[Utils.get_seat(@seat, dir)]} />
           <% end %>
         <% end %>
-        <div class={["score-ledger-container"] ++ [@arrow_hovered]} :if={@txns != nil and @players != nil}>
+        <div id="score-ledger-container" class="score-ledger-container" :if={@txns != nil and @players != nil}>
           <%= for {key, _total, line_items} <- format_txns(@txns, @seat, @players) do %>
-            <table class={["score-ledger", key]}>
+            <table class={["score-ledger", key]} >
               <thead><tr>
                 <th colspan="6"><%= key_title(@players, @seat, key) %>
                   <div class="score-ledger-mini">
