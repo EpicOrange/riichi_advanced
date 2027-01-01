@@ -2705,7 +2705,8 @@ div.rules-popover-container.small div.rules-popover {
   height: calc(6.75 * var(--tile-size));
   transition: none;
   overflow: hidden;
-  background: linear-gradient(0deg, transparent 0%, #3f3f3f 10%);
+  background: #3f3f3f;
+  mask-image: linear-gradient(0deg, transparent 0%, black 10%);
 }
 input.rules-popover-radio:checked + label + div.rules-popover-container {
   width: 100%;
