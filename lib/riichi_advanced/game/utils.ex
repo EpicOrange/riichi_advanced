@@ -319,6 +319,8 @@ defmodule RiichiAdvanced.Utils do
 
   def get_tile_class(tile, i \\ -1, assigns \\ %{}, extra_classes \\ []) do
     id = strip_attrs(tile)
+    hand_length = Map.get(assigns, :hand_length, :infinity)
+    draw = i >= hand_length
     transparent = has_attr?(tile, ["transparent"])
     inactive = has_attr?(tile, ["inactive"])
     hidden = has_attr?(tile, ["hidden"]) and not Map.get(assigns, :reveal_hidden_tiles, false)
@@ -332,12 +334,13 @@ defmodule RiichiAdvanced.Utils do
     highlight = has_attr?(tile, ["highlight"])
     reversed = transparent and id == :"1x"
     id = if reversed do strip_attrs(tile) else id end
+    removed = has_attr?(tile, ["removed"])
     facedown = has_attr?(tile, ["facedown"])
     concealed = has_attr?(tile, ["concealed"])
     not_visible = (facedown or concealed) and not Map.get(assigns, :your_hand?, true) # i.e. send 1x to other players
     anim = has_attr?(tile, ["anim"])
     sideways = i != nil and i == Map.get(assigns, :riichi_index, nil) or has_attr?(tile, ["sideways"])
-    riichi = Map.has_key?(assigns, :riichi_index) and i != nil and i == assigns.riichi_index
+    riichi = i != nil and i == Map.get(assigns, :riichi_index, nil)
     number_class = case Riichi.to_num(tile) do
       1 -> ["one"]
       2 -> ["two"]
@@ -362,6 +365,8 @@ defmodule RiichiAdvanced.Utils do
     number_class = if hidden or facedown or concealed do [] else number_class end
     [
       "tile", id,
+      draw && "draw",
+      removed && "removed",
       facedown && "facedown",
       transparent && "transparent",
       inactive && "inactive",

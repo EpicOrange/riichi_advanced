@@ -80,7 +80,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
         game_state={@game_state}
         revealed?={@viewer == seat or @state.players[seat].hand_revealed or @state.log_seeking_mode}
         your_hand?={@viewer == seat}
-        your_turn?={@state.turn == seat and @state.awaiting_discard and player.last_discard == nil}
+        your_turn?={@state.turn == seat and @state.awaiting_discard}
         seat={seat}
         viewer={@viewer}
         hand={player.hand}
@@ -90,7 +90,8 @@ defmodule RiichiAdvancedWeb.GameComponents do
         aside={player.aside}
         status={player.status}
         saki={@state.saki}
-        marking={@state.marking[@seat]}
+        marking={@state.marking[seat]}
+        last_discard={@state.players[seat].last_discard}
         called_tile={if @viewer == seat do @interaction_state.hovered_called_tile else nil end}
         call_choice={if @viewer == seat do @interaction_state.hovered_call_choice else nil end}
         playable_indices={@interaction_state.playable_indices}
@@ -184,7 +185,7 @@ defmodule RiichiAdvancedWeb.GameComponents do
       <%= if @viewer != :spectator do %>
         <div class="buttons" data-waiting={pt(@lang, "Text for a button pending a response.", "Waiting...")} :if={not @interaction_state.hide_buttons and @state.players[@seat].declared_yaku != []}>
           <%= if @marking and not Enum.empty?(@state.marking[@seat]) do %>
-            <button phx-cancellable-click="confirm_marked_objects" :if={Keyword.has_key?(@state.marking[@seat], :needs_confirm)}><%= pt(@lang, "Text on a choice button.", "Confirm") %></button>
+            <button phx-cancellable-click="confirm_marked_objects" :if={Marking.marked_enough_objects?(@state.marking[@seat]) and Keyword.has_key?(@state.marking[@seat], :needs_confirm)}><%= pt(@lang, "Text on a choice button.", "Confirm") %></button>
             <button phx-cancellable-click="clear_marked_objects" :if={Marking.num_objects_needed(@state.marking[@seat]) > 1 and Marking.has_marked_any?(@state.marking[@seat])}><%= pt(@lang, "Text on a choice button.", "Clear") %></button>
             <button phx-cancellable-click="cancel_marked_objects" :if={Keyword.get(@state.marking[@seat], :cancellable)}><%= pt(@lang, "Text on a choice button.", "Cancel") %></button>
           <% else %>

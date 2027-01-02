@@ -545,10 +545,11 @@ div.tile::after {
 
 div.tile:not(.sideways)::after {
   top: calc(-0.25 * var(--tile-size) * var(--tile-scale-factor) - var(--border-width));
-  --number-x: calc(0.15em - var(--border-width));
+  --number-x: calc(0.15em);
   --number-y: calc(0.2 * var(--tile-size) * var(--tile-scale-factor));
   padding-left: var(--number-x);
   padding-top: var(--number-y);
+  margin-left: calc(-1 * var(--border-width));
 }
 div.hand.self div.tile:not(.sideways)::after {
   /* make clickable area above and below tile */
@@ -1983,7 +1984,7 @@ div.tile.removed {
   width: 0;
   &::before, &::after { display: none; }
 }
-div.tile[played] + div.tile.removed {
+div.tile:not([played]) + div.tile.removed {
   animation: tilePlayed 0.75s ease forwards;
 }
 /* tiles just discarded in pond */

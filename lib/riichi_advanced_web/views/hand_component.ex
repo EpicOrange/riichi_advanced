@@ -34,10 +34,8 @@ defmodule RiichiAdvancedWeb.HandComponent do
       <%= if @your_hand? do %>
         <%= if not Enum.empty?(@marking) and @viewer != :spectator do %>
           <div class={[@id, "tiles"]} phx-hook="SortableHand" id={@id <> " tiles"}>
-            <%= for {i, tile, removed, _highlight} <- prepare_hand(@hand, @revealed?, @your_hand?, @your_turn?, @called_tile, @call_choice, @played_tile_index, @marking) do %>
+            <%= for {i, tile, _highlight} <- prepare_hand(@hand, @draw, @revealed?, @your_hand?, @your_turn?, @called_tile, @call_choice, @played_tile_index, @marking) do %>
               <%= cond do %>
-                <% removed -> %>
-                  <div class={["tile", Utils.strip_attrs(tile), "removed"]} data-id={i}><%= raw debug_tile(tile) %></div>
                 <% GenServer.call(@game_state, {:can_mark?, @viewer, @seat, i, :hand}) -> %>
                   <div class={Utils.get_tile_class(tile, i, @tile_assigns, ["markable"])} phx-cancellable-click="mark_tile" phx-target={@myself} phx-value-index={i} data-id={i}><%= raw debug_tile(tile) %></div>
                 <% GenServer.call(@game_state, {:is_marked?, @viewer, @seat, i, :hand}) -> %>
@@ -48,23 +46,11 @@ defmodule RiichiAdvancedWeb.HandComponent do
                   <div class={Utils.get_tile_class(tile, i, @tile_assigns)} data-id={i}><%= raw debug_tile(tile) %></div>
               <% end %>
             <% end %>
-            <%= for {tile, i} <- prepare_draw(@draw, @hand_length, @revealed?, @your_hand?, @played_tile_index, @marking) do %>
-              <%= cond do %>
-                <% GenServer.call(@game_state, {:can_mark?, @viewer, @seat, i, :hand}) -> %>
-                  <div class={Utils.get_tile_class(tile, i, @tile_assigns, ["draw", "markable"])} phx-cancellable-click="mark_tile" phx-target={@myself} phx-value-index={i} data-id={i}><%= raw debug_tile(tile) %></div>
-                <% GenServer.call(@game_state, {:is_marked?, @viewer, @seat, i, :hand}) -> %>
-                  <div class={Utils.get_tile_class(tile, i, @tile_assigns, ["draw", "marked", "selected"])} phx-cancellable-click="unmark_tile" phx-target={@myself} phx-value-index={i} data-id={i}><%= raw debug_tile(tile) %></div>
-                <% true -> %>
-                  <div class={Utils.get_tile_class(tile, i, @tile_assigns, ["draw", "inactive"])} data-id={i}><%= raw debug_tile(tile) %></div>
-              <% end %>
-            <% end %>
           </div>
         <% else %>
           <div class={[@id, "tiles"]} phx-hook="SortableHand" id={@id <> " tiles"}>
-            <%= for {i, tile, removed, highlight} <- prepare_hand(@hand, @revealed?, @your_hand?, @your_turn?, @called_tile, @call_choice, @played_tile_index, @marking) do %>
+            <%= for {tile, i, highlight} <- prepare_hand(@hand, @draw, @revealed?, @your_hand?, @your_turn?, @called_tile, @call_choice, @played_tile_index, @marking) do %>
               <%= cond do %>
-                <% removed -> %>
-                  <div class={["tile", Utils.strip_attrs(tile), "removed"]} data-id={i}><%= raw debug_tile(tile) %></div>
                 <% i in @playable_indices -> %>
                   <div class={Utils.get_tile_class(tile, i, @tile_assigns, [highlight && "highlight"])} phx-mounted={JS.ignore_attributes(["selected", "played"])} data-id={i}><%= raw debug_tile(tile) %></div>
                 <% @your_turn? -> %>
@@ -73,33 +59,19 @@ defmodule RiichiAdvancedWeb.HandComponent do
                   <div class={Utils.get_tile_class(tile, i, @tile_assigns, [highlight && "highlight"])} data-id={i}><%= raw debug_tile(tile) %></div>
               <% end %>
             <% end %>
-            <%= for {tile, i} <- prepare_draw(@draw, @hand_length, @revealed?, @your_hand?, @played_tile_index, @marking) do %>
-              <%= cond do %>
-                <% i in @playable_indices -> %>
-                  <div class={Utils.get_tile_class(tile, i, @tile_assigns, ["draw"])} phx-mounted={JS.ignore_attributes(["selected", "played"])} data-id={i}><%= raw debug_tile(tile) %></div>
-                <% true -> %>
-                  <div class={Utils.get_tile_class(tile, i, @tile_assigns, ["draw", "inactive"])} data-id={i}><%= raw debug_tile(tile) %></div>
-              <% end %>
-            <% end %>
           </div>
         <% end %>
       <% else %>
         <%= if @revealed? do %>
           <div class={[@id, "tiles"]}>
-            <%= for {i, tile, removed, highlight} <- prepare_hand(@hand, @revealed?, @your_hand?, @your_turn?, @called_tile, @call_choice, @played_tile_index, @marking) do %>
-              <div class={Utils.get_tile_class(tile, i, @tile_assigns, [removed && "removed", highlight && "highlight"])} data-id={i}><%= raw debug_tile(tile) %></div>
-            <% end %>
-            <%= for {tile, i} <- prepare_draw(@draw, @hand_length, @revealed?, @your_hand?, @played_tile_index, @marking) do %>
-              <div class={Utils.get_tile_class(tile, i, @tile_assigns, ["draw"])} data-id={i}><%= raw debug_tile(tile) %></div>
+            <%= for {tile, i, highlight} <- prepare_hand(@hand, @draw, @revealed?, @your_hand?, @your_turn?, @called_tile, @call_choice, @played_tile_index, @marking) do %>
+              <div class={Utils.get_tile_class(tile, i, @tile_assigns, [highlight && "highlight"])} data-id={i}><%= raw debug_tile(tile) %></div>
             <% end %>
           </div>
         <% else %>
           <div class={@id <> " tiles inactive"} id={@id <> " tiles inactive"}>
-            <%= for {i, tile, removed, highlight} <- prepare_hand(@hand, @revealed?, @your_hand?, @your_turn?, @called_tile, @call_choice, @played_tile_index, @marking) do %>
-              <div class={Utils.get_tile_class(tile, i, @tile_assigns, [removed && "removed", highlight && "highlight"])} data-id={i}><%= raw debug_tile(tile) %></div>
-            <% end %>
-            <%= for {tile, i} <- prepare_draw(@draw, @hand_length, @revealed?, @your_hand?, @played_tile_index, @marking) do %>
-              <div class={Utils.get_tile_class(tile, i, @tile_assigns, ["draw"])} data-id={i}><%= raw debug_tile(tile) %></div>
+            <%= for {tile, i, highlight} <- prepare_hand(@hand, @draw, @revealed?, @your_hand?, @your_turn?, @called_tile, @call_choice, @played_tile_index, @marking) do %>
+              <div class={Utils.get_tile_class(tile, i, @tile_assigns, [highlight && "highlight"])} data-id={i}><%= raw debug_tile(tile) %></div>
             <% end %>
           </div>
         <% end %>
@@ -216,8 +188,8 @@ defmodule RiichiAdvancedWeb.HandComponent do
     if visible do i + 100 else i end
   end
 
-  def prepare_hand(hand, revealed?, your_hand?, your_turn?, called_tile, call_choice, played_tile_index, _marking) do
-    # map tiles to [{index, tile, is_last_discard, is highlighted}]
+  def prepare_hand(hand, draw, revealed?, your_hand?, your_turn?, called_tile, call_choice, played_tile_index, _marking) do
+    # map tiles to [{tile, index, is highlighted}]
     # even if we didn't use assigns, we need to pass in assigns so that marking changes will update these tiles
     # need to pass in marking so that marking changes will update these tiles
     highlighted_indices = if your_hand? and called_tile != nil do
@@ -232,26 +204,18 @@ defmodule RiichiAdvancedWeb.HandComponent do
       end
       indices
     else [] end
-    hand
+    ret = (hand ++ draw)
     |> hide_tiles(revealed?, your_hand?)
     |> Enum.with_index()
     |> Enum.sort_by(&sort_value_by_visibility(&1, revealed?, played_tile_index))
-    |> Enum.map(fn {tile, i} -> {
-      if played_tile_index != nil and i >= played_tile_index do i-1 else i end,
-      tile,
-      i == played_tile_index,
-      i in highlighted_indices
-    } end)
-  end
+    |> Enum.map(fn {tile, i} -> {tile, i, i in highlighted_indices} end)
 
-  def prepare_draw(draw, hand_length, revealed?, your_hand?, played_tile_index, _marking) do
-    # map tiles to [{tile, index}]
-    # need to pass in marking so that marking changes will update these tiles
-    draw
-    |> hide_tiles(revealed?, your_hand?)
-    |> Enum.with_index()
-    |> Enum.map(fn {tile, ix} -> {tile, ix + hand_length} end)
-    |> Enum.sort_by(&sort_value_by_visibility(&1, revealed?, played_tile_index))
+    # animate played tile by inserting an invisible tile at its index
+    ret = if played_tile_index != nil do
+      List.insert_at(ret, played_tile_index, {{:"2x", ["removed"]}, played_tile_index, false})
+    else ret end
+
+    ret
   end
 
   def prepare_calls(calls, _marking) do
@@ -296,7 +260,7 @@ defmodule RiichiAdvancedWeb.HandComponent do
   def update(assigns, socket) do
     {played_tile, played_tile_index} = Map.get(assigns, :last_discard) || {socket.assigns.played_tile, socket.assigns.played_tile_index}
     # randomize position of played tile (if tedashi)
-    assigns = if played_tile_index != nil do
+    assigns = if played_tile_index != nil and socket.assigns.your_turn? do
       not_visible = not socket.assigns.revealed? and played_tile_index < length(socket.assigns.hand) and not Utils.has_attr?(Enum.at(socket.assigns.hand, played_tile_index), ["revealed"])
       if not_visible do
         if socket.assigns.played_tile_index == nil do
@@ -314,8 +278,8 @@ defmodule RiichiAdvancedWeb.HandComponent do
       end
     else assigns end
 
-    # if Map.get(socket.assigns, :seat) == :east do
-    #   Map.take(assigns, [:last_discard, :played_tile, :played_tile_index]) |> IO.inspect(label: "updated for east", charlists: :as_lists, limit: :infinity)
+    # if Map.get(socket.assigns, :seat) == :south do
+    #   Map.take(assigns, [:last_discard, :played_tile, :played_tile_index]) |> IO.inspect(label: "updated for south", charlists: :as_lists, limit: :infinity)
     # end
 
     # animate incoming calls
@@ -342,15 +306,8 @@ defmodule RiichiAdvancedWeb.HandComponent do
     |> Map.drop([:flash])
     |> Enum.reduce(socket, fn {key, value}, acc_socket -> assign(acc_socket, key, value) end)
 
-    # animate played tile by inserting an invisible tile at its index
-    socket = if socket.assigns.played_tile_index != nil do
-      actual_hand = socket.assigns.hand
-      socket = assign(socket, :hand, List.insert_at(actual_hand, socket.assigns.played_tile_index, socket.assigns.played_tile))
-      socket
-    else socket end
-
     # subset of assigns that need to be passed to tiles to render tile classes
-    socket = assign(socket, :tile_assigns, Map.take(socket.assigns, [:reveal_hidden_tiles, :your_hand?]))
+    socket = assign(socket, :tile_assigns, Map.take(socket.assigns, [:reveal_hidden_tiles, :your_hand?, :hand_length]))
 
     {:ok, socket}
   end
