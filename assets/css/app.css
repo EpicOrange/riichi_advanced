@@ -1192,11 +1192,6 @@ div.tile {
   flex-shrink: 0;
   box-sizing: border-box;
 }
-div.tile.flat {
-  background-image:
-    url("/images/tiles.png"),
-    conic-gradient(var(--tile-color) 0 0);
-}
 /* dora shine */
 @property --progress {
   syntax: "<length-percentage>";
