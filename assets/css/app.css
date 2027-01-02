@@ -521,23 +521,13 @@ div.tile.transparent.inactive { opacity: 0.35; --tile-brightness: 60%; --tile-sa
 div.tile::after {
   content: "";
   color: var(--number-color);
-  text-shadow:
-    -0.15em -0.15em 0 var(--tile-front),
-    -0.15em 0 0 var(--tile-front),
-    -0.15em 0.15em 0 var(--tile-front),
-    0 -0.15em 0 var(--tile-front),
-    0 0.15em 0 var(--tile-front),
-    0.15em -0.15em 0 var(--tile-front),
-    0.15em 0 0 var(--tile-front),
-    0.15em 0.15em 0 var(--tile-front);
   border-radius: calc(0.125 * var(--tile-size) * var(--tile-scale-factor));
-  font-size: calc(0.25 * var(--tile-size) * var(--tile-scale-factor));
+  font-size: var(--font-size);
   font-weight: 600;
   position: absolute;
   width: var(--tile-width);
   height: var(--tile-height);
   /* also use background to shade the tile via mix-blend-mode: darken */
-  mix-blend-mode: darken;
   mask-image: conic-gradient(white 0 0);
   mask-repeat: no-repeat;
   --shade: transparent;
@@ -547,25 +537,24 @@ div.tile::after {
   --shade-y: calc(0.5 * (var(--shade-h) - 0.125));
   --radius: calc(0.5 * var(--tile-size) * var(--tile-scale-factor) * sqrt(pow(var(--shade-w), 2) + pow(var(--shade-h), 2)));
   background-image: radial-gradient(
-    /*circle at calc(0.5 * var(--shade-x) * var(--tile-size)) calc(0.5 * var(--shade-y) * var(--tile-size)),*/
     circle at calc(var(--tile-size) * var(--tile-scale-factor) * var(--shade-x)) calc(var(--tile-size) * var(--tile-scale-factor) * var(--shade-y)),
     var(--shade) var(--radius), transparent var(--radius)
   );
+  mix-blend-mode: darken;
+}
+
+div.tile:not(.sideways)::after {
+  top: calc(-0.25 * var(--tile-size) * var(--tile-scale-factor) - var(--border-width));
+  --number-x: calc(0.15em - var(--border-width));
+  --number-y: calc(0.2 * var(--tile-size) * var(--tile-scale-factor));
+  padding-left: var(--number-x);
+  padding-top: var(--number-y);
 }
 div.hand.self div.tile:not(.sideways)::after {
   /* make clickable area above and below tile */
   mask-position: left 0 bottom calc(0.25 * var(--tile-size) * var(--tile-scale-factor));
-  padding-top: calc(0.25 * var(--tile-size) * var(--tile-scale-factor));
-  top: calc(-0.25 * var(--tile-size) * var(--tile-scale-factor) - var(--border-width));
-  left: 0;
-  width: calc(var(--tile-width) - calc(2 * var(--border-width)));
-  height: calc(var(--tile-height) + calc(0.25 * var(--tile-size) * var(--tile-scale-factor))); /* add a clickable area under the tile for when it's selected */
-}
-div.tile:not(.sideways)::after {
-  top: calc(-0.25 * var(--tile-size) * var(--tile-scale-factor));
-  left: 0;
-  padding-top: calc(0.25 * var(--tile-size) * var(--tile-scale-factor));
-  padding-right: 0;
+  width: calc(var(--tile-width) - var(--number-x) - 2 * var(--border-width));
+  height: calc(var(--tile-height) + 0.125 * var(--tile-size) + var(--number-y) - 2 * var(--border-width)); /* add a clickable area under the tile for when it's selected */
 }
 div:not(.display-am-hand-container).kamicha div.tile:not(.sideways)::after {
   top: 0;
@@ -626,26 +615,6 @@ div.hand.shimocha div.tile.sideways::after {
 div.tile.flat::after {
   inset: 0;
   padding: 0;
-}
-/* tile numbers */
-div#container > input.tile-numbers-checkbox:checked ~ * div.tile {
-  &.one::after { content: "1"; }
-  &.two::after { content: "2"; }
-  &.three::after { content: "3"; }
-  &.four::after { content: "4"; }
-  &.five::after { content: "5"; }
-  &.six::after { content: "6"; }
-  &.seven::after { content: "7"; }
-  &.eight::after { content: "8"; }
-  &.nine::after { content: "9"; }
-  &.ten::after { content: "10"; }
-  &.E::after { content: "E"; }
-  &.S::after { content: "S"; }
-  &.W::after { content: "W"; }
-  &.N::after { content: "N"; }
-  &.Wh::after { content: "Wh"; }
-  &.G::after { content: "G"; }
-  &.R::after { content: "R"; }
 }
 
 /* tile debug */
@@ -1191,8 +1160,20 @@ div.tile {
   position: relative;
   width: var(--tile-width);
   height: var(--tile-height);
-  background-image: 
-    url("/images/tiles.png"), 
+  --font-size: calc(0.3 * var(--tile-size) * var(--tile-scale-factor));
+  font-size: var(--font-size);
+  --bg-x: 0;
+  --bg-y: 0;
+  --index-len: 0;
+  background-image:
+    radial-gradient(
+      ellipse calc(var(--index-len) * var(--tile-scale-factor) * 1px) 1px
+          at calc(var(--index-len) * 0.25 * var(--font-size) * var(--tile-scale-factor) - var(--border-width))
+             calc(0.5 * var(--font-size) * var(--tile-scale-factor) - var(--border-width)),
+        var(--tile-front) calc(0.3 * var(--font-size) * var(--tile-scale-factor) * var(--index-len)),
+        transparent calc(0.6 * var(--font-size) * var(--tile-scale-factor) * var(--index-len))
+    ),
+    url("/images/tiles.png"),
     conic-gradient(var(--tile-color) 0 0),
     /* fill gap between tile face and top of tile */
     repeating-linear-gradient(
@@ -1202,9 +1183,9 @@ div.tile {
       var(--tile-front-side) calc(5.75 * var(--tile-size)),
       var(--tile-front-side) calc(6 * var(--tile-size))
     );
-  background-repeat: no-repeat, initial, initial;
-  background-size: auto calc(var(--tile-scale-factor) * var(--num-tiles) * var(--tile-size));
-  background-position: 0 0;
+  background-repeat: no-repeat;
+  background-size: auto, auto calc(var(--tile-scale-factor) * var(--num-tiles) * var(--tile-size)), auto, auto;
+  background-position: 0 0, var(--bg-x) var(--bg-y), 0 0, 0 0;
   border: var(--border-width) solid var(--border-color);
   border-radius: calc(0.10 * var(--tile-size) * var(--tile-scale-factor));
   flex-shrink: 0;
@@ -1323,14 +1304,13 @@ div.tile.markable:hover, div.tile.marked {
   --border-color: var(--tile-back);
 }
 div.tile {
-  background-position-x: calc(0 * var(--tile-size) * var(--tile-scale-factor) - var(--border-width));
+  --bg-x: calc(0 * var(--tile-size) * var(--tile-scale-factor) - var(--border-width));
   --bg-y: calc(-1 * var(--tile-index) * var(--tile-size) * var(--tile-scale-factor) - var(--border-width));
-  background-position-y: var(--bg-y);
 }
 div.tile.sideways {
   width: var(--tile-height);
   height: var(--tile-width);
-  background-position-x: calc(-0.75 * var(--tile-size) * var(--tile-scale-factor) - var(--border-width));
+  --bg-x: calc(-0.75 * var(--tile-size) * var(--tile-scale-factor) - var(--border-width));
 }
 div.tile.\30 m { --number-color: var(--aka-color); --tile-index: 0; }
 div.tile.\31 m { --tile-index: 1; }
@@ -2773,6 +2753,25 @@ input.tile-numbers-checkbox + label {
   justify-content: center;
   align-items: center;
 }
+div#container > input.tile-numbers-checkbox:checked ~ * div.tile {
+  &.one   { --index-len: 1; &::after { content: "1"; } }
+  &.two   { --index-len: 1; &::after { content: "2"; } }
+  &.three { --index-len: 1; &::after { content: "3"; } }
+  &.four  { --index-len: 1; &::after { content: "4"; } }
+  &.five  { --index-len: 1; &::after { content: "5"; } }
+  &.six   { --index-len: 1; &::after { content: "6"; } }
+  &.seven { --index-len: 1; &::after { content: "7"; } }
+  &.eight { --index-len: 1; &::after { content: "8"; } }
+  &.nine  { --index-len: 1; &::after { content: "9"; } }
+  &.ten   { --index-len: 2; &::after { content: "10"; } }
+  &.E     { --index-len: 1; &::after { content: "E"; } }
+  &.S     { --index-len: 1; &::after { content: "S"; } }
+  &.W     { --index-len: 1; &::after { content: "W"; } }
+  &.N     { --index-len: 1; &::after { content: "N"; } }
+  &.Wh    { --index-len: 2; &::after { content: "Wh"; } }
+  &.G     { --index-len: 1; &::after { content: "G"; } }
+  &.R     { --index-len: 1; &::after { content: "R"; } }
+}
 
 /* display wall */
 div.display-wall-hover {
@@ -3433,8 +3432,8 @@ svg.arrow {
   --xpos: 0;
   --ypos: 0;
   --rotate: 0;
-  --length: 0;
-  width: calc(var(--length) * 200px);
+  --index-length: 0;
+  width: calc(var(--index-length) * 200px);
   height: 200px;
   transform-origin: 0% 50%;
   transform:

@@ -42,8 +42,9 @@ defmodule RiichiAdvancedWeb.CustomStyleComponent do
     escaped_name = Regex.replace(~r/(\d)/, tile_name, "\\\\3\\1 ")
     if tile_name != "" do
       """
-      div#container > input.tile-numbers-checkbox:checked ~ * div.tile.#{escaped_name}::after {
-        content: "#{index}";
+      div#container > input.tile-numbers-checkbox:checked ~ * div.tile.#{escaped_name} {
+        --index-len: #{String.length(index)};
+        &::after { content: "#{index}"; }
       }
       """
     else "" end
